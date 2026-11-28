@@ -221,6 +221,30 @@ recurrence. At w = iπ/3, G′ vanishes while exp(w) is nonzero, so V
 cannot extend as a power series to any larger disk.
 [Strip and injectivity](Conjectures/A331404Strip.lean) · [Inverse branch](Conjectures/A331404Inverse.lean) · [Coefficient identification](Conjectures/A331404Coefficients.lean)
 
+[LeftToSolve submission and signed complete resolution](https://github.com/lefttosolve2/open-math-agents/pull/39038)
+
+## OEIS A340880 · Periodicity of Bala’s row polynomials
+
+For every integer q and every nonzero integer modulus N, the row values
+R(n,q) eventually repeat modulo N. Set x = 1+q. Each row follows from
+the preceding row, xⁿ and x raised to the triangular number n(n+1)/2.
+These three residues take only finitely many values, and each triple
+determines its successor. [Finite-state proof](Conjectures/BalaRows.lean) · [Conjecture and row formula](Conjectures/A340880.lean)
+
+Lean also recovers the finite row polynomial from the infinite series in
+the OEIS Comments. The title gives the triangular exponent in k. Already
+for n = 1 its linear coefficient is −1, while the listed first row is
+the constant 1. The proof checks this discrepancy coefficientwise.
+[Formal series proof](Conjectures/BalaRowSeries.lean) · [OEIS entry](https://oeis.org/A340880)
+
+## OEIS A375231 · A counterexample to the checkerboard permanent
+
+At n = 2, Spezia’s sequence has value 3. The proposed two-by-two matrix
+has four entries equal to 1, giving permanent 2. The term table and the
+defining even-index formula agree at this witness. The Lean proof uses
+Mathlib’s matrix permanent and covers any sequence with value 3 at index 2.
+[Counterexample](Conjectures/A375231.lean) · [OEIS entry](https://oeis.org/A375231)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
