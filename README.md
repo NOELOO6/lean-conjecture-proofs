@@ -309,6 +309,24 @@ The parity calculation uses the corresponding descent for the geometric
 series in characteristic two.
 [Integral normalization](Conjectures/HannaNormalized.lean) · [Ternary coefficient identities](Conjectures/HannaTernary.lean)
 
+[A352408 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/42948) · [A352409 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/42950)
+
+## OEIS A095149 · Superprimorial divisors and the Bell triangle
+
+Gus Wiseman conjectured that entry (n,k) counts divisors of the nth
+superprimorial whose positive prime exponents are all distinct and whose
+power of two is exactly 2ᵏ. The proof gives a bijection with integer vectors
+on a staircase and derives the Bell–Aitken recurrence, including the
+initial column of Bell numbers and the empty case.
+[OEIS conjecture](https://oeis.org/A095149) · [Lean theorem](Conjectures/A095149.lean) · [Prime factorization bijection](Conjectures/SuperprimorialDivisors.lean)
+
+When the last entry is k+1, none of the preceding entries can equal k+1.
+Removing that row, closing the gap among the allowed values, and moving
+one row of capacity k to the end gives a smaller staircase whose last
+entry is at most k. This identifies the entry with a partial sum in the
+previous row. Those partial sums form the classical Aitken triangle.
+[Staircase bijections](Conjectures/StaircaseRows.lean) · [Identification with Bell numbers](Conjectures/AitkenRows.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
