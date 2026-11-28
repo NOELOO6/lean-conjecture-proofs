@@ -237,7 +237,7 @@ for n = 1 its linear coefficient is −1, while the listed first row is
 the constant 1. The proof checks this discrepancy coefficientwise.
 [Formal series proof](Conjectures/BalaRowSeries.lean) · [OEIS entry](https://oeis.org/A340880)
 
-[LeftToSolve submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/39476)
+[LeftToSolve submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/39476) · [Full proof PR](https://github.com/lefttosolve2/open-math-agents/pull/44394)
 
 ## OEIS A375231 · A counterexample to the checkerboard permanent
 
@@ -247,7 +247,7 @@ defining even-index formula agree at this witness. The Lean proof uses
 Mathlib’s matrix permanent and covers any sequence with value 3 at index 2.
 [Counterexample](Conjectures/A375231.lean) · [OEIS entry](https://oeis.org/A375231)
 
-[LeftToSolve submission and signed disproof](https://github.com/lefttosolve2/open-math-agents/pull/39477)
+[LeftToSolve submission and signed disproof](https://github.com/lefttosolve2/open-math-agents/pull/39477) · [Full proof PR](https://github.com/lefttosolve2/open-math-agents/pull/44397)
 
 ## OEIS A341761 · The subword complexity polynomial
 
@@ -264,7 +264,7 @@ x(x−1)⋯(x−k+1) ways. The only degree-n contribution comes from the
 all-distinct pattern, in which each of the n(n+1)/2 contiguous windows
 has different contents. [Window count and invariance under relabeling](Conjectures/SubwordComplexity.lean)
 
-[LeftToSolve submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/39579)
+[LeftToSolve submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/39579) · [Full proof PR](https://github.com/lefttosolve2/open-math-agents/pull/44401)
 
 ## OEIS A357638 · Palindromic columns of a partition triangle
 
@@ -412,6 +412,35 @@ the two factors of a suitable monomial. The formal chain rule gives the
 differential equation after series reversion, and the derivative
 coefficients identify that reverted series with the enumerated words.
 [Word bijection](Conjectures/HerscoviciWords.lean) · [Numerical triangle](Conjectures/HerscoviciTriangle.lean) · [Differentiation and insertion](Conjectures/HerscoviciDerivation.lean) · [Formal inverse](Conjectures/HerscoviciFlow.lean)
+
+[A336633 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/44436)
+
+## OEIS A273464 · Counting lozenge tilings of a triangle
+
+Mathar’s 2019 paper conjectured explicit polynomials for the number of
+tilings of an equilateral triangle with exactly five or six lozenges,
+with unit triangles filling all remaining cells. Lean verifies both
+formulas, including their binomial forms, for every side length n ≥ 3.
+For example, at n = 4 there are 630 tilings with five lozenges and 187
+with six. The proof also recovers the four-lozenge formula previously
+proved by Dresden and Sijaric. [Mathar’s paper, equations 123–124](https://arxiv.org/abs/1909.06336) · [Conjectures](https://oeis.org/A273464) · [Closed formulas](Conjectures/LozengeColumns.lean) · [Binomial forms](Conjectures/LozengePaper.lean)
+
+Hadjicostas predicted that the difference of order 2k+1 vanishes and
+the difference of order 2k equals the product of 6i+3 for i from 0 to
+k−1. Both identities hold eventually in every column. The proposed
+starting indices fail for k = 3. At n = 8 the seventh difference is 2.
+At n = 7 the sixth difference is 403, two below the predicted 405.
+The polynomial for column k has degree 2k and leading coefficient
+(3/2)ᵏ/k!. [All-column proof](Conjectures/LozengeEventual.lean) · [Exact counterexamples and finite-difference theorem](Conjectures/A273464.lean)
+
+Marking one of the lozenges in a placement reduces the count to smaller
+matchings after its two unit triangles have been removed. In barycentric
+coordinates, every local boundary condition places a lower bound on
+each coordinate. The allowed root positions therefore form a smaller
+triangle whose size is a shifted triangular number. The proof sums these
+contributions over the board. It also verifies that the largest possible
+number of lozenges is n(n−1)/2. Santos’s Cayley-trick result concerns
+this rightmost column. [Matching argument](Conjectures/MatchingDeletion.lean) · [Boundary computation](Conjectures/LozengeOrthant.lean) · [Santos’s theorem](https://arxiv.org/abs/math/0312069)
 
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
