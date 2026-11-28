@@ -146,6 +146,21 @@ weight of `2ⁿ`, these facts put the coefficient between `2^(n(m−1))` and
 `2^(n(m+1))`. Taking logarithms gives the claimed limit.
 [Partition bounds](Conjectures/A292414Partitions.lean) · [Limit proof](Conjectures/A292414.lean)
 
+[LeftToSolve statement submission and exact checked proof](https://github.com/lefttosolve2/open-math-agents/pull/37975)
+
+## OEIS A124380 · Logarithmic growth of a generating-function coefficient
+
+In 2024, Vaclav Kotesovec conjectured that `log a(n)` is asymptotic to
+`n log(n)/2 − n(1+log 2)/2`. The proof starts with the original infinite
+sum of products and proves that the ratio tends to one.
+[OEIS entry](https://oeis.org/A124380) · [Infinite-series theorem](Conjectures/A124380Series.lean)
+
+Choosing the first `⌊n/2⌋` factors gives the lower bound `⌊n/2⌋!`.
+Counting all possible subsets gives the upper bound
+`(n+1) 2ⁿ n^⌊n/2⌋`. An elementary logarithmic bound for the factorial
+then controls the difference from the stated comparison function by `4n`.
+[Coefficient bounds](Conjectures/A124380Coefficients.lean) · [Logarithmic estimate and limit](Conjectures/A124380.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
