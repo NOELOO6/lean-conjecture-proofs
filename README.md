@@ -1,12 +1,29 @@
 # Lean conjecture proofs
 
-## OEIS A268601 · Mathar’s recurrence
+## OEIS A080894 · The exponential of the Motzkin series
+
+Emanuele Munarini’s sequence is defined by the exponential generating
+function `F(x) = exp(x M(x))`, with `M` the ordinary Motzkin generating
+function. In 2020, R. J. Mathar conjectured a recurrence involving four
+consecutive terms. `A080894.recurrence` proves it for every index from 3
+onward. [OEIS entry](https://oeis.org/A080894) · [LeftToSolve problem](https://lefttosolve.com/p/oeis-a080894) · [Lean proof](Conjectures/A080894.lean)
+
+The proof writes `t = x M(x)` and uses `t = x(1+t+t²)`. This makes both
+`x` and `x dt/dx` rational functions of `t`. Applying the operator
+`x d/dx` three times to `exp(t)` gives a polynomial identity.
+Extracting the coefficient of each power of `x` and restoring the
+factorial from the exponential generating function gives the recurrence.
+
+## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
 `1/(2√(1−4x)) − 1/(4−2√(1+4x))` in 2020. The theorem
 `A268601.recurrence` proves it for every index from 4 onward. Its definition
 of the sequence starts with the formal generating function over the rationals.
 [OEIS entry](https://oeis.org/A268601) · [LeftToSolve problem](https://lefttosolve.com/p/oeis-a268601) · [Lean proof](Conjectures/A268601.lean)
+
+An earlier public Lean proof is available in @ivillar’s LeftToSolve fork.
+[Earlier proof](https://github.com/ivillar/open-math-agents/blob/oma/oeis-a268601/proofs/oeis-a268601.lean)
 
 Rationalizing the second denominator gives a first-order relation between
 the sequence and two binomial expansions, one for the reciprocal square root
