@@ -14,7 +14,7 @@ The proof writes `t = x M(x)` and uses `t = x(1+t+t²)`. This makes both
 Extracting the coefficient of each power of `x` and restoring the
 factorial from the exponential generating function gives the recurrence.
 
-[LeftToSolve statement submission and checked proof](https://github.com/lefttosolve2/open-math-agents/pull/36441)
+[Merged LeftToSolve statement](https://github.com/lefttosolve2/open-math-agents/pull/36441) · [Full proof submission](https://github.com/lefttosolve2/open-math-agents/pull/42501)
 
 ## OEIS A371798 · Spezia’s generating function
 
@@ -39,7 +39,7 @@ squares after deleting the final digit satisfies an order-21 recurrence.
 With zero-based indexing it reads
 `a(n) = 1443 a(n−7) − 1443 a(n−14) + a(n−21)` for every `n ≥ 22`.
 The proof starts with the increasing enumeration of all qualifying squares.
-[OEIS entry](https://oeis.org/A023110) · [Recurrences and classification](Conjectures/DecimalSquareOrbits.lean) · [Generating function](Conjectures/A023110.lean) · [LeftToSolve proof submission](https://github.com/lefttosolve2/open-math-agents/pull/36593)
+[OEIS entry](https://oeis.org/A023110) · [Recurrences and classification](Conjectures/DecimalSquareOrbits.lean) · [Generating function](Conjectures/A023110.lean) · [Full proof merged by LeftToSolve](https://github.com/lefttosolve2/open-math-agents/pull/36593)
 
 Robert Israel identified the seven ordered Pell orbits for their square
 roots in 2016. The proof checks the finite base cases and proves by descent
@@ -96,7 +96,7 @@ recovers all three orbits from the equation. Squaring their second
 coordinates gives the recurrence, and the initial terms determine the
 generating-function numerator. [Related work in A204519](https://oeis.org/A204519)
 
-[LeftToSolve statement submission and exact checked proof](https://github.com/lefttosolve2/open-math-agents/pull/37167)
+[Merged LeftToSolve statement](https://github.com/lefttosolve2/open-math-agents/pull/37167) · [Full proof submission](https://github.com/lefttosolve2/open-math-agents/pull/42507)
 
 ## OEIS A387084 · Mathar’s recurrence for Manyama’s binomial series
 
@@ -113,7 +113,7 @@ this parameter reduces Mathar’s identity to polynomial arithmetic. Lean
 checks the integer coefficients of every derivative and cancellation.
 [Parameter construction](Conjectures/A387084Parameter.lean) · [Polynomial certificate](Conjectures/A387084RecurrenceCertificate.lean)
 
-[LeftToSolve statement submission and exact checked proof](https://github.com/lefttosolve2/open-math-agents/pull/37558)
+[Merged LeftToSolve statement](https://github.com/lefttosolve2/open-math-agents/pull/37558) · [Full proof submission](https://github.com/lefttosolve2/open-math-agents/pull/42489)
 
 ## OEIS A392211 · Mathar’s recurrence for Manyama’s quartic series
 
@@ -129,7 +129,7 @@ to integer polynomial identities. Its low-degree residual is
 `171245697000x³ − 151822515600x⁴`, which contributes zero to every
 coefficient in the stated recurrence. [Polynomial certificate](Conjectures/A392211RecurrenceCertificate.lean)
 
-[LeftToSolve statement submission and exact checked proof](https://github.com/lefttosolve2/open-math-agents/pull/37790)
+[Merged LeftToSolve statement](https://github.com/lefttosolve2/open-math-agents/pull/37790) · [Full proof submission](https://github.com/lefttosolve2/open-math-agents/pull/42492)
 
 ## OEIS A292414 · Kotesovec’s logarithmic asymptotic
 
@@ -146,7 +146,7 @@ weight of `2ⁿ`, these facts put the coefficient between `2^(n(m−1))` and
 `2^(n(m+1))`. Taking logarithms gives the claimed limit.
 [Partition bounds](Conjectures/A292414Partitions.lean) · [Limit proof](Conjectures/A292414.lean)
 
-[LeftToSolve statement submission and exact checked proof](https://github.com/lefttosolve2/open-math-agents/pull/37975)
+[Merged LeftToSolve statement](https://github.com/lefttosolve2/open-math-agents/pull/37975) · [Full proof submission](https://github.com/lefttosolve2/open-math-agents/pull/42495)
 
 ## OEIS A124380 · Logarithmic growth of a generating-function coefficient
 
@@ -161,7 +161,7 @@ Counting all possible subsets gives the upper bound
 then controls the difference from the stated comparison function by `4n`.
 [Coefficient bounds](Conjectures/A124380Coefficients.lean) · [Logarithmic estimate and limit](Conjectures/A124380.lean)
 
-[LeftToSolve statement submission and exact checked proof](https://github.com/lefttosolve2/open-math-agents/pull/38175)
+[Merged LeftToSolve statement](https://github.com/lefttosolve2/open-math-agents/pull/38175) · [Full proof submission](https://github.com/lefttosolve2/open-math-agents/pull/42499)
 
 ## OEIS A366271 · The normalization factor in Kotesovec’s product
 
@@ -282,6 +282,8 @@ heights with the same odd weight gives the three colors. Lean also proves
 that the infinite product of the original geometric factors has exactly
 these column sums as coefficients.
 [Ferrers diagrams](Conjectures/SkewPartitionDiagram.lean) · [Euler product](Conjectures/A357638Series.lean) · [A298311](https://oeis.org/A298311)
+
+[LeftToSolve submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/42622)
 
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
