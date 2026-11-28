@@ -390,6 +390,29 @@ nonnegative integers of a prescribed sum. Earlier crystal-net
 tables list the first ten shell sizes of the NbO net.
 [Distance proof](Conjectures/TetrastixMetric.lean) · [Shell enumeration](Conjectures/TetrastixShells.lean) · [Closed formula](Conjectures/A342235.lean) · [Epinet coordination data](https://epinet.anu.edu.au/sqc35)
 
+[A342235 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/44129)
+
+## OEIS A336633 · Bala’s three conjectures for the ascent triangle
+
+Herscovici’s generalized permutations are words built by inserting
+successively larger plain tiles or tiles marked with an up or down
+arrow. Weight a word with k ascents by tᵏ. Bala conjectured that the
+exponential generating series A of the nonempty rows satisfies
+A′ = (1 + A)²(1 + tA)². The Lean proof also verifies his formula for
+each row by iterated differentiation and identifies the two-sided
+compositional inverse of A as the integral of 1/((1 + x)²(1 + tx)²).
+All three identities hold over the polynomial ring ℚ[t].
+[OEIS conjectures](https://oeis.org/A336633) · [Complete Lean theorems](Conjectures/A336633.lean) · [Herscovici’s rules and recurrence](https://arxiv.org/abs/2007.13205)
+
+Deleting the largest tile recovers its gap and its mark, so every
+decorated word has a unique legal insertion history. Counting the gaps
+that preserve or increase the ascent count gives Herscovici’s triangle
+recurrence. These two multiplicities also appear when differentiating
+the two factors of a suitable monomial. The formal chain rule gives the
+differential equation after series reversion, and the derivative
+coefficients identify that reverted series with the enumerated words.
+[Word bijection](Conjectures/HerscoviciWords.lean) · [Numerical triangle](Conjectures/HerscoviciTriangle.lean) · [Differentiation and insertion](Conjectures/HerscoviciDerivation.lean) · [Formal inverse](Conjectures/HerscoviciFlow.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
