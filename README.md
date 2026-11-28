@@ -179,6 +179,28 @@ The continuous derivative controls the interior intervals. Exponentiating
 gives the factor 1/√2.
 [Endpoint estimates](Conjectures/A366271Variation.lean) · [Corrected Riemann sum](Conjectures/TrapezoidLimit.lean)
 
+[LeftToSolve statement submission and exact checked proof](https://github.com/lefttosolve2/open-math-agents/pull/38519)
+
+## OEIS A062205 · Congruences for multiple sequence alignments
+
+Peter Bala conjectured that the number of alignments of n strings of length
+four is always 1 modulo 80, and that the counts are eventually periodic
+modulo each positive integer. The proof counts alignments directly. Each
+row chooses four ordered positions among the alignment columns, and each
+column must contain at least one letter.
+[OEIS entry](https://oeis.org/A062205) · [Both congruence theorems](Conjectures/A062205.lean)
+
+Inclusion-exclusion over empty columns expresses each count as a sum of
+integer multiples of powers. On a finite residue ring the functions
+`x ↦ xⁿ` eventually repeat. Modulo 80 the fourth and eighth powers agree,
+so checking the first eight alignment counts settles all indices.
+[Combinatorial count](Conjectures/AlignmentCounts.lean)
+
+Bala also proposed a signed binomial identity connecting length-four
+alignments to length-two alignments (A055203). The Lean proof derives that
+identity for every positive n from `6 C(m+1,4) = C(m,2)(C(m,2)−1)`.
+[Binomial transform](Conjectures/A062205Transform.lean) · [Finite-difference identity](Conjectures/AlignmentMoments.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
