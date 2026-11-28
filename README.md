@@ -63,6 +63,19 @@ parity theorem. The universal parity result also applies to every integral
 series satisfying the original equations.
 [Construction and unconditional theorem](Conjectures/HannaSeries.lean) · [Proposed LeftToSolve statement](https://github.com/lefttosolve2/open-math-agents/pull/18703)
 
+[Exact checked parity proof on the pending statement](https://github.com/lefttosolve2/open-math-agents/pull/18703#issuecomment-7242997625)
+
+## OEIS A001752 · A coefficient of Spezia’s characteristic polynomial
+
+For the integer matrix with entry `floor((j−i+1)/2)`, Stefano Spezia
+conjectured that the absolute coefficient of degree `n−2` in its
+characteristic polynomial equals `a(n−3)`. The proof expands the
+coefficient into principal minors of order two. Indices at distance `d`
+contribute `floor(d²/4)`, and exactly `n−d` such pairs occur. It also
+proves that the resulting sequence has its original ordinary generating
+function `1/((1+x)(1−x)⁵)`.
+[OEIS entry](https://oeis.org/A001752) · [Lean proof of both identities](Conjectures/A001752.lean) · [Proposed LeftToSolve statement](https://github.com/lefttosolve2/open-math-agents/pull/2667)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
@@ -100,6 +113,9 @@ With elan installed, run the following commands from this directory.
 lake exe cache get
 lake build
 ```
+
+Import a single proof by its module name, for example `import Conjectures.A001752`.
+The default build checks every proof module.
 
 The collection uses Lean 4.33.1 and the Mathlib revision pinned by LeftToSolve. Each proof file prints the
 transitive axioms of its public result. Lean reports `propext`,
