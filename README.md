@@ -76,6 +76,23 @@ proves that the resulting sequence has its original ordinary generating
 function `1/((1+x)(1−x)⁵)`.
 [OEIS entry](https://oeis.org/A001752) · [Lean proof of both identities](Conjectures/A001752.lean) · [Proposed LeftToSolve statement](https://github.com/lefttosolve2/open-math-agents/pull/2667)
 
+[Exact checked matrix proof on the pending statement](https://github.com/lefttosolve2/open-math-agents/pull/2667#issuecomment-7243046997)
+
+## OEIS A204573 · Squares with square base-six truncations
+
+Colin Barker conjectured a recurrence for the squares obtained when deleting
+the last base-six digit of a square leaves another square. The same output
+can occur several times. The proof starts with the increasing enumeration of
+all eligible input roots, retaining those multiplicities. It derives both
+Barker’s recurrence for every index above 10 and his empirical generating
+function. [OEIS entry](https://oeis.org/A204573) · [Lean proof](Conjectures/A204573.lean)
+
+The equation `0 ≤ x²−6y² < 6` has three interleaved positive-root orbits.
+Jianing Song described the related root sequence in A204519. Here descent
+recovers all three orbits from the equation. Squaring their second
+coordinates gives the recurrence, and the initial terms determine the
+generating-function numerator. [Related work in A204519](https://oeis.org/A204519)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
