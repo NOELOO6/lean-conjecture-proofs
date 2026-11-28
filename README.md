@@ -442,6 +442,23 @@ contributions over the board. It also verifies that the largest possible
 number of lozenges is n(n−1)/2. Santos’s Cayley-trick result concerns
 this rightmost column. [Matching argument](Conjectures/MatchingDeletion.lean) · [Boundary computation](Conjectures/LozengeOrthant.lean) · [Santos’s theorem](https://arxiv.org/abs/math/0312069)
 
+[A273464 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/45443)
+
+## OEIS A352654 · Two diagonals for a Legendre coefficient
+
+Evaluate the ordinary Legendre polynomial Pₘ at (1+t)/(1−t) and
+take the coefficient of tᵐ⁺¹. Peter Bala conjectured that this also
+counts the coefficients of xᵐyᵐzᵐ⁺¹ and xᵐyᵐ⁺¹zᵐ in the reciprocal
+of 1−x−xy−yz−xz−xyz. Lean verifies both equalities for every m ≥ 0.
+[OEIS entry](https://oeis.org/A352654) · [Lean theorem](Conjectures/A352654.lean)
+
+The coefficient of xᵐ in the reciprocal is
+(1+y)ᵐ(1+z)ᵐ/(1−yz)ᵐ⁺¹. Expanding gives the same finite binomial sum
+as the Legendre coefficient. The proof checks the reciprocal by
+multiplication in three independent formal variables and recovers
+Rodrigues’ formula for the ordinary Legendre polynomial from Mathlib’s
+shifted normalization. [Rational function](Conjectures/LegendreRational.lean) · [Rodrigues’ formula](Conjectures/LegendreRodrigues.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
