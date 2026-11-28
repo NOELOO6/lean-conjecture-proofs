@@ -496,6 +496,36 @@ yields the defining recurrence. The zero-count probability in the
 Poisson limit for adjacent transpositions gives the stated ratio.
 [Series identity](Conjectures/InvolutionOrdinarySeries.lean) · [Recurrence](Conjectures/InvolutionRecurrence.lean)
 
+[A170941 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/46114)
+
+## OEIS A237591 · Consecutive partitions and the divisor staircase
+
+Enumerate the lists of k consecutive positive integers whose sum is at
+most n. The differences in counts between lengths k and k+1 give the
+successive up and left steps of a polygon. Its shoelace area equals
+one half of the sum of all positive divisors of the integers 1 through n.
+Höft previously proved the divisor-area identity. The Lean proof pairs
+each list with an odd divisor and accounts for its signed contribution.
+[OEIS entry](https://oeis.org/A237591) · [Höft’s earlier area proof](https://oeis.org/A280851/a280851.pdf) · [Formal theorem](Conjectures/A237591.lean) · [Shoelace calculation](Conjectures/StaircasePolygon.lean) · [Divisor bijection](Conjectures/StaircaseFactors.lean)
+
+Every run in the conjectured square-root range has length 1 or 2.
+For every fixed k ≥ 1 the ratio of column k+1 to column k converges
+to k/(k+2), proving all four limits observed by Pol.
+[Run lengths](Conjectures/StaircaseLevels.lean) · [Column limits](Conjectures/StaircaseRatios.lean)
+
+### Companion A285356 · Exactly 59 nonincreasing rows
+
+Höft listed 59 row numbers and tested his conjectured classification
+up to five million. The proof gives the exact list for every positive n.
+Its largest element is 155. For every n > 231 it locates the rightmost
+inversion and proves that all subsequent entries are 1. It also
+certifies the two exceptions at 174 and 231 to the stronger bound on
+the inversion column. The classification covers all four conjectures
+in the companion entry. Höft’s 2017 note illustrates the position
+formula. LeftToSolve lists A237591, and its signed proof includes this
+companion theorem.
+[OEIS companion](https://oeis.org/A285356) · [Höft’s illustrated formula](https://oeis.org/A285356/a285356.pdf) · [Four conjectures in Lean](Conjectures/StaircaseClassification.lean) · [Rightmost inversion](Conjectures/StaircaseInversions.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
