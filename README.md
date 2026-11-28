@@ -14,6 +14,20 @@ The proof writes `t = x M(x)` and uses `t = x(1+t+t²)`. This makes both
 Extracting the coefficient of each power of `x` and restoring the
 factorial from the exponential generating function gives the recurrence.
 
+## OEIS A371798 · Spezia’s generating function
+
+In 2024, Stefano Spezia conjectured an algebraic generating function for
+Seiichi Manyama’s alternating binomial sum. The two public theorems are
+`A371798.generating_function`, for any normalized square root of `1−4x`,
+and `A371798.generating_function_quotient`, with the canonical root and
+division by the original denominator. [OEIS entry](https://oeis.org/A371798) · [LeftToSolve problem](https://lefttosolve.com/p/oeis-a371798) · [Lean proof](Conjectures/A371798.lean) · [Proposed statement by @Harsha0912](https://github.com/lefttosolve2/open-math-agents/pull/23395)
+
+The binomial sum is the coefficient of `tⁿ` in `(1+t²)⁻¹(1−t)⁻ⁿ`.
+Writing `y=t(1−t)` gives the polynomial identity
+`2−2y+y²=(1+t²)(1+(1−t)²)`. This removes three consecutive alternating
+sums in favor of ordinary binomial coefficients. Pascal’s identity then
+reduces the problem to the central binomial series `1/√(1−4x)`.
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of

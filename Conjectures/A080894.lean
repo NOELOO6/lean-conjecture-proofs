@@ -1,4 +1,4 @@
-import Conjectures.A268601
+import Conjectures.BinomialSeries
 import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 import Mathlib.Tactic.FieldSimp
@@ -14,7 +14,7 @@ where M(x) is the ordinary generating function of the Motzkin numbers.
 -/
 
 namespace A080894
-open PowerSeries
+open PowerSeries Conjectures.FormalBinomial
 open scoped PowerSeries
 
 noncomputable section
@@ -66,15 +66,15 @@ private theorem exp_deriv (H : ℚ⟦X⟧) (hH : constantCoeff ℚ H = 0) :
   rw [stable H hH (Finset.antidiagonal.snd_le hij)]
 
 /-- The branch of √(1−2X−3X²) with constant coefficient one. -/
-private def radical : ℚ⟦X⟧ := A268601.root (-3) * A268601.root 1
+private def radical : ℚ⟦X⟧ := root (-3) * root 1
 
 private theorem radical_sq : radical ^ 2 = 1 - 2*X - 3*X^2 := by
-  rw [radical, mul_pow, A268601.root_sq, A268601.root_sq]
+  rw [radical, mul_pow, root_sq, root_sq]
   norm_num [map_ofNat]
   ring
 
 private theorem radical_zero : constantCoeff ℚ radical = 1 := by
-  simp [radical, A268601.root_constant]
+  simp [radical, root_constant]
 
 /-- H = X M(X) = (1−X−√(1−2X−3X²))/(2X). Shifting coefficients divides by X. -/
 def exponent : ℚ⟦X⟧ := mk fun n => coeff ℚ (n+1) (C ℚ (1/2) * (1-X-radical))
