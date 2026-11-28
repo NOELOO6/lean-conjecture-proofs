@@ -327,6 +327,26 @@ entry is at most k. This identifies the entry with a partial sum in the
 previous row. Those partial sums form the classical Aitken triangle.
 [Staircase bijections](Conjectures/StaircaseRows.lean) · [Identification with Bell numbers](Conjectures/AitkenRows.lean)
 
+[A095149 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/43170)
+
+## OEIS A007052 · Two kinds of ordered set partitions
+
+Wiseman asked whether two families of ordered set partitions of n+1 elements
+have the same size. In the original family, the union of every initial
+group of blocks is an interval. In the proposed family, elements in
+nonadjacent blocks occur in increasing order across the blocks. The two
+counts are equal for every n and begin 1, 3, 10, 34, 116.
+[OEIS conjecture](https://oeis.org/A007052) · [Equality of the two cardinalities](Conjectures/A007052Full.lean) · [Original definition, p. 27](https://msp.org/involve/2015/8-1/involve-v8-n1-p02-s.pdf)
+
+For the proposed family, record the block label of each element. While
+reading the labels from the smallest element onward, the only smaller
+label that can still be missing lies immediately below the current
+maximum. Three prefix states suffice to count the completed words.
+For the original family, deleting the final block leaves a shorter
+interval whose starting point can be chosen explicitly. Both counts
+satisfy a(n+2) = 4a(n+1) − 2a(n).
+[Block labels](Conjectures/A007052.lean) · [Prefix enumeration](Conjectures/PartitionWordEnumeration.lean) · [Interval partitions](Conjectures/ConsecutivePartitions.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
