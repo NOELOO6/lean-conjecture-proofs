@@ -567,6 +567,24 @@ comment fails already at a(1) = −2 and a(0) = 1. The correct pairing
 is a(2n+1) = −a(2n+2) for every n ≥ 0.
 [Inverse rows](Conjectures/EulerInverseRows.lean) · [Integrality](Conjectures/EulerCoefficients.lean) · [Paired entries](Conjectures/EulerPairs.lean) · [Twin sequence](https://oeis.org/A102055)
 
+[A133135 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/47636)
+
+## OEIS A125312 · The prime-input Moessner triangle
+
+Adamson observed that the logarithms of two early row sums were close
+to 2n−3. The difference grows without bound. If Sₙ is the sum of
+the circled entries in row n, then n! ≤ Sₙ ≤ n⁴ n! for every n ≥ 16.
+In particular, log Sₙ / (n log n) tends to 1.
+[Original conjecture](https://oeis.org/A125312) · [Lean disproof and corrected growth](Conjectures/A125312.lean)
+
+The formal sieve starts with consecutive blocks of primes. At each pass it
+deletes the last entry in each block and takes partial sums across block
+boundaries. The same sieve on unit inputs has row sum n!, by a polynomial
+recurrence. Its monotonicity and a prime-counting estimate give both
+bounds for prime inputs. Moessner and Paasche studied the underlying
+classical sieve.
+[List sieve](Conjectures/MoessnerSieve.lean) · [Factorial identity](Conjectures/MoessnerFactorial.lean) · [Bounds for the prime inputs](Conjectures/MoessnerPrimeBounds.lean) · [Paasche’s paper](https://doi.org/10.1007/BF01900739)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
