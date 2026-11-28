@@ -179,7 +179,7 @@ The continuous derivative controls the interior intervals. Exponentiating
 gives the factor 1/√2.
 [Endpoint estimates](Conjectures/A366271Variation.lean) · [Corrected Riemann sum](Conjectures/TrapezoidLimit.lean)
 
-[LeftToSolve statement submission and exact checked proof](https://github.com/lefttosolve2/open-math-agents/pull/38519)
+[LeftToSolve statement submission and exact checked proof](https://github.com/lefttosolve2/open-math-agents/pull/38519) · [Full proof pull request](https://github.com/lefttosolve2/open-math-agents/pull/43528)
 
 ## OEIS A062205 · Congruences for multiple sequence alignments
 
@@ -201,7 +201,7 @@ alignments to length-two alignments (A055203). The Lean proof derives that
 identity for every positive n from `6 C(m+1,4) = C(m,2)(C(m,2)−1)`.
 [Binomial transform](Conjectures/A062205Transform.lean) · [Finite-difference identity](Conjectures/AlignmentMoments.lean)
 
-[LeftToSolve statement submission and exact checked proof](https://github.com/lefttosolve2/open-math-agents/pull/38692)
+[LeftToSolve statement submission and exact checked proof](https://github.com/lefttosolve2/open-math-agents/pull/38692) · [Full proof pull request](https://github.com/lefttosolve2/open-math-agents/pull/43531)
 
 ## OEIS A331404 · The inverse function and its convergence radius
 
@@ -221,7 +221,7 @@ recurrence. At w = iπ/3, G′ vanishes while exp(w) is nonzero, so V
 cannot extend as a power series to any larger disk.
 [Strip and injectivity](Conjectures/A331404Strip.lean) · [Inverse branch](Conjectures/A331404Inverse.lean) · [Coefficient identification](Conjectures/A331404Coefficients.lean)
 
-[LeftToSolve submission and signed complete resolution](https://github.com/lefttosolve2/open-math-agents/pull/39038)
+[LeftToSolve submission and signed complete resolution](https://github.com/lefttosolve2/open-math-agents/pull/39038) · [Full proof pull request](https://github.com/lefttosolve2/open-math-agents/pull/43533)
 
 ## OEIS A340880 · Periodicity of Bala’s row polynomials
 
@@ -347,6 +347,28 @@ interval whose starting point can be chosen explicitly. Both counts
 satisfy a(n+2) = 4a(n+1) − 2a(n).
 [Block labels](Conjectures/A007052.lean) · [Prefix enumeration](Conjectures/PartitionWordEnumeration.lean) · [Interval partitions](Conjectures/ConsecutivePartitions.lean)
 
+[A007052 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/43526)
+
+## OEIS A332709 · Kagey’s ménage triangle
+
+Count the permutations of n positions that send 1 to k and avoid both
+each position and its circular successor. Peter Kagey conjectured that
+each row is unimodal and that the differences on its increasing half
+are terms of A127548. Lean proves both conjectures for every row.
+For example, the row for n = 10 is 54888, 55000, 55004, 55004, 55004,
+55004, 55000, 54888. Its first three differences are 112, 4 and 0.
+[Triangle and conjectures](https://oeis.org/A332709) · [Companion sequence](https://oeis.org/A127548) · [Lean theorems](Conjectures/A332709.lean)
+
+Fixing the first image splits the forbidden squares into two paths.
+Inclusion-exclusion counts each set of compatible forbidden squares
+by the number of ways to complete a partial permutation. Transferring
+two vertices between the paths expresses each adjacent difference as
+a permutation count, which is nonnegative. Reflection exchanges the
+paths. Finally, expanding the companion factorial generating series
+coefficient by coefficient identifies that count with A127548(n + 4 − 2k).
+Kagey’s paper develops the general rook method for restricted permutations.
+[Permutation bijection](Conjectures/MenagePermutations.lean) · [Path difference and unimodality](Conjectures/MenageDifferences.lean) · [Kagey’s paper](https://arxiv.org/abs/2210.17021)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
@@ -364,7 +386,7 @@ of `1−4x` and one for the square root of `1+4x`. Each binomial expansion
 has a first-order coefficient recurrence. Eliminating their coefficients
 gives Mathar’s recurrence. The file also proves `A268601.leftToSolve` for
 arbitrary formal series satisfying the equations in the proposed catalogue
-statement. [Statement by @ivillar](https://github.com/lefttosolve2/open-math-agents/pull/17147)
+statement. [Statement by @ivillar](https://github.com/lefttosolve2/open-math-agents/pull/17147) · [Merged statement by @vivanpoddar](https://github.com/lefttosolve2/open-math-agents/pull/35791)
 
 ## Related research · Wild numbers
 
