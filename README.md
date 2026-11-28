@@ -113,6 +113,22 @@ this parameter reduces Mathar’s identity to polynomial arithmetic. Lean
 checks the integer coefficients of every derivative and cancellation.
 [Parameter construction](Conjectures/A387084Parameter.lean) · [Polynomial certificate](Conjectures/A387084RecurrenceCertificate.lean)
 
+[LeftToSolve statement submission and exact checked proof](https://github.com/lefttosolve2/open-math-agents/pull/37558)
+
+## OEIS A392211 · Mathar’s recurrence for Manyama’s quartic series
+
+R. J. Mathar conjectured a six-term recurrence for this series in February
+2026. The proof constructs the unique solution with zero constant coefficient
+of Manyama’s quartic, verifies the square root relating `A(x)` and `A(−x)`,
+and proves the recurrence for every `n ≥ 5`, including the initial case
+with `a(0) = 0`. [OEIS entry](https://oeis.org/A392211) · [Lean recurrence](Conjectures/A392211.lean) · [Quartic and square root](Conjectures/A392211Parameter.lean)
+
+An odd parameter `t` gives `x = t(1−4t²)/(1+t²)²` and
+`A = (t+t²)/(1+t²)`. In this variable the differential equation reduces
+to integer polynomial identities. Its low-degree residual is
+`171245697000x³ − 151822515600x⁴`, which contributes zero to every
+coefficient in the stated recurrence. [Polynomial certificate](Conjectures/A392211RecurrenceCertificate.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
