@@ -29,24 +29,24 @@ private theorem L_mul : (1-X)*L = 1 := by
 private theorem J_mul : (1+X^2)*J = 1 :=
   PowerSeries.mul_inv_cancel _ (by simp)
 
-private theorem L_coeff (d n : ℕ) : coeff ℚ n (L^(d+1)) = ((d+n).choose n : ℚ) := by
+private theorem L_coeff (d n : ℕ) : coeff n (L^(d+1)) = ((d+n).choose n : ℚ) := by
   rw [L, mk_one_pow_eq_mk_choose_add, coeff_mk, Nat.choose_symm_add]
 
 private theorem J_coeff (f : ℚ⟦X⟧) (n : ℕ) :
-    coeff ℚ n (J*f) = ∑ k ∈ Finset.range (n/2+1), (-1:ℚ)^k * coeff ℚ (n-2*k) f := by
+    coeff n (J*f) = ∑ k ∈ Finset.range (n/2+1), (-1:ℚ)^k * coeff (n-2*k) f := by
   have h : J*f + X^2*(J*f) = f := by
     calc
       _ = ((1 + X^2)*J)*f := by ring
       _ = f := by rw [J_mul, one_mul]
   induction n using Nat.twoStepInduction with
   | zero =>
-    have h₀ := congrArg (coeff ℚ 0) h
+    have h₀ := congrArg (coeff 0) h
     simpa [coeff_X_pow_mul'] using h₀
   | one =>
-    have h₁ := congrArg (coeff ℚ 1) h
+    have h₁ := congrArg (coeff 1) h
     simpa [coeff_X_pow_mul'] using h₁
   | more n ih _ =>
-    have hs := congrArg (coeff ℚ (n+2)) h
+    have hs := congrArg (coeff (n+2)) h
     rw [map_add, coeff_X_pow_mul, ih] at hs
     rw [show (n+2)/2 = n/2+1 by omega, Finset.sum_range_succ']
     simp only [pow_zero, one_mul, Nat.mul_zero, Nat.sub_zero]
@@ -54,9 +54,9 @@ private theorem J_coeff (f : ℚ⟦X⟧) (n : ℕ) :
     simp only [shift, pow_succ, mul_neg_one, neg_mul, Finset.sum_neg_distrib]
     linarith
 
-private theorem diagonal (n : ℕ) : (a n : ℚ) = coeff ℚ n (J*L^n) := by
+private theorem diagonal (n : ℕ) : (a n : ℚ) = coeff n (J*L^n) := by
   cases n with
-  | zero => simp [a, J, coeff_one]
+  | zero => simp [a, J]
   | succ n =>
     simp only [a, Int.cast_sum, Int.cast_mul, Int.cast_pow, Int.cast_neg, Int.cast_one,
       Int.cast_natCast, J_coeff, L_coeff]
@@ -66,7 +66,7 @@ private theorem diagonal (n : ℕ) : (a n : ℚ) = coeff ℚ n (J*L^n) := by
     rw [show 2*(n+1)-2*k-1 = n+(n+1-2*k) by omega]
 
 private theorem shift_identity (k : ℕ) :
-    C ℚ 2 * (J*L^(k+2)) - C ℚ 2 * (X*(J*L^(k+1))) + X^2*(J*L^k) =
+    C 2 * (J*L^(k+2)) - C 2 * (X*(J*L^(k+1))) + X^2*(J*L^k) =
     L^(k+2) + L^k := by
   have step (m : ℕ) : (1-X)*L^(m+1) = L^m := by
     rw [pow_succ, mul_left_comm, L_mul, mul_one]
@@ -83,8 +83,8 @@ private theorem shift_identity (k : ℕ) :
 private theorem adjacent (k : ℕ) :
     2*(a (k+3) : ℚ) - 2*(a (k+2) : ℚ) + (a (k+1) : ℚ) =
     ((2*k+5).choose (k+3) : ℚ) + ((2*k+3).choose (k+3) : ℚ) := by
-  have h := congrArg (coeff ℚ (k+3)) (shift_identity (k+1))
-  have shift (f : ℚ⟦X⟧) : coeff ℚ (k+3) (X^2*f) = coeff ℚ (k+1) f :=
+  have h := congrArg (coeff (k+3)) (shift_identity (k+1))
+  have shift (f : ℚ⟦X⟧) : coeff (k+3) (X^2*f) = coeff (k+1) f :=
     coeff_X_pow_mul f 2 (k+1)
   simp only [map_add, map_sub, coeff_C_mul, coeff_succ_X_mul, shift,
     ← diagonal, L_coeff] at h
@@ -92,12 +92,12 @@ private theorem adjacent (k : ℕ) :
 
 private def B : ℚ⟦X⟧ := binom (-4) (-(1/2))
 
-private theorem B_coeff (n : ℕ) : coeff ℚ n B = (n.centralBinom : ℚ) := by
+private theorem B_coeff (n : ℕ) : coeff n B = (n.centralBinom : ℚ) := by
   induction n with
-  | zero => simp [B, binom_coeff, Nat.centralBinom, Ring.choose_zero_right]
+  | zero => simp [B, binom_coeff, Nat.centralBinom]
   | succ n ih =>
     rw [B, binom_step]
-    change _ * coeff ℚ n B = _
+    change _ * coeff n B = _
     rw [ih]
     have hn : (n:ℚ)+1 ≠ 0 := by positivity
     have h : ((n:ℚ)+1) * ((n+1).centralBinom : ℚ) =
@@ -131,15 +131,15 @@ def A : ℚ⟦X⟧ := mk fun n => (a n : ℚ)
 private theorem rationalized :
     (4-4*X+2*X^2)*A = 2-X+(2-3*X)*B := by
   have eq' :
-      C ℚ 4*A-C ℚ 4*(X*A)+C ℚ 2*(X^2*A) =
-      C ℚ 2-X+(C ℚ 2*B-C ℚ 3*(X*B)) := by
+      C 4*A-C 4*(X*A)+C 2*(X^2*A) =
+      C 2-X+(C 2*B-C 3*(X*B)) := by
     ext n
     rcases n with _ | _ | _ | k
     · norm_num [A, a, B_coeff, coeff_zero_eq_constantCoeff_apply,
-        show constantCoeff ℚ B = 1 by simpa using B_coeff 0]
+        show constantCoeff (R := ℚ) B = 1 by simpa using B_coeff 0]
     · norm_num [coeff_succ_X_mul, coeff_X_pow_mul', A, a, B_coeff, Nat.centralBinom, coeff_C, coeff_X, Finset.sum_range_succ, Nat.choose]
     · norm_num [coeff_succ_X_mul, coeff_X_pow_mul', A, a, B_coeff, Nat.centralBinom, coeff_C, coeff_X, Finset.sum_range_succ, Nat.choose]
-    · have shift (f : ℚ⟦X⟧) : coeff ℚ (k+3) (X^2*f) = coeff ℚ (k+1) f :=
+    · have shift (f : ℚ⟦X⟧) : coeff (k+3) (X^2*f) = coeff (k+1) f :=
         coeff_X_pow_mul f 2 (k+1)
       have h : 2*(((2*k+5).choose (k+3):ℚ) + ((2*k+3).choose (k+3):ℚ)) +
           3*((k+2).centralBinom:ℚ) = 2*((k+3).centralBinom:ℚ) := by exact_mod_cast pascal k
@@ -151,7 +151,7 @@ private theorem rationalized :
   linear_combination eq'
 
 /-- Spezia's generating function, with the denominator cleared, for every normalized square root. -/
-theorem generating_function (S : ℚ⟦X⟧) (hs : S^2=1-4*X) (hc : constantCoeff ℚ S = 1) :
+theorem generating_function (S : ℚ⟦X⟧) (hs : S^2=1-4*X) (hc : constantCoeff (R := ℚ) S = 1) :
     A*(2-11*X+14*X^2-8*X^3+(2-3*X)*S) =
     (2-11*X+14*X^2-8*X^3+(2-3*X)*S)+X*(4-10*X+8*X^2) := by
   have bs : B*S = 1 := by
@@ -162,7 +162,7 @@ theorem generating_function (S : ℚ⟦X⟧) (hs : S^2=1-4*X) (hc : constantCoef
     linear_combination S*rationalized + (2-3*X)*bs
   have hp : (4-4*X+2*X^2)*S ≠ 0 := by
     intro hz
-    have h := congrArg (constantCoeff ℚ) hz
+    have h := congrArg (constantCoeff (R := ℚ)) hz
     norm_num [hc, map_ofNat] at h
   apply mul_left_cancel₀ hp
   linear_combination (2-11*X+14*X^2-8*X^3+(2-3*X)*S)*hA +

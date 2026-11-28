@@ -47,6 +47,22 @@ that every positive solution belongs to an orbit. Advancing three steps in
 one orbit gives the claimed identity for the squares.
 [Israel’s classification in A031149](https://oeis.org/A031149)
 
+## OEIS A368593 · Parity of Hanna’s power series
+
+Paul D. Hanna conjectured in 2024 that the odd terms occur precisely at
+indices `2ᵏ−1`, starting with 0, 1, 3, 7 and 15. The proof reduces the
+defining equations modulo 2 to `A = 1 + x A²`. In characteristic two,
+squaring doubles every exponent. Comparing coefficients now determines the
+parity at every index. [OEIS entry](https://oeis.org/A368593) · [Parity proof](Conjectures/A368593.lean)
+
+The second file constructs an integral generating series by iterating three
+polynomial equations. Each iteration fixes one additional coefficient.
+`A368593.series_equation` verifies Hanna’s defining equations for the
+constructed series, and `A368593.parity_of_series` gives its unconditional
+parity theorem. The universal parity result also applies to every integral
+series satisfying the original equations.
+[Construction and unconditional theorem](Conjectures/HannaSeries.lean) · [Proposed LeftToSolve statement](https://github.com/lefttosolve2/open-math-agents/pull/18703)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
@@ -85,6 +101,6 @@ lake exe cache get
 lake build
 ```
 
-The toolchain and Mathlib revision are pinned. Each proof file prints the
+The collection uses Lean 4.33.1 and the Mathlib revision pinned by LeftToSolve. Each proof file prints the
 transitive axioms of its public result. Lean reports `propext`,
 `Classical.choice` and `Quot.sound`.

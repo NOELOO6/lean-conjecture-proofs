@@ -14,21 +14,21 @@ open PowerSeries Conjectures.FormalBinomial
 noncomputable def series : ℚ⟦X⟧ := (2 * root (-4))⁻¹ - (4 - 2 * root 4)⁻¹
 
 /-- The sequence itself, with OEIS offset zero. -/
-noncomputable def a (n : ℕ) : ℚ := coeff ℚ n series
+noncomputable def a (n : ℕ) : ℚ := coeff n series
 
 private noncomputable abbrev B := binom (-4) (-(1 / 2))
 private noncomputable abbrev W := root 4
 
 private theorem cleared :
-    C ℚ 6 * series - C ℚ 8 * (X * series) =
-    C ℚ 3 * B - C ℚ 4 * (X * B) - C ℚ 2 - W := by
+    C 6 * series - C 8 * (X * series) =
+    C 3 * B - C 4 * (X * B) - C 2 - W := by
   have ht : B * root (-4) = 1 := by
     rw [root, ← binom_add, neg_add_cancel, binom_zero]
   have hu := PowerSeries.mul_inv_cancel (2 * root (-4))
-    (by norm_num [map_mul, map_ofNat, root_constant] : constantCoeff ℚ (2 * root (-4)) ≠ 0)
+    (by norm_num [map_mul, map_ofNat, root_constant] : constantCoeff (R := ℚ) (2 * root (-4)) ≠ 0)
   have hv := PowerSeries.mul_inv_cancel (4 - 2 * W)
-    (by norm_num [map_sub, map_mul, map_ofNat, root_constant] : constantCoeff ℚ (4 - 2 * W) ≠ 0)
-  have hw : W ^ 2 = 1 + 4 * X := by simpa using root_sq 4
+    (by norm_num [map_sub, map_mul, map_ofNat, root_constant] : constantCoeff (R := ℚ) (4 - 2 * W) ≠ 0)
+  have hw : W ^ 2 = 1 + 4 * X := by simpa [map_ofNat] using root_sq 4
   have hb : 2 * (2 * root (-4))⁻¹ = B := by
     linear_combination B * hu - (2 * (2 * root (-4))⁻¹) * ht
   have hv' : (6 - 8 * X) * (4 - 2 * W)⁻¹ = 2 + W := by
@@ -37,27 +37,27 @@ private theorem cleared :
   linear_combination (3 - 4 * X) * hb - hv'
 
 private theorem coeff_X_mul_succ (F : ℚ⟦X⟧) (n : ℕ) :
-    coeff ℚ (n+1) (X * F) = coeff ℚ n F := by
-  exact (congrArg (coeff ℚ (n + 1)) (congrArg (· * F) (pow_one (X : ℚ⟦X⟧)).symm)).trans
+    coeff (n+1) (X * F) = coeff n F := by
+  exact (congrArg (coeff (n + 1)) (congrArg (· * F) (pow_one (X : ℚ⟦X⟧)).symm)).trans
     (coeff_X_pow_mul F 1 n)
 
 private theorem a_step (n : ℕ) :
-    6 * a (n + 1) - 8 * a n - 3 * coeff ℚ (n + 1) B +
-      4 * coeff ℚ n B + coeff ℚ (n + 1) W = 0 := by
-  have h := congrArg (coeff ℚ (n + 1)) cleared
+    6 * a (n + 1) - 8 * a n - 3 * coeff (n + 1) B +
+      4 * coeff n B + coeff (n + 1) W = 0 := by
+  have h := congrArg (coeff (n + 1)) cleared
   simp only [map_sub, coeff_C_mul, coeff_succ_C, coeff_X_mul_succ] at h
   unfold a
   linarith
 
 private theorem b_step (n : ℕ) :
-    ((n : ℚ) + 1) * coeff ℚ (n+1) B - (4*n+2) * coeff ℚ n B = 0 := by
+    ((n : ℚ) + 1) * coeff (n+1) B - (4*n+2) * coeff n B = 0 := by
   unfold B
   rw [binom_step]
   field_simp
   ring
 
 private theorem w_step (n : ℕ) :
-    ((n : ℚ) + 1) * coeff ℚ (n+1) W - (2-4*n) * coeff ℚ n W = 0 := by
+    ((n : ℚ) + 1) * coeff (n+1) W - (2-4*n) * coeff n W = 0 := by
   unfold W root
   rw [binom_step]
   field_simp
@@ -98,16 +98,16 @@ theorem recurrence (n : ℕ) (hn : 4 ≤ n) :
 /-- The proposed LeftToSolve statement, with arbitrary series satisfying its defining equations.
 Reference: https://github.com/lefttosolve2/open-math-agents/pull/17147 -/
 theorem leftToSolve (T W G : ℚ⟦X⟧) (hT : T ^ 2 = 1 - 4 * X)
-    (hT₀ : coeff ℚ 0 T = 1) (hW : W ^ 2 = 1 + 4 * X) (hW₀ : coeff ℚ 0 W = 1)
+    (hT₀ : coeff 0 T = 1) (hW : W ^ 2 = 1 + 4 * X) (hW₀ : coeff 0 W = 1)
     (hG : G * (2 * T * (4 - 2 * W)) = (4 - 2 * W) - 2 * T)
-    (_hG₀ : coeff ℚ 0 G = 0) (n : ℕ) (hn : 4 ≤ n) :
-    (-3*(n : ℚ)+3*(n : ℚ)^2) * coeff ℚ n G
-    + (-96+136*(n : ℚ)-40*(n : ℚ)^2) * coeff ℚ (n-1) G
-    + (-292+112*(n : ℚ)) * coeff ℚ (n-2) G
-    + (5600-3840*(n : ℚ)+640*(n : ℚ)^2) * coeff ℚ (n-3) G
-    + (-6720+4608*(n : ℚ)-768*(n : ℚ)^2) * coeff ℚ (n-4) G = 0 := by
-  have ht : T = root (-4) := root_unique (by simpa [sub_eq_add_neg] using hT) hT₀
-  have hw : W = root 4 := root_unique (by simpa using hW) hW₀
+    (_hG₀ : coeff 0 G = 0) (n : ℕ) (hn : 4 ≤ n) :
+    (-3*(n : ℚ)+3*(n : ℚ)^2) * coeff n G
+    + (-96+136*(n : ℚ)-40*(n : ℚ)^2) * coeff (n-1) G
+    + (-292+112*(n : ℚ)) * coeff (n-2) G
+    + (5600-3840*(n : ℚ)+640*(n : ℚ)^2) * coeff (n-3) G
+    + (-6720+4608*(n : ℚ)-768*(n : ℚ)^2) * coeff (n-4) G = 0 := by
+  have ht : T = root (-4) := root_unique (by simpa [map_ofNat, sub_eq_add_neg] using hT) hT₀
+  have hw : W = root 4 := root_unique (by simpa [map_ofNat] using hW) hW₀
   subst T
   subst W
   let u := 2 * root (-4)

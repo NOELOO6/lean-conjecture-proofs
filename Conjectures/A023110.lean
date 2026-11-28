@@ -114,7 +114,7 @@ private theorem terms_increasing : StrictMono terms := by
   | succ n =>
     exact Nat.pow_lt_pow_left (ordered n).1 (by decide)
 
-private theorem terms_range : Set.range terms = {m | isA023110 m} := by
+private theorem terms_range : Set.range terms = Set.ofPred isA023110 := by
   ext m
   constructor
   · rintro ⟨i,rfl⟩
@@ -136,7 +136,7 @@ private theorem terms_range : Set.range terms = {m | isA023110 m} := by
     · exact ⟨i+1, by simp [terms,he]⟩
 
 private theorem indexed : a = terms := by
-  have hinf : ({m | isA023110 m}).Infinite := terms_range ▸ Set.infinite_range_of_injective terms_increasing.injective
+  have hinf : (Set.ofPred isA023110).Infinite := terms_range ▸ Set.infinite_range_of_injective terms_increasing.injective
   apply (Nat.nth_strictMono hinf).range_inj terms_increasing |>.mp
   exact (Nat.range_nth_of_infinite hinf).trans terms_range.symm
 

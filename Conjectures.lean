@@ -2,3 +2,5 @@ import Conjectures.A268601
 import Conjectures.A080894
 import Conjectures.A371798
 import Conjectures.A023110
+import Conjectures.A368593
+import Conjectures.HannaSeries
