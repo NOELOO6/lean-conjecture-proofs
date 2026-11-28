@@ -14,6 +14,8 @@ The proof writes `t = x M(x)` and uses `t = x(1+t+t²)`. This makes both
 Extracting the coefficient of each power of `x` and restoring the
 factorial from the exponential generating function gives the recurrence.
 
+[LeftToSolve statement submission and checked proof](https://github.com/lefttosolve2/open-math-agents/pull/36441)
+
 ## OEIS A371798 · Spezia’s generating function
 
 In 2024, Stefano Spezia conjectured an algebraic generating function for
@@ -27,6 +29,23 @@ Writing `y=t(1−t)` gives the polynomial identity
 `2−2y+y²=(1+t²)(1+(1−t)²)`. This removes three consecutive alternating
 sums in favor of ordinary binomial coefficients. Pascal’s identity then
 reduces the problem to the central binomial series `1/√(1−4x)`.
+
+[Exact checked proof on the pending statement](https://github.com/lefttosolve2/open-math-agents/pull/23395#issuecomment-7242752511)
+
+## OEIS A023110 · Squares with square decimal truncations
+
+Colin Barker conjectured that the increasing list of squares which remain
+squares after deleting the final digit satisfies an order-21 recurrence.
+With zero-based indexing it reads
+`a(n) = 1443 a(n−7) − 1443 a(n−14) + a(n−21)` for every `n ≥ 22`.
+The proof starts with the increasing enumeration of all qualifying squares.
+[OEIS entry](https://oeis.org/A023110) · [Lean proof](Conjectures/A023110.lean) · [LeftToSolve proof submission](https://github.com/lefttosolve2/open-math-agents/pull/36593)
+
+Robert Israel identified the seven ordered Pell orbits for their square
+roots in 2016. The proof checks the finite base cases and proves by descent
+that every positive solution belongs to an orbit. Advancing three steps in
+one orbit gives the claimed identity for the squares.
+[Israel’s classification in A031149](https://oeis.org/A031149)
 
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
