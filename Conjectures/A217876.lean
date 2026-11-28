@@ -1,0 +1,65 @@
+module
+
+public import Conjectures.InvolutionInversion
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+
+/-! # OEIS A217876 — a Poisson law for neighboring transpositions
+
+For a uniform involution the number of cycles (i,i+1) converges
+in distribution to Poisson(1). The exact point probabilities come
+from binomial inversion. The factorial bound on all moments gives
+a uniform summable majorant, so each individual probability has
+the claimed limit.
+-/
+
+@[expose] public section
+namespace Conjectures.Involution
+open Filter Finset
+open scoped Topology
+noncomputable section
+
+theorem choose_factorial_inv (r j : ℕ) :
+    ((r+j).choose r:ℝ)*(1/((r+j).factorial:ℝ))=(1/(r.factorial:ℝ))*(1/(j.factorial:ℝ)) := by
+  have h := Nat.choose_mul_factorial_mul_factorial (show r≤r+j by omega)
+  rw [Nat.add_sub_cancel_left] at h
+  have eq := congrArg (fun n : ℕ => (n:ℝ)) h
+  push_cast at eq
+  field_simp
+  linear_combination eq
+
+def signedTerm (r n j : ℕ) : ℝ := (-1:ℝ)^j*((r+j).choose r:ℝ)*moment n (r+j)
+
+theorem signed_limit (r j : ℕ) : Tendsto (fun n => signedTerm r n j) atTop
+    (𝓝 ((1/(r.factorial:ℝ))*((-1:ℝ)^j/(j.factorial:ℝ)))) := by
+  have e : (-1:ℝ)^j*((r+j).choose r:ℝ)*(1/((r+j).factorial:ℝ))=
+      (1/(r.factorial:ℝ))*((-1:ℝ)^j/(j.factorial:ℝ)) := by
+    rw [mul_assoc,choose_factorial_inv]
+    ring
+  rw [←e]
+  exact (moment_limit (r+j)).const_mul _
+
+theorem signed_bound (r n j : ℕ) : ‖signedTerm r n j‖≤(1/(r.factorial:ℝ))*(1/(j.factorial:ℝ)) := by
+  rw [signedTerm,norm_mul,norm_mul,norm_pow,norm_neg,norm_one,one_pow,one_mul,Real.norm_of_nonneg (by positivity),
+    Real.norm_of_nonneg (moment_nonneg ..),←choose_factorial_inv]
+  gcongr
+  exact moment_bound ..
+
+theorem poisson (r : ℕ) : Tendsto (fun n => probability n r) atTop
+    (𝓝 (Real.exp (-1)/(r.factorial:ℝ))) := by
+  have hs : Summable (fun j : ℕ => (1/(r.factorial:ℝ))*(1/(j.factorial:ℝ))) := by
+    simpa only [one_pow] using (Real.summable_pow_div_factorial 1).mul_left (1/(r.factorial:ℝ))
+  have h := tendsto_tsum_of_dominated_convergence hs (signed_limit r)
+    (Filter.Eventually.of_forall fun n j => signed_bound r n j)
+  have e : (∑' j : ℕ, (-1:ℝ)^j/(j.factorial:ℝ))=Real.exp (-1) := by
+    rw [Real.exp_eq_exp_ℝ,NormedSpace.exp_eq_tsum_div]
+  rw [tsum_mul_left,e] at h
+  have he : (fun n => probability n r)=(fun n => ∑' j, signedTerm r n j) := funext fun n => prob_tsum n r
+  rw [he,div_eq_inv_mul]
+  simpa only [one_div] using h
+
+theorem no_adjacent_limit : Tendsto (fun n => probability n 0) atTop (𝓝 (1/Real.exp 1)) := by
+  simpa [Real.exp_neg,one_div] using poisson 0
+
+end
+end Conjectures.Involution

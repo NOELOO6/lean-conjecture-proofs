@@ -459,6 +459,24 @@ multiplication in three independent formal variables and recovers
 Rodrigues’ formula for the ordinary Legendre polynomial from Mathlib’s
 shifted normalization. [Rational function](Conjectures/LegendreRational.lean) · [Rodrigues’ formula](Conjectures/LegendreRodrigues.lean)
 
+[A352654 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/45516)
+
+## OEIS A217876 · Adjacent transpositions in a random involution
+
+Choose an involution uniformly among all involutions of n elements.
+David Callan conjectured that its number of adjacent transpositions
+has a Poisson limit with mean one. The formal proof gives the limit
+e⁻¹/r! of the probability of exactly r cycles of the form (i,i+1),
+for every r ≥ 0. Fixed points are allowed.
+[OEIS conjecture](https://oeis.org/A217876) · [Lean limit theorem](Conjectures/A217876.lean)
+
+A choice of k marked adjacent transpositions occupies k disjoint edges
+of a path. There are binomial(n−k,k) such edge sets. Removing their 2k
+endpoints leaves an arbitrary involution on the remaining labels.
+This gives every binomial moment, bounds it above by 1/k!, and yields
+its limit 1/k! as n grows. Binomial inversion and dominated convergence
+give the full mass function. [Completion bijection](Conjectures/InvolutionExtensions.lean) · [Exact moments](Conjectures/InvolutionMarks.lean) · [Moment limits](Conjectures/InvolutionMomentLimits.lean) · [Point probability formula](Conjectures/InvolutionInversion.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
