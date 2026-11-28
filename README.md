@@ -201,6 +201,26 @@ alignments to length-two alignments (A055203). The Lean proof derives that
 identity for every positive n from `6 C(m+1,4) = C(m,2)(C(m,2)−1)`.
 [Binomial transform](Conjectures/A062205Transform.lean) · [Finite-difference identity](Conjectures/AlignmentMoments.lean)
 
+[LeftToSolve statement submission and exact checked proof](https://github.com/lefttosolve2/open-math-agents/pull/38692)
+
+## OEIS A331404 · The inverse function and its convergence radius
+
+In 2024 Jianing Song proposed that the exponential generating function V for
+A331404 is the local inverse of `h(x) = x − 1/x − log x` at x = 1, and that
+its convergence radius is `√3 − π/3`. The first claim fails at the quadratic
+term. The recurrence gives V″(0) = −1, while the inverse has second
+derivative +1. The claimed radius is exact.
+[OEIS entry](https://oeis.org/A331404) · [Second-derivative disproof](Conjectures/A331404.lean) · [Complete theorem](Conjectures/A331404Radius.lean)
+
+The actual local inverse U satisfies U(0) = 1 and U′ = V. Write
+`G(w) = 2 sinh(w) − w`. On the strip |Im w| < π/3 it is injective, and
+its image contains the open disk of the claimed radius. With W denoting
+this inverse branch, U = exp(W). Differentiating the identity
+`V(z) = 1 + (U(z)−1)V(−z)` recovers every coefficient of the original
+recurrence. At w = iπ/3, G′ vanishes while exp(w) is nonzero, so V
+cannot extend as a power series to any larger disk.
+[Strip and injectivity](Conjectures/A331404Strip.lean) · [Inverse branch](Conjectures/A331404Inverse.lean) · [Coefficient identification](Conjectures/A331404Coefficients.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
