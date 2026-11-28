@@ -477,6 +477,25 @@ This gives every binomial moment, bounds it above by 1/k!, and yields
 its limit 1/k! as n grows. Binomial inversion and dominated convergence
 give the full mass function. [Completion bijection](Conjectures/InvolutionExtensions.lean) · [Exact moments](Conjectures/InvolutionMarks.lean) · [Moment limits](Conjectures/InvolutionMomentLimits.lean) · [Point probability formula](Conjectures/InvolutionInversion.lean)
 
+[A217876 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/45869)
+
+## OEIS A170941 · Involutions avoiding adjacent transpositions
+
+David Callan conjectured that the proportion of involutions avoiding
+every adjacent transposition tends to 1/e. The proof identifies the
+sequence defined by its fourth-order recurrence with the exact number
+of such involutions, including fixed points. It also identifies the
+telephone numbers in the denominator with the entire population.
+Kotesovec recorded a stronger asymptotic in 2014. The recurrence
+appears in earlier work on RNA structures by Stadler and Haslinger.
+[OEIS entry and credits](https://oeis.org/A170941) · [RNA paper](https://doi.org/10.1006/bulm.1998.0085) · [Lean theorem](Conjectures/A170941.lean)
+
+Inclusion-exclusion gives the ordinary generating function
+A(x) = H(x) I(x H(x)), with H(x) = 1/(1+x²). Its formal derivative
+yields the defining recurrence. The zero-count probability in the
+Poisson limit for adjacent transpositions gives the stated ratio.
+[Series identity](Conjectures/InvolutionOrdinarySeries.lean) · [Recurrence](Conjectures/InvolutionRecurrence.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
