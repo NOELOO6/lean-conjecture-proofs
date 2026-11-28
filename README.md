@@ -98,6 +98,21 @@ generating-function numerator. [Related work in A204519](https://oeis.org/A20451
 
 [LeftToSolve statement submission and exact checked proof](https://github.com/lefttosolve2/open-math-agents/pull/37167)
 
+## OEIS A387084 · Mathar’s recurrence for Manyama’s binomial series
+
+In 2025, R. J. Mathar conjectured a five-term recurrence for the
+coefficients of `B/√(1+4(B−1)/5)`, where the coefficient of `xⁿ` in `B`
+is `binomial(5n,n)`. The proof constructs the normalized square root,
+identifies the binomial input coefficient by coefficient, and derives the
+recurrence for every `n ≥ 4`.
+[OEIS entry](https://oeis.org/A387084) · [Quotient and recurrence](Conjectures/A387084.lean) · [Binomial input](Conjectures/A387084Binomials.lean)
+
+The parameter `z = 1/√(5−4g)`, with `g = 1+xg⁵`, makes both the
+generating function and its derivatives rational. Applying `8x d/dx` in
+this parameter reduces Mathar’s identity to polynomial arithmetic. Lean
+checks the integer coefficients of every derivative and cancellation.
+[Parameter construction](Conjectures/A387084Parameter.lean) · [Polynomial certificate](Conjectures/A387084RecurrenceCertificate.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
