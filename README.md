@@ -283,7 +283,7 @@ that the infinite product of the original geometric factors has exactly
 these column sums as coefficients.
 [Ferrers diagrams](Conjectures/SkewPartitionDiagram.lean) · [Euler product](Conjectures/A357638Series.lean) · [A298311](https://oeis.org/A298311)
 
-[LeftToSolve submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/42622)
+[LeftToSolve submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/42622) · [Full proof PR](https://github.com/lefttosolve2/open-math-agents/pull/47190)
 
 ## OEIS A352408 and A352409 · Hanna’s Catalan congruences
 
@@ -309,7 +309,7 @@ The parity calculation uses the corresponding descent for the geometric
 series in characteristic two.
 [Integral normalization](Conjectures/HannaNormalized.lean) · [Ternary coefficient identities](Conjectures/HannaTernary.lean)
 
-[A352408 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/42948) · [A352409 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/42950)
+[A352408 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/42948) · [Full proof PR](https://github.com/lefttosolve2/open-math-agents/pull/47206) · [A352409 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/42950) · [Full proof PR](https://github.com/lefttosolve2/open-math-agents/pull/47216)
 
 ## OEIS A095149 · Superprimorial divisors and the Bell triangle
 
@@ -327,7 +327,7 @@ entry is at most k. This identifies the entry with a partial sum in the
 previous row. Those partial sums form the classical Aitken triangle.
 [Staircase bijections](Conjectures/StaircaseRows.lean) · [Identification with Bell numbers](Conjectures/AitkenRows.lean)
 
-[A095149 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/43170)
+[A095149 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/43170) · [Full proof PR](https://github.com/lefttosolve2/open-math-agents/pull/47223)
 
 ## OEIS A007052 · Two kinds of ordered set partitions
 
@@ -545,6 +545,27 @@ change in this height nonnegative at every cutoff. Linear interpolation
 gives the inequality along the edges. Reversing and reflecting the
 first half doubles its shoelace sum.
 [Pairing of odd divisors](Conjectures/StaircaseWidths.lean) · [Heights](Conjectures/StaircaseHeights.lean) · [Reflection and full area](Conjectures/StaircaseReflection.lean)
+
+[A237593 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/46958)
+
+## OEIS A133135 · Curtz’s inverse polynomial triangle
+
+Every even-numbered column of the inverse matrix, counting from column
+zero, contains only integers. Every odd-numbered column contains a
+half-integer immediately below its diagonal. Such columns can also
+contain nonzero integers, including 66 in row 10, column 3. The proof
+establishes the signed column pairs and the paired row sums. It also
+identifies the entire even-row, even-column submatrix with the inverse
+of the compressed Euler-polynomial matrix A060083, at every truncation.
+[OEIS conjectures](https://oeis.org/A133135) · [Full statement and proof](Conjectures/A133135.lean) · [Submatrix identity](Conjectures/EulerCompression.lean)
+
+If Qₙ is an inverse row and Eₙ is the ordinary Euler polynomial, then
+Qₙ₊₁ + Qₙ = x Eₙ. Averaging (x(x−1))ᵐ at x and x+1 constructs E₂ₘ
+over the integers by triangular elimination. The third column at even
+indices equals A102055. Fischer’s odd-index prediction in the 2022
+comment fails already at a(1) = −2 and a(0) = 1. The correct pairing
+is a(2n+1) = −a(2n+2) for every n ≥ 0.
+[Inverse rows](Conjectures/EulerInverseRows.lean) · [Integrality](Conjectures/EulerCoefficients.lean) · [Paired entries](Conjectures/EulerPairs.lean) · [Twin sequence](https://oeis.org/A102055)
 
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
