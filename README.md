@@ -39,12 +39,15 @@ squares after deleting the final digit satisfies an order-21 recurrence.
 With zero-based indexing it reads
 `a(n) = 1443 a(n−7) − 1443 a(n−14) + a(n−21)` for every `n ≥ 22`.
 The proof starts with the increasing enumeration of all qualifying squares.
-[OEIS entry](https://oeis.org/A023110) · [Lean proof](Conjectures/A023110.lean) · [LeftToSolve proof submission](https://github.com/lefttosolve2/open-math-agents/pull/36593)
+[OEIS entry](https://oeis.org/A023110) · [Recurrences and classification](Conjectures/DecimalSquareOrbits.lean) · [Generating function](Conjectures/A023110.lean) · [LeftToSolve proof submission](https://github.com/lefttosolve2/open-math-agents/pull/36593)
 
 Robert Israel identified the seven ordered Pell orbits for their square
 roots in 2016. The proof checks the finite base cases and proves by descent
 that every positive solution belongs to an orbit. Advancing three steps in
-one orbit gives the claimed identity for the squares.
+one orbit gives the claimed identity for the squares. Lean also verifies
+Barker’s full generating function with the original indexing and Henry
+Bottomley’s square-root recurrence from 2001. Jianing Song noted in 2026
+that Israel’s classification already establishes Barker’s conjectures.
 [Israel’s classification in A031149](https://oeis.org/A031149)
 
 ## OEIS A368593 · Parity of Hanna’s power series
@@ -92,6 +95,8 @@ Jianing Song described the related root sequence in A204519. Here descent
 recovers all three orbits from the equation. Squaring their second
 coordinates gives the recurrence, and the initial terms determine the
 generating-function numerator. [Related work in A204519](https://oeis.org/A204519)
+
+[LeftToSolve statement submission and exact checked proof](https://github.com/lefttosolve2/open-math-agents/pull/37167)
 
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
