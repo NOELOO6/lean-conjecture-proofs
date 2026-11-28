@@ -161,6 +161,24 @@ Counting all possible subsets gives the upper bound
 then controls the difference from the stated comparison function by `4n`.
 [Coefficient bounds](Conjectures/A124380Coefficients.lean) · [Logarithmic estimate and limit](Conjectures/A124380.lean)
 
+[LeftToSolve statement submission and exact checked proof](https://github.com/lefttosolve2/open-math-agents/pull/38175)
+
+## OEIS A366271 · The normalization factor in Kotesovec’s product
+
+Let `g(x) = xˣ + (1−x)ˣ` and let A be the limit of the product of
+`g(k/n)^(1/n)` for k from 1 to n. Kotesovec conjectured in 2023 that
+dividing the product of `g(k/n)` by Aⁿ gives a sequence tending to
+1/√2. The theorem proves the existence of A and both product limits.
+[OEIS entry](https://oeis.org/A366271) · [Product limits](Conjectures/A366271.lean)
+
+For `f = log g`, subtracting n times the integral from the right
+Riemann sum leaves a limit of `(f(1)−f(0))/2 = −log(2)/2`.
+On each endpoint interval, monotonicity of the two terms bounds the
+trapezoid error by the mesh width times their total variation.
+The continuous derivative controls the interior intervals. Exponentiating
+gives the factor 1/√2.
+[Endpoint estimates](Conjectures/A366271Variation.lean) · [Corrected Riemann sum](Conjectures/TrapezoidLimit.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
