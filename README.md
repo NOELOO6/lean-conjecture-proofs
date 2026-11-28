@@ -1,0 +1,40 @@
+# Lean conjecture proofs
+
+## OEIS A268601 · Mathar’s recurrence
+
+R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
+`1/(2√(1−4x)) − 1/(4−2√(1+4x))` in 2020. The theorem
+`A268601.recurrence` proves it for every index from 4 onward. Its definition
+of the sequence starts with the formal generating function over the rationals.
+[OEIS entry](https://oeis.org/A268601) · [LeftToSolve problem](https://lefttosolve.com/p/oeis-a268601) · [Lean proof](Conjectures/A268601.lean)
+
+Rationalizing the second denominator gives a first-order relation between
+the sequence and two binomial expansions, one for the reciprocal square root
+of `1−4x` and one for the square root of `1+4x`. Each binomial expansion
+has a first-order coefficient recurrence. Eliminating their coefficients
+gives Mathar’s recurrence. The file also proves `A268601.leftToSolve` for
+arbitrary formal series satisfying the equations in the proposed catalogue
+statement. [Statement by @ivillar](https://github.com/lefttosolve2/open-math-agents/pull/17147)
+
+## Related research · Wild numbers
+
+The independent wild-number project studies minimum proper edge colorings
+of complete graphs. It proves the conjectured wild number at orders 13, 14,
+17 and 18 and at every order from 77 onward. It also establishes the formula
+at every positive multiple of six. At order 24 the counting argument uses
+a Lean-checked finite certificate. The unrestricted cases at orders 15 and
+16 still have bounds 10–11 in the linked snapshot.
+[Canonical repository](https://github.com/NOELOO6/wild-number) · [Results and verification by order](https://github.com/NOELOO6/wild-number/tree/63c0ed7824940736de49af0a401f47207964d3df)
+
+## Replay
+
+With elan installed, run the following commands from this directory.
+
+```sh
+lake exe cache get
+lake build
+```
+
+The toolchain and Mathlib revision are pinned. Each proof file prints the
+transitive axioms of its public result. Lean reports `propext`,
+`Classical.choice` and `Quot.sound`.
