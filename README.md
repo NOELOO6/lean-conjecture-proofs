@@ -129,6 +129,23 @@ to integer polynomial identities. Its low-degree residual is
 `171245697000x³ − 151822515600x⁴`, which contributes zero to every
 coefficient in the stated recurrence. [Polynomial certificate](Conjectures/A392211RecurrenceCertificate.lean)
 
+[LeftToSolve statement submission and exact checked proof](https://github.com/lefttosolve2/open-math-agents/pull/37790)
+
+## OEIS A292414 · Kotesovec’s logarithmic asymptotic
+
+For each `n`, take the coefficient of `xⁿ` in the infinite product
+`∏_{k≥1}(1+2ⁿxᵏ)`. Vaclav Kotesovec conjectured in 2018 that the logarithm
+of this coefficient is asymptotic to `√2 log(2) n^(3/2)`. The proof
+establishes convergence of the formal product and identifies its coefficient
+with a sum over partitions of `n` into distinct parts.
+[OEIS entry](https://oeis.org/A292414) · [Infinite product and asymptotic theorem](Conjectures/A292414Product.lean)
+
+Writing `m = ⌊√(2n)⌋`, each partition has at most `m` parts. A partition
+with `m−1` parts exists for every `n ≥ 2`. Since each part contributes a
+weight of `2ⁿ`, these facts put the coefficient between `2^(n(m−1))` and
+`2^(n(m+1))`. Taking logarithms gives the claimed limit.
+[Partition bounds](Conjectures/A292414Partitions.lean) · [Limit proof](Conjectures/A292414.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
