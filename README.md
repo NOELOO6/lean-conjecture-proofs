@@ -526,6 +526,26 @@ formula. LeftToSolve lists A237591, and its signed proof includes this
 companion theorem.
 [OEIS companion](https://oeis.org/A285356) · [Höft’s illustrated formula](https://oeis.org/A285356/a285356.pdf) · [Four conjectures in Lean](Conjectures/StaircaseClassification.lean) · [Rightmost inversion](Conjectures/StaircaseInversions.lean)
 
+[A237591 submission and signed proof, including A285356](https://github.com/lefttosolve2/open-math-agents/pull/46683)
+
+## OEIS A237593 · Nested symmetric Dyck paths
+
+Reflecting the consecutive-partition staircase across the diagonal
+completes a Dyck path. Its area is the sum of all positive divisors of
+the integers 1 through n. Consecutive paths never cross, and the area
+between them is the sum of the divisors of n. The Lean statement compares
+the two polygonal paths at every real diagonal coordinate they share.
+Höft discussed noncrossing and gave an earlier proof of the area formula.
+[OEIS entry](https://oeis.org/A237593) · [Höft on the paths](https://oeis.org/A241561/a241561.pdf) · [Earlier area proof](https://oeis.org/A280851/a280851.pdf) · [Complete Lean theorem](Conjectures/A237593.lean)
+
+At a fixed distance from the diagonal, the height records the vertical
+steps already taken. Write m as a power of two times an odd number u.
+For each odd divisor d of m, pairing d with u/d makes the combined
+change in this height nonnegative at every cutoff. Linear interpolation
+gives the inequality along the edges. Reversing and reflecting the
+first half doubles its shoelace sum.
+[Pairing of odd divisors](Conjectures/StaircaseWidths.lean) · [Heights](Conjectures/StaircaseHeights.lean) · [Reflection and full area](Conjectures/StaircaseReflection.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
