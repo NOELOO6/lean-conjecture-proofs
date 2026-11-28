@@ -237,6 +237,8 @@ for n = 1 its linear coefficient is −1, while the listed first row is
 the constant 1. The proof checks this discrepancy coefficientwise.
 [Formal series proof](Conjectures/BalaRowSeries.lean) · [OEIS entry](https://oeis.org/A340880)
 
+[LeftToSolve submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/39476)
+
 ## OEIS A375231 · A counterexample to the checkerboard permanent
 
 At n = 2, Spezia’s sequence has value 3. The proposed two-by-two matrix
@@ -244,6 +246,23 @@ has four entries equal to 1, giving permanent 2. The term table and the
 defining even-index formula agree at this witness. The Lean proof uses
 Mathlib’s matrix permanent and covers any sequence with value 3 at index 2.
 [Counterexample](Conjectures/A375231.lean) · [OEIS entry](https://oeis.org/A375231)
+
+[LeftToSolve submission and signed disproof](https://github.com/lefttosolve2/open-math-agents/pull/39477)
+
+## OEIS A341761 · The subword complexity polynomial
+
+Shiyao Guo asked for the coefficient of xⁿ in the polynomial obtained by
+summing, over all length-n words on an x-letter alphabet, the number of
+distinct nonempty contiguous subwords. It is n(n+1)/2, including n = 0.
+The proof constructs the unique integer polynomial from the actual words
+and verifies its value at every finite alphabet size.
+[OEIS entry](https://oeis.org/A341761) · [Guo’s original article](https://mivik.moe/2021/research/expected-subword-complexity-en/) · [Lean theorem](Conjectures/A341761.lean)
+
+Group the words by the equivalence relation recording which positions
+carry the same letter. A pattern with k classes can be labeled in
+x(x−1)⋯(x−k+1) ways. The only degree-n contribution comes from the
+all-distinct pattern, in which each of the n(n+1)/2 contiguous windows
+has different contents. [Window count and invariance under relabeling](Conjectures/SubwordComplexity.lean)
 
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
