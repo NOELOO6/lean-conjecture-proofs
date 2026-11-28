@@ -585,6 +585,32 @@ bounds for prime inputs. Moessner and Paasche studied the underlying
 classical sieve.
 [List sieve](Conjectures/MoessnerSieve.lean) · [Factorial identity](Conjectures/MoessnerFactorial.lean) · [Bounds for the prime inputs](Conjectures/MoessnerPrimeBounds.lean) · [Paasche’s paper](https://doi.org/10.1007/BF01900739)
 
+[A125312 submission and signed disproof](https://github.com/lefttosolve2/open-math-agents/pull/48118)
+
+## OEIS A322041 · Coordination numbers of the triangular grid on a torus
+
+For a quotient of side n, the number of vertices at graph distance k
+from zero has the following formula. It specifies all six residue
+classes of n and all distances.
+[Original conjectures](https://oeis.org/A322041) · [Lean theorem](Conjectures/A322041.lean)
+
+| Condition in order | Number of vertices |
+|---|---:|
+| k = 0 | 1 |
+| 2k < n | 6k |
+| 2k = n | 6k − 3 |
+| 3k < 2n | 6(2n − 3k) |
+| 3k = 2n | 2 |
+| 3k > 2n | 0 |
+
+Sort the two coordinates modulo n as a ≤ b. The distance is n minus
+the largest of the three cyclic gaps a, b−a, n−b. The proof constructs
+a shortest walk and counts the pairs of residues with each largest
+gap, including ties. In particular the support ends at ⌊2n/3⌋, and
+row n has ⌊(n−1)/3⌋ trailing zeroes. The companion diameter A322042
+has an earlier accepted Lean proof.
+[Distance](Conjectures/EisensteinDistance.lean) · [Counting the interior](Conjectures/EisensteinInterior.lean) · [All shell sizes](Conjectures/EisensteinFormula.lean) · [Earlier companion proof](https://github.com/lefttosolve2/open-math-agents/pull/39108)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
