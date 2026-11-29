@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **187 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **188 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -191,6 +191,7 @@ Lean-verified results for **187 OEIS problems**. Each solution includes the math
 | #185 | A121255 · Ten-carbon conjugated circuits | Graph theory | Proof | [Read solution](solutions/A121255.md) |
 | #186 | A354387 · Two-concentric-arch semi-meanders | Enumerative combinatorics | Proof | [Read solution](solutions/A354387.md) |
 | #187 | A290615 · Binary sums and maximal triangular rook placements | Enumerative combinatorics | Proof | [Read solution](solutions/A290615.md) |
+| #188 | A081278 · Intervals in a Hochschild triword poset | Enumerative combinatorics | Proof for an explicit poset | [Read solution](solutions/A081278.md) |
 
 ## Mathematical fields
 
@@ -199,7 +200,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Mathematical field | Problems |
 | --- | ---: |
 | Number theory | 57 |
-| Enumerative combinatorics | 56 |
+| Enumerative combinatorics | 57 |
 | Graph theory | 16 |
 | Discrete geometry | 11 |
 | Analysis | 10 |
@@ -209,7 +210,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 6 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **187** |
+| **Total** | **188** |
 
 ## Related work
 

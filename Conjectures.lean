@@ -44,3 +44,4 @@ import Conjectures.PolypletGrowthGap
 import Conjectures.NanotubeCircuits
 import Conjectures.KurkovDigital
 import Conjectures.A290615
+import Conjectures.TriwordIntervals
