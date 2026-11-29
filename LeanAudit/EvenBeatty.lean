@@ -65,16 +65,16 @@ private theorem hit {n i : ℕ} :
   have e (x : ℝ) : (x*φ^i)*q^i=x := by rw [mul_assoc,← mul_pow,phiq,one_pow,mul_one]
   constructor
   · rintro ⟨k,hk,he⟩
-    obtain ⟨hl,hu⟩ := (Nat.floor_eq_iff (by positivity : 0≤(k:ℝ)*φ^i)).mp he
+    obtain ⟨hl,hu⟩ := (Nat.floor_eq_iff (by positivity : 0 ≤ (k:ℝ)*φ^i)).mp he
     exact ⟨k,hk,by simpa only [e] using mul_le_mul_of_nonneg_right hl h.le,
       by simpa only [e] using mul_lt_mul_of_pos_right hu h⟩
   · rintro ⟨k,hk,hl,hu⟩
-    refine ⟨k,hk,(Nat.floor_eq_iff (by positivity : 0≤(k:ℝ)*φ^i)).mpr ⟨?_,?_⟩⟩
+    refine ⟨k,hk,(Nat.floor_eq_iff (by positivity : 0 ≤ (k:ℝ)*φ^i)).mpr ⟨?_,?_⟩⟩
     · apply (mul_le_mul_iff_of_pos_right h).mp; rwa [e]
     · apply (mul_lt_mul_iff_of_pos_right h).mp; rwa [e]
 
 private theorem near {n i a : ℕ} {d : ℝ} (ha : 0 < a)
-    (hs : (n:ℝ)*q^i=a+d) (hl : -1 < d) (hu : d+q^i≤1) :
+    (hs : (n:ℝ)*q^i=a+d) (hl : -1 < d) (hu : d+q^i ≤ 1) :
     inRow n i ↔ d ≤ 0 ∧ 0 < d+q^i := by
   rw [hit]
   constructor
@@ -121,8 +121,8 @@ theorem rows_of_even_lucas {s i : ℕ} (hs : Even s) (hs₄ : 4 ≤ s) (hi : 0 <
         have hsm := mono hgap
         have hlg := mono (show s-i+2 ≤ s+i by omega)
         have ht := bound (a:=2) (b:=2) (by omega)
-        rw [pow_add] at hsm hlg
-        nlinarith [mul_nonneg (show 0≤q^(s-i) from (pow_pos hq _).le) (show 0≤1-2*q^2 by norm_num at ht; linarith)]
+        rw [pow_add q (s-i) 2] at hsm hlg
+        nlinarith [mul_nonneg (show 0 ≤ q^(s-i) from (pow_pos hq _).le) (show 0 ≤ 1-2*q^2 by norm_num at ht; linarith)]
       · intro h
         have hh' := mono (show i ≤ s-i by omega)
         linarith
@@ -131,13 +131,13 @@ theorem rows_of_even_lucas {s i : ℕ} (hs : Even s) (hs₄ : 4 ≤ s) (hi : 0 <
       have e : (lucas s:ℝ)*q^i = lucas (s-i) + (q^(s+i)+q^(s-i)) := by linarith
       have hl : 0 < q^(s+i)+q^(s-i) := add_pos hh (pow_pos hq _)
       have hu : q^(s+i)+q^(s-i)+q^i ≤ 1 := by
-        have hsmall := bound (show 5≤s+i by omega)
+        have hsmall := bound (show 5 ≤ s+i by omega)
         by_cases hi₁ : i=1
-        · have ha := bound (show 3≤s-i by omega)
-          have hb := bound (show 1≤i by omega)
+        · have ha := bound (show 3 ≤ s-i by omega)
+          have hb := bound (show 1 ≤ i by omega)
           norm_num at hsmall ha hb; linarith
-        · have ha := bound (show 1≤s-i by obtain ⟨u,hu⟩ := hs; obtain ⟨v,hv⟩ := oi; omega)
-          have hb := bound (show 3≤i by obtain ⟨v,hv⟩ := oi; omega)
+        · have ha := bound (show 1 ≤ s-i by obtain ⟨u,hu⟩ := hs; obtain ⟨v,hv⟩ := oi; omega)
+          have hb := bound (show 3 ≤ i by obtain ⟨v,hv⟩ := oi; omega)
           norm_num at hsmall ha hb; linarith
       rw [near (luc_pos _) e (by linarith) hu]
       exact iff_of_false (fun h => (not_le_of_gt hl) h.1) (fun h => oi.not_even h.1)
@@ -149,9 +149,9 @@ theorem rows_of_even_lucas {s i : ℕ} (hs : Even s) (hs₄ : 4 ≤ s) (hi : 0 <
     apply iff_of_false _ (by rintro ⟨_,h⟩; omega)
     rw [hit]; rintro ⟨k,hk,_,hu⟩
     rw [add_mul,one_mul,hej] at hu
-    have ha := bound (show 1≤i-s by omega)
-    have hb := bound (show 5≤s+i by omega)
-    have hc := bound (show 5≤i by omega)
+    have ha := bound (show 1 ≤ i-s by omega)
+    have hb := bound (show 5 ≤ s+i by omega)
+    have hc := bound (show 5 ≤ i by omega)
     have hk' : (1:ℝ) ≤ k := by exact_mod_cast hk
     norm_num at ha hb hc; linarith
 
