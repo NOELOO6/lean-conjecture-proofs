@@ -1,4 +1,5 @@
 import RookState
+import RookNumbers
 import Mathlib.Data.Fintype.Sum
 import Mathlib.Data.Fintype.Sigma
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
@@ -63,13 +64,6 @@ private noncomputable def headFalse (U : Finset α) :
     cases z with
     | none => exact ⟨none,rfl⟩
     | some z => exact ⟨some ⟨z,h.2 _ rfl⟩,rfl⟩
-
-def closedCount : ℕ → ℕ → ℕ
-  | 0,h => if h=0 then 1 else 0
-  | t+1,h => h*(closedCount t h+closedCount t (h-1))
-def openCount : ℕ → ℕ → ℕ
-  | 0,h => if h=0 then 1 else 0
-  | t+1,h => openCount t (h+1)+h*openCount t h+closedCount t h+h*closedCount t (h-1)
 
 private theorem count_zero (U : Finset α) (l : Bool) (v : Fin 0→α) :
     count U l v=if U.card=0 then 1 else 0 := by

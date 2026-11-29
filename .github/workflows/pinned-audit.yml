@@ -59,6 +59,15 @@ jobs:
           export PATH="$(dirname "$(lake env which lean)"):$PATH"
           cd "$GITHUB_WORKSPACE/LeanAudit"
           lean -o Spectra.olean Spectra.lean
+      - name: RookNumbers theorem
+        if: always() && !cancelled()
+        working-directory: formal-conjectures
+        run: |
+          export LEAN_PATH="$GITHUB_WORKSPACE/LeanAudit:$(lake env printenv LEAN_PATH)"
+          export PATH="$(dirname "$(lake env which lean)"):$PATH"
+          cd "$GITHUB_WORKSPACE/LeanAudit"
+          lean -o RookNumbers.olean RookNumbers.lean
+          lean -o RookConvolution.olean RookConvolution.lean
       - name: RookState theorem
         if: always() && !cancelled()
         working-directory: formal-conjectures
