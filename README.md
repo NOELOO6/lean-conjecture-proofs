@@ -1609,6 +1609,22 @@ has a counterexample. At n = 1024 and k = 10 the entry is
 
 [Original conjectures](https://oeis.org/A381810) · [Combined theorem](Conjectures/A381810.lean) · [Binary partition counts](Conjectures/KurkovPartitionCounts.lean) · [Counterexample certificate](Conjectures/KurkovPartitionCertificate.lean)
 
+## Odd divisors in the symmetric representation of sigma
+
+Split the sorted divisors of n wherever the next divisor is more than
+twice the preceding one. Average the odd-divisor sum of each block
+with that of the block at the opposite end. Omar Pol conjectured that
+multiplication by 2^(v₂(n)+1)−1 recovers the corresponding region area.
+
+Every odd divisor d brings all of d, 2d, …, 2^v₂(n)d into its own block.
+Their sum gives the factor in Pol’s conjecture. Complementation reverses
+the block order and pairs the odd divisors, so the averages are integers.
+Lean proves both ratio formulas and the independent row-length formula.
+It also computes the diagonal widths of the original nested paths and
+shows that their bands separate precisely at the divisor gaps.
+
+[Original conjectures](https://oeis.org/A395160) · [Lean theorem](Conjectures/A395160.lean) · [Geometric sections](Conjectures/DenseDivisorBands.lean) · [Höft’s earlier full-divisor theorem](https://oeis.org/A237270/a237270_4.pdf)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
