@@ -44,7 +44,7 @@ theorem odd_step (n D : ℕ) (h : OddFactors (2*n+31) D)
     calc
       b*(2^k*(D^2/u)) = u*(D^2/u) := by rw [huf]; ring
       _ = D^2 := Nat.mul_div_cancel' hud
-      _ = b*(w*D) := by conv_lhs => rw [pow_two, hw]; rw [hw]; ring
+      _ = b*(w*D) := by rw [hw]; ring
   have cid : c ∣ D+u := by
     rw [← chosen_multiple c D hc]; exact dvd_mul_right _ _
   intro m hm hmc
@@ -72,7 +72,6 @@ theorem num_gap_of_unit (s : ℚ) (D : ℕ) (hD : 0 < D) (hs : 1-s=1/(D : ℚ)) 
   have hcop' : Nat.Coprime ((D-1 : ℕ) : ℤ).natAbs (D : ℤ).natAbs := by simpa using hcop
   have hDZ : (0 : ℤ) < D := by exact_mod_cast hD
   rw [heq, Rat.num_div_eq_of_coprime hDZ hcop', Rat.den_div_eq_of_coprime hDZ hcop']
-  simp only [Int.natAbs_natCast]
   omega
 
 #print axioms odd_step
