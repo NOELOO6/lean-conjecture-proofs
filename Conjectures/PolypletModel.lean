@@ -24,7 +24,8 @@ theorem adj_symm {u v : Cell} (h : Adj u v) : Adj v u := by
   exact ⟨Ne.symm hn,by omega,by omega,by omega,by omega⟩
 def box (u : Cell) : Shape := (Icc (u.1-1) (u.1+1)) ×ˢ (Icc (u.2-1) (u.2+1))
 theorem box_card (u : Cell) : (box u).card = 9 := by
-  simp [box, Int.card_Icc]
+  have h (x : ℤ) : x+1+1-(x-1)=3 := by ring
+  simp [box, Int.card_Icc,h]
 theorem mem_box {u v : Cell} (h : Adj u v) : v ∈ box u :=
   mem_product.mpr ⟨mem_Icc.mpr ⟨h.2.1,h.2.2.1⟩,mem_Icc.mpr h.2.2.2⟩
 theorem self_box (v : Cell) : v ∈ box v := by simp [box]
@@ -108,16 +109,16 @@ theorem tree_no_triangle (n : ℕ) {s : Shape} (hs : s ∈ grown true n) :
       obtain ⟨q,hq,_,hu,rfl⟩ := mem_child.mp hc
       intro v hv ht
       obtain ⟨u,hus,w,hws,huw,huv,hwv⟩ := ht
-      rcases mem_insert.mp hv with rfl|hv
+      rcases mem_insert.mp hv with rfl|hva
       · have ua := (mem_insert.mp hus).resolve_left huv.1
         have wa := (mem_insert.mp hws).resolve_left hwv.1
         exact huw.1 (hu rfl _ ua _ wa huv hwv)
       rcases mem_insert.mp hus with rfl|hua
       · have wa := (mem_insert.mp hws).resolve_left (Ne.symm huw.1)
-        exact hwv.1 (hu rfl _ wa _ hv (adj_symm huw) (adj_symm huv))
+        exact hwv.1 (hu rfl _ wa _ hva (adj_symm huw) (adj_symm huv))
       rcases mem_insert.mp hws with rfl|hwa
-      · exact huv.1 (hu rfl _ hua _ hv huw (adj_symm hwv))
-      exact ih (n+1) (by omega) ha v hv ⟨u,hua,w,hwa,huw,huv,hwv⟩
+      · exact huv.1 (hu rfl _ hua _ hva huw (adj_symm hwv))
+      exact ih (n+1) (by omega) ha v hva ⟨u,hua,w,hwa,huw,huv,hwv⟩
 
 def orient (i : Fin 8) (v : Cell) : Cell :=
   let (a,b) := if i.val < 4 then v else v.swap
