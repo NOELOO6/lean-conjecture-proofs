@@ -191,4 +191,40 @@ theorem thirteen : seq 5 = 380 := by
   change count 13 = 380
   rw [odd_count 13 (by decide), Nat.card_eq_fintype_card];omega
 
+/-- A295089, the value of the three digits 3, 1, 3 in base n. -/
+def palindrome (n : ℕ) : ℤ := 3*(n:ℤ)^2+n+3
+
+/-- The two proposed polynomials would imply the cross-reference by algebra. -/
+theorem shift_polynomials (n : ℕ) :
+    palindrome n = (3*((n:ℤ)+3)^2-17*((n:ℤ)+3)+26)+1 := by
+  unfold palindrome;ring
+
+/-- At base 5 the quadratic is 83, whereas the dihedral count plus one is 381. -/
+theorem shifted_counts : palindrome 5 = 83 ∧ (seq 5:ℤ)+1 = 381 := by
+  rw [thirteen];norm_num [palindrome]
+
+theorem shift_false : ¬∀ n : ℕ, 2 ≤ n → palindrome n = (seq n:ℤ)+1 := by
+  intro h;have he := h 5 (by decide);rw [shifted_counts.1, shifted_counts.2] at he;norm_num at he
+
+theorem palindrome_recurrence (n : ℕ) :
+    palindrome (n+3) = 3*palindrome (n+2)-3*palindrome (n+1)+palindrome n := by
+  unfold palindrome;push_cast;ring
+
+noncomputable def palindromeSeries : S := PowerSeries.mk palindrome
+
+theorem palindrome_gf : palindromeSeries*(1-X)^3 = 3-2*X+5*X^2 := by
+  rw [show palindromeSeries*(1-X)^3 = palindromeSeries-
+    (palindromeSeries*X^1+palindromeSeries*X^1+palindromeSeries*X^1)+
+    (palindromeSeries*X^2+palindromeSeries*X^2+palindromeSeries*X^2)-palindromeSeries*X^3 by ring,
+    show (3-2*X+5*X^2:S) = C (3:ℤ)-C (2:ℤ)*X^1+C (5:ℤ)*X^2 by norm_num]
+  ext n
+  simp only [map_add, map_sub, coeff_mul_X_pow', coeff_C_mul, coeff_X_pow, coeff_C, palindromeSeries, coeff_mk]
+  by_cases h : n<3
+  · interval_cases n <;> norm_num [palindrome]
+  · obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le (by omega : 3 ≤ n)
+    simp [show 1 ≤ 3+m by omega, show 2 ≤ 3+m by omega, show 3 ≤ 3+m by omega,
+      show 3+m ≠ 0 by omega, show 3+m-1 ≠ 0 by omega, show 3+m-2 ≠ 0 by omega,
+      show 3+m-1 = m+2 by omega, show 3+m-2 = m+1 by omega, show 3+m-3 = m by omega,
+      palindrome];push_cast;ring
+
 end Conjectures.OddCycleColorings
