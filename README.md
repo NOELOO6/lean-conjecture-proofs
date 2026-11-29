@@ -1501,6 +1501,19 @@ integer to the nth prime tends to infinity.
 
 [OEIS A382237](https://oeis.org/A382237) · [Digit counts](Conjectures/DigitSubsetAvoidance.lean) · [Growth theorem](Conjectures/A382237.lean)
 
+## Sycamore’s greedy permutation
+
+In A382868 each step gives priority to the least prime factor newly
+introduced by the preceding term. If there is none, it selects the least
+unused number sharing a prime with that term. The first multiple of
+each new prime q is rq, where r is the prime used for that step, and
+the next term is q. This forces 2 to be selected arbitrarily late and
+every even number to occur. The occurrences of 2p^k then force
+coverage of every multiple of every prime p. The sequence lists each
+positive integer exactly once and its prime terms occur in increasing order.
+
+[OEIS A382868](https://oeis.org/A382868) · [Greedy rule](Conjectures/GreedyPrimeSteps.lean) · [Permutation and prime order](Conjectures/A382868.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
