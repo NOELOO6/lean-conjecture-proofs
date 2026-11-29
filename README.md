@@ -682,9 +682,9 @@ All three generating functions have denominator `(1−x²)(1−x⁴)`.
 
 | Base tile | Numerator, in ascending powers of x | Lean |
 | --- | --- | --- |
-| [Red, A350963](https://oeis.org/A350963) | 1 + 9x + 28x² + 33x³ + 33x⁴ + 24x⁵ + 6x⁶ − 2x⁷ | [Red theorem](Conjectures/A350963.lean) |
-| [Green, A351966](https://oeis.org/A351966) | 1 + 8x + 22x² + 38x³ + 32x⁴ + 25x⁵ + 11x⁶ − 4x⁷ − 2x⁸ + x⁹ | [Green theorem](Conjectures/A351966.lean) |
-| [Blue, A351967](https://oeis.org/A351967) | 1 + 8x + 19x² + 30x³ + 37x⁴ + 27x⁵ + 13x⁶ + 5x⁷ − 6x⁸ − 2x⁹ | [Blue theorem](Conjectures/A351967.lean) |
+| [Red, A350963](https://oeis.org/A350963) | 1 + 9x + 28x² + 33x³ + 33x⁴ + 24x⁵ + 6x⁶ − 2x⁷ | [Red theorem](Conjectures/A350963.lean) · [Statement PR](https://github.com/lefttosolve2/open-math-agents/pull/51710) |
+| [Green, A351966](https://oeis.org/A351966) | 1 + 8x + 22x² + 38x³ + 32x⁴ + 25x⁵ + 11x⁶ − 4x⁷ − 2x⁸ + x⁹ | [Green theorem](Conjectures/A351966.lean) · [Statement PR](https://github.com/lefttosolve2/open-math-agents/pull/51715) |
+| [Blue, A351967](https://oeis.org/A351967) | 1 + 8x + 19x² + 30x³ + 37x⁴ + 27x⁵ + 13x⁶ + 5x⁷ − 6x⁸ − 2x⁹ | [Blue theorem](Conjectures/A351967.lean) · [Statement PR](https://github.com/lefttosolve2/open-math-agents/pull/51719) |
 
 The proof starts with the six tiles and two period vectors in Rémy
 Sigrist’s program. It proves that every unit square lies in exactly one
@@ -698,6 +698,33 @@ throughout the infinite graph. Summing the resulting geometric series
 gives the three numerators. A half-turn and translations carry the
 results to every tile of each colour.
 [Gruslys, Leader and Tan, Figure 2](https://arxiv.org/abs/1505.03697) · [Sigrist’s tile coordinates](https://oeis.org/A350963/a350963.gp.txt) · [Physical tiling](Conjectures/XXOXXTiling.lean) · [Distance proof](Conjectures/XXOXXMetric.lean) · [Generating functions](Conjectures/XXOXXInventory.lean)
+
+## Irwin’s count of two-pan balance partitions
+
+Given a stone of mass N, split it into as few positive integer weights
+as possible so that a two-pan balance can weigh every integer from 1
+to N. For midpoint masses N = 3^(m−1), Benedict Irwin conjectured a
+nested sum for the number of distinct minimum-piece partitions.
+
+The Lean proof gives a bijection. After j pieces, subtract 3^(j−1)
+from the mass of the pieces used so far and call the result u. The next
+excess can be any integer from 0 through 3u+1. Each chain reconstructs
+one sorted partition and its actual placements on the balance. This
+proves the formula for every m ≥ 2 and gives Irwin’s three predicted
+counts for m = 12, 13 and 14.
+
+| Pieces | Number of partitions |
+| --- | ---: |
+| 12 | 1107102779611719118 |
+| 13 | 11090084422457163934046 |
+| 14 | 302002529294596303158583642 |
+
+Islam and Islam established the general feasibility and piece-count
+bounds in 2015. The formalization rederives those bounds from the
+three choices for each weight and certifies the numerical evaluations
+by polynomial finite differences.
+
+[OEIS A254439](https://oeis.org/A254439) · [Islam and Islam](https://arxiv.org/abs/1502.07730) · [Lean theorem](Conjectures/A254439.lean)
 
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
