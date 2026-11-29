@@ -11,8 +11,8 @@ def clear (n : ℕ) := n-2^padicValNat 2 n
 structure Rules : Prop where
   zero : b 0=1
   one : b 1=1
-  odd : ∀ n, 0<n → b (2*n+1)=b (clear n)
-  even : ∀ n, 0<n → b (2*n)=b n+b (2*n-2^padicValNat 2 n)
+  odd : ∀ n, 0 < n → b (2*n+1)=b (clear n)
+  even : ∀ n, 0 < n → b (2*n)=b n+b (2*n-2^padicValNat 2 n)
 
 theorem val_odd (u : ℕ) : padicValNat 2 (2*u+1)=0 := padicValNat.eq_zero_of_not_dvd (by omega)
 theorem val_shift (d u : ℕ) : padicValNat 2 (2^d*(2*u+1))=d := by
@@ -40,7 +40,7 @@ theorem shift_rule (R : Rules b) (d u : ℕ) :
     · exact R.odd u (by omega)
   | succ d ih =>
     let q:=2^d*(2*u+1)
-    have hq : 0<q := by dsimp [q]; positivity
+    have hq : 0 < q := by dsimp [q]; positivity
     have hev : 2*q-2^padicValNat 2 q = 2^d*(2*(2*u)+1) := by
       rw [show padicValNat 2 q=d from val_shift d u]
       dsimp [q]
@@ -56,7 +56,7 @@ theorem shift_rule (R : Rules b) (d u : ℕ) :
     simp_rw [Nat.choose_succ_succ,Nat.add_mul,Finset.sum_add_distrib]
     have ht : (∑ i ∈ range (d+1), d.choose (i+1)*f (i+1))+f 0=∑ i ∈ range (d+1), d.choose i*f i := by
       have h:=Finset.sum_range_succ' (fun i => d.choose i*f i) (d+1)
-      rw [Finset.sum_range_succ, Nat.choose_eq_zero_of_lt (by omega : d<d+1),zero_mul,add_zero] at h
+      rw [Finset.sum_range_succ, Nat.choose_eq_zero_of_lt (by omega : d < d+1),zero_mul,add_zero] at h
       simp only [Nat.choose_zero_right,one_mul] at h; omega
     dsimp [f] at *; omega
 

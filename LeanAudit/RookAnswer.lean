@@ -13,7 +13,7 @@ theorem maximal_count (n : ℕ) :
   exact he.trans (by simpa [count] using hc)
 
 theorem kurkov_both (b : ℕ→ℕ) (R : Rules b) :
-    (∀ n : ℕ, 0<n → Set.ncard {S : Finset (Fin n × Fin n) | maximalRooks n S}
+    (∀ n : ℕ, 0 < n → Set.ncard {S : Finset (Fin n × Fin n) | maximalRooks n S}
        = ∑ k ∈ range (2^(n-1)), b k) ∧
       (∀ n : ℕ, b ((4^n-1)/3)=((n+1)/2).factorial^3) := by
   refine ⟨?_,factorial_cube b R⟩

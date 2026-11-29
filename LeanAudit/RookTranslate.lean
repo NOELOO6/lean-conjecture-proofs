@@ -3,7 +3,7 @@ import Mathlib.Data.Set.Card
 namespace Conjectures.KurkovRooks
 open Finset
 
-def tri (n : ℕ) : Finset (Fin n × Fin n) := univ.filter fun p => p.2≤p.1
+def tri (n : ℕ) : Finset (Fin n × Fin n) := univ.filter fun p => p.2 ≤ p.1
 def maximalRooks (n : ℕ) (S : Finset (Fin n × Fin n)) : Prop :=
   S⊆tri n ∧ (∀ p∈S,∀ q∈S,p≠q → p.1≠q.1 ∧ p.2≠q.2) ∧
     ∀ p∈tri n,∃ q∈S,q.1=p.1 ∨ q.2=p.2
@@ -28,7 +28,7 @@ private theorem pred_mem {n : ℕ} {S : Finset (Fin n × Fin n)} (H : maximalRoo
   split <;> rename_i h
   · constructor
     · intro he
-      have hh : h.choose=c := Fin.ext (congrArg Fin.val (Option.some.inj he))
+      have hh : h.choose=c := Fin.ext (congrArg (fun y : Fin (n+1) => y.val) (Option.some.inj he))
       exact hh ▸ h.choose_spec
     · intro hm
       have he := row_eq H h.choose_spec hm rfl
@@ -52,8 +52,8 @@ theorem pred_valid {n : ℕ} {S : Finset (Fin n × Fin n)} (H : maximalRooks n S
     | zero => simp [predecessor] at he
     | succ i =>
       obtain ⟨c,rfl,hc⟩ := pred_source he
-      have ha : c≤i := (mem_filter.mp (H.1 hc)).2
-      exact Or.inr ⟨c.castSucc,by change c.val<i.val+1; omega,rfl⟩
+      have ha : c ≤ i := (mem_filter.mp (H.1 hc)).2
+      exact Or.inr ⟨c.castSucc,by change c.val < i.val+1; omega,rfl⟩
   · intro i j x hi hj
     cases i using Fin.cases with
     | zero => simp [predecessor] at hi
@@ -71,10 +71,10 @@ theorem pred_valid {n : ℕ} {S : Finset (Fin n × Fin n)} (H : maximalRooks n S
     cases i using Fin.cases with
     | zero => exact (Fin.not_lt_zero j hj).elim
     | succ i =>
-      have hlt : j.val<i.val+1 := hj
+      have hlt : j.val < i.val+1 := hj
       let c : Fin n := ⟨j.val,by have := i.isLt; omega⟩
       have he : c.castSucc=j := Fin.ext rfl
-      have hcell : (i,c)∈tri n := mem_filter.mpr ⟨mem_univ _,show j.val≤i.val by omega⟩
+      have hcell : (i,c)∈tri n := mem_filter.mpr ⟨mem_univ _,show j.val ≤ i.val by omega⟩
       obtain ⟨q,hq,hr|hc⟩ := H.2.2 _ hcell
       · have hm : (i,q.2)∈S := by simpa [hr] using (show (q.1,q.2)∈S from hq)
         rw [(pred_mem H i q.2).mpr hm] at hi
@@ -91,9 +91,9 @@ private theorem mem_place {n : ℕ} (f : Fin (n+1)→Option (Fin (n+1))) (p : Fi
     p∈placement f ↔ f p.1.succ=some p.2.castSucc := by simp [placement]
 
 private theorem before {n : ℕ} {f : Fin (n+1)→Option (Fin (n+1))}
-    (H : Valid ∅ false id f) {i x} (he : f i=some x) : x<i := by
+    (H : Valid ∅ false id f) {i x} (he : f i=some x) : x < i := by
   rcases H.allowed _ _ he with ha|⟨j,hj,hh⟩
-  · simpa using ha
+  · exact (Finset.notMem_empty _ ha).elim
   · change j=x at hh; rwa [←hh]
 
 theorem placement_valid {n : ℕ} {f : Fin (n+1)→Option (Fin (n+1))}
@@ -101,7 +101,7 @@ theorem placement_valid {n : ℕ} {f : Fin (n+1)→Option (Fin (n+1))}
   constructor
   · intro p hp
     have h := before H ((mem_place ..).mp hp)
-    exact mem_filter.mpr ⟨mem_univ _,show p.2.val≤p.1.val from Nat.le_of_lt_succ h⟩
+    exact mem_filter.mpr ⟨mem_univ _,show p.2.val ≤ p.1.val from Nat.le_of_lt_succ h⟩
   constructor
   · intro p hp q hq hn
     have hp' := (mem_place ..).mp hp
@@ -109,20 +109,20 @@ theorem placement_valid {n : ℕ} {f : Fin (n+1)→Option (Fin (n+1))}
     constructor
     · intro he
       rw [he,hq'] at hp'
-      exact hn (Prod.ext he (Fin.ext (congrArg Fin.val (Option.some.inj hp').symm)))
+      exact hn (Prod.ext he (Fin.ext (congrArg (fun y : Fin (n+1) => y.val) (Option.some.inj hp').symm)))
     · intro he
       rw [he] at hp'
       exact hn (Prod.ext (Fin.succ_inj.mp (H.unique _ _ _ hp' hq')) he)
   · intro p hp
-    have hle : p.2≤p.1 := (mem_filter.mp hp).2
+    have hle : p.2 ≤ p.1 := (mem_filter.mp hp).2
     cases he : f p.1.succ with
     | some x =>
-      have hlt : x.val<p.1.val+1 := before H he
+      have hlt : x.val < p.1.val+1 := before H he
       let c : Fin n := ⟨x.val,by have := p.1.isLt; omega⟩
       refine ⟨(p.1,c),(mem_place ..).mpr ?_,Or.inl rfl⟩
       exact he
     | none =>
-      have hlt : p.2.castSucc<p.1.succ := by change p.2.val<p.1.val+1; exact Nat.lt_succ_of_le hle
+      have hlt : p.2.castSucc < p.1.succ := by change p.2.val < p.1.val+1; exact Nat.lt_succ_of_le hle
       obtain ⟨i,hi⟩ := (H.maximal _ he).2 _ hlt
       cases i using Fin.cases with
       | zero => exact (Fin.not_lt_zero _ (before H hi)).elim
@@ -156,7 +156,7 @@ noncomputable def boardEquiv (n : ℕ) :
           have hp := (mem_place ..).mp hc
           rw [h] at hp; contradiction
       | some x =>
-        have hlt : x.val<i.val+1 := before f.property h
+        have hlt : x.val < i.val+1 := before f.property h
         let c : Fin n := ⟨x.val,by have := i.isLt; omega⟩
         exact (pred_mem H i c).mpr ((mem_place ..).mpr h)
 

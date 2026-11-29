@@ -15,7 +15,7 @@ theorem closed_eq (t h : ℕ) : closedCount t h=h.factorial*stirlingSecond t h :
 private def weight (K s : ℕ) (f : ℕ→ℕ) := ∑ h ∈ range (K+1), stirlingSecond s h*f h
 private def edge (K s t : ℕ) := ∑ h ∈ range (K+1), h.factorial*stirlingSecond (s+1) (h+1)*stirlingSecond t h
 
-private theorem weight_step (K s : ℕ) (hs : s<K) (f : ℕ→ℕ) :
+private theorem weight_step (K s : ℕ) (hs : s < K) (f : ℕ→ℕ) :
     weight K (s+1) f=weight K s (fun h => f (h+1)+h*f h) := by
   unfold weight
   conv_lhs => rw [sum_range_succ']
@@ -29,7 +29,7 @@ private theorem weight_step (K s : ℕ) (hs : s<K) (f : ℕ→ℕ) :
   rw [h1,h2]
   simp only [Nat.mul_left_comm,Nat.mul_assoc,Nat.mul_comm,add_comm]
 
-private theorem weight_closed (K s t : ℕ) (hs : s<K) :
+private theorem weight_closed (K s t : ℕ) (hs : s < K) :
     weight K s (fun h => closedCount t h+h*closedCount t (h-1)) = edge K s t := by
   unfold weight edge
   simp_rw [Nat.mul_add,sum_add_distrib]
@@ -38,14 +38,14 @@ private theorem weight_closed (K s t : ℕ) (hs : s<K) :
   rw [h2]
   have h1 := sum_range_succ (fun h => stirlingSecond s h*closedCount t h) K
   have h3 := sum_range_succ (fun h => h.factorial*stirlingSecond (s+1) (h+1)*stirlingSecond t h) K
-  simp only [Nat.stirlingSecond_eq_zero_of_lt hs,Nat.stirlingSecond_eq_zero_of_lt (show s+1<K+1 by omega),zero_mul,mul_zero,add_zero] at h1 h3
+  simp only [Nat.stirlingSecond_eq_zero_of_lt hs,Nat.stirlingSecond_eq_zero_of_lt (show s+1 < K+1 by omega),zero_mul,mul_zero,add_zero] at h1 h3
   rw [h1,h3,←sum_add_distrib]
   apply sum_congr rfl
   intro h _
   rw [closed_eq,Nat.stirlingSecond_succ_succ]
   ring
 
-private theorem weight_open (K s t : ℕ) (hs : s<K) :
+private theorem weight_open (K s t : ℕ) (hs : s < K) :
     weight K s (openCount (t+1))=weight K (s+1) (openCount t)+edge K s t := by
   rw [weight_step _ _ hs,←weight_closed _ _ _ hs]
   unfold weight
@@ -60,7 +60,7 @@ private theorem weight_base (K s : ℕ) : weight K s (openCount 0)=stirlingSecon
   rw [sum_range_succ']
   simp [openCount]
 
-private theorem telescope (K s t : ℕ) (ht : s+t≤K) :
+private theorem telescope (K s t : ℕ) (ht : s+t ≤ K) :
     weight K s (openCount t)=stirlingSecond (s+t) 0+∑ i ∈ range t, edge K (s+i) (t-1-i) := by
   induction t generalizing s with
   | zero => simp [weight_base]

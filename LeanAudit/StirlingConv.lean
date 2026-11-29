@@ -31,13 +31,13 @@ theorem conv_next (t i j : ℕ) :
   rw [show t+1-m=(t-m)+1 by omega,Nat.stirlingSecond_succ_succ]
   ring
 
-theorem conv_small (t i j : ℕ) (h : t<i+j) : conv t i j=0 := by
+theorem conv_small (t i j : ℕ) (h : t < i+j) : conv t i j=0 := by
   apply sum_eq_zero
   intro m hm
   have he:=mem_range.mp hm
-  by_cases ha : m<i
+  by_cases ha : m < i
   · rw [Nat.stirlingSecond_eq_zero_of_lt ha,zero_mul]
-  · rw [Nat.stirlingSecond_eq_zero_of_lt (show t-m<j by omega),mul_zero]
+  · rw [Nat.stirlingSecond_eq_zero_of_lt (show t-m < j by omega),mul_zero]
 
 theorem conv_zero (t j : ℕ) : conv t 0 j=stirlingSecond t j := by
   unfold conv
@@ -56,9 +56,9 @@ theorem Q_succ (n j : ℕ) : Q (n+1) j=(j+1)*(Q n j+P n j) := by
   unfold P Q
   rw [show n+1+2=n+2+1 by omega,conv_next,conv_symm (n+2) (j+1) j,Nat.factorial_succ]
   ring
-theorem P_far (n j : ℕ) (h : n<j) : P n j=0 := by
+theorem P_far (n j : ℕ) (h : n < j) : P n j=0 := by
   unfold P; rw [conv_small (n+2) j (j+1) (by omega),mul_zero]
-theorem Q_far (n j : ℕ) (h : n<j) : Q n j=0 := by
+theorem Q_far (n j : ℕ) (h : n < j) : Q n j=0 := by
   unfold Q; rw [conv_small (n+2) (j+1) (j+1) (by omega),mul_zero]
 theorem Q_initial : Q 0 0=1 := by decide
 end Conjectures.KurkovRooks
