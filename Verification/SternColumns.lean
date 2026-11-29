@@ -405,6 +405,9 @@ private lemma get_word16 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word16 m :=
   simp only [one_mul,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,b10,b11,b12,b13,b14,b15]
   <;> rfl
 
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 8192
+
 private def content (w : List Bool) : ℕ :=
   Int.gcd (((w.foldl step (1,1)).1 : ℤ)-w.count false) (((w.foldl step (1,1)).2 : ℤ)+w.count true)
 
@@ -771,6 +774,61 @@ theorem final_coverage (m : ℕ) (hm : 0<m)
   h.elim (five_families m hm) (multiple_nine m hm)
 #print axioms final_coverage
 
+
+/-- The ten-run construction at one third of the desired length covers the
+second of the three classes modulo nine. -/
+private lemma ten_factor_three (t : ℕ) (h3 : t%3=2) (h5 : t%5≠0) (h41 : t%41≠21) :
+    Int.gcd (A10 (t:ℤ)) (B10 (t:ℤ))=3 := by
+  let g := Int.gcd (A10 (t:ℤ)) (B10 (t:ℤ))
+  have bound : g ∣ 1230 := bound10 _
+  have z3 : (t:ZMod 3)=2 := (ZMod.natCast_eq_natCast_iff' t 2 3).mpr (by simpa using h3)
+  have has3 : 3 ∣ g := by
+    apply Int.dvd_gcd
+    · apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ 3).mp
+      push_cast [A10];rw [z3];decide
+    · apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ 3).mp
+      push_cast [B10];rw [z3];decide
+  have chk (p : ℕ) (h : p ∣ g) :
+      A10 (t:ZMod p)=0 ∧ B10 (t:ZMod p)=0 := by
+    obtain ⟨ha,hb⟩ := Int.dvd_gcd_iff.mp h
+    exact ⟨by simpa [A10] using (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr ha,
+      by simpa [B10] using (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr hb⟩
+  have no2 : ¬ 2 ∣ g := by
+    intro h
+    have test : ∀ x : ZMod 2, ¬ (A10 x=0 ∧ B10 x=0) := by decide
+    exact test t (chk 2 h)
+  have no5 : ¬ 5 ∣ g := by
+    intro h
+    have test : ∀ x : ZMod 5, A10 x=0 ∧ B10 x=0 → x=0 := by decide
+    exact h5 (by simpa using (ZMod.natCast_eq_natCast_iff' t 0 5).mp (by simpa using test t (chk 5 h)))
+  have no41 : ¬ 41 ∣ g := by
+    intro h
+    have test : ∀ x : ZMod 41, A10 x=0 ∧ B10 x=0 → x=21 := by decide
+    exact h41 (by simpa using (ZMod.natCast_eq_natCast_iff' t 21 41).mp (by simpa using test t (chk 41 h)))
+  have possibilities : ∀ k : Fin 1231, k.val ∣ 1230 → 3 ∣ k.val → ¬ 2 ∣ k.val →
+      ¬ 5 ∣ k.val → ¬ 41 ∣ k.val → k.val=3 := by decide
+  exact possibilities ⟨g,Nat.lt_succ_of_le (Nat.le_of_dvd (by decide) bound)⟩ bound has3 no2 no5 no41
+
+theorem third_length_ten_runs (m : ℕ) (hm : 0<m) (h : m%9=6) : ∃ n, a n=m := by
+  by_cases e : m%333330≠185997
+  · exact five_families m hm e
+  let r := m/3
+  have hr : 2≤r := by dsimp [r];omega
+  obtain ⟨n,hw⟩ := get_word10 r hr
+  refine ⟨n,?_⟩
+  have id : r-1+1=r := by omega
+  rw [content_column,hw,←id,content10,id,ten_factor_three _ (by dsimp [r];omega)
+    (by dsimp [r];omega) (by dsimp [r];omega)]
+  dsimp [r];omega
+
+theorem single_class (m : ℕ) (hm : 0<m) (h : m%999990≠185997) : ∃ n, a n=m := by
+  by_cases e : m%333330≠185997
+  · exact five_families m hm e
+  by_cases d : 9∣m
+  · exact multiple_nine m hm d
+  exact third_length_ten_runs m hm (by omega)
+#print axioms single_class
+
 /-- A finite certificate on 30 indices, together with the infinite construction,
 supplies witnesses for the first ten million positive targets. -/
 theorem first_ten_million (m : ℕ) (hm : 0<m) (hi : m≤10000000) : ∃ n,a n=m := by
@@ -779,8 +837,8 @@ theorem first_ten_million (m : ℕ) (hm : 0<m) (hi : m≤10000000) : ∃ n,a n=m
     have hk : k<30 := by dsimp [k];omega
     have recover : 333330*k+185997=m := by dsimp [k];omega
     by_cases one : k=1
-    · have special : m=519327 := by rw [←recover,one];decide
-      subst m
+    · have special : m=519327 := by omega
+      rw [special]
       obtain ⟨n,hw⟩ := get_word6 173109 (by decide)
       refine ⟨n,?_⟩
       rw [content_column,hw,show 173109=173108+1 by decide,content6]
