@@ -295,6 +295,52 @@ private lemma get_word8 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word8 m := b
   simp only [one_mul,b0,b1,b2,b3,b4,b5,b6,b7]
   <;> rfl
 
+private def word10 (m : ℕ) := List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate (m-1) true
+
+private lemma get_word10 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word10 m := by
+  obtain ⟨n,_,hp,hq⟩ := witness_pair 10 m (by decide) hm
+  refine ⟨n,?_⟩
+  unfold columnWord;rw [hp,hq]
+  simp only [bind_pure_comp]
+  change @List.map ℤ Bool _ (@List.map ℕ ℤ (fun k : ℕ => (k:ℤ)) (List.range (10*m-1)))=_
+  rw [List.map_map]
+  change @List.map ℕ Bool (bit (3*(10*m-1)-10) (10*m-1)) (List.range (10*m-1))=_
+  rw [List.range_eq_range']
+  change slice _ _ 0 (10*m-1)=_
+  rw [split_at _ _ _ (10*m-1) m (9*m-1) (by omega)]
+  rw [split_at _ _ _ (9*m-1) m (8*m-1) (by omega)]
+  rw [split_at _ _ _ (8*m-1) m (7*m-1) (by omega)]
+  rw [split_at _ _ _ (7*m-1) m (6*m-1) (by omega)]
+  rw [split_at _ _ _ (6*m-1) m (5*m-1) (by omega)]
+  rw [split_at _ _ _ (5*m-1) m (4*m-1) (by omega)]
+  rw [split_at _ _ _ (4*m-1) m (3*m-1) (by omega)]
+  rw [split_at _ _ _ (3*m-1) m (2*m-1) (by omega)]
+  rw [split_at _ _ _ (2*m-1) m (1*m-1) (by omega)]
+  unfold word10
+  try simp only [List.append_assoc]
+  have b0 := constant_slice 10 m 0 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 0*m=0 by omega] at b0
+  have b1 := constant_slice 10 m 1 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 1*m=0+m by omega] at b1
+  have b2 := constant_slice 10 m 2 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 2*m=0+m+m by omega] at b2
+  have b3 := constant_slice 10 m 3 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 3*m=0+m+m+m by omega] at b3
+  have b4 := constant_slice 10 m 4 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 4*m=0+m+m+m+m by omega] at b4
+  have b5 := constant_slice 10 m 5 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 5*m=0+m+m+m+m+m by omega] at b5
+  have b6 := constant_slice 10 m 6 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 6*m=0+m+m+m+m+m+m by omega] at b6
+  have b7 := constant_slice 10 m 7 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 7*m=0+m+m+m+m+m+m+m by omega] at b7
+  have b8 := constant_slice 10 m 8 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 8*m=0+m+m+m+m+m+m+m+m by omega] at b8
+  have b9 := constant_slice 10 m 9 (m-1) (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 9*m=0+m+m+m+m+m+m+m+m+m by omega] at b9
+  simp only [one_mul,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9]
+  <;> rfl
+
 private def content (w : List Bool) : ℕ :=
   Int.gcd (((w.foldl step (1,1)).1 : ℤ)-w.count false) (((w.foldl step (1,1)).2 : ℤ)+w.count true)
 
@@ -373,6 +419,25 @@ private lemma bound8 (z : ℤ) : Int.gcd (A8 z) (B8 z) ∣ 1084 := by
   have b := Int.gcd_dvd_right (A8 z) (B8 z)
   have c := dvd_add (dvd_mul_of_dvd_right a ((237) + (330)*z^1 + (317)*z^2 + (251)*z^3 + (80)*z^4 + (48)*z^5)) (dvd_mul_of_dvd_right b ((254) + (-144)*z^1 + (-216)*z^2 + (-146)*z^3 + (-219)*z^4 + (-32)*z^5 + (-48)*z^6))
   have e : ((237) + (330)*z^1 + (317)*z^2 + (251)*z^3 + (80)*z^4 + (48)*z^5)*A8 z + ((254) + (-144)*z^1 + (-216)*z^2 + (-146)*z^3 + (-219)*z^4 + (-32)*z^5 + (-48)*z^6)*B8 z = 1084 := by unfold A8 B8;ring
+  rw [e] at c
+  exact_mod_cast c
+private def A10 {R : Type*} [CommRing R] (z : R) : R := (-5) + (5)*z^1 + (20)*z^3 + (21)*z^5 + (8)*z^7 + (1)*z^9
+private def B10 {R : Type*} [CommRing R] (z : R) : R := (10) + (10)*z^1 + (20)*z^2 + (15)*z^3 + (21)*z^4 + (7)*z^5 + (8)*z^6 + (1)*z^7 + (1)*z^8
+private lemma content10 (t : ℕ) : content (word10 (t+1)) =
+    (t+1)*Int.gcd (A10 ((t+1:ℕ):ℤ)) (B10 ((t+1:ℕ):ℤ)) := by
+  unfold content word10
+  simp only [List.foldl_append,List.count_append,List.count_replicate,fold_zeros,fold_ones,
+    Nat.add_sub_cancel]
+  calc
+    _ = Int.gcd (((t+1:ℕ):ℤ)*A10 ((t+1:ℕ):ℤ)) (((t+1:ℕ):ℤ)*B10 ((t+1:ℕ):ℤ)) := by
+      congr 1 <;> simp [A10,B10] <;> push_cast <;> ring
+    _ = _ := by rw [Int.gcd_mul_left];rfl
+
+private lemma bound10 (z : ℤ) : Int.gcd (A10 z) (B10 z) ∣ 1230 := by
+  have a := Int.gcd_dvd_left (A10 z) (B10 z)
+  have b := Int.gcd_dvd_right (A10 z) (B10 z)
+  have c := dvd_add (dvd_mul_of_dvd_right a ((224) + (426)*z^1 + (562)*z^2 + (599)*z^3 + (340)*z^4 + (271)*z^5 + (57)*z^6 + (38)*z^7)) (dvd_mul_of_dvd_right b ((235) + (-134)*z^1 + (-268)*z^2 + (-246)*z^3 + (-492)*z^4 + (-126)*z^5 + (-252)*z^6 + (-19)*z^7 + (-38)*z^8))
+  have e : ((224) + (426)*z^1 + (562)*z^2 + (599)*z^3 + (340)*z^4 + (271)*z^5 + (57)*z^6 + (38)*z^7)*A10 z + ((235) + (-134)*z^1 + (-268)*z^2 + (-246)*z^3 + (-492)*z^4 + (-126)*z^5 + (-252)*z^6 + (-19)*z^7 + (-38)*z^8)*B10 z = 1230 := by unfold A10 B10;ring
   rw [e] at c
   exact_mod_cast c
 
@@ -471,6 +536,40 @@ private lemma good8 (m : ℕ) (h2 : m%2≠0) (h271 : m%271≠91) :
     have hb' : B8 (m:ZMod 271)=0 := by simpa [B8] using hb
     have lookup : ∀ x : ZMod 271, A8 x=0 → B8 x=0 → x=91 := by decide
     exact h271 (by simpa using (ZMod.natCast_eq_natCast_iff' m 91 271).mp (by simpa using lookup m ha' hb'))
+
+private lemma good10 (m : ℕ) (h3 : m%3≠2) (h5 : m%5≠0) (h41 : m%41≠21) :
+    Int.gcd (A10 (m:ℤ)) (B10 (m:ℤ))=1 := by
+  by_contra hn
+  obtain ⟨p,hp,hpg⟩ := Nat.exists_prime_and_dvd hn
+  have pc := dvd_trans hpg (bound10 m)
+  have pi : (p:ℤ) ∣ (Int.gcd (A10 (m:ℤ)) (B10 (m:ℤ)) : ℤ) := by exact_mod_cast hpg
+  have ha := (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr (dvd_trans pi (Int.gcd_dvd_left _ _))
+  have hb := (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr (dvd_trans pi (Int.gcd_dvd_right _ _))
+  have cases : p=2 ∨ p=3 ∨ p=5 ∨ p=41 := by
+    rw [show 1230=2*(3*(5*41)) by decide,hp.dvd_mul,hp.dvd_mul,hp.dvd_mul] at pc
+    rcases pc with pc | pc | pc | pc
+    · exact Or.inl (((Nat.dvd_prime (by decide : Nat.Prime 2)).mp pc).resolve_left hp.ne_one)
+    · exact Or.inr (Or.inl (((Nat.dvd_prime (by decide : Nat.Prime 3)).mp pc).resolve_left hp.ne_one))
+    · exact Or.inr (Or.inr (Or.inl (((Nat.dvd_prime (by decide : Nat.Prime 5)).mp pc).resolve_left hp.ne_one)))
+    · exact Or.inr (Or.inr (Or.inr (((Nat.dvd_prime (by decide : Nat.Prime 41)).mp pc).resolve_left hp.ne_one)))
+
+  rcases cases with rfl | rfl | rfl | rfl
+  · have ha' : A10 (m:ZMod 2)=0 := by simpa [A10] using ha
+    have hb' : B10 (m:ZMod 2)=0 := by simpa [B10] using hb
+    have lookup : ∀ x : ZMod 2, A10 x=0 → B10 x=0 → False := by decide
+    exact lookup m ha' hb'
+  · have ha' : A10 (m:ZMod 3)=0 := by simpa [A10] using ha
+    have hb' : B10 (m:ZMod 3)=0 := by simpa [B10] using hb
+    have lookup : ∀ x : ZMod 3, A10 x=0 → B10 x=0 → x=2 := by decide
+    exact h3 (by simpa using (ZMod.natCast_eq_natCast_iff' m 2 3).mp (by simpa using lookup m ha' hb'))
+  · have ha' : A10 (m:ZMod 5)=0 := by simpa [A10] using ha
+    have hb' : B10 (m:ZMod 5)=0 := by simpa [B10] using hb
+    have lookup : ∀ x : ZMod 5, A10 x=0 → B10 x=0 → x=0 := by decide
+    exact h5 (by simpa using (ZMod.natCast_eq_natCast_iff' m 0 5).mp (by simpa using lookup m ha' hb'))
+  · have ha' : A10 (m:ZMod 41)=0 := by simpa [A10] using ha
+    have hb' : B10 (m:ZMod 41)=0 := by simpa [B10] using hb
+    have lookup : ∀ x : ZMod 41, A10 x=0 → B10 x=0 → x=21 := by decide
+    exact h41 (by simpa using (ZMod.natCast_eq_natCast_iff' m 21 41).mp (by simpa using lookup m ha' hb'))
 theorem outside_residue (m : ℕ) (hm : 0<m) (hex : m%8130≠7137) : ∃ n, a n=m := by
   by_cases one : m=1
   · subst m
@@ -523,5 +622,25 @@ theorem initial_coverage (m : ℕ) (hm : 0<m) (h : m<15267) : ∃ n,a n=m := by
   · exact outside_residue m hm ex
 #print axioms remaining_progression
 #print axioms initial_coverage
+
+/-- Ten runs give a fifth independent family of witnesses. -/
+theorem five_families (m : ℕ) (hm : 0<m) (he : m%333330≠185997) : ∃ n,a n=m := by
+  by_cases small : m%8130≠7137
+  · exact outside_residue m hm small
+  have hl : 2≤m := by omega
+  obtain ⟨t,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : m≠0)
+  obtain ⟨n,hw⟩ := get_word10 _ hl
+  exact ⟨n,by rw [content_column,hw,content10,good10 _ (by omega) (by omega) (by omega),Nat.mul_one]⟩
+
+theorem five_family_reduction :
+    (∀ m : ℕ, 0<m → ∃ n,a n=m) ↔ ∀ k : ℕ, ∃ n,a n=333330*k+185997 := by
+  constructor
+  · intro h k;exact h _ (by omega)
+  · intro h m hm
+    by_cases e : m%333330=185997
+    · simpa only [show 333330*(m/333330)+185997=m by omega] using h (m/333330)
+    · exact five_families m hm e
+
+#print axioms five_family_reduction
 
 end OMA.S_oeis_a400888
