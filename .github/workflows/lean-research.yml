@@ -26,11 +26,11 @@ jobs:
           path: ~/.cache/mathlib
           key: hanna-lean4331-subset-v1
       - name: Fetch the mathlib objects
-        run: lake exe cache get Mathlib.Analysis.SpecificLimits.Basic Mathlib.Tactic Mathlib.RingTheory.PowerSeries.Log Mathlib.RingTheory.PowerSeries.Inverse Mathlib.RingTheory.PowerSeries.Substitution
+        run: lake exe cache get Mathlib.Tactic Mathlib.RingTheory.PowerSeries.Log Mathlib.RingTheory.PowerSeries.Inverse Mathlib.RingTheory.PowerSeries.Substitution
       - uses: actions/cache/save@v4
         if: steps.cache.outputs.cache-hit != 'true'
         with:
           path: ~/.cache/mathlib
           key: hanna-lean4331-subset-v1
       - name: Check the complete proof
-        run: lake build Conjectures.CloitreCycles
+        run: lake build Conjectures.GreedyReciprocalStep
