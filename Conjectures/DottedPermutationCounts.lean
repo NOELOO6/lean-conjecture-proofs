@@ -33,33 +33,38 @@ theorem no_bars {n : ℕ} (p : Fin n ↪ Fin n) : bars p = ∅ := by
   ext x
   constructor
   · rintro ⟨j,_,hj⟩
-    exact False.elim (hj (Finite.surjective_of_injective p p.injective j))
+    exact False.elim (hj (Finite.surjective_of_injective p.injective j))
   · simp
+
+private theorem castLt {n : ℕ} {i j : Fin n} : ((i : ℕ) : ℤ) < (j : ℕ) ↔ i < j := by
+  change (i.val : ℤ) < (j.val : ℤ) ↔ i.val < j.val
+  exact Int.ofNat_lt
 
 theorem unbarred_iff {n : ℕ} (p : Equiv.Perm (Fin n)) :
     Good (dots p.toEmbedding) (bars p.toEmbedding) ∅ ↔ Avoids p := by
   rw [no_bars]
   constructor
   · intro h a b hy hx
-    rcases h _ ⟨a,rfl⟩ _ ⟨b,rfl⟩ (by exact_mod_cast hx) (by exact_mod_cast hy) with
+    rcases h _ ⟨a,rfl⟩ _ ⟨b,rfl⟩ (castLt.mpr hx) (castLt.mpr hy) with
       ⟨_,he,_,_⟩|⟨_,he,_,_⟩|⟨_,⟨z,rfl⟩,h₁,h₂,h₃⟩|⟨_,⟨z,rfl⟩,h₁,h₂,h₃⟩
     · exact False.elim he
     · exact False.elim he
-    · exact Or.inl ⟨z,by exact_mod_cast h₁,by exact_mod_cast h₂,by exact_mod_cast h₃⟩
-    · exact Or.inr ⟨z,by exact_mod_cast h₁,by exact_mod_cast h₂,by exact_mod_cast h₃⟩
+    · exact Or.inl ⟨z,castLt.mp h₁,castLt.mp h₂,castLt.mp h₃⟩
+    · exact Or.inr ⟨z,castLt.mp h₁,castLt.mp h₂,castLt.mp h₃⟩
   · rintro h _ ⟨a,rfl⟩ _ ⟨b,rfl⟩ hx hy
-    rcases h a b (by exact_mod_cast hy) (by exact_mod_cast hx) with ⟨z,h₁,h₂,h₃⟩|⟨z,h₁,h₂,h₃⟩
-    · exact Or.inr <| Or.inr <| Or.inl ⟨_,⟨z,rfl⟩,by exact_mod_cast h₁,by exact_mod_cast h₂,by exact_mod_cast h₃⟩
-    · exact Or.inr <| Or.inr <| Or.inr ⟨_,⟨z,rfl⟩,by exact_mod_cast h₁,by exact_mod_cast h₂,by exact_mod_cast h₃⟩
+    rcases h a b (castLt.mp hy) (castLt.mp hx) with ⟨z,h₁,h₂,h₃⟩|⟨z,h₁,h₂,h₃⟩
+    · exact Or.inr <| Or.inr <| Or.inl ⟨_,⟨z,rfl⟩,castLt.mpr h₁,castLt.mpr h₂,castLt.mpr h₃⟩
+    · exact Or.inr <| Or.inr <| Or.inr ⟨_,⟨z,rfl⟩,castLt.mpr h₁,castLt.mpr h₂,castLt.mpr h₃⟩
 
 def permOfEmbedding {n : ℕ} (p : Fin n ↪ Fin n) : Equiv.Perm (Fin n) :=
-  Equiv.ofBijective p ⟨p.injective,Finite.surjective_of_injective _ p.injective⟩
+  Equiv.ofBijective p ⟨p.injective,Finite.surjective_of_injective p.injective⟩
 
 theorem count_zero (n : ℕ) :
     Count n 0 = Nat.card {p : Equiv.Perm (Fin n) // Avoids p} := by
+  have back (e : Fin n ↪ Fin n) : (permOfEmbedding e).toEmbedding=e := by ext i; rfl
   apply Nat.card_congr
   exact {
-    toFun := fun p => ⟨permOfEmbedding p.1,(unbarred_iff _).mp p.2⟩
+    toFun := fun p => ⟨permOfEmbedding p.1,(unbarred_iff _).mp (by simpa only [back] using p.2)⟩
     invFun := fun p => ⟨p.1.toEmbedding,(unbarred_iff _).mpr p.2⟩
     left_inv := fun _ => by apply Subtype.ext; ext; rfl
     right_inv := fun _ => by apply Subtype.ext; ext; rfl }
