@@ -780,7 +780,23 @@ corner contributes another 2 binom(t+1,3) triples. Two constant graphs
 are boundary faces. The two internal diagonal planes parallel to the
 row complete the count.
 
-[OEIS A347753](https://oeis.org/A347753) · [Lean theorem](Conjectures/A347753.lean)
+[OEIS A347753](https://oeis.org/A347753) · [Lean theorem](Conjectures/A347753.lean) · [Statement PR](https://github.com/lefttosolve2/open-math-agents/pull/52787) · [Statement PR](https://github.com/lefttosolve2/open-math-agents/pull/52787)
+
+## Beck’s signed count of gap partitions
+
+George Beck proposed that a(n+1) equals the number of even-length
+partitions of n minus the number of odd-length partitions of n, with
+parts at least two and gaps at least two. At n = 1 both partition counts
+vanish, while a(2) = −1. The identity holds at degree n for every n ≥ 0.
+
+Lean proves the corrected identity from the original generating series
+and actual lists of parts. Subtracting the minimum staircase leaves one
+free integer per gap, so the series for exactly m parts is
+x^(m(m+1)) divided by the product of 1−x^j for j from 1 through m.
+The proof also verifies that every coefficient stabilizes in the
+infinite sum.
+
+[OEIS A224898](https://oeis.org/A224898) · [Even-length counts](https://oeis.org/A286744) · [Odd-length counts](https://oeis.org/A286745) · [Lean theorem](Conjectures/A224898.lean)
 
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
