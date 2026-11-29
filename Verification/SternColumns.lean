@@ -183,7 +183,7 @@ private lemma even_slice_tail (m : ℕ) (hm : 2≤m) (k i d : ℕ)
   induction k generalizing i with
   | zero =>
     have pos : 0<d := by omega
-    have even : Even d := ⟨i+k+1,by omega⟩
+    have even : Even d := ⟨d/2,by omega⟩
     have zeros := constant_slice d m (2*i) m pos hm even (by
       intro j hj
       have b := Nat.mul_le_mul_left d (by omega : j+1≤m)
@@ -201,7 +201,7 @@ private lemma even_slice_tail (m : ℕ) (hm : 2≤m) (k i d : ℕ)
     simpa [alternatingRuns,eo,ez] using congrArg₂ List.append zeros ones
   | succ k ih =>
     have pos : 0<d := by omega
-    have even : Even d := ⟨i+k+1,by omega⟩
+    have even : Even d := ⟨d/2,by omega⟩
     have zeros := constant_slice d m (2*i) m pos hm even (by
       intro j hj
       have b := Nat.mul_le_mul_left d (by omega : j+1≤m)
@@ -877,17 +877,22 @@ private lemma ten_factor_three (t : ℕ) (h3 : t%3=2) (h5 : t%5≠0) (h41 : t%41
       ¬ 5 ∣ k.val → ¬ 41 ∣ k.val → k.val=3 := by decide
   exact possibilities ⟨g,Nat.lt_succ_of_le (Nat.le_of_dvd (by decide) bound)⟩ bound has3 no2 no5 no41
 
+private lemma realize_ten_triple (r : ℕ) (hr : 2≤r) (h3 : r%3=2) (h5 : r%5≠0)
+    (h41 : r%41≠21) : ∃ n, a n=r*3 := by
+  obtain ⟨t,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : r≠0)
+  obtain ⟨n,hw⟩ := get_word10 (t+1) hr
+  exact ⟨n,by rw [content_column,hw,content10,ten_factor_three _ h3 h5 h41]⟩
+
 theorem third_length_ten_runs (m : ℕ) (hm : 0<m) (h : m%9=6) : ∃ n, a n=m := by
   by_cases e : m%333330≠185997
   · exact five_families m hm e
-  let r := m/3
-  have hr : 2≤r := by dsimp [r];omega
-  obtain ⟨n,hw⟩ := get_word10 r hr
-  refine ⟨n,?_⟩
-  have id : r-1+1=r := by omega
-  rw [content_column,hw,←id,content10,id,ten_factor_three _ (by dsimp [r];omega)
-    (by dsimp [r];omega) (by dsimp [r];omega)]
-  dsimp [r];omega
+  let k := m/333330
+  let r := 111110*k+61999
+  have back : r*3=m := by dsimp [r,k];omega
+  have h3 : r%3=2 := by omega
+  have h5 : r%5≠0 := by dsimp [r];omega
+  have h41 : r%41≠21 := by dsimp [r];omega
+  simpa only [back] using realize_ten_triple r (by dsimp [r];omega) h3 h5 h41
 
 theorem single_class (m : ℕ) (hm : 0<m) (h : m%999990≠185997) : ∃ n, a n=m := by
   by_cases e : m%333330≠185997
