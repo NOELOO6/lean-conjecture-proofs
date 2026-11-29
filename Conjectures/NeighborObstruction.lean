@@ -62,15 +62,18 @@ theorem three_factors_ne_two {K : Type*} [Field K] [NumberField K]
     factor x * factor y * factor z ≠ 2 := by
   intro he
   let p : Ideal ℤ := Ideal.span {2}
-  haveI : p.IsMaximal := (Ideal.irreducible_iff_isMaximal_span_singleton).mp
+  haveI : p.IsMaximal := (Ideal.irreducible_iff_isMaximal_span_singleton (by norm_num : (2:ℤ)≠0)).mp
     (show Irreducible (2:ℤ) from Int.prime_two.irreducible)
   obtain ⟨P, hP, hover⟩ := Ideal.exists_maximal_ideal_liesOver_of_isIntegral p (S:=𝓞 K)
   letI := hP
   letI := hover
+  letI : Field ((𝓞 K) ⧸ P) := Ideal.Quotient.field P
   let f := Ideal.Quotient.mk P
   have hmem : (2:𝓞 K) ∈ P := by
     simpa using (Ideal.mem_of_liesOver P p (2:ℤ)).mp (Ideal.subset_span (by simp))
-  have htwo : (2: (𝓞 K) ⧸ P)=0 := by simpa [f] using (Ideal.Quotient.eq_zero_iff_mem.mpr hmem)
+  have htwo : (2: (𝓞 K) ⧸ P)=0 := by
+    rw [←map_ofNat (Ideal.Quotient.mk P) 2]
+    exact Ideal.Quotient.eq_zero_iff_mem.mpr hmem
   have hred := congrArg f he
   simp only [map_mul,map_ofNat,htwo,mul_eq_zero] at hred
   have h0 : (2:𝓞 K) ≠ 0 := by norm_num

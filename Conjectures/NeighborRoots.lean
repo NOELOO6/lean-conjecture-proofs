@@ -59,7 +59,7 @@ theorem path_obstruction {d : ℕ} (rule : ∀ (K : Type) [Field K] [NumberField
   have hA : A^(2*m)=1 := by apply Subtype.ext; exact hw
   let U := Units.mkOfMulEqOne A (A^(2*m-1)) (by
     rw [←pow_succ', Nat.sub_add_cancel (by omega : 1≤2*m), hA])
-  let φ : 𝓞 K →+* ℂ := K.subtype.toRingHom.comp (algebraMap (𝓞 K) K)
+  let φ : 𝓞 K →+* ℂ := K.subtype.comp (algebraMap (𝓞 K) K)
   have hφ : φ (U:𝓞 K) = root m := rfl
   let z (r : Fin d) := U^(r.val+1)
   have hpz (r : Fin d) : φ (z r:𝓞 K)=root m^(r.val+1) := by simp [z,hφ]

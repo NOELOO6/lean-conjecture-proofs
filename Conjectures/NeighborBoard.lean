@@ -41,17 +41,24 @@ theorem basis_diagonal (m : ℕ) : J m * basisMat m = basisMat m * diagonal (@va
 open Classical in
 theorem closed_entry (m : ℕ) (i j : Fin m) : J m i j = if Close i j then 1 else 0 := by
   classical
-  simp only [J,Matrix.add_apply,Matrix.one_apply,SimpleGraph.adjMatrix_apply,
-    SimpleGraph.pathGraph_adj,Close]
-  split_ifs <;> simp_all <;> omega
+  by_cases he : i=j
+  · subst j
+    simp [J,Close,Matrix.one_apply,SimpleGraph.adjMatrix_apply]
+  · have hn : i.val ≠ j.val := fun h => he (Fin.ext h)
+    simp only [J,Matrix.add_apply,Matrix.one_apply,if_neg he,zero_add,SimpleGraph.adjMatrix_apply,
+      SimpleGraph.pathGraph_adj,Close]
+    split_ifs <;> omega
 
 theorem original_cube (m : ℕ) :
     (N m - 1).map (Rat.castHom ℝ) = cube (J m) - diagonal (fun _ => (2:ℝ)) := by
   classical
-  ext ⟨i,j,k⟩ ⟨u,v,w⟩
-  simp only [Matrix.map_apply,Matrix.sub_apply,map_sub,Matrix.one_apply,N,
-    cube,Matrix.kronecker_apply,closed_entry,Matrix.diagonal_apply,Prod.mk.injEq]
-  split_ifs <;> simp_all [Close]
+  ext p q
+  by_cases he : p=q
+  · subst q
+    simp [N,Matrix.one_apply,cube,closed_entry,Matrix.diagonal_apply,Close] <;> norm_num
+  · by_cases h1 : Close p.1 q.1 <;> by_cases h2 : Close p.2.1 q.2.1 <;>
+      by_cases h3 : Close p.2.2 q.2.2 <;>
+      simp [N,Matrix.one_apply,cube,closed_entry,Matrix.diagonal_apply,he,h1,h2,h3]
 
 theorem cube_mul {m : ℕ} (A B : Matrix (Fin m) (Fin m) ℝ) : cube (A*B)=cube A*cube B := by
   simp only [cube,mul_kronecker_mul]
