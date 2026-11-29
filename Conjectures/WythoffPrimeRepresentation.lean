@@ -34,7 +34,9 @@ private theorem beat_grows {n : ℕ} (hn : 2 ≤ n) : n < beat n := by
       by_contra! h
       have h' : (beat 2:ℝ) ≤ 2 := by exact_mod_cast h
       linarith
-    | succ i ih => have := strictBeat (Nat.lt_succ_self (i+2)); omega
+    | succ i ih =>
+      have h : beat (i+2) < beat (i+1+2) := strictBeat (by omega)
+      omega
   simpa [Nat.sub_add_cancel hn] using grow (n-2)
 
 private theorem beat_identities (n : ℕ) (hn : 0<n) :
@@ -87,11 +89,12 @@ private theorem label_step (r c : ℕ) : label r (c+1)=beat (label r c) := by
 private theorem dichotomy (v : ℕ) (hv : 0<v) :
     ( (∃ n : ℕ, 0<n ∧ beat n=v) ∧ ¬∃ n : ℕ, 0<n ∧ upper n=v ) ∨
     ( (∃ n : ℕ, 0<n ∧ upper n=v) ∧ ¬∃ n : ℕ, 0<n ∧ beat n=v ) := by
-  have hc : Real.HolderConjugate φ (φ+1) := by
+  have conj (x : ℝ) (h : 1 < x) (hs : x^2=x+1) : Real.HolderConjugate x (x+1) := by
     apply Real.holderConjugate_iff.mpr
-    refine ⟨Real.one_lt_goldenRatio,?_⟩
-    field_simp [Real.goldenRatio_pos.ne',show φ+1≠0 by positivity]
-    nlinarith [Real.goldenRatio_sq]
+    refine ⟨h,?_⟩
+    field_simp [show x≠0 by linarith,show x+1≠0 by linarith]
+    nlinarith
+  have hc := conj φ Real.one_lt_goldenRatio Real.goldenRatio_sq
   have sam (a : ℝ) (ha : 0≤a) (f : ℕ → ℕ)
       (hf : ∀ n, f n=⌊(n:ℝ)*a⌋₊) :
       ((v:ℤ)∈{beattySeq a k | k>0}) ↔ ∃ n : ℕ, 0<n ∧ f n=v := by
@@ -108,7 +111,7 @@ private theorem dichotomy (v : ℕ) (hv : 0<v) :
       change ⌊((n:ℤ):ℝ)*a⌋ = (v:ℤ)
       rw [Int.cast_natCast,← Int.natCast_floor_eq_floor (by positivity),← hf,he]
   have part := Irrational.beattySeq_symmDiff_beattySeq_pos hc Real.goldenRatio_irrational
-  have mem : (v:ℤ) ∈ {beattySeq φ k | k>0} ∆ {beattySeq (φ+1) k | k>0} := by rw [part];exact_mod_cast hv
+  have mem : (v:ℤ) ∈ {beattySeq φ k | k>0} ∆ {beattySeq (φ+1) k | k>0} := by rw [part];change (0:ℤ)<v;exact_mod_cast hv
   rw [Set.mem_symmDiff,sam φ Real.goldenRatio_pos.le beat (fun _ => rfl),
     sam (φ+1) (by positivity) upper (fun n => by
       unfold upper beat
@@ -119,7 +122,7 @@ private theorem label_ge (r c : ℕ) : 2≤label r c := by
   induction c with
   | zero =>
     rw [first_label];unfold upper
-    have h := strictBeat (Nat.zero_lt_succ r)
+    have h : beat 0 < beat (r+1) := strictBeat (by omega)
     have hz : beat 0 = 0 := by simp [beat]
     omega
   | succ c ih => rw [label_step];exact (beat_grows ih).le.trans' ih
