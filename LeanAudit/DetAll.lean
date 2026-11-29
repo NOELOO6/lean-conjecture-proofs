@@ -385,23 +385,23 @@ theorem orientation_aux {F : ℤ → ℤ} (hF : IsFibSeq F) (i : ℤ)
   · left
     have h₂ := hF i
     have h₃ : F (i+3) = F (i+2)+F (i+1) := by simpa only [show i+1+1=i+2 by omega,show i+1+2=i+3 by omega] using hF (i+1)
-    apply pos_from_pair hF (i+2) <;> simp only [show i+2+1=i+3 by omega] <;> omega
+    apply pos_from_pair hF (i+2) <;> (try simp only [show i+2+1=i+3 by omega]) <;> omega
   by_cases hn : F i ≤ 0 ∧ F (i+1) ≤ 0
   · right
     have h₂ := hF i
     have h₃ : F (i+3) = F (i+2)+F (i+1) := by simpa only [show i+1+1=i+2 by omega,show i+1+2=i+3 by omega] using hF (i+1)
-    apply pos_from_pair (neg_rec hF) (i+2) <;> simp only [show i+2+1=i+3 by omega] <;> omega
+    apply pos_from_pair (neg_rec hF) (i+2) <;> (try simp only [show i+2+1=i+3 by omega]) <;> omega
   have h₂ := hF i
   by_cases hp' : 0 ≤ F (i+1) ∧ 0 ≤ F (i+2)
   · left
     have h₃ : F (i+3) = F (i+2)+F (i+1) := by simpa only [show i+1+1=i+2 by omega,show i+1+2=i+3 by omega] using hF (i+1)
     have h₄ : F (i+4) = F (i+3)+F (i+2) := by simpa only [show i+2+1=i+3 by omega,show i+2+2=i+4 by omega] using hF (i+2)
-    apply pos_from_pair hF (i+3) <;> simp only [show i+3+1=i+4 by omega] <;> omega
+    apply pos_from_pair hF (i+3) <;> (try simp only [show i+3+1=i+4 by omega]) <;> omega
   by_cases hn' : F (i+1) ≤ 0 ∧ F (i+2) ≤ 0
   · right
     have h₃ : F (i+3) = F (i+2)+F (i+1) := by simpa only [show i+1+1=i+2 by omega,show i+1+2=i+3 by omega] using hF (i+1)
     have h₄ : F (i+4) = F (i+3)+F (i+2) := by simpa only [show i+2+1=i+3 by omega,show i+2+2=i+4 by omega] using hF (i+2)
-    apply pos_from_pair (neg_rec hF) (i+3) <;> simp only [show i+3+1=i+4 by omega] <;> omega
+    apply pos_from_pair (neg_rec hF) (i+3) <;> (try simp only [show i+3+1=i+4 by omega]) <;> omega
   exact orientation_aux hF (i+1) (by omega)
 termination_by (F i).natAbs
 decreasing_by
