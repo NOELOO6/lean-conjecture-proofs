@@ -131,7 +131,7 @@ theorem labelling_bounds (α : Type*) [Finite α] :
     exact ⟨(C,e),forcedLaw e he⟩
   constructor
   · have h := Nat.card_le_card_of_surjective relabel relabel_surjective
-    simpa only [Nat.card_prod,Nat.card_perm] using h
+    simpa only [C,S,Preserves,Quotient,Nat.card_prod,Nat.card_perm] using h
   · intro r order_le
     have ex (D : C) :=
       @tuple_generates α D.out inferInstance r order_le
@@ -170,7 +170,7 @@ theorem labelling_bounds (α : Type*) [Finite α] :
         exact (f.symm_apply_eq.mp eqx)
       simp [ef]
     have h := Nat.card_le_card_of_injective encode inj
-    simpa only [Nat.card_prod,Nat.card_fun,Nat.card_perm,Nat.card_fin] using h
+    simpa only [C,S,Preserves,Quotient,Nat.card_prod,Nat.card_fun,Nat.card_perm,Nat.card_fin] using h
 
 private theorem prime_height_bound (r : ℕ) (hr : 0 < r) :
     3 * (2^r+1).primeFactors.sup (2^r+1).factorization ≤ 2 * (r+1) := by
@@ -279,10 +279,12 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a034383.main := by
   let g := fun n : ℕ => Nat.card (Quot (fun A B : Group (Fin n) => ∃ e : Equiv.Perm (Fin n), ∀ x y, e (A.mul x y) = B.mul (e x) (e y)))
   apply compare_counts OMA.S_oeis_a034383.a g _ _ higman pyber
   · intro n
-    simpa only [g,OMA.S_oeis_a034383.a,Nat.card_fin,Nat.mul_comm] using
+    rw [Nat.mul_comm n.factorial]
+    simpa only [g,OMA.S_oeis_a034383.a,Nat.card_fin] using
       (labelling_bounds (Fin n)).1
   · intro r
-    simpa only [g,OMA.S_oeis_a034383.a,Nat.card_fin,Nat.mul_comm] using
+    rw [Nat.mul_comm (2^r).factorial]
+    simpa only [g,OMA.S_oeis_a034383.a,Nat.card_fin] using
       (labelling_bounds (Fin (2^r))).2 r (by simp)
 
 end OMA.R_oeis_a034383_R1
