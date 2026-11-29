@@ -633,6 +633,30 @@ and sums the geometric correction at two. The related unweighted
 problem A306652 has a previous CRT-based Lean proof.
 [Congruence count](Conjectures/GranvikCongruences.lean) · [Coefficient formula](Conjectures/GranvikCoefficients.lean) · [Euler product](Conjectures/GranvikEulerProduct.lean) · [Unweighted companion](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/oeis-a306652.lean)
 
+[A306653 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/49233)
+
+## OEIS A011965 · Kurkov’s binary formula for Bell differences
+
+Mikhail Kurkov conjectured that summing his sequence b over all n-bit
+masks, including zero, gives Bell(n+2)−2Bell(n+1)+Bell(n). He also
+identified a subsequence of b at the alternating binary masks
+0, 1, 5, 21, 85, … . Both statements hold for every n ≥ 0.
+[Original conjectures](https://oeis.org/A011965) · [Kurkov’s 2021 MathOverflow question and Alekseyev’s answer for the Catalan dyadic sum](https://mathoverflow.net/q/407758) · [Full Lean theorem](Conjectures/A011965.lean)
+
+Writing a positive integer as 2ᵃ(2k+1) gives a recurrence that moves
+its lowest binary one. Summing it over even and odd masks yields two
+coupled identities. Their solutions are finite differences of the
+Bell polynomials defined by T(n+1,a) = a T(n,a) + T(n,a+1).
+A binomial identity identifies T(n,0) with Mathlib’s Bell number.
+[Binary recurrence](Conjectures/KurkovBinary.lean) · [Dyadic sums](Conjectures/KurkovDyadic.lean) · [Bell identity](Conjectures/KurkovBell.lean)
+
+For the alternating masks the same recurrence gives a factorial
+convolution. In rational formal power series, its solution proves
+that b((4ⁿ−1)/3) is (n+1) times the coefficient of degree n+1 in
+log(1+x+x²+2!x³+3!x⁴+⋯). This is the original logarithmic
+generating function defining A141154.
+[Factorial convolution](Conjectures/KurkovAlternating.lean) · [Formal logarithm proof](Conjectures/KurkovSeries.lean) · [A141154](https://oeis.org/A141154)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
