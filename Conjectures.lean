@@ -24,3 +24,5 @@ import Conjectures.A360753
 import Conjectures.A294115
 import Conjectures.A295607
 import Conjectures.A232434
+import Conjectures.A331905
+import Conjectures.A299322
