@@ -26,11 +26,7 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib.Algebra.Group.Ext Mathlib.Algebra.Group.Subgroup.Finite Mathlib.Algebra.Group.TransferInstance Mathlib.Data.Finset.Max Mathlib.Data.Fintype.BigOperators Mathlib.Data.Fintype.Perm Mathlib.Data.Set.Card Mathlib.GroupTheory.Coset.Card Mathlib.GroupTheory.Rank Mathlib.SetTheory.Cardinal.Finite Mathlib.Tactic
-      - name: Check GroupLabels
+      - name: Check GroupMass
         if: always() && !cancelled()
         working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/GroupLabels.lean"
-      - name: Check GroupOrbits
-        if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/GroupOrbits.lean"
+        run: lake env lean "$GITHUB_WORKSPACE/Verification/GroupMass.lean"
