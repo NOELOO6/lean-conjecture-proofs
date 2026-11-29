@@ -1490,6 +1490,17 @@ the count is asymptotic to [s/(2k(1−s))]·[1/(1−s)]^n.
 
 [OEIS A261781](https://oeis.org/A261781) · [Exact order](Conjectures/MarkedCompositionRecurrence.lean) · [Growth constants](Conjectures/A261781.lean)
 
+## Pimentel’s digit-subset sequence outgrows the primes
+
+A382237 lists positive integers that have no positive digit-subset sum
+as a divisor. An admissible integer avoids the digit 1, so at most
+9^d admissible integers are smaller than 10^d. The family 23, 203,
+2003, … proves infinitude. Comparing the counting bound with Chebyshev’s
+lower bound for the primes proves that the ratio of the nth admissible
+integer to the nth prime tends to infinity.
+
+[OEIS A382237](https://oeis.org/A382237) · [Digit counts](Conjectures/DigitSubsetAvoidance.lean) · [Growth theorem](Conjectures/A382237.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
