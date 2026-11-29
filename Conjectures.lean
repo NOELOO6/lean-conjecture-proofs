@@ -57,3 +57,4 @@ import Conjectures.A333086
 import Conjectures.CloitreCycles
 import Conjectures.AdjacentPrimeFree
 import Conjectures.WythoffPrimeRepresentation
+import Conjectures.GraphSkewness

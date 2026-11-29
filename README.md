@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **195 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **196 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -199,6 +199,7 @@ Lean-verified results for **195 OEIS problems**. Each solution includes the math
 | #193 | A101900 · Baril’s dotted permutation pattern and Hanna’s triangle | Enumerative combinatorics | Proof (independent) | [Read solution](solutions/A101900.md) |
 | #194 | A333086 · Prime entries in primitive Wythoff rows | Number theory | Disproof of row infinitude | [Read solution](solutions/A333086.md) |
 | #195 | A072893 · Seed classes and the exact limit of Cloitre’s recurrence | Discrete dynamics | Proof of the exact formula and disproof of all three claims | [Read solution](solutions/A072893.md) |
+| #196 | A294224 · The length of a graph-skewness row | Graph theory | Formalization of a known result | [Read solution](solutions/A294224.md) |
 
 ## Mathematical fields
 
@@ -208,7 +209,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | --- | ---: |
 | Number theory | 61 |
 | Enumerative combinatorics | 59 |
-| Graph theory | 16 |
+| Graph theory | 17 |
 | Discrete geometry | 11 |
 | Analysis | 10 |
 | Combinatorics on words | 10 |
@@ -217,7 +218,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 6 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **195** |
+| **Total** | **196** |
 
 ## Related work
 
