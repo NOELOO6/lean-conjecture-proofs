@@ -815,7 +815,23 @@ The necklace interpretation and halving recurrence appear in Scheuerle’s
 November 2026 entry. Christian Bower previously gave the primitive-count
 formula in A022553.
 
-[OEIS A378424](https://oeis.org/A378424) · [Divisor A327937](https://oeis.org/A327937) · [Primitive counts A022553](https://oeis.org/A022553) · [Lean theorem](Conjectures/A378424.lean)
+[OEIS A378424](https://oeis.org/A378424) · [Divisor A327937](https://oeis.org/A327937) · [Primitive counts A022553](https://oeis.org/A022553) · [Lean theorem](Conjectures/A378424.lean) · [LeftToSolve #53396](https://github.com/lefttosolve2/open-math-agents/pull/53396)
+
+## Cosine power sums and closed walks on a path
+
+L. Edson Jeffery asked whether the truncated cosine power sum A232441
+equals half the number of length-2k closed walks on the path with n−1
+vertices, rounded down. The proof counts actual graph walks. It
+diagonalizes the adjacency matrix with sine eigenvectors, then pairs
+opposite eigenvalues. At k = 0 the count is simply n−1. At positive
+k it is even, as transposing the matrix exchanges the two possible
+directions of a distinguished edge.
+
+Wolfdieter Lang gave the closed-walk spectral interpretation in
+A198632. Stefano Barbero’s 2014 paper establishes the even-vertex case.
+This formalization covers both parities and length zero.
+
+[OEIS A232441](https://oeis.org/A232441) · [Closed walks A198632](https://oeis.org/A198632) · [Barbero (2014)](https://cs.uwaterloo.ca/journals/JIS/VOL17/Barbero/barbero15.html) · [Lean theorem](Conjectures/A232441.lean)
 
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
