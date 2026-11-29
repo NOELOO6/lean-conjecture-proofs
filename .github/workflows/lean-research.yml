@@ -1,4 +1,4 @@
-name: Verify catalogue at 9e3d6994e
+name: Verify catalogue at c27a4cc26
 on:
   push:
     branches: [research/lefttosolve-audit-nov29]

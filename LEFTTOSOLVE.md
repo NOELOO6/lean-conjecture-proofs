@@ -8,24 +8,27 @@ The following solutions passed the pinned LeftToSolve checker in full. For a tra
 
 | Problem | Mathematical field | Solution | LeftToSolve |
 | --- | --- | --- | --- |
+| A022344 · Wythoff determinant multiplication | Number theory | [Explanation, proof, and Horadam correction](solutions/A022344.md) | [Signed proof on statement #114455](https://github.com/lefttosolve2/open-math-agents/pull/114455#issuecomment-7262078948) |
 | A396695 · The largest eigenvalue of the floored prime LCM matrix | Analysis | [Explanation and proof](solutions/A396695.md) | [Statement discussion #89013](https://github.com/lefttosolve2/open-math-agents/pull/89013#issuecomment-7256395213) |
 | A226729 · A continued fraction for colored compositions and Dyck paths | Enumerative combinatorics | [Explanation and proof](solutions/A226729.md) | [Proof PR #104318](https://github.com/lefttosolve2/open-math-agents/pull/104318) |
 | A270668 · Five-row domino tilings with a central hole | Enumerative combinatorics | [Explanation and proof](solutions/A270668.md) | [Proof PR #104313](https://github.com/lefttosolve2/open-math-agents/pull/104313) |
 | A114726 · Fixed points of Quet’s logarithmic greedy permutation | Discrete dynamics | [Explanation and proof](solutions/A114726.md) | [Proof PR #96485](https://github.com/lefttosolve2/open-math-agents/pull/96485) |
-| A230823 · A continued fraction for modified skew Dyck paths | Enumerative combinatorics | [Explanation and proof](solutions/A230823.md) | [Statement discussion #87264](https://github.com/lefttosolve2/open-math-agents/pull/87264#issuecomment-7257428768) |
+| A230823 · A continued fraction for modified skew Dyck paths | Enumerative combinatorics | [Explanation and proof](solutions/A230823.md) | [Proof PR #110232](https://github.com/lefttosolve2/open-math-agents/pull/110232) |
 | A366105 · The n-th partition of n | Enumerative combinatorics | [Explanation and proof](solutions/A366105.md) | [Proof PR #101735](https://github.com/lefttosolve2/open-math-agents/pull/101735) |
 | A294115 · Hanna’s logarithmic-reversion transform | Algebra | [Explanation and proof](solutions/A294115.md) | [Statement PR #101012](https://github.com/lefttosolve2/open-math-agents/pull/101012) |
 | A295607 · Missing odd distances from base-two pseudoprimes | Number theory | [Explanation and proof](solutions/A295607.md) | [Statement PR #101318](https://github.com/lefttosolve2/open-math-agents/pull/101318) |
 | A202941 · Prime divisibility in the square-power binomial triangle | Number theory | [Explanation and proof](solutions/A202941.md) | [Proof PR #107322](https://github.com/lefttosolve2/open-math-agents/pull/107322) |
 | A203278 · Prime congruences for square-power binomial row sums | Number theory | [Explanation and proof](solutions/A203278.md) | [Proof PR #106341](https://github.com/lefttosolve2/open-math-agents/pull/106341) |
 | A232434 · Partition counts in the reversed rows of Hanna’s triangle | Enumerative combinatorics | [Explanation and proof](solutions/A232434.md) | [Signed proof on statement #88927](https://github.com/lefttosolve2/open-math-agents/pull/88927#issuecomment-7258237275) |
-| A214979 · Comparing cumulative Fibonacci and Lucas summand counts | Number theory | [Explanation and proof](solutions/A214979.md) | [Signed proof on statement #88720](https://github.com/lefttosolve2/open-math-agents/pull/88720#issuecomment-7258453303) |
+| A214979 · Comparing cumulative Fibonacci and Lucas summand counts | Number theory | [Explanation and proof](solutions/A214979.md) | [Proof PR #116128](https://github.com/lefttosolve2/open-math-agents/pull/116128) |
 | A214980 · Infinitely many ties at Lucas endpoints | Number theory | [Explanation and proof](solutions/A214979.md) | [Proof PR #103386](https://github.com/lefttosolve2/open-math-agents/pull/103386) |
 | A214981 · The exact Fibonacci–Lucas summand ratio | Number theory | [Explanation and proof](solutions/A214981.md) | [Proof PR #104194](https://github.com/lefttosolve2/open-math-agents/pull/104194) |
-| A366410 · Neighbour sums on a cubical chessboard | Linear algebra | [Explanation and proof](solutions/A366410.md) | [Signed proof in #88756](https://github.com/lefttosolve2/open-math-agents/pull/88756#issuecomment-7258848332) |
+| A366410 · Neighbour sums on a cubical chessboard | Linear algebra | [Explanation and proof](solutions/A366410.md) | [Proof PR #116571](https://github.com/lefttosolve2/open-math-agents/pull/116571) |
 | A357097 · Knuth multiplication respects Wythoff row labels | Number theory | [Explanation and proof](solutions/A357097.md) | [Statement and signed proof #105786](https://github.com/lefttosolve2/open-math-agents/pull/105786) |
 | A339950 · Run lengths in arithmetic sections of the Fibonacci word | Combinatorics on words | [Explanation and proof](solutions/A339950.md) | [Proof PR #107948](https://github.com/lefttosolve2/open-math-agents/pull/107948) |
 | A397059 · Tree polyplets and exponential growth | Enumerative combinatorics | [Explanation and disproof](solutions/A397059.md) | [Signed disproof in #108259](https://github.com/lefttosolve2/open-math-agents/pull/108259#issuecomment-7259218674) |
+| A290615 · Binary sums and maximal triangular rook placements | Enumerative combinatorics | [Explanation and proof](solutions/A290615.md) | [Proof PR #110144](https://github.com/lefttosolve2/open-math-agents/pull/110144) |
+| A399306 · Lucas suffixes and nonsquare binomial maxima | Number theory | [Explanation and proof](solutions/A399306.md) | [Statement and signed proof #89015](https://github.com/lefttosolve2/open-math-agents/pull/89015#issuecomment-7259452738) |
 
 ## Earlier submission snapshot
 
@@ -130,10 +133,13 @@ At the 10:58 Warsaw check, 41 full-proof pull requests from NOELOO6 had merged. 
 | [A395349](https://oeis.org/A395349) | [Explanation and proof](solutions/A395348.md) | [Proof #59897](https://github.com/lefttosolve2/open-math-agents/pull/59897) · open |
 | [A396563](https://oeis.org/A396563) | [Explanation and proof](solutions/A396563.md) | [Statement #68480](https://github.com/lefttosolve2/open-math-agents/pull/68480) · open |
 | [A396760](https://oeis.org/A396760) | [Explanation and proof](solutions/A396760.md) | [Proof #68804](https://github.com/lefttosolve2/open-math-agents/pull/68804) · open |
-| [A397443](https://oeis.org/A397443) | [Explanation and proof](solutions/A397443.md) | [Statement #79782](https://github.com/lefttosolve2/open-math-agents/pull/79782) · open |
+| [A397443](https://oeis.org/A397443) | [Explanation and proof](solutions/A397443.md) | [Disproof PR #116709](https://github.com/lefttosolve2/open-math-agents/pull/116709) |
 | [A397902](https://oeis.org/A397902) | [Explanation and proof](solutions/A397902.md) | [Proof #57756](https://github.com/lefttosolve2/open-math-agents/pull/57756) · merged |
 
 ## Scope and companion results
+
+- For A358359 the rows containing $L_{2e}$ are exactly the even indices up to $e$ for $e\ge2$. [Single-Lucas-number classification](solutions/A358359-even-lucas.md) · [Written proof on LeftToSolve](https://github.com/lefttosolve2/open-math-agents/pull/81590#issuecomment-7261982316)
+
 
 - A308669 has two conjectures. The limit and its displayed digits are proved. The question about infinitely many matching increments remains open. [Explanation and proof](solutions/A131357.md)
 - A268601 and A327551 have earlier independent work. A374385 credits the earlier identification of the cyclotomic denominator. The README records additional prior work entry by entry.

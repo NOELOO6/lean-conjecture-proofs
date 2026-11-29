@@ -40,3 +40,13 @@ import Conjectures.A339950
 import Conjectures.KimberlingZeroPositions
 import Conjectures.SubstochasticVertices
 import Conjectures.A397059
+import Conjectures.PolypletGrowthGap
+import Conjectures.NanotubeCircuits
+import Conjectures.KurkovDigital
+import Conjectures.A290615
+import Conjectures.TriwordIntervals
+import Conjectures.A399306
+import Conjectures.LucasOddCriterion
+import Conjectures.InverseDerivativeDigits
+import Conjectures.A022344
+import Conjectures.KimberlingRow

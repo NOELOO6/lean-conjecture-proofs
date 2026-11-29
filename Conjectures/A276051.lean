@@ -197,9 +197,9 @@ lemma weight_layout (n : ℕ) {s : List Forest} (hs : s∈layouts n) : weight s=
     obtain ⟨t,ht,c,hc,rfl⟩ := hs
     rw [size_child,(mem_cuts c t).mp hc,ih ht]
 
-private def mass (f : α → ℤ) (s : List α) := (s.map f).sum
+def mass (f : α → ℤ) (s : List α) := (s.map f).sum
 
-private lemma mass_congr {f g : α → ℤ} {s : List α} (h : ∀ x ∈ s, f x=g x) :
+lemma mass_congr {f g : α → ℤ} {s : List α} (h : ∀ x ∈ s, f x=g x) :
     mass f s=mass g s := by unfold mass;congr 1;exact List.map_congr_left h
 
 private lemma mass_const (s : List α) (z : ℤ) : mass (fun _ => z) s=s.length*z := by
@@ -212,7 +212,7 @@ private lemma mass_sub (f g : α → ℤ) (s : List α) :
     mass (fun x => f x-g x) s=mass f s-mass g s := by
   induction s with | nil => simp [mass] | cons a s ih => simp [mass] at *;rw [ih];ring
 
-private lemma mass_children (f : List Forest → ℤ) (n : ℕ) :
+lemma mass_children (f : List Forest → ℤ) (n : ℕ) :
     mass f (layouts (n+1))=mass (fun s => mass (fun c => f c.child) (cuts s)) (layouts n) := by
   simp only [layouts,mass,List.map_flatMap,List.map_map,Function.comp_def]
   induction layouts n with
@@ -320,7 +320,7 @@ def topEdges : Forest → ℕ → Set (ℕ × ℕ)
 
 abbrev edges (s : List Forest) (o : ℕ) := topEdges (fromRoots s) o
 
-private lemma top_bounds {f : Forest} {o x y : ℕ} (h : (x,y)∈topEdges f o) :
+lemma top_bounds {f : Forest} {o x y : ℕ} (h : (x,y)∈topEdges f o) :
     o ≤ x ∧ x < y ∧ y < o+2*f.size := by
   induction f generalizing x y o with
   | nil => exact False.elim h
@@ -332,7 +332,7 @@ private lemma top_bounds {f : Forest} {o x y : ℕ} (h : (x,y)∈topEdges f o) :
     · have := iht h;omega
     · have := ihr h;omega
 
-private lemma edges_append (s t : List Forest) (o : ℕ) :
+lemma edges_append (s t : List Forest) (o : ℕ) :
     edges (s++t) o=edges s o ∪ edges t (o+2*weight s) := by
   induction s generalizing o with
   | nil => simp [edges,fromRoots,topEdges,weight]
@@ -355,7 +355,7 @@ def connectedAt (s : List Forest) (o : ℕ) : Prop :=
   ∀ x y, interval o (weight s) x → interval o (weight s) y →
     Path (edges s o ∪ rainbow o (weight s)) x y
 
-private lemma path_map {A B : Set (ℕ × ℕ)} {f : ℕ → ℕ} {x y : ℕ}
+lemma path_map {A B : Set (ℕ × ℕ)} {f : ℕ → ℕ} {x y : ℕ}
     (h : ∀ a b, (a,b)∈A → Path B (f a) (f b)) (p : Path A x y) : Path B (f x) (f y) := by
   induction p with
   | rel a b he => exact h a b he
@@ -363,7 +363,7 @@ private lemma path_map {A B : Set (ℕ × ℕ)} {f : ℕ → ℕ} {x y : ℕ}
   | symm a b _ ih => exact .symm _ _ ih
   | trans a b c _ _ ih hj => exact .trans _ _ _ ih hj
 
-private lemma subdivision (E : Set (ℕ×ℕ)) (l h a b : ℕ) (ha : l < a) (hab : a < b) (hb : b < h)
+lemma subdivision (E : Set (ℕ×ℕ)) (l h a b : ℕ) (ha : l < a) (hab : a < b) (hb : b < h)
     (he : ∀ x y, (x,y)∈E → l < x ∧ x < h ∧ l < y ∧ y < h) :
     (∀ x y, l < x ∧ x < h → l < y ∧ y < h → Path (E∪{(a,b)}) x y) ↔
     (∀ x y, l ≤ x ∧ x ≤ h → l ≤ y ∧ y ≤ h → Path (E∪{(l,a),(b,h),(l,h)}) x y) := by
@@ -410,30 +410,38 @@ private lemma subdivision (E : Set (ℕ×ℕ)) (l h a b : ℕ) (ha : l < a) (hab
       · rw [fb,fh];exact .refl _
       · rw [fl,fh];exact .rel _ _ (by simp [O])
 
-private lemma rainbow_grow (o k : ℕ) :
+lemma rainbow_grow (o k : ℕ) :
     rainbow o (k+1)=rainbow (o+1) k ∪ {(o,o+2*k+1)} := by
   ext ⟨x,y⟩
   simp only [rainbow,Set.mem_setOf_eq,Set.mem_union,Set.mem_singleton_iff,Prod.mk.injEq]
   omega
 
-/-- The surgery replaces one top edge by a three-edge path through the
-two fresh endpoints. Connectivity with the rainbow is preserved both ways. -/
-theorem surgery_connected (c : Cut) (o : ℕ) :
-    connectedAt c.parent (o+1) ↔ connectedAt c.child o := by
+/-- Connectivity with a specified bottom matching. -/
+def connectedWith (L : ℕ → ℕ → Set (ℕ × ℕ)) (s : List Forest) (o : ℕ) : Prop :=
+  ∀ x y,interval o (weight s) x → interval o (weight s) y →
+    Path (edges s o ∪ L o (weight s)) x y
+
+theorem surgery_with (L : ℕ → ℕ → Set (ℕ × ℕ))
+    (bounded : ∀ o k x y,(x,y)∈L o k → o≤x ∧ x<y ∧ y<o+2*k)
+    (baseSize : ℕ)
+    (grow : ∀ o k,baseSize≤k → L o (k+1)=L (o+1) k ∪ {(o,o+2*k+1)})
+    (c : Cut) (o : ℕ) (hw : baseSize≤weight c.parent) :
+    connectedWith L c.parent (o+1) ↔ connectedWith L c.child o := by
   obtain ⟨l,t,r⟩ := c
   let w := weight l+t.size+1+weight r
   let a := o+1+2*weight l
   let b := a+2*t.size+1
   let h := o+2*w+1
-  let E := edges l (o+1) ∪ topEdges t (a+1) ∪ edges r (b+1) ∪ rainbow (o+1) w
+  let E := edges l (o+1) ∪ topEdges t (a+1) ∪ edges r (b+1) ∪ L (o+1) w
   have wp : weight (Cut.mk l t r).parent=w := by simp [Cut.parent,weight,w];ring
+  rw [wp] at hw
   have wc : weight (Cut.mk l t r).child=w+1 := (size_child _).trans (by rw [wp])
-  have ho : edges (Cut.mk l t r).parent (o+1) ∪ rainbow (o+1) w=E∪{(a,b)} := by
+  have ho : edges (Cut.mk l t r).parent (o+1) ∪ L (o+1) w=E∪{(a,b)} := by
     rw [Cut.parent,edges_append]
     change (_ ∪ (({(a,a+2*t.size+1)}∪topEdges t (a+1))∪edges r (a+2*t.size+2))) ∪ _=_
     rw [show a+2*t.size+2=b+1 by dsimp [b]]
     ext p;simp only [E,b,Set.mem_union,Set.mem_singleton_iff];tauto
-  have hn : edges (Cut.mk l t r).child o ∪ rainbow o (w+1)=E∪{(o,a),(b,h),(o,h)} := by
+  have hn : edges (Cut.mk l t r).child o ∪ L o (w+1)=E∪{(o,a),(b,h),(o,h)} := by
     change (({(o,o+2*(fromRoots l).size+1)} ∪ topEdges (fromRoots l) (o+1)) ∪
       edges (t.roots++[fromRoots r]) (o+2*(fromRoots l).size+2)) ∪ _=_
     rw [size_from,show o+2*weight l+1=a by dsimp [a];omega,
@@ -441,7 +449,7 @@ theorem surgery_connected (c : Cut) (o : ℕ) :
       show a+1+2*t.size=b by dsimp [b];omega]
     change ((_∪edges l (o+1))∪(topEdges (fromRoots t.roots) (a+1)∪
       (({(b,b+2*(fromRoots r).size+1)}∪edges r (b+1))∪∅))) ∪ _=_
-    rw [from_roots,size_from,show b+2*weight r+1=h by dsimp [b,a,h,w];omega,rainbow_grow]
+    rw [from_roots,size_from,show b+2*weight r+1=h by dsimp [b,a,h,w];omega,grow _ _ (by omega)]
     ext p
     simp only [E,h,Set.mem_union,Set.mem_insert_iff,Set.mem_singleton_iff,Set.mem_empty_iff_false]
     tauto
@@ -450,14 +458,21 @@ theorem surgery_connected (c : Cut) (o : ℕ) :
     · have hz := top_bounds hl;rw [size_from] at hz;dsimp [h,w];omega
     · have hz := top_bounds ht;dsimp [h,w,a] at *;omega
     · have hz := top_bounds hr;rw [size_from] at hz;dsimp [h,w,b,a] at *;omega
-    · change _ ∧ _ ∧ _ ∧ _ at hb;dsimp [h];omega
+    · have hz := bounded _ _ _ _ hb;dsimp [h];omega
   have hs := subdivision E o h a b (by dsimp [a];omega) (by dsimp [b];omega)
     (by dsimp [h,b,a,w];omega) he
-  unfold connectedAt
+  unfold connectedWith
   rw [wp,wc,ho,hn]
   have hi (x : ℕ) : interval (o+1) w x ↔ o < x ∧ x < h := by dsimp [h,interval];omega
   have hj (x : ℕ) : interval o (w+1) x ↔ o ≤ x ∧ x ≤ h := by dsimp [h,interval];omega
   simpa only [hi,hj] using hs
+
+/-- The surgery replaces one top edge by a three-edge path through the
+two fresh endpoints. Connectivity with the rainbow is preserved both ways. -/
+theorem surgery_connected (c : Cut) (o : ℕ) :
+    connectedAt c.parent (o+1) ↔ connectedAt c.child o :=
+  surgery_with rainbow (fun _ _ _ _ h => ⟨h.1,h.2.1,h.2.2.1⟩) 0
+    (fun o k _ => rainbow_grow o k) c o (Nat.zero_le _)
 
 private lemma singleton_disconnected (t : Forest) (o : ℕ) (ht : t ≠ .nil) :
     ¬connectedAt [t] o := by

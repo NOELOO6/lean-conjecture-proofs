@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **183 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **192 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -187,6 +187,15 @@ Lean-verified results for **183 OEIS problems**. Each solution includes the math
 | #181 | A339950 · Run lengths in arithmetic sections of the Fibonacci word | Combinatorics on words | Proof | [Read solution](solutions/A339950.md) |
 | #182 | A006848 · Extreme symmetric doubly substochastic matrices | Linear algebra | Disproof | [Read solution](solutions/A006848.md) |
 | #183 | A397059 · Tree polyplets and exponential growth | Enumerative combinatorics | Disproof | [Read solution](solutions/A397059.md) |
+| #184 | A121254 · Six-carbon conjugated circuits | Graph theory | Proof | [Read solution](solutions/A121254.md) |
+| #185 | A121255 · Ten-carbon conjugated circuits | Graph theory | Proof | [Read solution](solutions/A121255.md) |
+| #186 | A354387 · Two-concentric-arch semi-meanders | Enumerative combinatorics | Proof | [Read solution](solutions/A354387.md) |
+| #187 | A290615 · Binary sums and maximal triangular rook placements | Enumerative combinatorics | Proof | [Read solution](solutions/A290615.md) |
+| #188 | A081278 · Intervals in a Hochschild triword poset | Enumerative combinatorics | Proof for an explicit poset | [Read solution](solutions/A081278.md) |
+| #189 | A399306 · Lucas suffixes and nonsquare binomial maxima | Number theory | Proof | [Read solution](solutions/A399306.md) |
+| #190 | A274377 · Last digits of a reverted series | Number theory | Proof via series reversion | [Read solution](solutions/A274377.md) |
+| #191 | A022344 · The Wythoff determinant product and its characteristic | Number theory | Proof | [Read solution](solutions/A022344.md) |
+| #192 | A185726 · A first-row obstruction for Kimberling’s array | Enumerative combinatorics | Disproof of the proposed numerator and recurrence together | [Read solution](solutions/A185726.md) |
 
 ## Mathematical fields
 
@@ -194,9 +203,9 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 
 | Mathematical field | Problems |
 | --- | ---: |
-| Number theory | 57 |
-| Enumerative combinatorics | 54 |
-| Graph theory | 14 |
+| Number theory | 60 |
+| Enumerative combinatorics | 58 |
+| Graph theory | 16 |
 | Discrete geometry | 11 |
 | Analysis | 10 |
 | Combinatorics on words | 10 |
@@ -205,7 +214,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 6 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **183** |
+| **Total** | **192** |
 
 ## Related work
 
@@ -220,4 +229,4 @@ lake exe cache get
 LEAN_NUM_THREADS=1 MIMALLOC_PURGE_DELAY=0 lake build
 ```
 
-The LeftToSolve submission history records upstream review separately. [November 28–29 submissions](LEFTTOSOLVE.md)
+The full catalogue built successfully at commit `9e3d699`, covering entries #1–#183. [Lean build log](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46287679373) · [LeftToSolve submission history](LEFTTOSOLVE.md)
