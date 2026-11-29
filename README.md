@@ -1439,6 +1439,12 @@ Every trajectory starting at 2 or higher misses 1. The strict lower bound on a d
 
 De Vlieger’s published counterexample at 57 has widths 1, 2, 3, 2, 3, 2, 2, 1, 1. The same construction answers the follow-up question about three peaks above 710. Row 1467 has widths 1, 2, 4, 3, 4, 3, 4, 4, 4, 3, 3, 2, 2, 1, 1. Lean computes each finite set of reachable values in the kernel. [Lean proof](Conjectures/A334184.lean) · [Original conjecture](https://oeis.org/A334184) · [Follow-up question](https://oeis.org/A334238)
 
+## OEIS A357448 · Frequencies of every factor of Dekking’s word
+
+Every finite binary word has a rational limiting frequency in Dekking’s two-block word. Reversing a factor or complementing its bits preserves the frequency. For instance, 00 has frequency 1/10 and 01 has frequency 2/5. The function `factorMass` computes the rational value for any word. These results cover conjecture C4 in Section 1.4 of Cassaigne, Espinoza, Rigo and Stipulanti. The authors proved the one-letter case, uniform recurrence and the two symmetries of the set of factors. [Lean proof](Conjectures/A357448.lean) · [OEIS entry](https://oeis.org/A357448) · [Paper](https://arxiv.org/html/2602.21895v1#S1.SS4)
+
+The proof uses the authors’ representation of Dekking’s word as the image of the base-3/2 Thue–Morse word under 0 ↦ 010 and 1 ↦ 101. For the underlying word, applying the substitution twice to a periodic signed weight multiplies its squared norm by at most 15 as the period grows by a factor of 4. This gives cancellation on blocks of length 9ᵏ and yields the one-letter frequencies on dyadic residue classes. Pulling a factor of length L back through its three possible starting positions leaves at most 2(L−1) unresolved adjacent pairs in total. After d rounds their normalized contribution is bounded by (L−1)(2/3)ᵈ. The resulting rational recursion also pairs each reversed factor with the reflected starting position.
+
 ## Replay
 
 With elan installed, run the following commands from this directory.
