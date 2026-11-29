@@ -1,0 +1,2 @@
+import Conjectures.SquareProgressionReduction
+#print axioms OMA.R_oeis_a398603_R1.reduce_main
