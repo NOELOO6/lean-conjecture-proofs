@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **152 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **153 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -156,6 +156,7 @@ Lean-verified results for **152 OEIS problems**. Each solution includes the math
 | #150 | A226729 · A continued fraction for colored compositions and Dyck paths | Enumerative combinatorics | Proof | [Read solution](solutions/A226729.md) |
 | #151 | A373183 · Nine formulas for binary row polynomials | Enumerative combinatorics | Proof and disproof | [Read solution](solutions/A373183.md) |
 | #152 | A358631 · Four formulas for the binary first-kind Stirling triangle | Enumerative combinatorics | Proof | [Read solution](solutions/A358631.md) |
+| #153 | A270668 · Five-row domino tilings with a central hole | Enumerative combinatorics | Proof | [Read solution](solutions/A270668.md) |
 
 ## Mathematical fields
 
@@ -164,7 +165,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Mathematical field | Problems |
 | --- | ---: |
 | Number theory | 49 |
-| Enumerative combinatorics | 44 |
+| Enumerative combinatorics | 45 |
 | Graph theory | 11 |
 | Analysis | 10 |
 | Combinatorics on words | 9 |
@@ -174,7 +175,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 4 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **152** |
+| **Total** | **153** |
 
 ## Related work
 
