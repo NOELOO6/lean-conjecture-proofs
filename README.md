@@ -1539,6 +1539,23 @@ number of primes makes their total contribution tend to zero.
 
 [Factorial-base theorem](Conjectures/A358976.lean) · [Primorial-base theorem](Conjectures/A358977.lean) · [Large-prime bound](Conjectures/MixedDigitLargePrimes.lean) · [A358976](https://oeis.org/A358976) · [A358977](https://oeis.org/A358977)
 
+## Stable nullity of uniform binary matrices
+
+Geoffrey Critzer asked for the limiting probability that the kernel of
+the nth power of a uniform n-by-n binary matrix has dimension k.
+Write C(n) for the product of 1−2⁻ʲ over j from 1 through n. For every
+n ≥ k the probability is exactly C(n)/(2ᵏ C(k)). Passing to the limit
+puts the coefficient outside the infinite product. At k = 4 the literal
+product in the OEIS comment is at least 251/315, while the correct limit
+is at most 64/315.
+
+The proof splits each vector space into the stable kernel and image,
+counts bases adapted to that decomposition, and sums over all possible
+kernel dimensions. Subtracting consecutive identities determines each
+nilpotent-block weight.
+
+[Original conjecture](https://oeis.org/A385355) · [Full Lean theorem](Conjectures/A385355.lean) · [Counting bijection](Conjectures/FittingFrames.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
