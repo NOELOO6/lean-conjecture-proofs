@@ -1803,3 +1803,7 @@ transitive axioms of each submitted solution. The submitted proofs use only `pro
 ## OEIS A393039 · Maximum Mahler measure
 
 For ternary polynomials of positive degree d, the maximum Mahler measure is at most √(d+1−1/(d+1)). This proves Charles R. Greathouse IV’s second conjecture. The proof multiplies the polynomial by a binomial that cancels part of its middle coefficient, then applies Landau’s inequality. Multiplication by x also proves that the maximum is nondecreasing. Strict increase in every degree remains open here. [Lean proof](Conjectures/A393039.lean) · [OEIS conjectures](https://oeis.org/A393039)
+
+## OEIS A025012 · Central heptanomial coefficients
+
+The largest coefficient of (1+x+⋯+x⁶)ⁿ is the coefficient of x³ⁿ. We prove this by symmetry and unimodality, then prove Mathar’s eight-term recurrence for every n ≥ 7 by an explicit degree-36 polynomial certificate. Zeilberger described creative telescoping for this problem in 2011. A separate Lean proof was already in the registry. [Lean proof](Conjectures/A025012.lean) · [OEIS A025012](https://oeis.org/A025012) · [Earlier registry proof](https://github.com/lefttosolve2/open-math-agents/commit/07a0bae1dead721e8531fe38ef0bf591ed704d42)

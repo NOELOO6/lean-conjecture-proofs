@@ -1,0 +1,237 @@
+module
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Push
+public import Mathlib.Algebra.Polynomial.Derivative
+/-! # Mathar’s recurrence for central heptanomial coefficients
+
+Unimodality identifies the maximum with the central coefficient. An explicit
+polynomial telescoping identity proves the recurrence for every n ≥ 7.
+Zeilberger discussed creative telescoping for this sequence in 2011. -/
+
+@[expose] public section
+namespace Conjectures.Heptanomial
+
+
+/-- A025012(n): the largest coefficient of `(1 + x + ... + x^6)^n`. -/
+noncomputable def a (n : ℕ) : ℕ :=
+  (Finset.range (6 * n + 1)).sup fun k =>
+    ((∑ i ∈ Finset.range 7, (Polynomial.X : Polynomial ℕ) ^ i) ^ n).coeff k
+
+open Polynomial Finset
+open scoped Polynomial
+
+noncomputable def P (R : Type*) [Semiring R] : R[X] := ∑ i ∈ range 7, X^i
+
+private noncomputable def f (n : ℕ) : ℤ → ℕ
+  | k => if 0 ≤ k then ((P ℕ)^n).coeff k.toNat else 0
+
+private lemma convolution (n : ℕ) (k : ℤ) :
+    f (n+1) k = ∑ j ∈ range 7, f n (k-j) := by
+  by_cases hk : 0 ≤ k
+  · rw [f,if_pos hk,pow_succ,P,Finset.mul_sum,finsetSum_coeff]
+    apply sum_congr rfl
+    intro j _
+    rw [coeff_mul_X_pow',f]
+    split_ifs <;> first | rfl | omega | congr 1 <;> omega
+  · rw [f,if_neg hk,Finset.sum_eq_zero]
+    intro j _
+    rw [f,if_neg (by omega)]
+
+private lemma reflection (n : ℕ) (k : ℤ) : f n (6*n-k)=f n k := by
+  induction n generalizing k with
+  | zero =>
+    simp only [f,pow_zero,Nat.cast_zero,mul_zero,zero_sub,coeff_one]
+    split_ifs <;> omega
+  | succ n ih =>
+    rw [convolution,convolution,←Finset.sum_range_reflect (fun j : ℕ => f n (k-j)) 7]
+    apply sum_congr rfl
+    intro j hj
+    have h := mem_range.mp hj
+    rw [←ih (k-((7-1-j:ℕ):ℤ))]
+    congr 1
+    omega
+
+private lemma rising (n : ℕ) : ∀ k : ℤ, k < 3*n → f n k ≤ f n (k+1) := by
+  induction n with
+  | zero =>
+    intro k hk
+    simp only [Nat.cast_zero,mul_zero] at hk
+    simp [f,not_le.mpr hk]
+  | succ n ih =>
+    intro k hk
+    have interval (a b : ℤ) (hab : a≤b) (hbc : b≤3*n) : f n a ≤ f n b := by
+      obtain ⟨t,ht⟩ : ∃ t : ℕ, b=a+t := ⟨(b-a).toNat,by omega⟩
+      subst b
+      induction t with
+      | zero => simp
+      | succ t iht =>
+        have h1 : a+t < 3*n := by omega
+        simpa [Nat.cast_succ,add_assoc] using (iht (by omega) (by omega)).trans (ih (a+t) h1)
+    have hp : f n (k-6) ≤ f n (k+1) := by
+      by_cases h : k+1≤3*n
+      · exact interval _ _ (by omega) h
+      · rw [←reflection n (k+1)]
+        apply interval <;> omega
+    rw [convolution,convolution]
+    simp only [show 7=6+1 by rfl,Finset.sum_range_succ (fun j : ℕ => f n (k-j)) 6,
+      Finset.sum_range_succ' (fun j : ℕ => f n (k+1-j)) 6,Nat.cast_succ,Nat.cast_zero,sub_zero]
+    simpa [show ∀ j : ℕ, k+1-(↑j+1)=k-j by intro;ring] using
+      add_le_add_left hp (∑ j ∈ range 6, f n (k-j))
+
+private lemma peak (n : ℕ) (k : ℤ) : f n k ≤ f n (3*n) := by
+  have left (i : ℤ) (h : i ≤ 3*n) : f n i ≤ f n (3*n) := by
+    obtain ⟨t,ht⟩ : ∃ t : ℕ, 3*(n:ℤ)=i+t := ⟨(3*n-i).toNat,by omega⟩
+    rw [ht]
+    have step (j : ℕ) (hj : j≤t) : f n i ≤ f n (i+j) := by
+      induction j with
+      | zero => simp
+      | succ j ih =>
+        simpa [Nat.cast_succ,add_assoc] using (ih (by omega)).trans (rising n (i+j) (by omega))
+    exact step t le_rfl
+  by_cases h : k≤3*n
+  · exact left k h
+  · rw [←reflection n k]; exact left _ (by omega)
+
+/-- The maximum in the OEIS definition is the central coefficient. -/
+theorem central (n : ℕ) : a n=((P ℕ)^n).coeff (3*n) := by
+  apply le_antisymm
+  · apply Finset.sup_le
+    intro k hk
+    have h := peak n k
+    simpa [f,P,show (3*(n:ℤ)).toNat=3*n by omega] using h
+  · exact Finset.le_sup (f:=fun k => ((P ℕ)^n).coeff k) (mem_range.mpr (by omega : 3*n < 6*n+1))
+
+private lemma centralZ (n : ℕ) : (a n:ℤ)=((P ℤ)^n).coeff (3*n) := by
+  rw [central]
+  have hmap : (P ℕ).map (Nat.castRingHom ℤ)=P ℤ := by simp [P,Polynomial.map_sum]
+  rw [←hmap,←Polynomial.map_pow,coeff_map];rfl
+
+private def c0 (n : ℤ) := 3*n*(3*n-1)*(3*n-2)
+private def c1 (n : ℤ) := 41*n^3-723*n^2+1132*n-456
+private def c2 (n : ℤ) := 7*(-383*n^3+2607*n^2-5992*n+4608)
+private def c3 (n : ℤ) := 49*(-83*n^3+1317*n^2-6706*n+10512)
+private def c4 (n : ℤ) := 343*(199*n^3-2487*n^2+10394*n-14496)
+private def c5 (n : ℤ) := 2401*(n-4)*(43*n^2-437*n+1116)
+private def c6 (n : ℤ) := -16807*(n-4)*(n-5)*(5*n-24)
+private def c7 (n : ℤ) := -117649*(n-5)*(n-6)*(n-4)
+
+private noncomputable def B (t : ℤ) : ℤ[X] :=
+  C ((-9)*t^2+(-117)*t+(-380))*X^0 +
+  C ((-57)*t^2+(-742)*t+(-2413))*X^1 +
+  C ((-211)*t^2+(-2752)*t+(-8967))*X^2 +
+  C ((-610)*t^2+(-7762)*t+(-24708))*X^3 +
+  C ((-1498)*t^2+(-18508)*t+(-57204))*X^4 +
+  C ((-3268)*t^2+(-39376)*t+(-118512))*X^5 +
+  C ((-5627)*t^2+(-68921)*t+(-208390))*X^6 +
+  C ((-8195)*t^2+(-105246)*t+(-326467))*X^7 +
+  C ((-10403)*t^2+(-144825)*t+(-468838))*X^8 +
+  C ((-9992)*t^2+(-179196)*t+(-621068))*X^9 +
+  C ((-4966)*t^2+(-194891)*t+(-758269))*X^10 +
+  C ((7798)*t^2+(-168098)*t+(-832272))*X^11 +
+  C ((10321)*t^2+(-183487)*t+(-927884))*X^12 +
+  C ((19267)*t^2+(-150112)*t+(-916811))*X^13 +
+  C ((34137)*t^2+(-69883)*t+(-794434))*X^14 +
+  C ((19586)*t^2+(-113714)*t+(-750872))*X^15 +
+  C ((23843)*t^2+(-37085)*t+(-495166))*X^16 +
+  C ((12629)*t^2+(-20210)*t+(-263419))*X^17 +
+  C ((0)*t^2+(0)*t+(0))*X^18 +
+  C ((-12629)*t^2+(20210)*t+(263419))*X^19 +
+  C ((-23843)*t^2+(37085)*t+(495166))*X^20 +
+  C ((-19586)*t^2+(113714)*t+(750872))*X^21 +
+  C ((-34137)*t^2+(69883)*t+(794434))*X^22 +
+  C ((-19267)*t^2+(150112)*t+(916811))*X^23 +
+  C ((-10321)*t^2+(183487)*t+(927884))*X^24 +
+  C ((-7798)*t^2+(168098)*t+(832272))*X^25 +
+  C ((4966)*t^2+(194891)*t+(758269))*X^26 +
+  C ((9992)*t^2+(179196)*t+(621068))*X^27 +
+  C ((10403)*t^2+(144825)*t+(468838))*X^28 +
+  C ((8195)*t^2+(105246)*t+(326467))*X^29 +
+  C ((5627)*t^2+(68921)*t+(208390))*X^30 +
+  C ((3268)*t^2+(39376)*t+(118512))*X^31 +
+  C ((1498)*t^2+(18508)*t+(57204))*X^32 +
+  C ((610)*t^2+(7762)*t+(24708))*X^33 +
+  C ((211)*t^2+(2752)*t+(8967))*X^34 +
+  C ((57)*t^2+(742)*t+(2413))*X^35 +
+  C ((9)*t^2+(117)*t+(380))*X^36
+
+private noncomputable def S (n : ℤ) : ℤ[X] :=
+  C (c0 n)*(P ℤ)^7*X^0 +
+  C (c1 n)*(P ℤ)^6*X^3 +
+  C (c2 n)*(P ℤ)^5*X^6 +
+  C (c3 n)*(P ℤ)^4*X^9 +
+  C (c4 n)*(P ℤ)^3*X^12 +
+  C (c5 n)*(P ℤ)^2*X^15 +
+  C (c6 n)*(P ℤ)^1*X^18 +
+  C (c7 n)*(P ℤ)^0*X^21
+
+set_option maxHeartbeats 10000000 in
+set_option maxRecDepth 8000 in
+private lemma certificate (t : ℤ) : S (t+7)=
+    X*(P ℤ)*(B t).derivative+C (t+1)*X*(P ℤ).derivative*B t-C (3*(t+7))*(P ℤ)*B t := by
+  unfold S B P
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, derivative_add,
+    derivative_C_mul_X_pow, derivative_X_pow, derivative_zero]
+  simp only [c0, c1, c2, c3, c4, c5, c6, c7, map_add, map_sub, map_mul, map_pow, map_neg, map_one,
+    Polynomial.C_ofNat, Polynomial.C_0, Polynomial.C_1, Nat.reduceSub, Nat.cast_ofNat, Nat.cast_zero, Nat.cast_one, pow_zero, pow_one]
+  ring
+
+private lemma lift_certificate (t : ℕ) : (P ℤ)^t*S ((t:ℤ)+7)=
+    X*(((P ℤ)^(t+1)*B t).derivative)-C (3*((t:ℤ)+7))*((P ℤ)^(t+1)*B t) := by
+  rw [certificate,derivative_mul,derivative_pow_succ,pow_succ]
+  ring
+
+private lemma euler_coeff (Q : ℤ[X]) (m : ℕ) :
+    (X*Q.derivative-C (m:ℤ)*Q).coeff m=0 := by
+  cases m with
+  | zero => simp
+  | succ m => rw [coeff_sub,coeff_X_mul,coeff_derivative,coeff_C_mul];push_cast;ring
+
+private lemma summand (t j r : ℕ) (h : r+j=7) (z : ℤ) :
+    ((P ℤ)^t*(C z*(P ℤ)^r*X^(3*j))).coeff (3*(t+7))=z*a (t+r) := by
+  rw [show (P ℤ)^t*(C z*(P ℤ)^r*X^(3*j))=C z*((P ℤ)^(t+r)*X^(3*j)) by rw [pow_add];ring,
+    coeff_C_mul,show 3*(t+7)=3*(t+r)+3*j by omega,coeff_mul_X_pow,centralZ]
+
+/-- Mathar's order-seven recurrence for the largest coefficient, for every n≥7. -/
+theorem recurrence : ∀ n : ℕ, 7 ≤ n →
+    3 * (n : ℤ) * (3 * n - 1) * (3 * n - 2) * a n
+      + (41 * (n : ℤ) ^ 3 - 723 * n ^ 2 + 1132 * n - 456) * a (n - 1)
+      + 7 * (-383 * (n : ℤ) ^ 3 + 2607 * n ^ 2 - 5992 * n + 4608) * a (n - 2)
+      + 49 * (-83 * (n : ℤ) ^ 3 + 1317 * n ^ 2 - 6706 * n + 10512) * a (n - 3)
+      + 343 * (199 * (n : ℤ) ^ 3 - 2487 * n ^ 2 + 10394 * n - 14496) * a (n - 4)
+      + 2401 * ((n : ℤ) - 4) * (43 * n ^ 2 - 437 * n + 1116) * a (n - 5)
+      - 16807 * ((n : ℤ) - 4) * (n - 5) * (5 * n - 24) * a (n - 6)
+      - 117649 * ((n : ℤ) - 5) * (n - 6) * (n - 4) * a (n - 7) = 0 := by
+  intro n hn
+  obtain ⟨t,rfl⟩ : ∃ t, n=t+7 := ⟨n-7,by omega⟩
+  let m := 3*(t+7)
+  have h := congrArg (fun p : ℤ[X] => p.coeff m) (lift_certificate t)
+  change ((P ℤ)^t*S ((t:ℤ)+7)).coeff m=_ at h
+  have he := euler_coeff ((P ℤ)^(t+1)*B t) m
+  have hc : (m:ℤ)=3*((t:ℤ)+7) := by dsimp [m]
+  rw [hc] at he
+  rw [he] at h
+  dsimp only [m] at h
+  unfold S at h
+  conv at h => lhs; arg 1; simp only [mul_add]
+  simp only [coeff_add] at h
+  rw [summand t 0 7 (by decide),
+      summand t 1 6 (by decide),
+      summand t 2 5 (by decide),
+      summand t 3 4 (by decide),
+      summand t 4 3 (by decide),
+      summand t 5 2 (by decide),
+      summand t 6 1 (by decide),
+      summand t 7 0 (by decide)] at h
+  simp only [c0, c1, c2, c3, c4, c5, c6, c7, Nat.add_zero] at h
+  rw [show t+7-1=t+6 by omega]
+  rw [show t+7-2=t+5 by omega]
+  rw [show t+7-3=t+4 by omega]
+  rw [show t+7-4=t+3 by omega]
+  rw [show t+7-5=t+2 by omega]
+  rw [show t+7-6=t+1 by omega]
+  rw [show t+7-7=t by omega]
+  push_cast
+  linear_combination h
+
+end Conjectures.Heptanomial
