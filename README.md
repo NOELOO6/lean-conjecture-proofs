@@ -724,7 +724,32 @@ bounds in 2015. The formalization rederives those bounds from the
 three choices for each weight and certifies the numerical evaluations
 by polynomial finite differences.
 
-[OEIS A254439](https://oeis.org/A254439) · [Islam and Islam](https://arxiv.org/abs/1502.07730) · [Lean theorem](Conjectures/A254439.lean)
+[OEIS A254439](https://oeis.org/A254439) · [Islam and Islam](https://arxiv.org/abs/1502.07730) · [Lean theorem](Conjectures/A254439.lean) · [Statement PR](https://github.com/lefttosolve2/open-math-agents/pull/51962)
+
+## Hanna’s coupled reversion series
+
+Paul D. Hanna defined a rational series A as the compositional inverse
+of x − pAB^(p−1), where B has zero constant term and B′ = 2A. The three
+2015 conjectures concern p = 2 and p = 3. The proof constructs the
+unique rational solution from a pair of integral series. For p = 2,
+the coefficient of A at degree 2n−1 is n times the coefficient of B at
+degree 2n. For p = 3, the multiplier at degree 4n−3 is 2n−1. In the
+binary case the quotient is odd exactly when n is a power of two.
+
+The construction uses the identity B = x² − (A−x)² + B(A)^p. It gives
+successive coefficients using integer arithmetic. Differentiation
+recovers the defining derivative equation. Modulo p the equations
+reduce to A = x and B = x² + B^p, which determines every residue.
+
+| Entry | Source | Lean |
+| --- | --- | --- |
+| Ternary divisibility | [A259268](https://oeis.org/A259268) | [Theorem](Conjectures/A259268.lean) |
+| Binary divisibility | [A259270](https://oeis.org/A259270) | [Theorem](Conjectures/A259270.lean) |
+| Odd quotients | [A259271](https://oeis.org/A259271) | [Theorem](Conjectures/A259271.lean) |
+
+The related ternary quotient congruence A259269 has an earlier
+LeftToSolve proof by @Luckylamb666, using Lagrange inversion and a
+binomial congruence. [Earlier submission](https://github.com/lefttosolve2/open-math-agents/pull/36100)
 
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
