@@ -829,6 +829,53 @@ theorem single_class (m : ℕ) (hm : 0<m) (h : m%999990≠185997) : ∃ n, a n=m
   exact third_length_ten_runs m hm (by omega)
 #print axioms single_class
 
+
+/-- A sixteen-run witness can fail on an odd target only if one of two
+particular odd primes divides the linear expression seven times the target minus two. -/
+private lemma sixteen_unit (m : ℕ) (ho : m%2=1) (h37 : m%37≠32)
+    (h461323 : m%461323≠395420) : Int.gcd (A16 (m:ℤ)) (B16 (m:ℤ))=1 := by
+  by_contra hn
+  obtain ⟨p,hp,hpg⟩ := Nat.exists_prime_and_dvd hn
+  have pc := dvd_trans hpg (bound16 m)
+  obtain ⟨dA,dB⟩ := Int.dvd_gcd_iff.mp hpg
+  have ha : A16 (m:ZMod p)=0 := by simpa [A16] using (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr dA
+  have hb : B16 (m:ZMod p)=0 := by simpa [B16] using (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr dB
+  have inv {R : Type*} [CommRing R] (z : R) :
+      let x := A16 z + B16 z
+      let y := B16 z - 8
+      2*x-2*y+z*(x^2-y^2-x-y)-z^2*x*y=0 := by
+    dsimp [A16,B16]; ring
+  have linear := inv (m:ZMod p)
+  simp only [ha,hb,zero_add,zero_sub] at linear
+  have eqz : (((16-56*(m:ℤ)):ℤ):ZMod p)=0 := by
+    push_cast
+    linear_combination linear
+  have dvdlinear := (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mp eqz
+  have cases : p=2 ∨ p=37 ∨ p=461323 := by
+    rw [show 273103216=2^4*(37*461323) by decide,hp.dvd_mul,hp.dvd_mul] at pc
+    rcases pc with pc | pc | pc
+    · exact Or.inl (((Nat.dvd_prime (by decide : Nat.Prime 2)).mp (hp.dvd_of_dvd_pow pc)).resolve_left hp.ne_one)
+    · exact Or.inr (Or.inl (((Nat.dvd_prime (by decide : Nat.Prime 37)).mp pc).resolve_left hp.ne_one))
+    · exact Or.inr (Or.inr (((Nat.dvd_prime (by norm_num : Nat.Prime 461323)).mp pc).resolve_left hp.ne_one))
+  rcases cases with rfl | rfl | rfl
+  · have test : ∀ x : ZMod 2, A16 x=0 → B16 x=0 → x=0 := by decide
+    have hh := (ZMod.natCast_eq_natCast_iff' m 0 2).mp (by simpa using test m ha hb)
+    omega
+  · omega
+  · omega
+
+/-- An affirmative answer is equivalent to coverage of these two progressions
+inside the last class modulo 999990. -/
+theorem sixteen_coverage (m : ℕ) (hm : 0<m)
+    (h : m%999990≠185997 ∨ (m%37≠32 ∧ m%461323≠395420)) : ∃ n, a n=m := by
+  by_cases ex : m%999990≠185997
+  · exact single_class m hm ex
+  obtain ⟨hp,hq⟩ := h.resolve_left ex
+  obtain ⟨n,hw⟩ := get_word16 m (by omega)
+  have id : m-1+1=m := by omega
+  exact ⟨n,by rw [content_column,hw,←id,content16,id,sixteen_unit m (by omega) hp hq,Nat.mul_one]⟩
+#print axioms sixteen_coverage
+
 /-- A finite certificate on 30 indices, together with the infinite construction,
 supplies witnesses for the first ten million positive targets. -/
 theorem first_ten_million (m : ℕ) (hm : 0<m) (hi : m≤10000000) : ∃ n,a n=m := by
