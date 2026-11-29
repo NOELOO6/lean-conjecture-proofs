@@ -139,6 +139,7 @@ def verify():
     first = min(a for a, _ in remaining)
     require(len(remaining) == 972 and first == 137597724743615513351641837888373252445245410711467,
             "Unexpected simultaneous obstruction")
+    require(gcd(*coordinates(first, 29)) == 1, "Missing endpoint witness")
     return first
 
 
@@ -189,6 +190,6 @@ def verify_limits():
 
 
 if __name__ == "__main__":
-    print(f"Every positive target below {verify():,} has a witness.")
+    print(f"Every positive target through {verify():,} has a witness.")
     verify_limits()
     print("Verified the period-12 obstruction and simultaneous failure for 1–100 run pairs.")

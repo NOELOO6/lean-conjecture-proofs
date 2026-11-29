@@ -480,6 +480,124 @@ private def content (w : List Bool) : ℕ :=
   Int.gcd (((w.foldl step (1,1)).1 : ℤ)-w.count false) (((w.foldl step (1,1)).2 : ℤ)+w.count true)
 
 private lemma content_column (n : ℕ) : a n=content (columnWord n) := rfl
+private def pairBlock (m : ℕ) := List.replicate m false ++ List.replicate m true
+
+private def fullRuns (m : ℕ) : ℕ → List Bool
+  | 0 => []
+  | h+1 => pairBlock m ++ fullRuns m h
+
+private lemma fullRuns_snoc (m h : ℕ) : fullRuns m (h+1)=fullRuns m h ++ pairBlock m := by
+  induction h with
+  | zero => simp [fullRuns]
+  | succ h ih =>
+    change pairBlock m ++ fullRuns m (h+1) = (pairBlock m ++ fullRuns m h) ++ pairBlock m
+    rw [List.append_assoc,ih]
+
+private lemma restore_last (t h : ℕ) :
+    alternatingRuns (t+1) h ++ [true]=fullRuns (t+1) (h+1) := by
+  induction h with
+  | zero => simp [alternatingRuns,fullRuns,pairBlock,List.replicate_succ',List.append_assoc]
+  | succ h ih =>
+    simp only [alternatingRuns,fullRuns,pairBlock,List.append_assoc] at ih ⊢
+    rw [ih]
+
+private def normalized (m : ℕ) : ℕ → ℕ × ℕ
+  | 0 => (0,0)
+  | h+1 =>
+    let v := normalized m h
+    let y := v.2+1+m*v.1
+    (v.1+1+m*y,y)
+
+private def normalizedInvariant {R : Type*} [CommRing R] (z x y : R) : R :=
+  2*x-2*y+z*(x^2-y^2-x-y)-z^2*x*y
+
+private lemma normalized_invariant (m h : ℕ) :
+    normalizedInvariant (m:ℤ) ((normalized m h).1:ℤ) ((normalized m h).2:ℤ)=0 := by
+  induction h with
+  | zero => simp [normalized,normalizedInvariant]
+  | succ h ih =>
+    let x : ℤ := (normalized m h).1
+    let y : ℤ := (normalized m h).2
+    have step_inv (z x y : ℤ) :
+        normalizedInvariant z (x+1+z*(y+1+z*x)) (y+1+z*x)=normalizedInvariant z x y := by
+      unfold normalizedInvariant;ring
+    simp only [normalized, Nat.cast_add, Nat.cast_one, Nat.cast_mul, step_inv]
+    exact ih
+
+/-- Any divisor of the excess factor divides h times the linear expression
+2-(h-1)m. This holds for every run count and every run length. -/
+theorem alternating_obstruction (m h d : ℕ)
+    (hd : d ∣ Int.gcd (((normalized m h).1:ℤ)-(normalized m h).2-(h:ℤ))
+        (((normalized m h).2:ℤ)+(h:ℤ))) :
+    (d:ℤ) ∣ (h:ℤ)*(2-((h:ℤ)-1)*(m:ℤ)) := by
+  obtain ⟨ha,hb⟩ := Int.dvd_gcd_iff.mp hd
+  let x : ZMod d := (normalized m h).1
+  let y : ZMod d := (normalized m h).2
+  have eqA : x-y-(h:ZMod d)=0 := by
+    simpa [x,y] using (ZMod.intCast_zmod_eq_zero_iff_dvd _ d).mpr ha
+  have eqB : y+(h:ZMod d)=0 := by
+    simpa [y] using (ZMod.intCast_zmod_eq_zero_iff_dvd _ d).mpr hb
+  have hx : x=0 := by linear_combination eqA+eqB
+  have hy : y=-(h:ZMod d) := by linear_combination eqB
+  have inv : normalizedInvariant (m:ZMod d) x y=0 := by
+    have v := congrArg (fun z : ℤ => (z:ZMod d)) (normalized_invariant m h)
+    simpa [x,y,normalizedInvariant] using v
+  rw [hx,hy] at inv
+  apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ d).mp
+  push_cast
+  unfold normalizedInvariant at inv
+  linear_combination inv
+
+#print axioms alternating_obstruction
+
+private lemma fold_fullRuns (m h : ℕ) :
+    (fullRuns m h).foldl step (1,1)=(1+m*(normalized m h).1,1+m*(normalized m h).2) := by
+  induction h with
+  | zero => rfl
+  | succ h ih =>
+    rw [fullRuns_snoc,List.foldl_append,ih]
+    simp only [pairBlock,List.foldl_append,fold_zeros,fold_ones,normalized]
+    congr 1 <;> ring
+
+private lemma count_fullRuns (m h : ℕ) (b : Bool) : (fullRuns m h).count b=h*m := by
+  induction h with
+  | zero => simp [fullRuns]
+  | succ h ih => cases b <;> simp [fullRuns,pairBlock,ih,Nat.succ_mul,Nat.add_comm,List.count_replicate]
+
+/-- Every run count supplies an actual column of the sequence. The gcd
+of the two normalized coordinates gives its exact excess factor. -/
+theorem alternating_witness (m h : ℕ) (hm : 2≤m) :
+    ∃ n, a n=m*Int.gcd (((normalized m (h+1)).1:ℤ)-(normalized m (h+1)).2-(h+1))
+      (((normalized m (h+1)).2:ℤ)+(h+1)) := by
+  obtain ⟨t,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : m≠0)
+  obtain ⟨n,hw⟩ := get_alternating (t+1) h hm
+  refine ⟨n,?_⟩
+  rw [content_column,hw]
+  let w := alternatingRuns (t+1) h
+  let v := normalized (t+1) (h+1)
+  let u := w.foldl step (1,1)
+  have restore : w ++ [true]=fullRuns (t+1) (h+1) := restore_last t h
+  have fold := fold_fullRuns (t+1) (h+1)
+  rw [←restore,List.foldl_append] at fold
+  change (u.1+u.2,u.2)=(1+(t+1)*v.1,1+(t+1)*v.2) at fold
+  have px := congrArg Prod.fst fold
+  have py := congrArg Prod.snd fold
+  change u.1+u.2=1+(t+1)*v.1 at px
+  change u.2=1+(t+1)*v.2 at py
+  have zeros := count_fullRuns (t+1) (h+1) false
+  have ones := count_fullRuns (t+1) (h+1) true
+  rw [←restore,List.count_append] at zeros ones
+  rw [show List.count false [true]=0 by decide,Nat.add_zero] at zeros
+  rw [show List.count true [true]=1 by decide] at ones
+  change Int.gcd ((u.1:ℤ)-w.count false) ((u.2:ℤ)+w.count true)=
+    (t+1)*Int.gcd ((v.1:ℤ)-v.2-(h+1)) ((v.2:ℤ)+(h+1))
+  calc
+    _ = Int.gcd (((t+1:ℕ):ℤ)*((v.1:ℤ)-v.2-(h+1))) (((t+1:ℕ):ℤ)*((v.2:ℤ)+(h+1))) := by
+      congr 1 <;> zify at px py zeros ones <;> push_cast at * <;> nlinarith
+    _ = _ := by rw [Int.gcd_mul_left]; rfl
+
+#print axioms alternating_witness
+
 private def A2 {R : Type*} [CommRing R] (z : R) : R := (-1) + (1)*z^1
 private def B2 {R : Type*} [CommRing R] (z : R) : R := (2)
 private lemma content2 (t : ℕ) : content (word2 (t+1)) =
