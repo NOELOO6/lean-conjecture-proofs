@@ -13,7 +13,8 @@ import Mathlib.Tactic.Ring
 The binary recurrence proposed by Mikhail Kurkov in 2021 admits a binomial
 shift formula. At alternating binary inputs this yields a factorial cube.
 Its sums over dyadic intervals admit a Stirling-number convolution.
-Max Alekseyev previously gave the rook-count convolution on the OEIS entry.
+Peter Taylor proved the parametric cube property in 2021. Max Alekseyev
+gave the explicit product, dyadic generating function and rook-count convolution.
 Source: https://oeis.org/A290615.
 -/
 
