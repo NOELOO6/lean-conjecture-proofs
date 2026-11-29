@@ -1,6 +1,23 @@
 # LeftToSolve proof index, 29 November 2026
 
-This index covers 99 registered OEIS entries formalized during the November 28–29 session. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).
+The earlier submission snapshot covers 99 registered OEIS entries from 28–29 November. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).
+
+## Research pass of 29 November
+
+The following eight solutions passed the pinned LeftToSolve checker in full. For a translation under review, its discussion or pull request links to the signed proof.
+
+| Problem | Mathematical field | Solution | LeftToSolve |
+| --- | --- | --- | --- |
+| A396695 · The largest eigenvalue of the floored prime LCM matrix | Analysis | [Explanation and proof](solutions/A396695.md) | [Statement discussion #89013](https://github.com/lefttosolve2/open-math-agents/pull/89013#issuecomment-7256395213) |
+| A226729 · A continued fraction for colored compositions and Dyck paths | Enumerative combinatorics | [Explanation and proof](solutions/A226729.md) | [Statement discussion #81621](https://github.com/lefttosolve2/open-math-agents/pull/81621#issuecomment-7256758057) |
+| A270668 · Five-row domino tilings with a central hole | Enumerative combinatorics | [Explanation and proof](solutions/A270668.md) | [Statement discussion #81645](https://github.com/lefttosolve2/open-math-agents/pull/81645#issuecomment-7257016529) |
+| A114726 · Fixed points of Quet’s logarithmic greedy permutation | Discrete dynamics | [Explanation and proof](solutions/A114726.md) | [Proof PR #96485](https://github.com/lefttosolve2/open-math-agents/pull/96485) |
+| A230823 · A continued fraction for modified skew Dyck paths | Enumerative combinatorics | [Explanation and proof](solutions/A230823.md) | [Statement discussion #87264](https://github.com/lefttosolve2/open-math-agents/pull/87264#issuecomment-7257428768) |
+| A366105 · The n-th partition of n | Enumerative combinatorics | [Explanation and proof](solutions/A366105.md) | [Proof PR #101735](https://github.com/lefttosolve2/open-math-agents/pull/101735) |
+| A294115 · Hanna’s logarithmic-reversion transform | Algebra | [Explanation and proof](solutions/A294115.md) | [Statement PR #101012](https://github.com/lefttosolve2/open-math-agents/pull/101012) |
+| A295607 · Missing odd distances from base-two pseudoprimes | Number theory | [Explanation and proof](solutions/A295607.md) | [Statement PR #101318](https://github.com/lefttosolve2/open-math-agents/pull/101318) |
+
+## Earlier submission snapshot
 
 At the 10:58 Warsaw check, 41 full-proof pull requests from NOELOO6 had merged. For entries awaiting translation review, the discussion links to the full proof when available. LeftToSolve reviews the translation before accepting a separate proof pull request. The links below open the live discussions.
 
