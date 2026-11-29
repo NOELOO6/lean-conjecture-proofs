@@ -191,7 +191,8 @@ theorem union_grown {n : ℕ} {s : Shape} (hs : s ∈ grown true n)
     have hr : insert v (s∪d) ∈ grown false ((n+d.card-1)+2) :=
       mem_biUnion.mpr ⟨s∪d,hp,hnext⟩
     rw [card_insert_of_notMem hv,union_insert]
-    convert hr using 1 <;> omega
+    rw [show n+(d.card+1)=(n+d.card-1)+2 by omega]
+    exact hr
 
 theorem new_marked {s d : Shape} (hd : d ⊆ sites s) : d ⊆ marked (s∪d) := by
   intro v hv
