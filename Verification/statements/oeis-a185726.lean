@@ -22,8 +22,8 @@ def Matches (F : PowerSeries ℚ) : Prop :=
   ∀ k < 10, PowerSeries.coeff k F = rowData k
 
 /-- The numerator proposed in the entry and the annihilating recurrence polynomial. -/
-def numerator : ℚ[X] := 1-X^4
-def annihilator : ℚ[X] := (1-X)^4
+noncomputable def numerator : ℚ[X] := 1-X^4
+noncomputable def annihilator : ℚ[X] := (1-X)^4
 
 /-- An eventual recurrence with signature (4,-6,4,-1) means that multiplication
 by (1-X)^4 leaves a polynomial. Its degree is unrestricted. -/

@@ -155,6 +155,10 @@ private lemma split_slice (p q s k j : ℕ) :
     slice p q s (k+j)=slice p q s k ++ slice p q (s+k) j := by
   unfold slice;rw [← List.range'_append_1,List.map_append]
 
+private lemma split_at (p q start total left right : ℕ) (e : total=left+right) :
+    slice p q start total = slice p q start left ++ slice p q (start+left) right := by
+  rw [e,split_slice]
+
 private lemma constant_slice (d m i length : ℕ) (hd : 0<d) (hm : 2≤m) (he : Even d)
     (bound : ∀ j<length,i+d*j+1≤d*m-1) :
     slice (3*(d*m-1)-d) (d*m-1) (i*m) length=List.replicate length (decide (i%2=1)) := by
@@ -173,12 +177,13 @@ private lemma get_word2 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word2 m := b
   obtain ⟨n,_,hp,hq⟩ := witness_pair 2 m (by decide) hm
   refine ⟨n,?_⟩
   unfold columnWord;rw [hp,hq]
+  simp only [bind_pure_comp, List.map_map, Function.comp_def]
   change (List.range (2*m-1)).map (bit _ _)=_
   rw [List.range_eq_range']
   change slice _ _ 0 (2*m-1)=_
-  rw [show (2*m-1)=m+(1*m-1) by omega,split_slice]
+  rw [split_at _ _ _ (2*m-1) m (1*m-1) (by omega)]
   unfold word2
-  simp only [List.append_assoc]
+  try simp only [List.append_assoc]
   have b0 := constant_slice 2 m 0 m (by decide) hm (by decide) (by intro j h;omega)
   rw [show 0*m=0 by omega] at b0
   have b1 := constant_slice 2 m 1 (m-1) (by decide) hm (by decide) (by intro j h;omega)
@@ -192,14 +197,15 @@ private lemma get_word4 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word4 m := b
   obtain ⟨n,_,hp,hq⟩ := witness_pair 4 m (by decide) hm
   refine ⟨n,?_⟩
   unfold columnWord;rw [hp,hq]
+  simp only [bind_pure_comp, List.map_map, Function.comp_def]
   change (List.range (4*m-1)).map (bit _ _)=_
   rw [List.range_eq_range']
   change slice _ _ 0 (4*m-1)=_
-  rw [show (4*m-1)=m+(3*m-1) by omega,split_slice]
-  rw [show (3*m-1)=m+(2*m-1) by omega,split_slice]
-  rw [show (2*m-1)=m+(1*m-1) by omega,split_slice]
+  rw [split_at _ _ _ (4*m-1) m (3*m-1) (by omega)]
+  rw [split_at _ _ _ (3*m-1) m (2*m-1) (by omega)]
+  rw [split_at _ _ _ (2*m-1) m (1*m-1) (by omega)]
   unfold word4
-  simp only [List.append_assoc]
+  try simp only [List.append_assoc]
   have b0 := constant_slice 4 m 0 m (by decide) hm (by decide) (by intro j h;omega)
   rw [show 0*m=0 by omega] at b0
   have b1 := constant_slice 4 m 1 m (by decide) hm (by decide) (by intro j h;omega)
@@ -217,16 +223,17 @@ private lemma get_word6 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word6 m := b
   obtain ⟨n,_,hp,hq⟩ := witness_pair 6 m (by decide) hm
   refine ⟨n,?_⟩
   unfold columnWord;rw [hp,hq]
+  simp only [bind_pure_comp, List.map_map, Function.comp_def]
   change (List.range (6*m-1)).map (bit _ _)=_
   rw [List.range_eq_range']
   change slice _ _ 0 (6*m-1)=_
-  rw [show (6*m-1)=m+(5*m-1) by omega,split_slice]
-  rw [show (5*m-1)=m+(4*m-1) by omega,split_slice]
-  rw [show (4*m-1)=m+(3*m-1) by omega,split_slice]
-  rw [show (3*m-1)=m+(2*m-1) by omega,split_slice]
-  rw [show (2*m-1)=m+(1*m-1) by omega,split_slice]
+  rw [split_at _ _ _ (6*m-1) m (5*m-1) (by omega)]
+  rw [split_at _ _ _ (5*m-1) m (4*m-1) (by omega)]
+  rw [split_at _ _ _ (4*m-1) m (3*m-1) (by omega)]
+  rw [split_at _ _ _ (3*m-1) m (2*m-1) (by omega)]
+  rw [split_at _ _ _ (2*m-1) m (1*m-1) (by omega)]
   unfold word6
-  simp only [List.append_assoc]
+  try simp only [List.append_assoc]
   have b0 := constant_slice 6 m 0 m (by decide) hm (by decide) (by intro j h;omega)
   rw [show 0*m=0 by omega] at b0
   have b1 := constant_slice 6 m 1 m (by decide) hm (by decide) (by intro j h;omega)
@@ -248,18 +255,19 @@ private lemma get_word8 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word8 m := b
   obtain ⟨n,_,hp,hq⟩ := witness_pair 8 m (by decide) hm
   refine ⟨n,?_⟩
   unfold columnWord;rw [hp,hq]
+  simp only [bind_pure_comp, List.map_map, Function.comp_def]
   change (List.range (8*m-1)).map (bit _ _)=_
   rw [List.range_eq_range']
   change slice _ _ 0 (8*m-1)=_
-  rw [show (8*m-1)=m+(7*m-1) by omega,split_slice]
-  rw [show (7*m-1)=m+(6*m-1) by omega,split_slice]
-  rw [show (6*m-1)=m+(5*m-1) by omega,split_slice]
-  rw [show (5*m-1)=m+(4*m-1) by omega,split_slice]
-  rw [show (4*m-1)=m+(3*m-1) by omega,split_slice]
-  rw [show (3*m-1)=m+(2*m-1) by omega,split_slice]
-  rw [show (2*m-1)=m+(1*m-1) by omega,split_slice]
+  rw [split_at _ _ _ (8*m-1) m (7*m-1) (by omega)]
+  rw [split_at _ _ _ (7*m-1) m (6*m-1) (by omega)]
+  rw [split_at _ _ _ (6*m-1) m (5*m-1) (by omega)]
+  rw [split_at _ _ _ (5*m-1) m (4*m-1) (by omega)]
+  rw [split_at _ _ _ (4*m-1) m (3*m-1) (by omega)]
+  rw [split_at _ _ _ (3*m-1) m (2*m-1) (by omega)]
+  rw [split_at _ _ _ (2*m-1) m (1*m-1) (by omega)]
   unfold word8
-  simp only [List.append_assoc]
+  try simp only [List.append_assoc]
   have b0 := constant_slice 8 m 0 m (by decide) hm (by decide) (by intro j h;omega)
   rw [show 0*m=0 by omega] at b0
   have b1 := constant_slice 8 m 1 m (by decide) hm (by decide) (by intro j h;omega)
@@ -359,5 +367,111 @@ private lemma bound8 (z : ℤ) : Int.gcd (A8 z) (B8 z) ∣ 1084 := by
   have e : ((237) + (330)*z^1 + (317)*z^2 + (251)*z^3 + (80)*z^4 + (48)*z^5)*A8 z + ((254) + (-144)*z^1 + (-216)*z^2 + (-146)*z^3 + (-219)*z^4 + (-32)*z^5 + (-48)*z^6)*B8 z = 1084 := by unfold A8 B8;ring
   rw [e] at c
   exact_mod_cast c
+
+private lemma good2 (m : ℕ) (h2 : m%2≠1) :
+    Int.gcd (A2 (m:ℤ)) (B2 (m:ℤ))=1 := by
+  by_contra hn
+  obtain ⟨p,hp,hpg⟩ := Nat.exists_prime_and_dvd hn
+  have pc := dvd_trans hpg (bound2 m)
+  have pi : (p:ℤ) ∣ (Int.gcd (A2 (m:ℤ)) (B2 (m:ℤ)) : ℤ) := by exact_mod_cast hpg
+  have ha := (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr (dvd_trans pi (Int.gcd_dvd_left _ _))
+  have hb := (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr (dvd_trans pi (Int.gcd_dvd_right _ _))
+  have cases : p=2 := by
+    exact ((Nat.dvd_prime (by decide : Nat.Prime 2)).mp pc).resolve_left hp.ne_one
+  subst p
+  have ha' : A2 (m:ZMod 2)=0 := by simpa [A2] using ha
+  have hb' : B2 (m:ZMod 2)=0 := by simpa [B2] using hb
+  have lookup : ∀ x : ZMod 2, A2 x=0 → B2 x=0 → x=1 := by decide
+  exact h2 (by simpa using (ZMod.natCast_eq_natCast_iff' m 1 2).mp (by simpa using lookup m ha' hb'))
+
+private lemma good4 (m : ℕ) (h2 : m%2≠0) (h5 : m%5≠2) :
+    Int.gcd (A4 (m:ℤ)) (B4 (m:ℤ))=1 := by
+  by_contra hn
+  obtain ⟨p,hp,hpg⟩ := Nat.exists_prime_and_dvd hn
+  have pc := dvd_trans hpg (bound4 m)
+  have pi : (p:ℤ) ∣ (Int.gcd (A4 (m:ℤ)) (B4 (m:ℤ)) : ℤ) := by exact_mod_cast hpg
+  have ha := (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr (dvd_trans pi (Int.gcd_dvd_left _ _))
+  have hb := (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr (dvd_trans pi (Int.gcd_dvd_right _ _))
+  have cases : p=2 ∨ p=5 := by
+    rw [show 10=2*5 by decide] at pc
+    rcases hp.dvd_mul.mp pc with pc | pc
+    all_goals first | (left; exact ((Nat.dvd_prime (by decide)).mp pc).resolve_left hp.ne_one) | (right;exact ((Nat.dvd_prime (by decide)).mp pc).resolve_left hp.ne_one) | (right;left;exact ((Nat.dvd_prime (by decide)).mp pc).resolve_left hp.ne_one) | (right;right;exact ((Nat.dvd_prime (by decide)).mp pc).resolve_left hp.ne_one)
+  rcases cases with rfl | rfl
+  · have ha' : A4 (m:ZMod 2)=0 := by simpa [A4] using ha
+    have hb' : B4 (m:ZMod 2)=0 := by simpa [B4] using hb
+    have lookup : ∀ x : ZMod 2, A4 x=0 → B4 x=0 → x=0 := by decide
+    exact h2 (by simpa using (ZMod.natCast_eq_natCast_iff' m 0 2).mp (by simpa using lookup m ha' hb'))
+  · have ha' : A4 (m:ZMod 5)=0 := by simpa [A4] using ha
+    have hb' : B4 (m:ZMod 5)=0 := by simpa [B4] using hb
+    have lookup : ∀ x : ZMod 5, A4 x=0 → B4 x=0 → x=2 := by decide
+    exact h5 (by simpa using (ZMod.natCast_eq_natCast_iff' m 2 5).mp (by simpa using lookup m ha' hb'))
+
+private lemma good6 (m : ℕ) (h3 : m%3≠0) (h5 : m%5≠1) :
+    Int.gcd (A6 (m:ℤ)) (B6 (m:ℤ))=1 := by
+  by_contra hn
+  obtain ⟨p,hp,hpg⟩ := Nat.exists_prime_and_dvd hn
+  have pc := dvd_trans hpg (bound6 m)
+  have pi : (p:ℤ) ∣ (Int.gcd (A6 (m:ℤ)) (B6 (m:ℤ)) : ℤ) := by exact_mod_cast hpg
+  have ha := (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr (dvd_trans pi (Int.gcd_dvd_left _ _))
+  have hb := (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr (dvd_trans pi (Int.gcd_dvd_right _ _))
+  have cases : p=2 ∨ p=3 ∨ p=5 := by
+    rw [show 30=2*(3*5) by decide] at pc
+    rcases hp.dvd_mul.mp pc with pc | pc
+    case inr => rcases hp.dvd_mul.mp pc with pc | pc
+    all_goals first | (left; exact ((Nat.dvd_prime (by decide)).mp pc).resolve_left hp.ne_one) | (right;exact ((Nat.dvd_prime (by decide)).mp pc).resolve_left hp.ne_one) | (right;left;exact ((Nat.dvd_prime (by decide)).mp pc).resolve_left hp.ne_one) | (right;right;exact ((Nat.dvd_prime (by decide)).mp pc).resolve_left hp.ne_one)
+  rcases cases with rfl | rfl | rfl
+  · have ha' : A6 (m:ZMod 2)=0 := by simpa [A6] using ha
+    have hb' : B6 (m:ZMod 2)=0 := by simpa [B6] using hb
+    have lookup : ∀ x : ZMod 2, A6 x=0 → B6 x=0 → False := by decide
+    exact lookup m ha' hb'
+  · have ha' : A6 (m:ZMod 3)=0 := by simpa [A6] using ha
+    have hb' : B6 (m:ZMod 3)=0 := by simpa [B6] using hb
+    have lookup : ∀ x : ZMod 3, A6 x=0 → B6 x=0 → x=0 := by decide
+    exact h3 (by simpa using (ZMod.natCast_eq_natCast_iff' m 0 3).mp (by simpa using lookup m ha' hb'))
+  · have ha' : A6 (m:ZMod 5)=0 := by simpa [A6] using ha
+    have hb' : B6 (m:ZMod 5)=0 := by simpa [B6] using hb
+    have lookup : ∀ x : ZMod 5, A6 x=0 → B6 x=0 → x=1 := by decide
+    exact h5 (by simpa using (ZMod.natCast_eq_natCast_iff' m 1 5).mp (by simpa using lookup m ha' hb'))
+
+private lemma good8 (m : ℕ) (h2 : m%2≠0) (h271 : m%271≠91) :
+    Int.gcd (A8 (m:ℤ)) (B8 (m:ℤ))=1 := by
+  by_contra hn
+  obtain ⟨p,hp,hpg⟩ := Nat.exists_prime_and_dvd hn
+  have pc := dvd_trans hpg (bound8 m)
+  have pi : (p:ℤ) ∣ (Int.gcd (A8 (m:ℤ)) (B8 (m:ℤ)) : ℤ) := by exact_mod_cast hpg
+  have ha := (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr (dvd_trans pi (Int.gcd_dvd_left _ _))
+  have hb := (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr (dvd_trans pi (Int.gcd_dvd_right _ _))
+  have cases : p=2 ∨ p=271 := by
+    rw [show 1084=2*(2*271) by decide] at pc
+    rcases hp.dvd_mul.mp pc with pc | pc
+    case inr => rcases hp.dvd_mul.mp pc with pc | pc
+    all_goals first | (left; exact ((Nat.dvd_prime (by decide)).mp pc).resolve_left hp.ne_one) | (right;exact ((Nat.dvd_prime (by decide)).mp pc).resolve_left hp.ne_one) | (right;left;exact ((Nat.dvd_prime (by decide)).mp pc).resolve_left hp.ne_one) | (right;right;exact ((Nat.dvd_prime (by decide)).mp pc).resolve_left hp.ne_one)
+  rcases cases with rfl | rfl
+  · have ha' : A8 (m:ZMod 2)=0 := by simpa [A8] using ha
+    have hb' : B8 (m:ZMod 2)=0 := by simpa [B8] using hb
+    have lookup : ∀ x : ZMod 2, A8 x=0 → B8 x=0 → x=0 := by decide
+    exact h2 (by simpa using (ZMod.natCast_eq_natCast_iff' m 0 2).mp (by simpa using lookup m ha' hb'))
+  · have ha' : A8 (m:ZMod 271)=0 := by simpa [A8] using ha
+    have hb' : B8 (m:ZMod 271)=0 := by simpa [B8] using hb
+    have lookup : ∀ x : ZMod 271, A8 x=0 → B8 x=0 → x=91 := by decide
+    exact h271 (by simpa using (ZMod.natCast_eq_natCast_iff' m 91 271).mp (by simpa using lookup m ha' hb'))
+theorem outside_residue (m : ℕ) (hm : 0<m) (hex : m%8130≠7137) : ∃ n, a n=m := by
+  by_cases one : m=1
+  · subst m; use 2; norm_num [a,columnWord,sternVector,stern,List.range]
+  have atLeast : 2≤m := by omega
+  obtain ⟨t,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : m≠0)
+  by_cases h2 : (t+1)%2≠1
+  · obtain ⟨n,hw⟩ := get_word2 _ atLeast
+    exact ⟨n,by rw [content_column,hw,content2,good2 _ h2,Nat.mul_one]⟩
+  by_cases h4 : (t+1)%5≠2
+  · obtain ⟨n,hw⟩ := get_word4 _ atLeast
+    exact ⟨n,by rw [content_column,hw,content4,good4 _ (by omega) h4,Nat.mul_one]⟩
+  by_cases h6 : (t+1)%3≠0
+  · obtain ⟨n,hw⟩ := get_word6 _ atLeast
+    exact ⟨n,by rw [content_column,hw,content6,good6 _ h6 (by omega),Nat.mul_one]⟩
+  obtain ⟨n,hw⟩ := get_word8 _ atLeast
+  exact ⟨n,by rw [content_column,hw,content8,good8 _ (by omega) (by omega),Nat.mul_one]⟩
+
+#print axioms outside_residue
 
 end OMA.S_oeis_a400888
