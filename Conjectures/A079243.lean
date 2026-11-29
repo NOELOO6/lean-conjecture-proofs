@@ -1,3 +1,23 @@
+/-
+Howroyd’s divisor count for binary operations
+
+How many isomorphism classes of associative anti-commutative operations can a finite set
+carry?
+
+Andrew Howroyd conjectured that a set of size n > 1 admits exactly as many isomorphism
+classes of associative anti-commutative operations as n has positive divisors. For n = 6,
+the four possibilities are grids of dimensions 1 × 6, 2 × 3, 3 × 2 and 6 × 1.
+
+The proof recovers those coordinates from the multiplication table. Associativity and
+anti-commutativity imply xx = x and (xy)z = xz. For a chosen element o, the map x ↦ (xo,
+ox) identifies the table with a rectangle whose product retains the first coordinate on
+the left and the second coordinate on the right. The proof constructs a bijection from
+the actual quotient of operation tables by relabeling to the positive divisors. At sizes
+zero and one, the noncommutativity condition excludes every table.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A079243.md
+-/
+
 module
 
 public import Conjectures.RectangularClassification

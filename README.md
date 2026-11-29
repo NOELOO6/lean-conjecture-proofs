@@ -1,154 +1,173 @@
 # Lean conjecture proofs
 
-Lean-verified results for **145 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. A row names the claim covered when an entry also has open questions.
+Lean-verified results for **145 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
-| # | Problem | Result | Solution |
-| ---: | --- | --- | --- |
-| #1 | A001752 · A coefficient of Spezia’s characteristic polynomial | Proof | [Read solution](solutions/A001752.md) |
-| #2 | A007052 · Two kinds of ordered set partitions | Proof | [Read solution](solutions/A007052.md) |
-| #3 | A011965 · Kurkov’s binary formula for Bell differences | Proof | [Read solution](solutions/A011965.md) |
-| #4 | A023110 · Squares with square decimal truncations | Proof | [Read solution](solutions/A023110.md) |
-| #5 | A025012 · Central heptanomial coefficients | Proof and disproof | [Read solution](solutions/A025012.md) |
-| #6 | A038348 · Terms in the derivatives of the gamma function | Proof | [Read solution](solutions/A038348.md) |
-| #7 | A052870 · Generating functions for the INRIA set grammar | Proof | [Read solution](solutions/A052870.md) |
-| #8 | A062205 · Congruences for multiple sequence alignments | Proof | [Read solution](solutions/A062205.md) |
-| #9 | A079243 · Howroyd’s divisor count for binary operations | Proof | [Read solution](solutions/A079243.md) |
-| #10 | A080894 · The exponential of the Motzkin series | Proof | [Read solution](solutions/A080894.md) |
-| #11 | A085260 · Ratio-determined insertion sequences | Proof | [Read solution](solutions/A085260.md) |
-| #12 | A095149 · Superprimorial divisors and the Bell triangle | Proof | [Read solution](solutions/A095149.md) |
-| #13 | A107267 · Colored Motzkin paths | Proof | [Read solution](solutions/A107267.md) |
-| #14 | A109035 · Growth of irreducible square partitions at nonsquare indices | Proof | [Read solution](solutions/A109035.md) |
-| #15 | A109036 · Growth of irreducible partitions into smaller squares | Proof | [Read solution](solutions/A109035.md) |
-| #16 | A109037 · Growth of irreducible triangular partitions at nontriangular indices | Proof | [Read solution](solutions/A109037.md) |
-| #17 | A109038 · Growth of irreducible partitions into smaller triangular numbers | Proof | [Read solution](solutions/A109037.md) |
-| #18 | A113413 · Schulte’s formula for the coordination triangle | Proof | [Read solution](solutions/A113413.md) |
-| #19 | A113676 · Rows cut from Golomb’s sequence | Proof | [Read solution](solutions/A113676.md) |
-| #20 | A124380 · Logarithmic growth of a generating-function coefficient | Proof | [Read solution](solutions/A124380.md) |
-| #21 | A125312 · The prime-input Moessner triangle | Disproof | [Read solution](solutions/A125312.md) |
-| #22 | A131357 · Doubling rate of the greedy coprime-sum sequence starting at 2 | Proof | [Read solution](solutions/A131357.md) |
-| #23 | A131388 · Permutation conjecture for arbitrary starts in Kimberling’s Rule 1 | Disproof | [Read solution](solutions/A131388.md) |
-| #24 | A133135 · Curtz’s inverse polynomial triangle | Proof and disproof | [Read solution](solutions/A133135.md) |
-| #25 | A144841 · Five points and 54 regions of a ball | Disproof | [Read solution](solutions/A144841.md) |
-| #26 | A153197 · Adamson’s Bessel-number two-cycle | Proof | [Read solution](solutions/A153197.md) |
-| #27 | A170941 · Involutions avoiding adjacent transpositions | Proof | [Read solution](solutions/A170941.md) |
-| #28 | A173419 · Shortest arithmetic programs | Disproof | [Read solution](solutions/A173419.md) |
-| #29 | A177780 · Hanna’s scaled product identities at q = 3 | Proof | [Read solution](solutions/A177780.md) |
-| #30 | A177781 · Hanna’s scaled product identities at q = 4 | Proof | [Read solution](solutions/A177780.md) |
-| #31 | A185095 · Cosine sums and generating functions for path walks | Proof and disproof | [Read solution](solutions/A198632.md) |
-| #32 | A193418 · An upper bound for steric tree growth | Disproof | [Read solution](solutions/A193418.md) |
-| #33 | A198632 · Closed walks of even length on a path | Proof | [Read solution](solutions/A198632.md) |
-| #34 | A204573 · Squares with square base-six truncations | Proof | [Read solution](solutions/A204573.md) |
-| #35 | A208060 · Weighted floor products | Proof | [Read solution](solutions/A208060.md) |
-| #36 | A212392 · Divisibility in Hanna’s quadratic self-composition equation | Proof | [Read solution](solutions/A212392.md) |
-| #37 | A212425 · Divisibility in Hanna’s cubic self-composition equation | Proof | [Read solution](solutions/A212392.md) |
-| #38 | A217876 · Adjacent transpositions in a random involution | Proof | [Read solution](solutions/A217876.md) |
-| #39 | A224898 · Beck’s signed count of gap partitions | Proof and disproof | [Read solution](solutions/A224898.md) |
-| #40 | A227368 · Minimum binary codes for integer partitions | Proof | [Read solution](solutions/A227368.md) |
-| #41 | A227370 · First occurrences of partition weights | Proof | [Read solution](solutions/A227370.md) |
-| #42 | A232441 · Cosine power sums and closed walks on a path | Proof | [Read solution](solutions/A232441.md) |
-| #43 | A233283 · Record positions of consecutive Fibonacci divisors | Proof | [Read solution](solutions/A233283.md) |
-| #44 | A236401 · The Kurepa determinant | Proof | [Read solution](solutions/A236401.md) |
-| #45 | A237591 · Consecutive partitions and the divisor staircase | Proof | [Read solution](solutions/A237591.md) |
-| #46 | A237593 · Nested symmetric Dyck paths | Proof | [Read solution](solutions/A237593.md) |
-| #47 | A245080 · Density of proper divisibility between prime-factor counts | Disproof | [Read solution](solutions/A245080.md) |
-| #48 | A249223 · The periods and partition interpretations of divisor-width columns | Proof | [Read solution](solutions/A249223.md) |
-| #49 | A254439 · Irwin’s count of two-pan balance partitions | Proof | [Read solution](solutions/A254439.md) |
-| #50 | A259268 · Ternary divisibility in Hanna’s coupled reversion series | Proof | [Read solution](solutions/A259268.md) |
-| #51 | A259270 · Binary divisibility in Hanna’s coupled reversion series | Proof | [Read solution](solutions/A259268.md) |
-| #52 | A259271 · Odd quotients in Hanna’s coupled reversion series | Proof | [Read solution](solutions/A259268.md) |
-| #53 | A260310 · Balanced prime-divisor sums | Proof and disproof | [Read solution](solutions/A260310.md) |
-| #54 | A261781 · Recurrence orders for marked compositions | Proof | [Read solution](solutions/A261781.md) |
-| #55 | A264906 · Taylor coefficients of polygon loop lengths | Proof and disproof | [Read solution](solutions/A264906.md) |
-| #56 | A266685 · Loops formed by arcs on regular polygons | Proof | [Read solution](solutions/A266685.md) |
-| #57 | A268601 · Mathar’s fourth-order recurrence for a radical generating function | Proof | [Read solution](solutions/A268601.md) |
-| #58 | A269870 · Coprimality with the number of odd divisors | Proof | [Read solution](solutions/A269870.md) |
-| #59 | A273464 · Counting lozenge tilings of a triangle | Proof and disproof | [Read solution](solutions/A273464.md) |
-| #60 | A280416 · Reading the right half-axis of rule 262 | Proof | [Read solution](solutions/A280416.md) |
-| #61 | A282715 · Nonzero entries in the ternary generalized Pascal triangle | Proof | [Read solution](solutions/A282715.md) |
-| #62 | A284386 · Kimberling’s substitution word | Proof and disproof | [Read solution](solutions/A284386.md) |
-| #63 | A285356 · Exactly 59 nonincreasing rows | Proof | [Read solution](solutions/A285356.md) |
-| #64 | A287548 · Catalan formulas for five arch-triangle columns | Proof | [Read solution](solutions/A287548.md) |
-| #65 | A292414 · Kotesovec’s logarithmic asymptotic | Proof | [Read solution](solutions/A292414.md) |
-| #66 | A297440 · Total variation of ternary digits | Proof | [Read solution](solutions/A297440.md) |
-| #67 | A297441 · Column recurrences for ternary down-variation | Proof | [Read solution](solutions/A297441.md) |
-| #68 | A297442 · Column recurrences for ternary up-variation | Proof | [Read solution](solutions/A297441.md) |
-| #69 | A297575 · Natural density of divisor-sum multiples | Proof | [Read solution](solutions/A297575.md) |
-| #70 | A306653 · Granvik’s shifted Möbius sums | Proof | [Read solution](solutions/A306653.md) |
-| #71 | A306761 · Exact tenth digital-sum minimum | Proof | [Read solution](solutions/A306761.md) |
-| #72 | A308669 · Doubling rate of the greedy coprime-sum sequence starting at 3 (conjecture 1) | Proof | [Read solution](solutions/A131357.md) |
-| #73 | A309666 · Least square roots with Fibonacci convergent denominators | Proof | [Read solution](solutions/A309666.md) |
-| #74 | A319316 · Comparing powers of four and three in factorials | Proof | [Read solution](solutions/A319316.md) |
-| #75 | A319317 · Comparing powers of four and three in factorials | Proof | [Read solution](solutions/A319316.md) |
-| #76 | A321341 · Four-term Padovan windows | Disproof | [Read solution](solutions/A321341.md) |
-| #77 | A322041 · Coordination numbers of the triangular grid on a torus | Proof | [Read solution](solutions/A322041.md) |
-| #78 | A326411 · Three round-table seating formulas | Disproof | [Read solution](solutions/A326411.md) |
-| #79 | A327035 · Four-term Padovan windows | Disproof | [Read solution](solutions/A321341.md) |
-| #80 | A327551 · Sloane’s perfect shuffle conjecture | Proof | [Read solution](solutions/A327551.md) |
-| #81 | A329512 · Growth of even-width hexagonal cylinders | Proof | [Read solution](solutions/A329512.md) |
-| #82 | A329515 · Growth of odd-width hexagonal cylinders | Proof | [Read solution](solutions/A329512.md) |
-| #83 | A331404 · The inverse-function identity and its convergence radius | Proof and disproof | [Read solution](solutions/A331404.md) |
-| #84 | A332709 · Kagey’s ménage triangle | Proof | [Read solution](solutions/A332709.md) |
-| #85 | A332938 · Longest run and density of primitive Wythoff rows | Proof | [Read solution](solutions/A332938.md) |
-| #86 | A334184 · Widths of prime-divisor descent | Proof and disproof | [Read solution](solutions/A334184.md) |
-| #87 | A336633 · Bala’s three conjectures for the ascent triangle | Proof | [Read solution](solutions/A336633.md) |
-| #88 | A339451 · The greedy bit walk and skew-binary counting | Proof | [Read solution](solutions/A339451.md) |
-| #89 | A339636 · An infinite family of nonquotients of Cantor numbers | Proof | [Read solution](solutions/A339636.md) |
-| #90 | A340880 · Periodicity of Bala’s row polynomials | Proof | [Read solution](solutions/A340880.md) |
-| #91 | A341761 · The subword complexity polynomial | Proof | [Read solution](solutions/A341761.md) |
-| #92 | A342235 · Distances in the tetrastix graph | Proof | [Read solution](solutions/A342235.md) |
-| #93 | A347753 · Internal cutting planes in a row of cubes | Proof | [Read solution](solutions/A347753.md) |
-| #94 | A350963 · Red-tile coordination sequence in the XXOXX tiling | Proof | [Read solution](solutions/A350963.md) |
-| #95 | A351966 · Green-tile coordination sequence in the XXOXX tiling | Proof | [Read solution](solutions/A350963.md) |
-| #96 | A351967 · Blue-tile coordination sequence in the XXOXX tiling | Proof | [Read solution](solutions/A350963.md) |
-| #97 | A352408 · Hanna’s ternary divisibility conjecture for Catalan coefficients | Proof | [Read solution](solutions/A352408.md) |
-| #98 | A352409 · Hanna’s zero coefficient diagonal and congruences | Proof | [Read solution](solutions/A352408.md) |
-| #99 | A352654 · Two diagonals for a Legendre coefficient | Proof | [Read solution](solutions/A352654.md) |
-| #100 | A356015 · Kotesovec’s factorial harmonic-sum constant | Proof | [Read solution](solutions/A356015.md) |
-| #101 | A356459 · Kotesovec’s factorial divisor-sum constant | Proof | [Read solution](solutions/A356459.md) |
-| #102 | A357314 · Decimal palindromes and the Tribonacci word | Proof | [Read solution](solutions/A357314.md) |
-| #103 | A357448 · Frequencies of every factor of Dekking’s word | Proof | [Read solution](solutions/A357448.md) |
-| #104 | A357518 · Factor frequencies of Dekking’s two-block word | Proof | [Read solution](solutions/A357518.md) |
-| #105 | A357638 · Palindromic columns of a partition triangle | Proof | [Read solution](solutions/A357638.md) |
-| #106 | A358976 · Coprimality with the factorial-base digit sum | Proof | [Read solution](solutions/A358976.md) |
-| #107 | A358977 · Coprimality with the primorial-base digit sum | Proof | [Read solution](solutions/A358976.md) |
-| #108 | A359416 · The right-to-left Doudna sequence | Proof | [Read solution](solutions/A359416.md) |
-| #109 | A360374 · Density of nonprimitive Wythoff rows | Proof | [Read solution](solutions/A332938.md) |
-| #110 | A366271 · The normalization factor in Kotesovec’s product | Proof | [Read solution](solutions/A366271.md) |
-| #111 | A368593 · Parity of Hanna’s power series | Proof | [Read solution](solutions/A368593.md) |
-| #112 | A369653 · The primorial arithmetic derivative has density 4/9 | Proof | [Read solution](solutions/A369653.md) |
-| #113 | A371798 · Spezia’s generating function | Proof | [Read solution](solutions/A371798.md) |
-| #114 | A372527 · Powers of two in a squared-substitution series | Proof | [Read solution](solutions/A372527.md) |
-| #115 | A372709 · Divisor counts in the last row of the multiplication table | Disproof | [Read solution](solutions/A372709.md) |
-| #116 | A372710 · Divisor sums in the last row of the multiplication table | Disproof | [Read solution](solutions/A372709.md) |
-| #117 | A373598 · Simultaneous primorial derivative divisibility | Proof | [Read solution](solutions/A373598.md) |
-| #118 | A374385 · Roots of a periodic divisor-weight series | Proof | [Read solution](solutions/A374385.md) |
-| #119 | A374412 · Exponents of the roots of the divisor-weight polynomial | Proof | [Read solution](solutions/A374412.md) |
-| #120 | A375231 · Checkerboard permanent identity | Disproof | [Read solution](solutions/A375231.md) |
-| #121 | A376238 · Column runs after the first triangular deletion | Proof | [Read solution](solutions/A376239.md) |
-| #122 | A376239 · Column runs in the original triangular queue | Proof | [Read solution](solutions/A376239.md) |
-| #123 | A376798 · Eventual period 48 for polycube symmetry orbits | Proof | [Read solution](solutions/A376798.md) |
-| #124 | A378424 · Divisors of the Catalan product exponents | Proof | [Read solution](solutions/A378424.md) |
-| #125 | A380739 · Sycamore’s binary-weight permutation | Proof | [Read solution](solutions/A380739.md) |
-| #126 | A381810 · Kurkov’s binary partition matrix | Proof and disproof | [Read solution](solutions/A381810.md) |
-| #127 | A381932 · The subleading term of the iterated exponential | Disproof | [Read solution](solutions/A381932.md) |
-| #128 | A382237 · Pimentel’s digit-subset sequence outgrows the primes | Proof | [Read solution](solutions/A382237.md) |
-| #129 | A382868 · Sycamore’s greedy permutation | Proof | [Read solution](solutions/A382868.md) |
-| #130 | A385330 · Nagy’s rotating stars | Proof | [Read solution](solutions/A385330.md) |
-| #131 | A385355 · Stable nullity of uniform binary matrices | Proof and disproof | [Read solution](solutions/A385355.md) |
-| #132 | A387084 · Mathar’s recurrence for Manyama’s binomial series | Proof | [Read solution](solutions/A387084.md) |
-| #133 | A387631 · Sombor energy on a triangular honeycomb board | Disproof | [Read solution](solutions/A387631.md) |
-| #134 | A391736 · A carryless quotient missed by a cubic search | Disproof | [Read solution](solutions/A391736.md) |
-| #135 | A391925 · Five identities between carryless multiplication rows | Proof | [Read solution](solutions/A391925.md) |
-| #136 | A392211 · Mathar’s recurrence for Manyama’s quartic series | Proof | [Read solution](solutions/A392211.md) |
-| #137 | A393039 · Upper bound for maximum Mahler measure (conjecture 2) | Proof | [Read solution](solutions/A393039.md) |
-| #138 | A393870 · Hanna’s functional-iteration series | Proof | [Read solution](solutions/A393870.md) |
-| #139 | A395160 · Odd divisors in the symmetric representation of sigma | Proof | [Read solution](solutions/A395160.md) |
-| #140 | A395348 · Black queens on a square spiral | Proof | [Read solution](solutions/A395348.md) |
-| #141 | A395349 · Red queens on a square spiral | Proof | [Read solution](solutions/A395348.md) |
-| #142 | A396563 · Kurkov’s determinant of Stirling numbers | Proof | [Read solution](solutions/A396563.md) |
-| #143 | A396760 · The records of the four-square balance gap | Proof | [Read solution](solutions/A396760.md) |
-| #144 | A397443 · Uniqueness of the parameter in a prime-counting asymptotic | Disproof | [Read solution](solutions/A397443.md) |
-| #145 | A397902 · Four consecutive degrees ending at a power of two | Proof | [Read solution](solutions/A397902.md) |
+| # | Problem | Mathematical field | Result | Solution |
+| ---: | --- | --- | --- | --- |
+| #1 | A001752 · A coefficient of Spezia’s characteristic polynomial | Linear algebra | Proof | [Read solution](solutions/A001752.md) |
+| #2 | A007052 · Two kinds of ordered set partitions | Enumerative combinatorics | Proof | [Read solution](solutions/A007052.md) |
+| #3 | A011965 · Kurkov’s binary formula for Bell differences | Enumerative combinatorics | Proof | [Read solution](solutions/A011965.md) |
+| #4 | A023110 · Squares with square decimal truncations | Number theory | Proof | [Read solution](solutions/A023110.md) |
+| #5 | A025012 · Central heptanomial coefficients | Enumerative combinatorics | Proof and disproof | [Read solution](solutions/A025012.md) |
+| #6 | A038348 · Terms in the derivatives of the gamma function | Analysis | Proof | [Read solution](solutions/A038348.md) |
+| #7 | A052870 · Generating functions for the INRIA set grammar | Enumerative combinatorics | Proof | [Read solution](solutions/A052870.md) |
+| #8 | A062205 · Congruences for multiple sequence alignments | Enumerative combinatorics | Proof | [Read solution](solutions/A062205.md) |
+| #9 | A079243 · Howroyd’s divisor count for binary operations | Algebra | Proof | [Read solution](solutions/A079243.md) |
+| #10 | A080894 · The exponential of the Motzkin series | Enumerative combinatorics | Proof | [Read solution](solutions/A080894.md) |
+| #11 | A085260 · Ratio-determined insertion sequences | Discrete dynamics | Proof | [Read solution](solutions/A085260.md) |
+| #12 | A095149 · Superprimorial divisors and the Bell triangle | Number theory | Proof | [Read solution](solutions/A095149.md) |
+| #13 | A107267 · Colored Motzkin paths | Enumerative combinatorics | Proof | [Read solution](solutions/A107267.md) |
+| #14 | A109035 · Growth of irreducible square partitions at nonsquare indices | Number theory | Proof | [Read solution](solutions/A109035.md) |
+| #15 | A109036 · Growth of irreducible partitions into smaller squares | Number theory | Proof | [Read solution](solutions/A109035.md) |
+| #16 | A109037 · Growth of irreducible triangular partitions at nontriangular indices | Number theory | Proof | [Read solution](solutions/A109037.md) |
+| #17 | A109038 · Growth of irreducible partitions into smaller triangular numbers | Number theory | Proof | [Read solution](solutions/A109037.md) |
+| #18 | A113413 · Schulte’s formula for the coordination triangle | Enumerative combinatorics | Proof | [Read solution](solutions/A113413.md) |
+| #19 | A113676 · Rows cut from Golomb’s sequence | Enumerative combinatorics | Proof | [Read solution](solutions/A113676.md) |
+| #20 | A124380 · Logarithmic growth of a generating-function coefficient | Analysis | Proof | [Read solution](solutions/A124380.md) |
+| #21 | A125312 · The prime-input Moessner triangle | Number theory | Disproof | [Read solution](solutions/A125312.md) |
+| #22 | A131357 · Doubling rate of the greedy coprime-sum sequence starting at 2 | Number theory | Proof | [Read solution](solutions/A131357.md) |
+| #23 | A131388 · Permutation conjecture for arbitrary starts in Kimberling’s Rule 1 | Discrete dynamics | Disproof | [Read solution](solutions/A131388.md) |
+| #24 | A133135 · Curtz’s inverse polynomial triangle | Algebra | Proof and disproof | [Read solution](solutions/A133135.md) |
+| #25 | A144841 · Five points and 54 regions of a ball | Discrete geometry | Disproof | [Read solution](solutions/A144841.md) |
+| #26 | A153197 · Adamson’s Bessel-number two-cycle | Enumerative combinatorics | Proof | [Read solution](solutions/A153197.md) |
+| #27 | A170941 · Involutions avoiding adjacent transpositions | Probability | Proof | [Read solution](solutions/A170941.md) |
+| #28 | A173419 · Shortest arithmetic programs | Theoretical computer science | Disproof | [Read solution](solutions/A173419.md) |
+| #29 | A177780 · Hanna’s scaled product identities at q = 3 | Enumerative combinatorics | Proof | [Read solution](solutions/A177780.md) |
+| #30 | A177781 · Hanna’s scaled product identities at q = 4 | Enumerative combinatorics | Proof | [Read solution](solutions/A177780.md) |
+| #31 | A185095 · Cosine sums and generating functions for path walks | Graph theory | Proof and disproof | [Read solution](solutions/A198632.md) |
+| #32 | A193418 · An upper bound for steric tree growth | Enumerative combinatorics | Disproof | [Read solution](solutions/A193418.md) |
+| #33 | A198632 · Closed walks of even length on a path | Graph theory | Proof | [Read solution](solutions/A198632.md) |
+| #34 | A204573 · Squares with square base-six truncations | Number theory | Proof | [Read solution](solutions/A204573.md) |
+| #35 | A208060 · Weighted floor products | Analysis | Proof | [Read solution](solutions/A208060.md) |
+| #36 | A212392 · Divisibility in Hanna’s quadratic self-composition equation | Number theory | Proof | [Read solution](solutions/A212392.md) |
+| #37 | A212425 · Divisibility in Hanna’s cubic self-composition equation | Number theory | Proof | [Read solution](solutions/A212392.md) |
+| #38 | A217876 · Adjacent transpositions in a random involution | Probability | Proof | [Read solution](solutions/A217876.md) |
+| #39 | A224898 · Beck’s signed count of gap partitions | Enumerative combinatorics | Proof and disproof | [Read solution](solutions/A224898.md) |
+| #40 | A227368 · Minimum binary codes for integer partitions | Enumerative combinatorics | Proof | [Read solution](solutions/A227368.md) |
+| #41 | A227370 · First occurrences of partition weights | Enumerative combinatorics | Proof | [Read solution](solutions/A227370.md) |
+| #42 | A232441 · Cosine power sums and closed walks on a path | Graph theory | Proof | [Read solution](solutions/A232441.md) |
+| #43 | A233283 · Record positions of consecutive Fibonacci divisors | Number theory | Proof | [Read solution](solutions/A233283.md) |
+| #44 | A236401 · The Kurepa determinant | Linear algebra | Proof | [Read solution](solutions/A236401.md) |
+| #45 | A237591 · Consecutive partitions and the divisor staircase | Enumerative combinatorics | Proof | [Read solution](solutions/A237591.md) |
+| #46 | A237593 · Nested symmetric Dyck paths | Enumerative combinatorics | Proof | [Read solution](solutions/A237593.md) |
+| #47 | A245080 · Density of proper divisibility between prime-factor counts | Number theory | Disproof | [Read solution](solutions/A245080.md) |
+| #48 | A249223 · The periods and partition interpretations of divisor-width columns | Number theory | Proof | [Read solution](solutions/A249223.md) |
+| #49 | A254439 · Irwin’s count of two-pan balance partitions | Enumerative combinatorics | Proof | [Read solution](solutions/A254439.md) |
+| #50 | A259268 · Ternary divisibility in Hanna’s coupled reversion series | Algebra | Proof | [Read solution](solutions/A259268.md) |
+| #51 | A259270 · Binary divisibility in Hanna’s coupled reversion series | Algebra | Proof | [Read solution](solutions/A259268.md) |
+| #52 | A259271 · Odd quotients in Hanna’s coupled reversion series | Algebra | Proof | [Read solution](solutions/A259268.md) |
+| #53 | A260310 · Balanced prime-divisor sums | Number theory | Proof and disproof | [Read solution](solutions/A260310.md) |
+| #54 | A261781 · Recurrence orders for marked compositions | Enumerative combinatorics | Proof | [Read solution](solutions/A261781.md) |
+| #55 | A264906 · Taylor coefficients of polygon loop lengths | Discrete geometry | Proof and disproof | [Read solution](solutions/A264906.md) |
+| #56 | A266685 · Loops formed by arcs on regular polygons | Discrete geometry | Proof | [Read solution](solutions/A266685.md) |
+| #57 | A268601 · Mathar’s fourth-order recurrence for a radical generating function | Enumerative combinatorics | Proof | [Read solution](solutions/A268601.md) |
+| #58 | A269870 · Coprimality with the number of odd divisors | Number theory | Proof | [Read solution](solutions/A269870.md) |
+| #59 | A273464 · Counting lozenge tilings of a triangle | Enumerative combinatorics | Proof and disproof | [Read solution](solutions/A273464.md) |
+| #60 | A280416 · Reading the right half-axis of rule 262 | Theoretical computer science | Proof | [Read solution](solutions/A280416.md) |
+| #61 | A282715 · Nonzero entries in the ternary generalized Pascal triangle | Combinatorics on words | Proof | [Read solution](solutions/A282715.md) |
+| #62 | A284386 · Kimberling’s substitution word | Combinatorics on words | Proof and disproof | [Read solution](solutions/A284386.md) |
+| #63 | A285356 · Exactly 59 nonincreasing rows | Number theory | Proof | [Read solution](solutions/A285356.md) |
+| #64 | A287548 · Catalan formulas for five arch-triangle columns | Enumerative combinatorics | Proof | [Read solution](solutions/A287548.md) |
+| #65 | A292414 · Kotesovec’s logarithmic asymptotic | Analysis | Proof | [Read solution](solutions/A292414.md) |
+| #66 | A297440 · Total variation of ternary digits | Combinatorics on words | Proof | [Read solution](solutions/A297440.md) |
+| #67 | A297441 · Column recurrences for ternary down-variation | Combinatorics on words | Proof | [Read solution](solutions/A297441.md) |
+| #68 | A297442 · Column recurrences for ternary up-variation | Combinatorics on words | Proof | [Read solution](solutions/A297441.md) |
+| #69 | A297575 · Natural density of divisor-sum multiples | Number theory | Proof | [Read solution](solutions/A297575.md) |
+| #70 | A306653 · Granvik’s shifted Möbius sums | Number theory | Proof | [Read solution](solutions/A306653.md) |
+| #71 | A306761 · Exact tenth digital-sum minimum | Number theory | Proof | [Read solution](solutions/A306761.md) |
+| #72 | A308669 · Doubling rate of the greedy coprime-sum sequence starting at 3 (conjecture 1) | Number theory | Proof | [Read solution](solutions/A131357.md) |
+| #73 | A309666 · Least square roots with Fibonacci convergent denominators | Number theory | Proof | [Read solution](solutions/A309666.md) |
+| #74 | A319316 · Comparing powers of four and three in factorials | Number theory | Proof | [Read solution](solutions/A319316.md) |
+| #75 | A319317 · Comparing powers of four and three in factorials | Number theory | Proof | [Read solution](solutions/A319316.md) |
+| #76 | A321341 · Four-term Padovan windows | Discrete dynamics | Disproof | [Read solution](solutions/A321341.md) |
+| #77 | A322041 · Coordination numbers of the triangular grid on a torus | Graph theory | Proof | [Read solution](solutions/A322041.md) |
+| #78 | A326411 · Three round-table seating formulas | Enumerative combinatorics | Disproof | [Read solution](solutions/A326411.md) |
+| #79 | A327035 · Four-term Padovan windows | Discrete dynamics | Disproof | [Read solution](solutions/A321341.md) |
+| #80 | A327551 · Sloane’s perfect shuffle conjecture | Enumerative combinatorics | Proof | [Read solution](solutions/A327551.md) |
+| #81 | A329512 · Growth of even-width hexagonal cylinders | Graph theory | Proof | [Read solution](solutions/A329512.md) |
+| #82 | A329515 · Growth of odd-width hexagonal cylinders | Graph theory | Proof | [Read solution](solutions/A329512.md) |
+| #83 | A331404 · The inverse-function identity and its convergence radius | Analysis | Proof and disproof | [Read solution](solutions/A331404.md) |
+| #84 | A332709 · Kagey’s ménage triangle | Enumerative combinatorics | Proof | [Read solution](solutions/A332709.md) |
+| #85 | A332938 · Longest run and density of primitive Wythoff rows | Number theory | Proof | [Read solution](solutions/A332938.md) |
+| #86 | A334184 · Widths of prime-divisor descent | Number theory | Proof and disproof | [Read solution](solutions/A334184.md) |
+| #87 | A336633 · Bala’s three conjectures for the ascent triangle | Enumerative combinatorics | Proof | [Read solution](solutions/A336633.md) |
+| #88 | A339451 · The greedy bit walk and skew-binary counting | Discrete dynamics | Proof | [Read solution](solutions/A339451.md) |
+| #89 | A339636 · An infinite family of nonquotients of Cantor numbers | Number theory | Proof | [Read solution](solutions/A339636.md) |
+| #90 | A340880 · Periodicity of Bala’s row polynomials | Number theory | Proof | [Read solution](solutions/A340880.md) |
+| #91 | A341761 · The subword complexity polynomial | Combinatorics on words | Proof | [Read solution](solutions/A341761.md) |
+| #92 | A342235 · Distances in the tetrastix graph | Graph theory | Proof | [Read solution](solutions/A342235.md) |
+| #93 | A347753 · Internal cutting planes in a row of cubes | Discrete geometry | Proof | [Read solution](solutions/A347753.md) |
+| #94 | A350963 · Red-tile coordination sequence in the XXOXX tiling | Graph theory | Proof | [Read solution](solutions/A350963.md) |
+| #95 | A351966 · Green-tile coordination sequence in the XXOXX tiling | Graph theory | Proof | [Read solution](solutions/A350963.md) |
+| #96 | A351967 · Blue-tile coordination sequence in the XXOXX tiling | Graph theory | Proof | [Read solution](solutions/A350963.md) |
+| #97 | A352408 · Hanna’s ternary divisibility conjecture for Catalan coefficients | Number theory | Proof | [Read solution](solutions/A352408.md) |
+| #98 | A352409 · Hanna’s zero coefficient diagonal and congruences | Number theory | Proof | [Read solution](solutions/A352408.md) |
+| #99 | A352654 · Two diagonals for a Legendre coefficient | Enumerative combinatorics | Proof | [Read solution](solutions/A352654.md) |
+| #100 | A356015 · Kotesovec’s factorial harmonic-sum constant | Analysis | Proof | [Read solution](solutions/A356015.md) |
+| #101 | A356459 · Kotesovec’s factorial divisor-sum constant | Analysis | Proof | [Read solution](solutions/A356459.md) |
+| #102 | A357314 · Decimal palindromes and the Tribonacci word | Combinatorics on words | Proof | [Read solution](solutions/A357314.md) |
+| #103 | A357448 · Frequencies of every factor of Dekking’s word | Combinatorics on words | Proof | [Read solution](solutions/A357448.md) |
+| #104 | A357518 · Factor frequencies of Dekking’s two-block word | Combinatorics on words | Proof | [Read solution](solutions/A357518.md) |
+| #105 | A357638 · Palindromic columns of a partition triangle | Enumerative combinatorics | Proof | [Read solution](solutions/A357638.md) |
+| #106 | A358976 · Coprimality with the factorial-base digit sum | Number theory | Proof | [Read solution](solutions/A358976.md) |
+| #107 | A358977 · Coprimality with the primorial-base digit sum | Number theory | Proof | [Read solution](solutions/A358976.md) |
+| #108 | A359416 · The right-to-left Doudna sequence | Number theory | Proof | [Read solution](solutions/A359416.md) |
+| #109 | A360374 · Density of nonprimitive Wythoff rows | Number theory | Proof | [Read solution](solutions/A332938.md) |
+| #110 | A366271 · The normalization factor in Kotesovec’s product | Analysis | Proof | [Read solution](solutions/A366271.md) |
+| #111 | A368593 · Parity of Hanna’s power series | Number theory | Proof | [Read solution](solutions/A368593.md) |
+| #112 | A369653 · The primorial arithmetic derivative has density 4/9 | Number theory | Proof | [Read solution](solutions/A369653.md) |
+| #113 | A371798 · Spezia’s generating function | Enumerative combinatorics | Proof | [Read solution](solutions/A371798.md) |
+| #114 | A372527 · Powers of two in a squared-substitution series | Number theory | Proof | [Read solution](solutions/A372527.md) |
+| #115 | A372709 · Divisor counts in the last row of the multiplication table | Number theory | Disproof | [Read solution](solutions/A372709.md) |
+| #116 | A372710 · Divisor sums in the last row of the multiplication table | Number theory | Disproof | [Read solution](solutions/A372709.md) |
+| #117 | A373598 · Simultaneous primorial derivative divisibility | Number theory | Proof | [Read solution](solutions/A373598.md) |
+| #118 | A374385 · Roots of a periodic divisor-weight series | Algebra | Proof | [Read solution](solutions/A374385.md) |
+| #119 | A374412 · Exponents of the roots of the divisor-weight polynomial | Algebra | Proof | [Read solution](solutions/A374412.md) |
+| #120 | A375231 · Checkerboard permanent identity | Linear algebra | Disproof | [Read solution](solutions/A375231.md) |
+| #121 | A376238 · Column runs after the first triangular deletion | Enumerative combinatorics | Proof | [Read solution](solutions/A376239.md) |
+| #122 | A376239 · Column runs in the original triangular queue | Enumerative combinatorics | Proof | [Read solution](solutions/A376239.md) |
+| #123 | A376798 · Eventual period 48 for polycube symmetry orbits | Discrete geometry | Proof | [Read solution](solutions/A376798.md) |
+| #124 | A378424 · Divisors of the Catalan product exponents | Number theory | Proof | [Read solution](solutions/A378424.md) |
+| #125 | A380739 · Sycamore’s binary-weight permutation | Number theory | Proof | [Read solution](solutions/A380739.md) |
+| #126 | A381810 · Kurkov’s binary partition matrix | Enumerative combinatorics | Proof and disproof | [Read solution](solutions/A381810.md) |
+| #127 | A381932 · The subleading term of the iterated exponential | Enumerative combinatorics | Disproof | [Read solution](solutions/A381932.md) |
+| #128 | A382237 · Pimentel’s digit-subset sequence outgrows the primes | Number theory | Proof | [Read solution](solutions/A382237.md) |
+| #129 | A382868 · Sycamore’s greedy permutation | Number theory | Proof | [Read solution](solutions/A382868.md) |
+| #130 | A385330 · Nagy’s rotating stars | Discrete geometry | Proof | [Read solution](solutions/A385330.md) |
+| #131 | A385355 · Stable nullity of uniform binary matrices | Probability | Proof and disproof | [Read solution](solutions/A385355.md) |
+| #132 | A387084 · Mathar’s recurrence for Manyama’s binomial series | Enumerative combinatorics | Proof | [Read solution](solutions/A387084.md) |
+| #133 | A387631 · Sombor energy on a triangular honeycomb board | Graph theory | Disproof | [Read solution](solutions/A387631.md) |
+| #134 | A391736 · A carryless quotient missed by a cubic search | Number theory | Disproof | [Read solution](solutions/A391736.md) |
+| #135 | A391925 · Five identities between carryless multiplication rows | Theoretical computer science | Proof | [Read solution](solutions/A391925.md) |
+| #136 | A392211 · Mathar’s recurrence for Manyama’s quartic series | Enumerative combinatorics | Proof | [Read solution](solutions/A392211.md) |
+| #137 | A393039 · Upper bound for maximum Mahler measure (conjecture 2) | Analysis | Proof | [Read solution](solutions/A393039.md) |
+| #138 | A393870 · Hanna’s functional-iteration series | Algebra | Proof | [Read solution](solutions/A393870.md) |
+| #139 | A395160 · Odd divisors in the symmetric representation of sigma | Number theory | Proof | [Read solution](solutions/A395160.md) |
+| #140 | A395348 · Black queens on a square spiral | Enumerative combinatorics | Proof | [Read solution](solutions/A395348.md) |
+| #141 | A395349 · Red queens on a square spiral | Enumerative combinatorics | Proof | [Read solution](solutions/A395348.md) |
+| #142 | A396563 · Kurkov’s determinant of Stirling numbers | Linear algebra | Proof | [Read solution](solutions/A396563.md) |
+| #143 | A396760 · The records of the four-square balance gap | Number theory | Proof | [Read solution](solutions/A396760.md) |
+| #144 | A397443 · Uniqueness of the parameter in a prime-counting asymptotic | Number theory | Disproof | [Read solution](solutions/A397443.md) |
+| #145 | A397902 · Four consecutive degrees ending at a power of two | Number theory | Proof | [Read solution](solutions/A397902.md) |
+
+## Mathematical fields
+
+Each problem has one primary field, chosen for the question it asks. Related entries with a shared proof each count once.
+
+| Mathematical field | Problems |
+| --- | ---: |
+| Number theory | 49 |
+| Enumerative combinatorics | 38 |
+| Graph theory | 11 |
+| Analysis | 9 |
+| Combinatorics on words | 9 |
+| Algebra | 8 |
+| Discrete geometry | 6 |
+| Discrete dynamics | 5 |
+| Linear algebra | 4 |
+| Probability | 3 |
+| Theoretical computer science | 3 |
+| **Total** | **145** |
 
 ## Related work
 

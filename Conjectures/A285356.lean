@@ -1,3 +1,19 @@
+/-
+Exactly 59 nonincreasing rows
+
+Exactly which rows of Höft’s divisor staircase are nonincreasing?
+
+Höft listed 59 row numbers and tested his conjectured classification up to five million.
+The proof gives the exact list for every positive n. Its largest element is 155. For
+every n > 231 it locates the rightmost inversion and proves that all subsequent entries
+are 1. It also certifies the two exceptions at 174 and 231 to the stronger bound on the
+inversion column. The classification covers all four conjectures in the companion entry.
+Höft’s 2017 note illustrates the position formula. LeftToSolve lists A237591, and its
+signed proof includes this companion theorem.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A285356.md
+-/
+
 module
 
 public import Conjectures.StaircaseInversions

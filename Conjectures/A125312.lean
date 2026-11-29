@@ -1,3 +1,22 @@
+/-
+The prime-input Moessner triangle
+
+Does the logarithm of a row sum in the prime-input Moessner triangle stay close to the
+linear function suggested by the first examples?
+
+Adamson observed that the logarithms of two early row sums were close to 2n−3. The
+difference grows without bound. If Sₙ is the sum of the circled entries in row n, then n!
+≤ Sₙ ≤ n⁴ n! for every n ≥ 16. In particular, log Sₙ / (n log n) tends to 1.
+
+The formal sieve starts with consecutive blocks of primes. At each pass it deletes the
+last entry in each block and takes partial sums across block boundaries. The same sieve
+on unit inputs has row sum n!, by a polynomial recurrence. Its monotonicity and a prime-
+counting estimate give both bounds for prime inputs. Moessner and Paasche studied the
+underlying classical sieve.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A125312.md
+-/
+
 module
 
 public import Conjectures.MoessnerSieve

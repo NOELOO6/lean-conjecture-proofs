@@ -1,3 +1,18 @@
+/-
+Maximum Mahler measure
+
+How large can the Mahler measure of a polynomial with coefficients in the ternary
+alphabet be for its degree?
+
+For ternary polynomials of positive degree d, the maximum Mahler measure is at most
+√(d+1−1/(d+1)). This proves Charles R. Greathouse IV’s second conjecture. The proof
+multiplies the polynomial by a binomial that cancels part of its middle coefficient, then
+applies Landau’s inequality. Multiplication by x also proves that the maximum is
+nondecreasing. Strict increase in every degree remains open here.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A393039.md
+-/
+
 module
 
 public import Mathlib.Analysis.Polynomial.MahlerMeasure

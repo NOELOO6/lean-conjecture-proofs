@@ -1,3 +1,20 @@
+/-
+Roots of a periodic divisor-weight series
+
+What are the power sums of the zeros of the reduced denominator in Granvik’s periodic
+generating function?
+
+Mats Granvik asked for the power sums of the roots of the reduced denominator of a
+periodic generating function. If r is the product of the different primes dividing n, the
+roots are precisely the primitive r-th roots. The proof evaluates one full period at each
+n-th root of unity and determines exactly which factors survive cancellation. This gives
+every power sum, the root count, the value at 1, and the squarefree case. Andrei
+Zabolotskii identified the cyclotomic denominator and observed the last two consequences
+in 2025.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A374385.md
+-/
+
 module
 
 public import Conjectures.CyclotomicReducedDenominators

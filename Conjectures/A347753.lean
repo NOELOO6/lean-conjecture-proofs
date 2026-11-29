@@ -1,3 +1,22 @@
+/-
+Internal cutting planes in a row of cubes
+
+How many different planes through vertices cut a row of adjacent cubes?
+
+Scott Shannon conjectured that the vertices of a row of n adjacent cubes determine
+(n+1)(2(n+1)²−1) distinct planes that cut the row. Lean counts sets of real points. Each
+plane must contain three noncollinear vertices and have row vertices strictly on both
+sides.
+
+An affine graph over the end square is determined by its integer heights at three of the
+four corners. For t = n+1 there are t³ triples at the first three corners. Each choice of
+a different missing corner contributes another 2 binom(t+1,3) triples. Two constant
+graphs are boundary faces. The two internal diagonal planes parallel to the row complete
+the count.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A347753.md
+-/
+
 module
 
 public import Conjectures.CubePlaneVertical

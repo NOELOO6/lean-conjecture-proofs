@@ -1,3 +1,21 @@
+/-
+Closed walks on a path
+
+How do closed walks on a finite path determine the row generating function, and does the
+proposed cosine truncation reproduce the count?
+
+For a path on 2q vertices, half the total number of closed walks of length 2k equals the
+kth coefficient of Jeffery’s rational generating function for row q of A185095. The Lean
+proof constructs the generating function for walks between each pair of vertices,
+including the two boundary vertices, and sums its diagonal. The spectral proof gives the
+corrected cosine sum with q summands, one per eigenvalue pair. The printed upper limit
+k+1 already fails at q=2 and k=0. A continuant identity proves that each column has zero
+second differences for k<2q+1 and a generating function with denominator (1−x)². Barbero
+studied the walk and cosine identities in 2014.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A198632.md
+-/
+
 module
 
 public import Mathlib.Tactic

@@ -1,3 +1,18 @@
+/-
+An upper bound for steric tree growth
+
+Is the predicted logarithmic growth rate compatible with the number of marked steric
+trees in the defining sum?
+
+The cycle-index recurrence for rooted steric trees and the generating function for a
+spine with two marked ends give A005960(n) ≤ (5/2)(15/4)ⁿ. Together with the floor-sum
+formula for A193418, this places the logarithmic growth rate strictly below the proposed
+value. The proof checks coefficient stability for both height recurrences and needs no
+numerical asymptotic estimate.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A193418.md
+-/
+
 module
 
 public import Mathlib.Tactic

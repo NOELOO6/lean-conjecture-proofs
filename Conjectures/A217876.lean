@@ -1,3 +1,23 @@
+/-
+Adjacent transpositions in a random involution
+
+What is the limiting distribution of the number of adjacent transpositions in a uniformly
+chosen involution?
+
+Choose an involution uniformly among all involutions of n elements. David Callan
+conjectured that its number of adjacent transpositions has a Poisson limit with mean one.
+The formal proof gives the limit e⁻¹/r! of the probability of exactly r cycles of the
+form (i,i+1), for every r ≥ 0. Fixed points are allowed.
+
+A choice of k marked adjacent transpositions occupies k disjoint edges of a path. There
+are binomial(n−k,k) such edge sets. Removing their 2k endpoints leaves an arbitrary
+involution on the remaining labels. This gives every binomial moment, bounds it above by
+1/k!, and yields its limit 1/k! as n grows. Binomial inversion and dominated convergence
+give the full mass function.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A217876.md
+-/
+
 module
 
 public import Conjectures.InvolutionInversion

@@ -1,3 +1,22 @@
+/-
+Two diagonals for a Legendre coefficient
+
+Can one Legendre polynomial coefficient be read along two different diagonals of the same
+rational power series?
+
+Evaluate the ordinary Legendre polynomial Pₘ at (1+t)/(1−t) and take the coefficient of
+tᵐ⁺¹. Peter Bala conjectured that this also counts the coefficients of xᵐyᵐzᵐ⁺¹ and
+xᵐyᵐ⁺¹zᵐ in the reciprocal of 1−x−xy−yz−xz−xyz. Lean verifies both equalities for every m
+≥ 0.
+
+The coefficient of xᵐ in the reciprocal is (1+y)ᵐ(1+z)ᵐ/(1−yz)ᵐ⁺¹. Expanding gives the
+same finite binomial sum as the Legendre coefficient. The proof checks the reciprocal by
+multiplication in three independent formal variables and recovers Rodrigues’ formula for
+the ordinary Legendre polynomial from Mathlib’s shifted normalization.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A352654.md
+-/
+
 module
 
 public import Conjectures.LegendreRodrigues

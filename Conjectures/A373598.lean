@@ -1,3 +1,18 @@
+/-
+Simultaneous primorial derivative divisibility
+
+What is the density of inputs divisible by three whose primorial encoding also has
+arithmetic derivative divisible by three?
+
+Karttunen observed a mean close to 1/18 for the indicator that both n and the arithmetic
+derivative of the primorial-base encoding of n are divisible by three. Among six
+consecutive arguments, only the first can satisfy both conditions. One third of those
+first arguments qualify by equidistribution of the higher digits modulo three. The last
+incomplete block contributes at most 6/N to the average.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A373598.md
+-/
+
 module
 
 public import Conjectures.PrimorialDensity

@@ -1,3 +1,23 @@
+/-
+Terms in the derivatives of the gamma function
+
+How many distinct products remain in a derivative of Γ(1+x) at x = 0 after even zeta
+values have been expressed in powers of π?
+
+David Ulgenes counted four distinct products in the fourth derivative of Γ(1+x) at zero.
+The coefficient of degree four in the defining Euler product is 4, the fifth displayed
+term of this zero-based sequence. The proof treats every derivative order and uses this
+indexing throughout.
+
+Expanding the classical log-gamma Taylor series gives a term for each partition. Euler’s
+even-zeta formula turns every even part into copies of π². Odd parts mark Euler’s
+constant or an odd zeta value. Every contribution in a fixed degree has the same sign.
+Lean proves the exact support after collecting these monomials and identifies its
+generating function with the Euler product for parts 2 and all positive odd parts.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A038348.md
+-/
+
 module
 
 public import Mathlib.Combinatorics.Enumerative.Partition.Glaisher

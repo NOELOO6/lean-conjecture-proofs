@@ -1,3 +1,19 @@
+/-
+Growth of irreducible triangular partitions
+
+How does the number of irreducible partitions into triangular numbers grow, including at
+nontriangular indices?
+
+The number of irreducible partitions into smaller triangular numbers tends to infinity.
+The original irreducible count also tends to infinity along nontriangular indices and is
+unbounded. The proof gives the same degree-eight threshold as for squares. Two triangular
+parts of sizes Q(2Q−1) and Q(2Q+1) can fill every sufficiently large multiple of Q, which
+makes it possible to construct many distinct irreducible partitions. The surjectivity
+question in A109037 remains open.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A109037.md
+-/
+
 module
 
 public import Conjectures.A109035

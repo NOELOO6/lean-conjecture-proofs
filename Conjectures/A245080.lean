@@ -1,3 +1,19 @@
+/-
+Density of proper divisibility between prime-factor counts
+
+How frequent are integers for which the number of distinct prime factors properly divides
+the number with multiplicity?
+
+Let ω(n) count distinct prime factors and Ω(n) count them with multiplicity. The integers
+for which ω(n) properly divides Ω(n) have natural density zero. The ratio of the index to
+the corresponding sequence term also tends to zero, resolving Sykora’s proposed positive
+limit. The proof shows that the proportion of integers with at most k distinct prime
+factors tends to zero for every fixed k, whereas a large difference Ω(n)−ω(n) forces a
+large square divisor.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A245080.md
+-/
+
 module
 
 public import Mathlib.Tactic

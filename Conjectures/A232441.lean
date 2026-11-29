@@ -1,3 +1,23 @@
+/-
+Cosine power sums and closed walks on a path
+
+How does Jeffery’s truncated cosine sum compare with the exact number of closed walks on
+a path?
+
+L. Edson Jeffery asked whether the truncated cosine power sum A232441 equals half the
+number of length-2k closed walks on the path with n−1 vertices, rounded down. The proof
+counts actual graph walks. It diagonalizes the adjacency matrix with sine eigenvectors,
+then pairs opposite eigenvalues. At k = 0 the count is simply n−1. At positive k it is
+even, as transposing the matrix exchanges the two possible directions of a distinguished
+edge.
+
+Wolfdieter Lang gave the closed-walk spectral interpretation in A198632. Stefano
+Barbero’s 2014 paper establishes the even-vertex case. This formalization covers both
+parities and length zero.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A232441.md
+-/
+
 module
 
 public import Conjectures.PathSpectralTrace

@@ -1,3 +1,24 @@
+/-
+Nested symmetric Dyck paths
+
+Are the reflected staircase paths nested, and what is the area between two consecutive
+paths?
+
+Reflecting the consecutive-partition staircase across the diagonal completes a Dyck path.
+Its area is the sum of all positive divisors of the integers 1 through n. Consecutive
+paths never cross, and the area between them is the sum of the divisors of n. The Lean
+statement compares the two polygonal paths at every real diagonal coordinate they share.
+Höft discussed noncrossing and gave an earlier proof of the area formula.
+
+At a fixed distance from the diagonal, the height records the vertical steps already
+taken. Write m as a power of two times an odd number u. For each odd divisor d of m,
+pairing d with u/d makes the combined change in this height nonnegative at every cutoff.
+Linear interpolation gives the inequality along the edges. Reversing and reflecting the
+first half doubles its shoelace sum.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A237593.md
+-/
+
 module
 
 public import Conjectures.StaircaseInversions

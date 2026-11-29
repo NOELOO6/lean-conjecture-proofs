@@ -1,3 +1,24 @@
+/-
+Divisors of the Catalan product exponents
+
+How divisible are the exponents in the infinite-product expansion of the Catalan
+generating function?
+
+Thomas Scheuerle asked whether the exponent of 1+xⁿ in the Catalan product is divisible
+by the multiplicative function with prime-power values p^min(e,p−1). In fact every odd
+prime power dividing n divides the exponent, and every even index has even exponent.
+
+The proof pairs factors in central binomial coefficients modulo prime powers. Möbius
+inversion transfers the congruences to primitive balanced word counts. Dividing by 2n and
+summing along successive halvings gives natural exponents. To identify them, Lean
+compares the logarithmic derivative of each finite product to that of the Catalan series
+and proves coefficient stabilization and uniqueness in all positive degrees. The necklace
+interpretation and halving recurrence appear in Scheuerle’s November 2026 entry.
+Christian Bower previously gave the primitive-count formula in A022553.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A378424.md
+-/
+
 module
 
 public import Conjectures.CatalanFiniteProducts

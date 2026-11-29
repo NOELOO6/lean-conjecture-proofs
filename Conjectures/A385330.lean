@@ -1,3 +1,22 @@
+/-
+Nagy’s rotating stars
+
+Can a point from any rotating star after the second coincide with a point placed earlier?
+
+On revolution m, a marker places m equally spaced points around a circle. It starts
+halfway between the preceding star’s last point and the next point already on the circle.
+Nagy conjectured that only the second point of the 2-star ever replaces an existing
+point.
+
+The Lean proof characterizes every collision. For m ≥ 3 each point of the m-star,
+measured in turns, has exactly 2^(m−1) as the power of two in its reduced denominator.
+Earlier stars therefore cannot contain it. The geometric step shows that the next
+midpoint uses a neighbor from a strictly older star. The two endpoints have different
+2-adic norms, so taking their midpoint adds exactly one power of two to the denominator.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A385330.md
+-/
+
 module
 
 public import Conjectures.RotatingStarLevels

@@ -1,3 +1,18 @@
+/-
+Five points and 54 regions of a ball
+
+Can the planes through triples of five points on a sphere divide the enclosed ball into
+more than 41 regions?
+
+Five integer points on the sphere of radius 3990 determine ten planes. The proof gives 54
+integer points strictly inside the ball, each with a different pattern of signs against
+the ten planes. The intermediate value theorem puts them in distinct connected components
+of the complement. This refutes the proposed maximum of 41. Sugaku_day and Taichi Aoki
+had already reported a configuration with 54 regions in 2025.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A144841.md
+-/
+
 module
 
 public import Mathlib.Tactic

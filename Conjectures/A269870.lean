@@ -1,3 +1,16 @@
+/-
+Coprimality with the number of odd divisors
+
+How large can the difference between the two divisor-based counting functions be?
+
+All terms of A046642 occur in A269870. Every extra term is a square or twice a square.
+Consequently the difference in counts up to N is at most 2⌊√N⌋, and the two counting
+proportions approach each other. Spiro proved that A046642 has a natural density in 1981,
+so A269870 has that same density.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A269870.md
+-/
+
 module
 
 public import Mathlib.Tactic

@@ -1,3 +1,22 @@
+/-
+Sloane’s perfect shuffle conjecture
+
+How do cycles in a perfect out-shuffle correspond to doubling orbits and cosets modulo
+the odd deck parameter?
+
+For every deck of 2k+2 cards, the number of cycles of the perfect out-shuffle is two more
+than the number of nonzero binary cyclotomic cosets modulo 2k+1, and one more than the
+number of distinct monic irreducible factors of X^(2k+1)−1 over the two-element field.
+
+The proof counts the idempotents of the binary polynomial quotient in two ways. The
+Chinese remainder theorem gives two choices per irreducible factor. In the ordinary power
+basis, squaring doubles the indices, so an idempotent is exactly a choice of one bit per
+doubling orbit. The last card and the zero residue account for the offsets in the two
+formulas.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A327551.md
+-/
+
 module
 
 public import Conjectures.ShuffleOrbits

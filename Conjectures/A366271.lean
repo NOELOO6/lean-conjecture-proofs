@@ -1,3 +1,21 @@
+/-
+The normalization factor in Kotesovec’s product
+
+Which constant remains in Kotěšovec’s product once the exponential growth factor has been
+removed?
+
+Let g(x) = xˣ + (1−x)ˣ and let A be the limit of the product of g(k/n)^(1/n) for k from 1
+to n. Kotesovec conjectured in 2023 that dividing the product of g(k/n) by Aⁿ gives a
+sequence tending to 1/√2. The theorem proves the existence of A and both product limits.
+
+For f = log g, subtracting n times the integral from the right Riemann sum leaves a limit
+of (f(1)−f(0))/2 = −log(2)/2. On each endpoint interval, monotonicity of the two terms
+bounds the trapezoid error by the mesh width times their total variation. The continuous
+derivative controls the interior intervals. Exponentiating gives the factor 1/√2.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A366271.md
+-/
+
 module
 public import Conjectures.A366271Variation
 

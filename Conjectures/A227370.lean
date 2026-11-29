@@ -1,3 +1,17 @@
+/-
+First occurrences of partition weights
+
+Does the order of first appearances of partition weights define an involution, and which
+neighbors are exchanged?
+
+The order in which the binary codes first represent each partition weight is an
+involution. It exchanges the adjacent pair (2k−1, 2k) precisely when 2a² ≤ k ≤ 2a²+2a for
+some integer a ≥ 0, and fixes all other indices. This proves both of Karttunen’s
+conjectures by comparing the minimum codes for consecutive weights.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A227370.md
+-/
+
 module
 
 public import Conjectures.A227368

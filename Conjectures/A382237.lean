@@ -1,3 +1,18 @@
+/-
+Pimentel’s digit-subset sequence outgrows the primes
+
+How rapidly does the sequence of integers avoiding digit-subset divisors grow relative to
+the primes?
+
+A382237 lists positive integers that have no positive digit-subset sum as a divisor. An
+admissible integer avoids the digit 1, so at most 9^d admissible integers are smaller
+than 10^d. The family 23, 203, 2003, … proves infinitude. Comparing the counting bound
+with Chebyshev’s lower bound for the primes proves that the ratio of the nth admissible
+integer to the nth prime tends to infinity.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A382237.md
+-/
+
 module
 
 public import Conjectures.DigitSubsetAvoidance

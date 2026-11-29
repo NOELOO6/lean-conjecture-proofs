@@ -1,3 +1,26 @@
+/-
+Kagey’s ménage triangle
+
+How do successive entries vary along rows of Kagey’s permutation triangle, and are its
+rows unimodal?
+
+Count the permutations of n positions that send 1 to k and avoid both each position and
+its circular successor. Peter Kagey conjectured that each row is unimodal and that the
+differences on its increasing half are terms of A127548. Lean proves both conjectures for
+every row. For example, the row for n = 10 is 54888, 55000, 55004, 55004, 55004, 55004,
+55000, 54888. Its first three differences are 112, 4 and 0.
+
+Fixing the first image splits the forbidden squares into two paths. Inclusion-exclusion
+counts each set of compatible forbidden squares by the number of ways to complete a
+partial permutation. Transferring two vertices between the paths expresses each adjacent
+difference as a permutation count, which is nonnegative. Reflection exchanges the paths.
+Finally, expanding the companion factorial generating series coefficient by coefficient
+identifies that count with A127548(n + 4 − 2k). Kagey’s paper develops the general rook
+method for restricted permutations.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A332709.md
+-/
+
 module
 
 public import Conjectures.MenageDifferences

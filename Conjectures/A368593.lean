@@ -1,3 +1,22 @@
+/-
+Parity of Hanna’s power series
+
+At precisely which indices does the recursively defined series have an odd coefficient?
+
+Paul D. Hanna conjectured in 2024 that the odd terms occur precisely at indices 2ᵏ−1,
+starting with 0, 1, 3, 7 and 15. The proof reduces the defining equations modulo 2 to A =
+1 + x A². In characteristic two, squaring doubles every exponent. Comparing coefficients
+now determines the parity at every index.
+
+The second file constructs an integral generating series by iterating three polynomial
+equations. Each iteration fixes one additional coefficient. A368593.series_equation
+verifies Hanna’s defining equations for the constructed series, and
+A368593.parity_of_series gives its unconditional parity theorem. The universal parity
+result also applies to every integral series satisfying the original equations.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A368593.md
+-/
+
 import Mathlib.RingTheory.PowerSeries.Expand
 import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 import Mathlib.FieldTheory.Finite.Basic

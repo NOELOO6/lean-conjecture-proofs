@@ -1,3 +1,22 @@
+/-
+Hanna’s Catalan congruences
+
+What divisibility property makes Hanna’s quotient of Catalan-series coefficients an
+integer?
+
+For every n ≥ 1, set D = n(2n+1). The coefficient of xⁿ⁺¹ in (1 + x − x²C(x³))ᴰ is an
+integer multiple of 3D, where C is the Catalan generating function. This establishes
+divisibility even when 3 divides the denominator in Hanna’s original quotient.
+
+The companion sequence replaces C(x³) by an unknown integral series so that every
+diagonal coefficient vanishes. The proof constructs its unique solution and shows that
+every coefficient is odd. Modulo three, the coefficients at 3n are the Catalan residues.
+The coefficients at 3n+1 and 3n+2 are zero. The generating series therefore equals both
+C(x³) and C(x)³ modulo three and satisfies the proposed quadratic equation.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A352408.md
+-/
+
 module
 
 public import Conjectures.HannaDescent

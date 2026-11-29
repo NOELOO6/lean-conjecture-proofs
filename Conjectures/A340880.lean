@@ -1,3 +1,21 @@
+/-
+Periodicity of Bala’s row polynomials
+
+Do evaluations of Bala’s row polynomials eventually repeat modulo every nonzero integer?
+
+For every integer q and every nonzero integer modulus N, the row values R(n,q) eventually
+repeat modulo N. Set x = 1+q. Each row follows from the preceding row, xⁿ and x raised to
+the triangular number n(n+1)/2. These three residues take only finitely many values, and
+each triple determines its successor.
+
+Lean also recovers the finite row polynomial from the infinite series in the OEIS
+Comments. The title gives the triangular exponent in k. Already for n = 1 its linear
+coefficient is −1, while the listed first row is the constant 1. The proof checks this
+discrepancy coefficientwise.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A340880.md
+-/
+
 import Conjectures.BalaRowSeries
 
 /-! # Eventual periodicity of the A340880 row polynomials

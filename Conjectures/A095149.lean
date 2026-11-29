@@ -1,3 +1,23 @@
+/-
+Superprimorial divisors and the Bell triangle
+
+Can the entries of the Bell triangle be recovered by counting divisors with specified
+prime exponents?
+
+Gus Wiseman conjectured that entry (n,k) counts divisors of the nth superprimorial whose
+positive prime exponents are all distinct and whose power of two is exactly 2ᵏ. The proof
+gives a bijection with integer vectors on a staircase and derives the Bell–Aitken
+recurrence, including the initial column of Bell numbers and the empty case.
+
+When the last entry is k+1, none of the preceding entries can equal k+1. Removing that
+row, closing the gap among the allowed values, and moving one row of capacity k to the
+end gives a smaller staircase whose last entry is at most k. This identifies the entry
+with a partial sum in the previous row. Those partial sums form the classical Aitken
+triangle.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A095149.md
+-/
+
 module
 
 public import Conjectures.AitkenRows

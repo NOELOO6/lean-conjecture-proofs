@@ -1,3 +1,21 @@
+/-
+Five identities between carryless multiplication rows
+
+Do the five marked pairs of binary multiplication equations have the same solutions for
+every multiplier?
+
+Karttunen marked five proposed identities in rows 5, 15, 19, and 21 of A391925. Each
+identifies two equations that hold for exactly the same binary multipliers. All five hold
+for every nonnegative multiplier. The proof follows each pair of products one binary
+digit at a time. The largest certificate has 69 pairs of states. Lean checks closure
+under both possible next digits and agreement at the end of every input.
+
+The identities in rows 5 and 15 had already been verified separately under A115770 and
+A115801. The common argument also covers the three marked identities in rows 19 and 21.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A391925.md
+-/
+
 module
 
 public import Conjectures.CarrylessAutomata

@@ -1,3 +1,24 @@
+/-
+Curtz’s inverse polynomial triangle
+
+Which columns of Curtz’s inverse polynomial triangle have integral entries throughout?
+
+Every even-numbered column of the inverse matrix, counting from column zero, contains
+only integers. Every odd-numbered column contains a half-integer immediately below its
+diagonal. Such columns can also contain nonzero integers, including 66 in row 10, column
+3. The proof establishes the signed column pairs and the paired row sums. It also
+identifies the entire even-row, even-column submatrix with the inverse of the compressed
+Euler-polynomial matrix A060083, at every truncation.
+
+If Qₙ is an inverse row and Eₙ is the ordinary Euler polynomial, then Qₙ₊₁ + Qₙ = x Eₙ.
+Averaging (x(x−1))ᵐ at x and x+1 constructs E₂ₘ over the integers by triangular
+elimination. The third column at even indices equals A102055. Fischer’s odd-index
+prediction in the 2022 comment fails already at a(1) = −2 and a(0) = 1. The correct
+pairing is a(2n+1) = −a(2n+2) for every n ≥ 0.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A133135.md
+-/
+
 module
 
 public import Conjectures.EulerCompression

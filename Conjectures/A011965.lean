@@ -1,3 +1,21 @@
+/-
+Kurkov’s binary formula for Bell differences
+
+Can two consecutive differences of Bell numbers be recovered by summing Kurkov’s sequence
+over binary masks?
+
+Mikhail Kurkov conjectured that summing his sequence b over all n-bit masks, including
+zero, gives Bell(n+2)−2Bell(n+1)+Bell(n). He also identified a subsequence of b at the
+alternating binary masks 0, 1, 5, 21, 85, … . Both statements hold for every n ≥ 0.
+
+Writing a positive integer as 2ᵃ(2k+1) gives a recurrence that moves its lowest binary
+one. Summing it over even and odd masks yields two coupled identities. Their solutions
+are finite differences of the Bell polynomials defined by T(n+1,a) = a T(n,a) + T(n,a+1).
+A binomial identity identifies T(n,0) with Mathlib’s Bell number.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A011965.md
+-/
+
 module
 
 public import Conjectures.KurkovBell

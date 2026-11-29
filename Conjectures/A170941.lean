@@ -1,3 +1,23 @@
+/-
+Involutions avoiding adjacent transpositions
+
+What fraction of involutions avoid every transposition of two consecutive labels as the
+number of labels grows?
+
+David Callan conjectured that the proportion of involutions avoiding every adjacent
+transposition tends to 1/e. The proof identifies the sequence defined by its fourth-order
+recurrence with the exact number of such involutions, including fixed points. It also
+identifies the telephone numbers in the denominator with the entire population. Kotesovec
+recorded a stronger asymptotic in 2014. The recurrence appears in earlier work on RNA
+structures by Stadler and Haslinger.
+
+Inclusion-exclusion gives the ordinary generating function A(x) = H(x) I(x H(x)), with
+H(x) = 1/(1+x²). Its formal derivative yields the defining recurrence. The zero-count
+probability in the Poisson limit for adjacent transpositions gives the stated ratio.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A170941.md
+-/
+
 module
 
 public import Conjectures.InvolutionRecurrence

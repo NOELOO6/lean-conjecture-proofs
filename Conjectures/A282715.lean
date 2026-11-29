@@ -1,3 +1,18 @@
+/-
+Nonzero entries in the ternary generalized Pascal triangle
+
+Which recurrences and reversal symmetries follow from counting distinct scattered words
+in a ternary expansion?
+
+Grouping the distinct scattered subwords of a ternary expansion by their last digit gives
+a three-entry state. Appending a digit replaces its entry by the sum of the three
+entries. This proves all seven equations of Conjecture 26, all six leading-digit
+recurrences and the palindromic block identity in Section 7 of Leroy, Rigo and
+Stipulanti. The authors subsequently established the base-b results.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A282715.md
+-/
+
 module
 
 public import Mathlib.Data.Nat.Digits.Lemmas

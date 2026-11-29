@@ -1,3 +1,26 @@
+/-
+Bala’s three conjectures for the ascent triangle
+
+How do insertions of marked and unmarked tiles determine the ascent distribution in
+generalized permutations?
+
+Herscovici’s generalized permutations are words built by inserting successively larger
+plain tiles or tiles marked with an up or down arrow. Weight a word with k ascents by tᵏ.
+Bala conjectured that the exponential generating series A of the nonempty rows satisfies
+A′ = (1 + A)²(1 + tA)². The Lean proof also verifies his formula for each row by iterated
+differentiation and identifies the two-sided compositional inverse of A as the integral
+of 1/((1 + x)²(1 + tx)²). All three identities hold over the polynomial ring ℚ[t].
+
+Deleting the largest tile recovers its gap and its mark, so every decorated word has a
+unique legal insertion history. Counting the gaps that preserve or increase the ascent
+count gives Herscovici’s triangle recurrence. These two multiplicities also appear when
+differentiating the two factors of a suitable monomial. The formal chain rule gives the
+differential equation after series reversion, and the derivative coefficients identify
+that reverted series with the enumerated words.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A336633.md
+-/
+
 module
 
 public import Conjectures.HerscoviciWords

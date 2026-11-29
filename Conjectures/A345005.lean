@@ -1,3 +1,19 @@
+/-
+An equivalent form of the odd perfect number problem
+
+How is the odd-only equality between the two divisor sums related to the existence of an
+odd perfect number?
+
+The odd-only conjecture in A345005 holds exactly when there are no odd perfect numbers.
+Using the original divisor sums, Lean factors the difference of A344998 and A344999.
+Equality occurs when the number is perfect or its arithmetic derivative equals Dedekind’s
+psi. For a hypothetical odd perfect number the derivative is odd and psi is even, so it
+would be an extra member of the equality set. The related all-integer classification
+A345003 already has a registry proof.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A345005.md
+-/
+
 module
 
 public import Mathlib.NumberTheory.ArithmeticFunction.Misc

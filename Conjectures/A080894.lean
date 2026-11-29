@@ -1,3 +1,22 @@
+/-
+The exponential of the Motzkin series
+
+Does Mathar’s recurrence follow from the exponential generating function built from the
+Motzkin series?
+
+Emanuele Munarini’s sequence is defined by the exponential generating function F(x) =
+exp(x M(x)), with M the ordinary Motzkin generating function. In 2020, R. J. Mathar
+conjectured a recurrence involving four consecutive terms. A080894.recurrence proves it
+for every index from 3 onward.
+
+The proof writes t = x M(x) and uses t = x(1+t+t²). This makes both x and x dt/dx
+rational functions of t. Applying the operator x d/dx three times to exp(t) gives a
+polynomial identity. Extracting the coefficient of each power of x and restoring the
+factorial from the exponential generating function gives the recurrence.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A080894.md
+-/
+
 import Conjectures.MotzkinDifferential
 
 /-! # The all-index recurrence for the exponential of the Motzkin generating series -/

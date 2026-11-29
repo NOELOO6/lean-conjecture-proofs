@@ -1,3 +1,22 @@
+/-
+The parameter in the truncated prime-counting asymptotic
+
+Does asymptotic equivalence with the inverse truncated Riemann counting function single
+out the parameter 2?
+
+Rocchelli asked whether the displayed expression is asymptotic to the inverse truncated
+Riemann counting function exactly when A = 2. Under the usual ratio-one definition, all
+values of A give asymptotically equivalent expressions. If 2 works, then 0 works as well.
+This disproves the biconditional for the source sequence, for every integration cutoff,
+and indeed for any sequence.
+
+The difference of the expressions for A and B is exactly (B−A)n/log n. A sharper error
+term could therefore distinguish a coefficient at that scale. Its value for the actual
+inverse counting sequence is a separate question.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A397443.md
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic

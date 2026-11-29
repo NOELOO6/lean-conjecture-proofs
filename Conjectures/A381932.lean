@@ -1,3 +1,22 @@
+/-
+The subleading term of the iterated exponential
+
+What is the coefficient just below the leading power of the iteration parameter in
+repeated composition of the exponential series?
+
+Let Pₙ(r) be the coefficient of xⁿ⁺¹ in the r-fold functional iterate of exp(x)−1. Its
+coefficient of rⁿ⁻¹ is exactly −n(Hₙ−1)/(3·2ⁿ), where Hₙ is the nth harmonic number. Lean
+derives the unique row polynomial from all nonnegative integer iterates by Newton
+interpolation.
+
+Thomas Scheuerle conjectured that the absolute numerator equals A064169(n−1). Already at
+n = 2 the two values are 1 and 0. Comparing with A064169(n) instead agrees for the
+initial rows, but fails at n = 20. The iterate coefficient is −201578155/12205034569728,
+whereas the harmonic numerator minus denominator is 40315631.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A381932.md
+-/
+
 module
 
 public import Conjectures.IterateNewtonPolynomial

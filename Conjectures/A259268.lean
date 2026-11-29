@@ -1,3 +1,23 @@
+/-
+Hanna’s coupled reversion series
+
+What divisibility and parity laws relate the coefficients of Hanna’s two coupled series?
+
+Paul D. Hanna defined a rational series A as the compositional inverse of x − pAB^(p−1),
+where B has zero constant term and B′ = 2A. The three 2015 conjectures concern p = 2 and
+p = 3. The proof constructs the unique rational solution from a pair of integral series.
+For p = 2, the coefficient of A at degree 2n−1 is n times the coefficient of B at degree
+2n. For p = 3, the multiplier at degree 4n−3 is 2n−1. In the binary case the quotient is
+odd exactly when n is a power of two.
+
+The construction uses the identity B = x² − (A−x)² + B(A)^p. It gives successive
+coefficients using integer arithmetic. Differentiation recovers the defining derivative
+equation. Modulo p the equations reduce to A = x and B = x² + B^p, which determines every
+residue.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A259268.md
+-/
+
 module
 
 public import Conjectures.ReversionIntegers

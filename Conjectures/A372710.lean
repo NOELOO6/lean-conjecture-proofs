@@ -1,3 +1,21 @@
+/-
+Divisor sums along the last row of a multiplication table
+
+Does the last row of a multiplication table account asymptotically for half the
+corresponding divisor statistic of the full table?
+
+A372709 counts divisors and A372710 sums divisors across the last row of the n by n
+multiplication table. Both entries conjectured that this one row is asymptotic to half
+the total of the entire square.
+
+For both sequences, the row divided by the square tends to **zero**. The sum of the
+sequence’s first n rows divided by the square tends to **one half**. For A372710, the
+last row divided by n⁴ also tends to zero, which rules out the proposed positive quartic
+coefficient for that row.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A372709.md
+-/
+
 module
 
 public import Conjectures.DivisorLimits

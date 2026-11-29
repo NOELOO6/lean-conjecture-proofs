@@ -1,3 +1,18 @@
+/-
+A coefficient of Spezia’s characteristic polynomial
+
+Which coefficient of the characteristic polynomial records the sequence, and how can it
+be read from the matrix entries?
+
+For the integer matrix with entry floor((j−i+1)/2), Stefano Spezia conjectured that the
+absolute coefficient of degree n−2 in its characteristic polynomial equals a(n−3). The
+proof expands the coefficient into principal minors of order two. Indices at distance d
+contribute floor(d²/4), and exactly n−d such pairs occur. It also proves that the
+resulting sequence has its original ordinary generating function 1/((1+x)(1−x)⁵).
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A001752.md
+-/
+
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.Tactic.FinCases

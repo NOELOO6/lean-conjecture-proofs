@@ -1,3 +1,18 @@
+/-
+Hexagonal cylinder growth
+
+How many vertices lie at a given graph distance on a hexagonal cylinder of arbitrary
+width?
+
+For a strip of width w hexagons, the number of vertices at graph distance r is 3r for 0 <
+r < w, then 3w−⌊w/2⌋−1 at r = w, and 2w at every larger distance. This proves both
+proposed generating functions, including the width-one cylinder. The proof counts the
+endpoints of walks in the honeycomb and accounts for vertices identified when the strip
+is rolled up.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A329512.md
+-/
+
 module
 
 public import Mathlib.Tactic

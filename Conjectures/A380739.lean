@@ -1,3 +1,21 @@
+/-
+Sycamore’s binary-weight permutation
+
+Does the greedy sequence constrained by binary weight and common prime factors reach
+every positive integer?
+
+A380739 fixes powers of two. Every other positive integer chooses the least unused
+different integer with the same binary weight and a common prime factor. Lean proves that
+the sequence is an involution. It also proves that 2 is fixed and each odd prime p occurs
+at position 2p, so the primes appear in increasing order.
+
+The involution follows from a general greedy matching theorem for a symmetric relation.
+For the prime positions, the proof first shows that the term at each even position n is
+at most 2n. Counting even candidates in the same binary-weight class gives this bound.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A380739.md
+-/
+
 module
 
 public import Conjectures.BinaryGreedyPrimes

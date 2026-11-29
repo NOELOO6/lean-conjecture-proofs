@@ -1,3 +1,22 @@
+/-
+Consecutive partitions and the divisor staircase
+
+What does the area of the staircase formed from consecutive-partition counts measure
+arithmetically?
+
+Enumerate the lists of k consecutive positive integers whose sum is at most n. The
+differences in counts between lengths k and k+1 give the successive up and left steps of
+a polygon. Its shoelace area equals one half of the sum of all positive divisors of the
+integers 1 through n. Höft previously proved the divisor-area identity. The Lean proof
+pairs each list with an odd divisor and accounts for its signed contribution.
+
+Every run in the conjectured square-root range has length 1 or 2. For every fixed k ≥ 1
+the ratio of column k+1 to column k converges to k/(k+2), proving all four limits
+observed by Pol.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A237591.md
+-/
+
 module
 
 public import Conjectures.StaircaseArea

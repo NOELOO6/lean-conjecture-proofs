@@ -1,3 +1,17 @@
+/-
+Natural density of divisor-sum multiples
+
+For a fixed modulus, what proportion of integers have a sum of divisors divisible by that
+modulus?
+
+For every positive integer m, the fraction of positive integers n ≤ N for which m divides
+the sum of the divisors of n tends to one. The OEIS conjecture asks for m = 10. The proof
+derives divergence of the reciprocal-prime sum in every reduced residue class and uses a
+finite sieve to find primes p ≡ −1 (mod m) that divide n exactly once.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A297575.md
+-/
+
 module
 
 public import Mathlib.Tactic

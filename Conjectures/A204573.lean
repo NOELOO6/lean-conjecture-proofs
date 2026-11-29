@@ -1,3 +1,23 @@
+/-
+Squares with square base-six truncations
+
+What recurrence counts squares whose last base-six digit can be deleted to leave a
+square, with repeated outputs retained?
+
+Colin Barker conjectured a recurrence for the squares obtained when deleting the last
+base-six digit of a square leaves another square. The same output can occur several
+times. The proof starts with the increasing enumeration of all eligible input roots,
+retaining those multiplicities. It derives both Barker’s recurrence for every index above
+10 and his empirical generating function.
+
+The equation 0 ≤ x²−6y² < 6 has three interleaved positive-root orbits. Jianing Song
+described the related root sequence in A204519. Here descent recovers all three orbits
+from the equation. Squaring their second coordinates gives the recurrence, and the
+initial terms determine the generating-function numerator.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A204573.md
+-/
+
 import Mathlib.Data.Nat.Nth
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith

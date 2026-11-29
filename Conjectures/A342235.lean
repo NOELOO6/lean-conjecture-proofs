@@ -1,3 +1,24 @@
+/-
+Distances in the tetrastix graph
+
+How large are the distance shells of the infinite tetrastix graph?
+
+Allan C. Wechsler conjectured a repeating pattern in the sizes of the distance shells of
+David Eppstein’s tetrastix graph. Its vertices are the points of the cubic lattice whose
+three coordinates have mixed parity. Starting at (1,0,0), shells zero, one and two
+contain 1, 4 and 12 vertices. At every larger radius n the count is 3n² + 2 for even n
+and 3n² + 1 for odd n. The second differences are therefore 5, 8, 6, followed by
+alternating 4 and 8.
+
+The graph distance equals the Manhattan distance except at other vertices on the x-axis,
+where a path must take a two-step detour. Grouping the lattice points by coordinate signs
+and parities gives 48 admissible classes. Each class reduces to counting triples of
+nonnegative integers of a prescribed sum. Earlier crystal-net tables list the first ten
+shell sizes of the NbO net.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A342235.md
+-/
+
 module
 
 public import Conjectures.TetrastixShells

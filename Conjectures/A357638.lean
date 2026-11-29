@@ -1,3 +1,23 @@
+/-
+Palindromic columns of a partition triangle
+
+Why do the signed-partition triangle’s columns read the same backwards, and what
+partitions do their sums count?
+
+For an integer partition of n, give its rows the repeating signs +, −, −, +. Column j of
+Wiseman’s triangle counts partitions with signed sum 2j−n. It starts with 1 at n = j,
+ends with 1 at n = 3j, and has equal entries at n and 4j−n. Its sum is A298311(j), the
+number of partitions of j with three colors for odd parts and one color for even parts.
+
+A Ferrers column of height 4t has weight 2t. Heights 4t+1, 4t+2 and 4t+3 all have weight
+2t+1. Replacing each height h by four times its weight minus h reflects the total size
+across 2j. Distinguishing the three heights with the same odd weight gives the three
+colors. Lean also proves that the infinite product of the original geometric factors has
+exactly these column sums as coefficients.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A357638.md
+-/
+
 import Conjectures.SkewPartitionColumns
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Algebra.BigOperators.Fin

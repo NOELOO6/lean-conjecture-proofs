@@ -1,3 +1,23 @@
+/-
+A carryless quotient missed by a cubic search
+
+Is the search through multipliers at most the cube of the row number sufficient to find
+every smaller quotient?
+
+Antti Karttunen conjectured that searching multipliers up to n³ finds every quotient
+below n that occurs in row n of A391736. Row **239** has an extra quotient. Multiplying
+239 by **302775165** in binary without carries gives **65096660475**, which is **215 ×
+302775165** in ordinary arithmetic. No positive multiplier up to **239³ = 13651919**
+realizes 215.
+
+Lean checks the witness and the exclusion. Reading one multiplier bit at a time gives a
+pair of carries. Different output bits rule out the whole branch. The proof also shows
+every quotient counted in the bounded search occurs in the unrestricted row and that the
+row has finitely many distinct values.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A391736.md
+-/
+
 module
 
 public import Conjectures.CarrylessSearch

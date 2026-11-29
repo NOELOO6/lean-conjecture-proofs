@@ -1,3 +1,20 @@
+/-
+Kotesovec’s factorial harmonic-sum constant
+
+What limit is obtained by dividing the sequence by the factorial, and do its initial
+decimal digits match the prediction?
+
+For A356015 the quotient a(n)/n! tends to the sum of log(1+1/k)/k! over k ≥ 1. The proof
+certifies the predicted interval from 0.95488757 to 0.95488758.
+
+Grouping indices with floor(n/i)=k gives a difference of harmonic numbers. Its limit is
+log(1+1/k), and its uniform bound allows passage to the infinite sum. The first eleven
+logarithms are enclosed by rational Taylor sums. The remaining factorial tail is bounded
+by a geometric series. Lean checks the arithmetic enclosures in the kernel.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A356015.md
+-/
+
 module
 
 public import Conjectures.HarmonicLogBounds

@@ -1,3 +1,25 @@
+/-
+Hanna’s functional-iteration series
+
+Does Hanna’s condition on repeated composition of a rational series force every
+coefficient to be integral?
+
+Paul Hanna specified a rational series beginning x + x² by a condition on its 2ⁿ-th
+compositional iterate for each n ≥ 1. He conjectured that every coefficient is an integer
+and observed that all 151 computed coefficients were odd. The Lean theorem proves
+existence, uniqueness, and odd integrality of every positive-degree coefficient.
+
+The proof constructs a formal series U for which substitution by Hanna’s series
+translates the coordinate U(x)/x by one. Its k-th iterate then translates by k. At stage
+n the error in the defining equation is divisible by 2ⁿ among rationals with odd
+denominators. This leaves enough factors of two to divide by n−1 and still choose an even
+coefficient of U. The series therefore agrees with x/(1−x) modulo two. In the original
+equation the new coefficient is multiplied by 2ⁿ. Bézout’s identity combines this with
+the odd-denominator construction to prove ordinary integrality.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A393870.md
+-/
+
 module
 
 public import Conjectures.HannaDyadicFlow

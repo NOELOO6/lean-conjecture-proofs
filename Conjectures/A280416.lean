@@ -1,3 +1,23 @@
+/-
+Reading the right half-axis of rule 262
+
+Does the half-axis readout of Wu’s cellular automaton eventually repeat with period two?
+
+Chai Wah Wu conjectured that the binary readout of the half-axis from the origin to the
+right edge repeats every two generations after step 29. The theorem proves that it reads
+1 at every even step from 30 and 7 at every odd step from 31, and derives the stated
+rational generating function including its degree-31 numerator.
+
+The kernel checks the first 38 steps of the cellular automaton from its single-cell seed.
+A strip four cells behind the front repeats every eight steps after translating eight
+cells. Reflection keeps the interior of the half-axis dark. Pavel Pleskov previously
+proved the common axis pattern for the reverse readout A280415. This proof independently
+establishes the pattern and verifies the exact A280416 readout and generating function.
+Clément Trécourt supplied its upstream statement.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A280416.md
+-/
+
 module
 
 public import Conjectures.Rule262Axis

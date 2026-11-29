@@ -1,3 +1,23 @@
+/-
+Odd divisors in the symmetric representation of sigma
+
+Which odd divisors contribute to each component of the symmetric representation of the
+divisor sum?
+
+Split the sorted divisors of n wherever the next divisor is more than twice the preceding
+one. Average the odd-divisor sum of each block with that of the block at the opposite
+end. Omar Pol conjectured that multiplication by 2^(v₂(n)+1)−1 recovers the corresponding
+region area.
+
+Every odd divisor d brings all of d, 2d, …, 2^v₂(n)d into its own block. Their sum gives
+the factor in Pol’s conjecture. Complementation reverses the block order and pairs the
+odd divisors, so the averages are integers. Lean proves both ratio formulas and the
+independent row-length formula. It also computes the diagonal widths of the original
+nested paths and shows that their bands separate precisely at the divisor gaps.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A395160.md
+-/
+
 module
 
 public import Conjectures.DenseDivisorConnectivity

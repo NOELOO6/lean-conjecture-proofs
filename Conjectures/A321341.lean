@@ -1,3 +1,18 @@
+/-
+Four-term Padovan windows
+
+Does the four-term window rule force an unbounded sequence to satisfy the Padovan
+recurrence eventually?
+
+David Nacin constructed two unbounded sequences in which the largest of any four
+successive terms equals the sum of the two smallest. One returns to 1 infinitely often,
+and the other consists entirely of Fibonacci numbers. The Lean proof verifies the four-
+term rule at every index and proves that neither sequence satisfies the Padovan
+recurrence on any tail.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A321341.md
+-/
+
 module
 
 public import Mathlib.Tactic

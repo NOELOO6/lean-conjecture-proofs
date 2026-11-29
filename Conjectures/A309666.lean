@@ -1,3 +1,25 @@
+/-
+Least square roots with Fibonacci convergent denominators
+
+Which square roots first exhibit a prescribed Fibonacci prefix among their continued-
+fraction denominators?
+
+Dresden’s A309666 asks for the least nonsquare m whose square root has the first n
+Fibonacci numbers as its convergent denominators. Write Fᵣ for the rth Fibonacci number.
+Choose r=n when Fₙ is odd and r=n+1 otherwise. The minimum is **((Fᵣ+1)/2)² + Fᵣ₋₁ + 1**
+for every n ≥ 1. Lean also proves both of Barker’s 2019 predictions, the full order-16
+recurrence and the rational ordinary generating function.
+
+Let a be the integer part of the square root. The required continued fraction begins with
+a run of ones following a. Cassini’s identity turns the resulting open interval for the
+fractional part into a closed interval for the rational (m−a²−1)/(2a−1). The endpoint
+fractions have determinant one, so every admissible numerator-denominator pair is a
+nonnegative integer combination of the two endpoints. This gives the minimum, including
+the parity constraint on the odd denominator.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A309666.md
+-/
+
 module
 
 public import Conjectures.FibonacciRootRecurrence

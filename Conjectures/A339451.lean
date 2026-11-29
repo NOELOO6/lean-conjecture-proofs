@@ -1,3 +1,22 @@
+/-
+The greedy bit walk and skew-binary counting
+
+Which bit is toggled at each step when the walk always takes the lowest still-unused
+departure from its current integer?
+
+From the current integer, toggle the lowest bit never used on an earlier departure from
+that same integer. Allan Wechsler conjectured that the toggled positions are A215020 and
+that the absolute changes are Knuth’s mergesort sequence A182105.
+
+To increment an ordinary binary number to j, clear its trailing ones one at a time, then
+set its first zero. Immediately before toggling bit k, the displayed integer is x = j−2ᵏ.
+The only row that can toggle bit b from x is j′ = x+2ᵇ. Every b below k does occur, and
+its row precedes j. This proves that the prescribed toggle is exactly the greedy choice
+at every step.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A339451.md
+-/
+
 module
 
 public import Conjectures.SkewBinaryGreedy

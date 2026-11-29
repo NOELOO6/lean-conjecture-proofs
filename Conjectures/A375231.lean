@@ -1,3 +1,17 @@
+/-
+A counterexample to the checkerboard permanent
+
+Does the permanent of Spezia’s checkerboard matrix reproduce the proposed sequence at
+every size?
+
+At n = 2, Spezia’s sequence has value 3. The proposed two-by-two matrix has four entries
+equal to 1, giving permanent 2. The term table and the defining even-index formula agree
+at this witness. The Lean proof uses Mathlib’s matrix permanent and covers any sequence
+with value 3 at index 2.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A375231.md
+-/
+
 import Mathlib.LinearAlgebra.Matrix.Permanent
 import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Tactic.FinCases

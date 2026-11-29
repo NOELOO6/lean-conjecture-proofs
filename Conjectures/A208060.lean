@@ -1,3 +1,20 @@
+/-
+Weighted floor products
+
+What is the limiting nth root of the sum of weighted prefix products in Hanna’s sequence?
+
+For every positive integer weight b, the nth root of the sum of the weighted prefix
+products tends to b times the Lüroth geometric-mean constant. Hanna’s sequence uses b =
+2. This agrees with the name, the two programs and the displayed example a(5) = 611. The
+isolated formula line prints a different power of two inside the product.
+
+The proof bounds the error in the normalized logarithm of the full product by log(n+1)/n
+and proves summability of the series defining the constant. The unweighted A075885 case
+was previously formalized.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A208060.md
+-/
+
 module
 
 public import Mathlib.Tactic

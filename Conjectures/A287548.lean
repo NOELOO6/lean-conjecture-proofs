@@ -1,3 +1,22 @@
+/-
+Catalan formulas for five arch-triangle columns
+
+How many noncrossing matchings survive the successive arch reductions defining columns
+two through six?
+
+Roger Ford's triangle starts with noncrossing matchings and counts how many survive each
+successive arch reduction. Theorems column2 through column6 prove the five proposed
+fixed-column formulas, including Hunter Hogan's October 2026 formulas for columns five
+and six.
+
+After each bottom arch joins its two endpoints, a configuration survives exactly when the
+new edge connects two different components. The proof checks the possible first ten
+endpoints and counts every possible suffix by reflection. For column six, the surviving
+prefix counts at heights 2, 4, 6, 8 and 10 are respectively 24, 36, 24, 8 and 1.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A287548.md
+-/
+
 module
 
 public import Mathlib.Combinatorics.Enumerative.Catalan.Basic

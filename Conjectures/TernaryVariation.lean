@@ -1,3 +1,22 @@
+/-
+Ternary down- and up-variation
+
+Do columns sorted by downward or upward ternary digit variation eventually satisfy a
+common recurrence?
+
+Clark Kimberling asked whether every column in two arrays of ternary integers eventually
+satisfies the same recurrence. For zero-based column k, the proof gives the explicit
+threshold n ≥ 2k+4. Beyond it, moving from row n to row n+2 appends the ternary digits 20
+for down-variation and 02 for up-variation. This proves the recurrence for both arrays.
+
+The proof identifies an initial interval in each row containing at least k+1 qualifying
+integers. On this interval the suffix that increases the variation by two is unique, so
+appending it preserves the rank in the row. The registry translations were proposed by
+@blakestone-x.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A297441.md
+-/
+
 module
 
 public import Mathlib.Data.Nat.Digits.Defs

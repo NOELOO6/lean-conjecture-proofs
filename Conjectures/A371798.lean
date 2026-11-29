@@ -1,3 +1,23 @@
+/-
+Spezia’s generating function
+
+Does Spezia’s algebraic generating function produce Manyama’s alternating binomial sum in
+every degree?
+
+In 2024, Stefano Spezia conjectured an algebraic generating function for Seiichi
+Manyama’s alternating binomial sum. The two public theorems are
+A371798.generating_function, for any normalized square root of 1−4x, and
+A371798.generating_function_quotient, with the canonical root and division by the
+original denominator.
+
+The binomial sum is the coefficient of tⁿ in (1+t²)⁻¹(1−t)⁻ⁿ. Writing y=t(1−t) gives the
+polynomial identity 2−2y+y²=(1+t²)(1+(1−t)²). This removes three consecutive alternating
+sums in favor of ordinary binomial coefficients. Pascal’s identity then reduces the
+problem to the central binomial series 1/√(1−4x).
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A371798.md
+-/
+
 import Conjectures.BinomialSeries
 import Mathlib.Data.Nat.Choose.Central
 

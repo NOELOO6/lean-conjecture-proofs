@@ -1,3 +1,23 @@
+/-
+Factor frequencies of Dekking’s two-block word
+
+Are factor frequencies rational, and do they persist when positions are restricted to
+progressions with step coprime to three?
+
+The limiting frequency of every finite binary word is rational. Restricting to any
+arithmetic progression whose step is coprime to three gives the same limit. A three-phase
+recursion gives every mass, proves reversal invariance, and evaluates all eight of
+Dekking’s proposed four-letter frequencies. For example, 0010 has frequency 1/30 and 0110
+has frequency 2/15. Every occurring word recurs at bounded gaps and its reversal also
+occurs.
+
+Cassaigne, Espinoza, Rigo and Stipulanti established frequency existence and uniform
+recurrence for the complementary difference word. The Lean proof works directly with
+Dekking’s substitution and counts all overlapping occurrences.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A357518.md
+-/
+
 module
 
 public import Mathlib.Tactic

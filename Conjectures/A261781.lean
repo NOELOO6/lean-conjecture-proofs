@@ -1,3 +1,23 @@
+/-
+Recurrence orders for marked compositions
+
+What is the smallest possible recurrence order for counting decorated partitions that use
+every letter of a fixed alphabet?
+
+A part of size d carries a weakly increasing word of length d on a k-letter alphabet.
+Every letter must occur somewhere. Václav Kotěšovec conjectured that the kth counting
+sequence has minimum recurrence order k(k+1)/2. An integer recurrence attains this order.
+The proof excludes every shorter recurrence, even with complex coefficients and an
+arbitrarily long initial exception.
+
+For j available letters the poles are the solutions of (1−x)^j=1/2. Inclusion-exclusion
+preserves all of them because different alphabet sizes give disjoint root sets and each
+residue is nonzero. The unique dominant pole also gives the exact leading asymptotic. If
+s=2^(−1/k), the count is asymptotic to [s/(2k(1−s))]·[1/(1−s)]^n.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A261781.md
+-/
+
 module
 
 public import Conjectures.MarkedCompositionRecurrence

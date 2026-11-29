@@ -1,3 +1,17 @@
+/-
+Shortest arithmetic programs
+
+Can a prime take fewer arithmetic operations to construct from 1 than its immediate
+predecessor?
+
+Rosario Patanè’s prime counterexample has exact lengths 7 for 3359 and 8 for 3358. The
+upper bounds are explicit programs starting from 1. For the lower bounds, the proof
+covers arbitrary signed integer registers and all three operations, then uses native
+evaluation to check the remaining finite searches.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A173419.md
+-/
+
 module
 
 public import Mathlib.Tactic

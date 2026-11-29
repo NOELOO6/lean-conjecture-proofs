@@ -1,3 +1,18 @@
+/-
+Decimal palindromes and the Tribonacci word
+
+Which infinite word and sequence of block lengths result from successively extending
+decimal palindromes?
+
+Starting at 1, append the second-smallest larger integer that makes the entire decimal
+string a palindrome. The length of the nth appended number is the (n+2)nd Tribonacci
+number. The infinite concatenation is the Tribonacci word with letters 1, 2, 3 coded as
+1, 2, 1. The proof identifies the second eligible continuation at every stage and shows
+that the matching digit prefixes have unbounded lengths.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A357314.md
+-/
+
 module
 
 public import Mathlib.Tactic

@@ -1,3 +1,22 @@
+/-
+Congruences for multiple sequence alignments
+
+What congruence and periodicity laws hold for the number of ways to align strings of
+length four?
+
+Peter Bala conjectured that the number of alignments of n strings of length four is
+always 1 modulo 80, and that the counts are eventually periodic modulo each positive
+integer. The proof counts alignments directly. Each row chooses four ordered positions
+among the alignment columns, and each column must contain at least one letter.
+
+Inclusion-exclusion over empty columns expresses each count as a sum of integer multiples
+of powers. On a finite residue ring the functions x ↦ xⁿ eventually repeat. Modulo 80 the
+fourth and eighth powers agree, so checking the first eight alignment counts settles all
+indices.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A062205.md
+-/
+
 import Conjectures.AlignmentCounts
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Data.Fintype.Pigeonhole

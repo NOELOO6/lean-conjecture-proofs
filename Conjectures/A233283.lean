@@ -1,3 +1,22 @@
+/-
+Record positions of consecutive Fibonacci divisors
+
+Which records occur in the successive least common multiples of Fibonacci ranks of
+apparition?
+
+For each positive m, take the least positive Fibonacci index whose term is divisible by
+m. Antti Karttunen conjectured that the record values of the successive least common
+multiples of these entry ranks are exactly the record positions of A233284, the longest
+initial interval of positive integers dividing a Fibonacci number.
+
+Let L(m) be the prefix least common multiple and let H(n) be the length of that interval
+for F(n). The proof establishes L(m) divides n if and only if m ≤ H(n). Hence L(m) is the
+first index at which the interval can reach m. Every record position n satisfies n =
+L(H(n)), and every positive value of L is a record position. These records are unbounded.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A233283.md
+-/
+
 module
 
 public import Conjectures.FibonacciDivisorPrefix

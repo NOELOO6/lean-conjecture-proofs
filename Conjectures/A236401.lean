@@ -1,3 +1,20 @@
+/-
+The Kurepa determinant
+
+Does the determinant of Meštrović’s matrix have Kotěšovec’s proposed signed factorial
+asymptotic?
+
+Václav Kotěšovec conjectured that the determinant of Meštrović’s integer matrix of order
+n−4 is asymptotic to −(−1)ⁿ n! exp(−1)/n⁴. The proof evaluates the determinant exactly.
+Put n = k+6 and let q be the sum of (−1)ʲ/j! from j = 0 through k+3. The determinant is
+(−1)^(k+1) (k+1)! [6+(k+3)q]. Subtracting the first row from each interior row and
+forming one linear combination of columns leaves a single nonzero entry in the last
+column. Its cofactor is triangular. The signed asymptotic follows from the exponential
+series.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A236401.md
+-/
+
 module
 
 public import Conjectures.KurepaDeterminant

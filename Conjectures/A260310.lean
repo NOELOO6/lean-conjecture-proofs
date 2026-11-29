@@ -1,3 +1,17 @@
+/-
+Balanced prime-divisor sums
+
+What restrictions do balanced prime-divisor sums impose on the two integers, and do
+Wilson’s proposed ordering and divisibility rules follow?
+
+Every nontrivial balanced pair in Wilson’s enumeration contains exactly one prime. Two
+pairs, (29,820, 35,407) and (34,350, 35,407), refute the strict-increase conjecture and
+appear in Wilson’s table. The distinct pair (140,140, 141,601) refutes the conjecture
+that a smaller composite member must be divisible by six.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A260310.md
+-/
+
 module
 
 public import Mathlib.Tactic

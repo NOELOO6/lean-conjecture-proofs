@@ -1,3 +1,19 @@
+/-
+Taylor coefficients of polygon loop lengths
+
+Which Taylor coefficients describe a polygon loop length, and where do the proposed
+numerator and denominator formulas fail?
+
+For every n-gon in the next-to-nearest-neighbor construction, the proof gives all
+rational coefficients of the length of one loop. The printed cubic denominator is wrong
+exactly when n is congruent to 4 modulo 32, beginning at n = 36, where the correct
+denominator is 162 and the table gives 324. The proposed fifth-power numerator already
+fails at n = 22, where the correct value is 3. The cubic numerator at n = 132 is −2, a
+counterexample also independently submitted by xor2k.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A264906.md
+-/
+
 module
 
 public import Mathlib.Tactic

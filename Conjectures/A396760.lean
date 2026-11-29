@@ -1,3 +1,23 @@
+/-
+The records of the four-square balance gap
+
+Where are the strict records of the gap between the best balanced four-square
+representation and its elementary lower bound?
+
+Write n as four squares of nonnegative integers and minimize the largest coordinate,
+M(n). Nenad Micic conjectured that the positions of the strict records of M(n) −
+ceil(√n/2) are exactly 1, 11, 53 and the three chains 96·4ᵏ, 224·4ᵏ, 2816·4ᵏ for k ≥ 0.
+His retained scan checked all n below one billion. The Lean theorem proves the
+classification for every positive integer.
+
+For n ≥ 18 with 8 ∤ n, let t = floor(√(n/2)). Choose t or t + 1 with the parity that
+makes the complement an admissible sum of three squares. Each remaining coordinate is at
+most t + 1. For 8 ∣ n, every representation has four even coordinates, giving M(n) =
+2M(n/4).
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A396760.md
+-/
+
 module
 
 public import Conjectures.FourSquareDefinition

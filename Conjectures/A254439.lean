@@ -1,3 +1,23 @@
+/-
+Irwin’s count of two-pan balance partitions
+
+How many ways can a stone of midpoint mass be split into the minimum number of weights
+for a two-pan balance?
+
+Given a stone of mass N, split it into as few positive integer weights as possible so
+that a two-pan balance can weigh every integer from 1 to N. For midpoint masses N =
+3^(m−1), Benedict Irwin conjectured a nested sum for the number of distinct minimum-piece
+partitions.
+
+The Lean proof gives a bijection. After j pieces, subtract 3^(j−1) from the mass of the
+pieces used so far and call the result u. The next excess can be any integer from 0
+through 3u+1. Each chain reconstructs one sorted partition and its actual placements on
+the balance. This proves the formula for every m ≥ 2 and gives Irwin’s three predicted
+counts for m = 12, 13 and 14.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A254439.md
+-/
+
 module
 
 public import Conjectures.BalancePredictions

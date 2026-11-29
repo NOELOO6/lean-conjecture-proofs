@@ -1,3 +1,19 @@
+/-
+Kurkov’s determinant of Stirling numbers
+
+Can the determinant of every square block of unsigned Stirling numbers be evaluated by
+Kurkov’s multiple sum?
+
+Mikhail Kurkov conjectured a multiple-sum formula for the determinant of a square block
+of unsigned Stirling numbers of the first kind. The proof covers every block size and
+both offsets, including zero. Passing to the complementary minor replaces first-kind
+Stirling numbers by second-kind ones. The Cauchy–Binet formula then produces a sum over
+subsets. Ordering each subset gives Kurkov’s decreasing chain, and two Vandermonde
+determinants give the squared product of differences in each summand.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A396563.md
+-/
+
 module
 
 public import Conjectures.StirlingMinorFactors

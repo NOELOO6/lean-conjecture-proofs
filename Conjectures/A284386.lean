@@ -1,3 +1,23 @@
+/-
+Kimberling’s substitution word
+
+Do the proposed prefix-count estimates and limiting slopes agree with the word generated
+by the binary substitution?
+
+Starting from 1, repeatedly replace 0 by 1 and 1 by 1101. The published prefix-count
+estimates fail already at lengths one and three. Its two printed slopes also fail the
+stated reciprocal identity.
+
+Kimberling’s own code refers to the positions of the zeros and ones. With s = (√13 − 1)/2
+and r = (5 + √13)/2, the j-th zero U and j-th one V satisfy 0 < jr − U < 2 and −1 < js −
+V < 1 at every rank. Each input one produces exactly one zero at U = V + 3j − 1. Under a
+whole substitution the discrepancy of a prefix, its length minus s times its number of
+ones, is multiplied by 1 − s. Checking the proper prefixes of 1101 keeps the discrepancy
+strictly between −1 and 1.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A284386.md
+-/
+
 module
 
 public import Conjectures.KimberlingPositions

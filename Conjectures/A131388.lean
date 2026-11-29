@@ -1,3 +1,17 @@
+/-
+Kimberling’s Rule 1 with arbitrary starts
+
+Does Kimberling’s first displacement rule visit every positive integer for every starting
+value?
+
+Every trajectory starting at 2 or higher misses 1. The strict lower bound on a downward
+displacement forces its target above 1, and an upward step increases the position. This
+disproves the permutation conjecture quantified over all starts. The permutation question
+for the listed sequence starting at 1 remains open here.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A131388.md
+-/
+
 module
 
 public import Mathlib.Tactic

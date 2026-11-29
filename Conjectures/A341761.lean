@@ -1,3 +1,22 @@
+/-
+The subword complexity polynomial
+
+What is the leading-degree coefficient of the polynomial counting distinct contiguous
+subwords across all words of a fixed length?
+
+Shiyao Guo asked for the coefficient of xⁿ in the polynomial obtained by summing, over
+all length-n words on an x-letter alphabet, the number of distinct nonempty contiguous
+subwords. It is n(n+1)/2, including n = 0. The proof constructs the unique integer
+polynomial from the actual words and verifies its value at every finite alphabet size.
+
+Group the words by the equivalence relation recording which positions carry the same
+letter. A pattern with k classes can be labeled in x(x−1)⋯(x−k+1) ways. The only degree-n
+contribution comes from the all-distinct pattern, in which each of the n(n+1)/2
+contiguous windows has different contents.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A341761.md
+-/
+
 import Conjectures.SubwordComplexity
 import Mathlib.Data.Setoid.Basic
 import Mathlib.Data.Fintype.CardEmbedding

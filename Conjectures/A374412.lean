@@ -1,3 +1,19 @@
+/-
+Exponents of the roots of the divisor-weight polynomial
+
+Which signed roots of unity occur in Granvik’s parametrization, and with what
+multiplicities?
+
+Granvik verified the signed exponential parametrization numerically through 200. Let q be
+the product of the distinct odd primes dividing n. Every reduced fraction j/q with 1 ≤ j
+≤ q gives one root, and each root occurs exactly once. The generator −exp(πi/q) has order
+q. For even n, negating its primitive powers gives exactly the roots of order 2q. The
+proof checks the signs, the reduced numerator and denominator, and the original infinite
+generating series.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A374412.md
+-/
+
 module
 
 public import Conjectures.A374385

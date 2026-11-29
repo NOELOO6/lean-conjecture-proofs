@@ -1,3 +1,21 @@
+/-
+Beck’s signed count of gap partitions
+
+Does the signed count of gap-restricted partitions give Beck’s proposed sequence?
+
+George Beck proposed that a(n+1) equals the number of even-length partitions of n minus
+the number of odd-length partitions of n, with parts at least two and gaps at least two.
+At n = 1 both partition counts vanish, while a(2) = −1. The identity holds at degree n
+for every n ≥ 0.
+
+Lean proves the corrected identity from the original generating series and actual lists
+of parts. Subtracting the minimum staircase leaves one free integer per gap, so the
+series for exactly m parts is x^(m(m+1)) divided by the product of 1−x^j for j from 1
+through m. The proof also verifies that every coefficient stabilizes in the infinite sum.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A224898.md
+-/
+
 module
 
 public import Conjectures.GapPartitions

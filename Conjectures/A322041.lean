@@ -1,3 +1,21 @@
+/-
+Coordination numbers of the triangular grid on a torus
+
+How many vertices lie at each distance from the origin in a triangular grid wrapped onto
+a torus?
+
+For a quotient of side n, the number of vertices at graph distance k from zero has the
+following formula. It specifies all six residue classes of n and all distances.
+
+Sort the two coordinates modulo n as a ≤ b. The distance is n minus the largest of the
+three cyclic gaps a, b−a, n−b. The proof constructs a shortest walk and counts the pairs
+of residues with each largest gap, including ties. In particular the support ends at
+⌊2n/3⌋, and row n has ⌊(n−1)/3⌋ trailing zeroes. The companion diameter A322042 has an
+earlier accepted Lean proof.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A322041.md
+-/
+
 module
 
 public import Conjectures.EisensteinFormula

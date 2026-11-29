@@ -1,3 +1,24 @@
+/-
+Squares with square decimal truncations
+
+Do the squares that stay square when their last decimal digit is removed satisfy Barker’s
+recurrence?
+
+Colin Barker conjectured that the increasing list of squares which remain squares after
+deleting the final digit satisfies an order-21 recurrence. With zero-based indexing it
+reads a(n) = 1443 a(n−7) − 1443 a(n−14) + a(n−21) for every n ≥ 22. The proof starts with
+the increasing enumeration of all qualifying squares.
+
+Robert Israel identified the seven ordered Pell orbits for their square roots in 2016.
+The proof checks the finite base cases and proves by descent that every positive solution
+belongs to an orbit. Advancing three steps in one orbit gives the claimed identity for
+the squares. Lean also verifies Barker’s full generating function with the original
+indexing and Henry Bottomley’s square-root recurrence from 2001. Jianing Song noted in
+2026 that Israel’s classification already establishes Barker’s conjectures.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A023110.md
+-/
+
 import Conjectures.DecimalSquareOrbits
 import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.Tactic.LinearCombination

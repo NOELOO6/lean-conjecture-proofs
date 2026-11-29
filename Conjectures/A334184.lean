@@ -1,3 +1,17 @@
+/-
+Widths of prime-divisor descent
+
+Can the widths in prime-divisor descent have repeated peaks, including three peaks above
+the earlier search threshold?
+
+De Vlieger’s published counterexample at 57 has widths 1, 2, 3, 2, 3, 2, 2, 1, 1. The
+same construction answers the follow-up question about three peaks above 710. Row 1467
+has widths 1, 2, 4, 3, 4, 3, 4, 4, 4, 3, 3, 2, 2, 1, 1. Lean computes each finite set of
+reachable values in the kernel.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A334184.md
+-/
+
 module
 
 public import Mathlib.Tactic

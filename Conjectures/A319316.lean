@@ -1,3 +1,18 @@
+/-
+Comparing powers of four and three in factorials
+
+For how many integers does the largest power of four dividing the factorial have greater
+exponent than the largest power of three?
+
+For a set of integers of natural density one, the exponent of the largest power of four
+dividing n! exceeds the corresponding exponent of three. Both equality and the reverse
+inequality have density zero. The proof applies Legendre’s formula and bounds the binary
+and ternary digit-sum tails separately, with an explicit exponential bound in the number
+of digit blocks.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A319316.md
+-/
+
 module
 
 public import Mathlib.Tactic

@@ -1,3 +1,19 @@
+/-
+Exact tenth digital-sum minimum
+
+What is the least integer whose ten distinct prime factors all preserve its decimal digit
+sum upon division?
+
+The tenth term is 1,069,808,930,190. Dividing it by each of its ten distinct prime
+factors preserves its decimal digit sum of 54. The term is a multiple of 54, and its
+quotient by 27 is divisible by 7². Giovanni Resta had identified it as the smallest
+possible multiple of 54. The proof removes that restriction using congruences modulo 9
+and an exhaustive search of 7,210 smaller candidates. Lean checks the finite search with
+native_decide.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A306761.md
+-/
+
 module
 
 public import Mathlib.Tactic

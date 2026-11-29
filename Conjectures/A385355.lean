@@ -1,3 +1,22 @@
+/-
+Stable nullity of uniform binary matrices
+
+What is the limiting probability that the stable kernel of a uniformly chosen binary
+matrix has a prescribed dimension?
+
+Geoffrey Critzer asked for the limiting probability that the kernel of the nth power of a
+uniform n-by-n binary matrix has dimension k. Write C(n) for the product of 1−2⁻ʲ over j
+from 1 through n. For every n ≥ k the probability is exactly C(n)/(2ᵏ C(k)). Passing to
+the limit puts the coefficient outside the infinite product. At k = 4 the literal product
+in the OEIS comment is at least 251/315, while the correct limit is at most 64/315.
+
+The proof splits each vector space into the stable kernel and image, counts bases adapted
+to that decomposition, and sums over all possible kernel dimensions. Subtracting
+consecutive identities determines each nilpotent-block weight.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A385355.md
+-/
+
 module
 
 public import Conjectures.BinaryMatrixNullityLaw

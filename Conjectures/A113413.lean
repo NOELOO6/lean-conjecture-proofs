@@ -1,3 +1,22 @@
+/-
+Schulte’s formula for the coordination triangle
+
+How are the entries of Schulte’s coordination triangle related to Mittag-Leffler
+polynomial coefficients?
+
+Werner Schulte related every entry below the diagonal of a Riordan array to the
+coefficients of a Mittag-Leffler polynomial. This proof starts from Barry’s Delannoy sum
+and Bala’s falling-factorial expansion of the polynomials. If H = (1+x)/(1−x), it also
+proves M(n,m) = n! [xⁿ] Hᵐ for every pair of nonnegative integers. Exchanging the roles
+of the argument and the coefficient index gives Schulte’s factor of 1/k! and the shift in
+the powers of n−k.
+
+@ivillar contributed the merged LeftToSolve statement and submitted an independent proof
+while this derivation was in progress.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A113413.md
+-/
+
 module
 
 public import Conjectures.MittagLefflerCoordination

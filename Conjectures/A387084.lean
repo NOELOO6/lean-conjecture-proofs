@@ -1,3 +1,22 @@
+/-
+Mathar’s recurrence for Manyama’s binomial series
+
+Does Mathar’s five-term recurrence follow from the binomial series and its normalized
+square root?
+
+In 2025, R. J. Mathar conjectured a five-term recurrence for the coefficients of
+B/√(1+4(B−1)/5), where the coefficient of xⁿ in B is binomial(5n,n). The proof constructs
+the normalized square root, identifies the binomial input coefficient by coefficient, and
+derives the recurrence for every n ≥ 4.
+
+The parameter z = 1/√(5−4g), with g = 1+xg⁵, makes both the generating function and its
+derivatives rational. Applying 8x d/dx in this parameter reduces Mathar’s identity to
+polynomial arithmetic. Lean checks the integer coefficients of every derivative and
+cancellation.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A387084.md
+-/
+
 import Conjectures.A387084Binomials
 import Conjectures.A387084RecurrenceCertificate
 

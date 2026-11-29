@@ -1,3 +1,19 @@
+/-
+Ratio-determined insertion sequences
+
+Does repeated insertion between neighboring terms stabilize, and which recurrence
+describes the limiting sequence?
+
+At every stage, Layman’s rule inserts the sum of two neighbors when the left neighbor is
+at least 0.0833344 times the right. Each position eventually stabilizes, and the limiting
+sequence starts at 1 and 12 with recurrence a(n+2) = 13a(n+1) − a(n). The proof follows a
+frozen prefix through the actual finite insertion rows. It also proves pointwise
+stabilization at every reciprocal ratio 1/m, and characterizes the positive coordinates
+of the conic x² − 13xy + y² + 11 = 0 by descent.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A085260.md
+-/
+
 module
 
 public import Mathlib.Tactic

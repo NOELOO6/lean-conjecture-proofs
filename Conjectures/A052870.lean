@@ -1,3 +1,22 @@
+/-
+Generating functions for the INRIA set grammar
+
+How do the distinct branches in the INRIA set grammar determine the generating function
+for its objects?
+
+A grammar object is a finite set of distinct branches. Each branch consists of a nonempty
+unary string and a child object. Seiichi Manyama conjectured two formulas for the first
+differences of the branch counts.
+
+Lean proves that the differences count objects, constructs every object as a unique
+finite set, and proves Manyama’s double product by grouping branches by their weights.
+Taking the formal logarithm gives the exponential formula. Both infinite expressions
+stabilize coefficient by coefficient. Vladeta Jovovic and Ilya Gutkovskiy had previously
+listed the corresponding product and exponential for the branch series.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A052870.md
+-/
+
 module
 
 public import Conjectures.GrammarLogSum

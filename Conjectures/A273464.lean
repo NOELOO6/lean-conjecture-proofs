@@ -1,3 +1,25 @@
+/-
+Counting lozenge tilings of a triangle
+
+How many tilings of a triangular region use exactly five or six lozenges and otherwise
+unit triangles?
+
+Mathar’s 2019 paper conjectured explicit polynomials for the number of tilings of an
+equilateral triangle with exactly five or six lozenges, with unit triangles filling all
+remaining cells. Lean verifies both formulas, including their binomial forms, for every
+side length n ≥ 3. For example, at n = 4 there are 630 tilings with five lozenges and 187
+with six. The proof also recovers the four-lozenge formula previously proved by Dresden
+and Sijaric.
+
+Hadjicostas predicted that the difference of order 2k+1 vanishes and the difference of
+order 2k equals the product of 6i+3 for i from 0 to k−1. Both identities hold eventually
+in every column. The proposed starting indices fail for k = 3. At n = 8 the seventh
+difference is 2. At n = 7 the sixth difference is 403, two below the predicted 405. The
+polynomial for column k has degree 2k and leading coefficient (3/2)ᵏ/k!.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A273464.md
+-/
+
 module
 
 public import Conjectures.LozengeEventual

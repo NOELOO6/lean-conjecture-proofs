@@ -1,3 +1,21 @@
+/-
+Sombor energy on a triangular honeycomb board
+
+Does the proposed cubic give the graph quantity at all the side lengths claimed?
+
+The cubic proposed for A387631 is strictly smaller than the graph quantity defined in the
+entry at every claimed order. At side length five it predicts 135; the certified lower
+bound already gives 160.
+
+Each vertex has degree 2(n−1). Let P average a function over the row containing its
+argument. The matrix 2P−I is an orthogonal reflection. Its trace against the Sombor
+matrix counts contributions of the row cliques and is bounded above by the sum of the
+absolute eigenvalues. Dividing by √2 gives a lower bound of 2n(n−1)². This exceeds the
+conjectured polynomial by n(n+5)(n−4)/2 for every n > 4.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A387631.md
+-/
+
 module
 
 public import Conjectures.HoneycombReflection

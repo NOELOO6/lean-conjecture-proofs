@@ -1,3 +1,24 @@
+/-
+Powers of two in a squared-substitution series
+
+Which congruence is forced on the coefficients of Hanna’s compositional functional
+equation?
+
+Paul D. Hanna conjectured a congruence for the coefficients of the integral series
+satisfying A(A(x)²)(1−2A(x)) = xA(x), with constant term zero and linear coefficient one.
+For every n ≥ 2 the coefficient is 2 modulo 4 exactly when n−1 is a power of two, and 0
+otherwise. The OEIS comment includes n = 1 in its second clause. The prescribed linear
+coefficient 1 gives the exception at that index.
+
+Lean constructs the unique integral solution by writing A = xU and showing that each
+fixed-point iteration determines another coefficient. Modulo four the normalized solution
+is 1 + 2D, where D is the indicator series of the powers of two. The identity D(x) = x +
+D(x²) verifies the functional equation in every degree. The proof checks the exact
+coefficientwise formulation submitted by @Volkopat.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A372527.md
+-/
+
 module
 
 public import Conjectures.SquaredSubstitutionSeries

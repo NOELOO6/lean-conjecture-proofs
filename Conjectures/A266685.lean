@@ -1,3 +1,16 @@
+/-
+Loops formed by arcs on regular polygons
+
+How many loops does the modular polygon construction form, and how do these counts give
+the even antidiagonals of A109004?
+
+An arc centered at vertex v joins v−j to v+j. Traversing it advances the cyclic vertex
+label by 2j, so an N-gon has gcd(N,2j) loops. Substitution gives the proposed even
+antidiagonals of A109004, with their first column omitted.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A266685.md
+-/
+
 module
 
 public import Mathlib.Tactic

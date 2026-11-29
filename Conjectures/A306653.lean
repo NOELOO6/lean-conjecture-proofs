@@ -1,3 +1,26 @@
+/-
+Granvik’s shifted Möbius sums
+
+How does changing the shift exponent affect Granvik’s normalized double sum weighted by
+the Möbius function?
+
+Granvik’s double sum counts pairs satisfying two divisibility conditions and weights them
+by the Möbius function. Its normalized value is the same for every positive shift
+exponent p, including when 16 divides n. The Lean proof establishes the divisor-count and
+Liouville formula and both proposed forms of the Dirichlet generating function throughout
+Re(s) > 1. The headline double sum equals n times the normalized sequence displayed in
+the OEIS table and programs.
+
+For each complementary divisor pair d,e, the simultaneous congruences have gcd(d,e)
+solutions in one period when this gcd divides the shift. After Möbius weighting, only gcd
+1 or 2 can contribute. The local factor at every odd prime q is 1−2q⁻ˢ. At two it is
+1−2·2⁻ˢ+2·4⁻ˢ. The proof derives absolute convergence from the divisor-count series and
+sums the geometric correction at two. The related unweighted problem A306652 has a
+previous CRT-based Lean proof.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A306653.md
+-/
+
 module
 
 public import Conjectures.GranvikEulerProduct

@@ -1,3 +1,20 @@
+/-
+Central heptanomial coefficients
+
+Which coefficient of the heptanomial power is largest, and which proposed recurrences
+describe it?
+
+The largest coefficient of (1+x+⋯+x⁶)ⁿ is the coefficient of x³ⁿ. We prove this by
+symmetry and unimodality, then prove Mathar’s eight-term recurrence for every n ≥ 7 by an
+explicit degree-36 polynomial certificate. Zeilberger described creative telescoping for
+this problem in 2011. An independent order-four certificate shows that the printed
+rational recurrence is strictly negative at every index. Replacing 4n+1 by 4n+11 in the
+coefficient of a(n+3) makes it exactly zero. At n=0 the printed left side is −214970/121.
+The registry already held a separate proof of the order-seven recurrence.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A025012.md
+-/
+
 module
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FieldSimp

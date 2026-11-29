@@ -1,3 +1,21 @@
+/-
+Kotesovec’s factorial divisor-sum constant
+
+What constant remains after dividing the sequence by the factorial and the square of the
+index?
+
+For A356459, divide the sequence by n! n². The result tends to the sum over k ≥ 1 of
+1/(2k²k!). Lean proves that the constant lies between 0.5732 and 0.5733, as conjectured
+by Václav Kotešovec.
+
+Writing each multiple as kd turns its divisor contribution into the sum of the first
+floor(n/k) positive integers. Dominated convergence gives the infinite series. Eight
+exact terms and a geometric bound on the remaining factorial tail certify the decimal
+interval.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A356459.md
+-/
+
 module
 
 public import Conjectures.FactorialWeightedLimit

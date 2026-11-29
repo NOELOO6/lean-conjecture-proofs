@@ -1,3 +1,24 @@
+/-
+Eventual period 48 for polycube symmetry orbits
+
+How few inequivalent cells can a face-connected polycube have when reflections count as
+symmetries?
+
+Let a(n) be the least possible number of inequivalent cells in a face-connected n-cell
+polycube, counting reflections as symmetries. Pontus von Brömssen proved in 2024 that
+a(n)−n/48 is bounded and conjectured that it eventually has period 48. Lean proves that
+a(n+48)=a(n)+1 for all sufficiently large n. It also proves that every eventual period of
+the offset is divisible by 48.
+
+A cell has at most 48 symmetry images. Given a cell with 48 images, follow its largest
+absolute centred coordinate outwards until the first vacant cell. Clipping back to the
+original coordinate bound recovers the starting cell and commutes with every signed
+coordinate permutation. The new orbit therefore adds exactly 48 cells, each adjacent to
+the old shape, at the cost of at most one new orbit.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A376798.md
+-/
+
 module
 
 public import Conjectures.PolycubeResidues

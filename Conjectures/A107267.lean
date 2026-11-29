@@ -1,3 +1,17 @@
+/-
+Colored Motzkin paths
+
+Which colorings of Motzkin paths are counted by the defining binomial sum?
+
+For all lengths and all numbers of colors, the defining binomial sum counts Motzkin paths
+with each up or horizontal step colored independently. Removing the horizontal steps
+leaves a Dyck word. Choosing its positions and coloring the remaining eligible steps
+gives the Catalan sum, including the empty path and zero colors. Paul Barry identified
+the step colors in 2005. Seiichi Manyama recorded the Catalan expression in 2019.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A107267.md
+-/
+
 module
 
 public import Mathlib.Tactic

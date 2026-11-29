@@ -1,3 +1,23 @@
+/-
+The periods and partition interpretations of divisor-width columns
+
+What is the least period of each column in Pol’s divisor-width array?
+
+Column k of Pol’s width triangle counts divisors of n in (k/2,k] once the triangular row
+is long enough to contain that column. Its least period is lcm(1,…,k). A multiple of
+every divisor in the interval attains the maximum possible count. Any period must
+preserve that maximum and must therefore be divisible by all of 1,…,k.
+
+The fourth column counts the partitions in A337976 for every n ≥ 10. The smaller part is
+n/3 or n/4 because the ratio q of the parts satisfies q−1 dividing 2. The fifth column
+counts divisors in {3,4,5} for every n ≥ 15, answering Pol’s last comparison question.
+The proof begins with consecutive positive parts and also checks the two period-six
+patterns in the third column. Höft previously identified the divisor interval and
+discussed the periods and the third and fourth columns.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A249223.md
+-/
+
 module
 
 public import Conjectures.DivisorPartitionColumnFour

@@ -1,3 +1,24 @@
+/-
+The inverse function and its convergence radius
+
+Does the proposed local inverse generate Song’s sequence, and what is the radius of
+convergence of the actual series?
+
+In 2024 Jianing Song proposed that the exponential generating function V for A331404 is
+the local inverse of h(x) = x − 1/x − log x at x = 1, and that its convergence radius is
+√3 − π/3. The first claim fails at the quadratic term. The recurrence gives V″(0) = −1,
+while the inverse has second derivative +1. The claimed radius is exact.
+
+The actual local inverse U satisfies U(0) = 1 and U′ = V. Write G(w) = 2 sinh(w) − w. On
+the strip |Im w| < π/3 it is injective, and its image contains the open disk of the
+claimed radius. With W denoting this inverse branch, U = exp(W). Differentiating the
+identity V(z) = 1 + (U(z)−1)V(−z) recovers every coefficient of the original recurrence.
+At w = iπ/3, G′ vanishes while exp(w) is nonzero, so V cannot extend as a power series to
+any larger disk.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A331404.md
+-/
+
 module
 public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas

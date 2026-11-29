@@ -1,3 +1,18 @@
+/-
+An infinite family of nonquotients of Cantor numbers
+
+Can any member of Iuzhakov’s proposed infinite family be expressed as a quotient of two
+positive ternary Cantor numbers?
+
+For every k ≥ 0, the integer 23·3^(4k+3)−20 cannot be the quotient of two positive
+integers with only 0 and 2 in their ternary expansions. Timofei Iuzhakov proved this
+using a finite table of allowed carries. This Lean formalization checks every table
+transition for all k and connects the table to the original integers by induction on
+their remaining ternary digits.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A339636.md
+-/
+
 module
 
 public import Mathlib.Tactic

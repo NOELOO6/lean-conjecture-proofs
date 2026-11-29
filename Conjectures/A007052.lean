@@ -1,3 +1,24 @@
+/-
+Two kinds of ordered set partitions
+
+Do the interval-prefix condition and the ordering condition on nonadjacent blocks select
+equally many ordered set partitions?
+
+Wiseman asked whether two families of ordered set partitions of n+1 elements have the
+same size. In the original family, the union of every initial group of blocks is an
+interval. In the proposed family, elements in nonadjacent blocks occur in increasing
+order across the blocks. The two counts are equal for every n and begin 1, 3, 10, 34,
+116.
+
+For the proposed family, record the block label of each element. While reading the labels
+from the smallest element onward, the only smaller label that can still be missing lies
+immediately below the current maximum. Three prefix states suffice to count the completed
+words. For the original family, deleting the final block leaves a shorter interval whose
+starting point can be chosen explicitly. Both counts satisfy a(n+2) = 4a(n+1) − 2a(n).
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A007052.md
+-/
+
 module
 
 public import Conjectures.PartitionWordEnumeration

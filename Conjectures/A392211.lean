@@ -1,3 +1,22 @@
+/-
+Mathar’s recurrence for Manyama’s quartic series
+
+Do the coefficients of Manyama’s quartic series satisfy Mathar’s six-term recurrence at
+every claimed index?
+
+R. J. Mathar conjectured a six-term recurrence for this series in February 2026. The
+proof constructs the unique solution with zero constant coefficient of Manyama’s quartic,
+verifies the square root relating A(x) and A(−x), and proves the recurrence for every n ≥
+5, including the initial case with a(0) = 0.
+
+An odd parameter t gives x = t(1−4t²)/(1+t²)² and A = (t+t²)/(1+t²). In this variable the
+differential equation reduces to integer polynomial identities. Its low-degree residual
+is 171245697000x³ − 151822515600x⁴, which contributes zero to every coefficient in the
+stated recurrence.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A392211.md
+-/
+
 import Conjectures.A392211RecurrenceCertificate
 
 /-! # Mathar’s five-shift recurrence for Manyama’s A392211 -/

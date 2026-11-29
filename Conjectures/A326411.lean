@@ -1,3 +1,19 @@
+/-
+Three round-table seating formulas
+
+Do the three proposed diagonal formulas count round-table seatings when evaluated with
+the variable as printed?
+
+The three proposed formulas for the diagonals with four, five and six missing pairs all
+fail with the variable printed in the entry. For six guests the first two values are 15
+and 12, whereas the formulas give 1,550 and 17,050. For seven guests the third count is
+70 and its formula gives 467,298. Lean checks all three counts by enumerating circular
+orders with one guest fixed and one orientation retained. A separate factorial bound
+refutes each formula without enumeration.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A326411.md
+-/
+
 module
 
 public import Mathlib.Tactic

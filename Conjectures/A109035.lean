@@ -1,3 +1,20 @@
+/-
+Growth of irreducible square partitions
+
+Do sufficiently large integers have arbitrarily many irreducible partitions into smaller
+squares?
+
+For every K, all sufficiently large integers have at least K irreducible partitions into
+smaller squares. At nonsquare indices the same bound holds when every subpartition,
+including the whole partition, is tested for irreducibility. The proof gives an explicit
+threshold of degree eight in K. It constructs K different largest parts, chooses a second
+square by modular arithmetic, then merges residual parts until they are irreducible. This
+resolves the two growth conjectures Adams-Watters recorded in 2005. The question about
+which exact counts occur remains open.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A109035.md
+-/
+
 module
 
 public import Mathlib.Tactic

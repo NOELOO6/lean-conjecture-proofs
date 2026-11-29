@@ -1,3 +1,19 @@
+/-
+Independent proof of Mathar’s recurrence
+
+Does the fourth-order coefficient recurrence hold for the given radical generating
+function?
+
+R. J. Mathar conjectured a fourth-order recurrence for the coefficients of 1/(2√(1−4x)) −
+1/(4−2√(1+4x)) in 2020. The theorem A268601.recurrence proves it for every index from 4
+onward. Its definition of the sequence starts with the formal generating function over
+the rationals.
+
+An earlier public Lean proof is available in @ivillar’s LeftToSolve fork.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A268601.md
+-/
+
 import Conjectures.BinomialSeries
 
 /-!

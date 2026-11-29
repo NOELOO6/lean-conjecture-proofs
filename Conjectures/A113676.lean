@@ -1,3 +1,21 @@
+/-
+Rows cut from Golomb’s sequence
+
+Can the lengths and last entries of rows cut from Golomb’s sequence both be recovered
+from Levine’s sequence?
+
+Floor van Lamoen and Paul D. Hanna conjectured in 2005 that the row lengths are first
+differences of Levine’s sequence and that the row ends recover the same sequence with a
+repeated 2 removed. both_conjectures proves both claims at every index.
+
+Removing one 2 makes the second triangle row start just after the Levine prefix [1,2].
+Each deployment preserves the previous prefix. The new suffix has length equal to the sum
+of the preceding suffix, which is exactly the triangle’s rule for cutting the next row.
+The final label in a deployed prefix is the length of the preceding prefix.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A113676.md
+-/
+
 module
 
 public import Mathlib.Tactic

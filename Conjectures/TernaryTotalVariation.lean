@@ -1,3 +1,23 @@
+/-
+Total variation of ternary digits
+
+Do the sorted columns of ternary integers with prescribed total digit variation satisfy
+Kimberling’s recurrence?
+
+For each nonnegative row number n, list the positive integers whose ternary digits have
+total variation n, in increasing order. Kimberling conjectured a fifth-order recurrence
+for every column. The proof gives the stronger identity c(n+4) = 2c(n+2) + 3c(n) + 2 for
+zero-based column k and every n ≥ 4k+10. Subtracting two consecutive identities gives the
+proposed recurrence.
+
+When a qualifying numeral ends in 0 or 2, extend it by appending 2 or 0. When it ends in
+1, keep that final 1 and extend the alternating digits immediately before it. Past the
+stated bound, this rule sends the first k+1 entries of row n to the first k+1 entries of
+row n+2 in order.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A297440.md
+-/
+
 module
 
 public import Mathlib.Data.Nat.Digits.Defs

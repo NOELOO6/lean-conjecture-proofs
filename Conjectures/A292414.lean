@@ -1,3 +1,21 @@
+/-
+Kotesovec’s logarithmic asymptotic
+
+What is the leading asymptotic term of the logarithm of the nth coefficient of the
+weighted infinite product?
+
+For each n, take the coefficient of xⁿ in the infinite product ∏_{k≥1}(1+2ⁿxᵏ). Vaclav
+Kotesovec conjectured in 2018 that the logarithm of this coefficient is asymptotic to √2
+log(2) n^(3/2). The proof establishes convergence of the formal product and identifies
+its coefficient with a sum over partitions of n into distinct parts.
+
+Writing m = ⌊√(2n)⌋, each partition has at most m parts. A partition with m−1 parts
+exists for every n ≥ 2. Since each part contributes a weight of 2ⁿ, these facts put the
+coefficient between 2^(n(m−1)) and 2^(n(m+1)). Taking logarithms gives the claimed limit.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A292414.md
+-/
+
 import Conjectures.A292414Partitions
 import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 import Mathlib.Analysis.SpecialFunctions.Pow.Real

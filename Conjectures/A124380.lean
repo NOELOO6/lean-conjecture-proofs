@@ -1,3 +1,20 @@
+/-
+Logarithmic growth of a generating-function coefficient
+
+How rapidly does the logarithm of the coefficient grow in Kotěšovec’s infinite sum of
+products?
+
+In 2024, Vaclav Kotesovec conjectured that log a(n) is asymptotic to n log(n)/2 − n(1+log
+2)/2. The proof starts with the original infinite sum of products and proves that the
+ratio tends to one.
+
+Choosing the first ⌊n/2⌋ factors gives the lower bound ⌊n/2⌋!. Counting all possible
+subsets gives the upper bound (n+1) 2ⁿ n^⌊n/2⌋. An elementary logarithmic bound for the
+factorial then controls the difference from the stated comparison function by 4n.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A124380.md
+-/
+
 import Conjectures.A124380Coefficients
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecificLimits.Basic

@@ -1,3 +1,19 @@
+/-
+The primorial arithmetic derivative has density 4/9
+
+How often is the arithmetic derivative of the primorial-base encoding divisible by three?
+
+Write n in mixed radix with bases 2, 3, 5, 7, … and use each digit as the exponent of its
+prime. Antti Karttunen conjectured that the arithmetic derivative of the resulting
+integer is divisible by three with asymptotic frequency 4/9. A digit 2 at prime 3 forces
+divisibility and a digit 1 rules it out. For digit 0, the logarithmic derivative modulo
+three is a weighted sum of the other digits. In each complete block, varying a digit of
+large prime radix p visits the three residues with counts differing by at most one.
+Controlling the incomplete final block proves uniformity and gives the claimed frequency.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A369653.md
+-/
+
 module
 
 public import Conjectures.PrimorialDensity

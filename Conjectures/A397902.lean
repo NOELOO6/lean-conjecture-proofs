@@ -1,3 +1,20 @@
+/-
+Four consecutive degrees ending at a power of two
+
+Which coefficients of Hanna’s implicitly defined power series are odd beyond degree two?
+
+Paul Hanna’s A397902 defines a rational power series A by the vanishing of the
+coefficient of degree n−1 in (1−A)^(n²)/(1−n²x) for every n > 1. He conjectured that,
+after degree two, its odd coefficients occur in blocks of four ending at powers of two.
+
+The proof constructs the unique rational solution and proves it has integer coefficients.
+Modulo two, the series 1−A is (1+x)²C³, where C is the Catalan generating function. The
+coefficient reduces to the sum of four consecutive Catalan coefficients. For n > 2 at
+most one of n, n+1, n+2 and n+3 is a power of two, giving the claimed blocks.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A397902.md
+-/
+
 module
 
 public import Conjectures.SquareDiagonalBlocks

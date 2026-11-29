@@ -1,3 +1,18 @@
+/-
+Minimum binary codes for integer partitions
+
+How many binary digits are needed by the first code representing each partition weight?
+
+Bondyboy2001 and ivillar previously formalized the bit-width conjecture in the
+LeftToSolve registry. The smallest binary code for a partition of size n+1 has exactly
+⌊√(4n+1)⌋ bits. At each bit the algorithm tests whether appending zero leaves a feasible
+partition sum. The proof shows that the admissible sums for fixed counts of bit changes
+and repetitions form a complete integer interval, and that this greedy choice gives the
+least integer code.
+
+Full solution: https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A227368.md
+-/
+
 module
 
 public import Mathlib.Tactic
