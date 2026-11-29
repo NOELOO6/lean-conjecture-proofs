@@ -56,11 +56,13 @@ theorem start_count : count 0 0 = 1 := by
   classical
   let p : Fin 0 ↪ Fin 0 := Function.Embedding.refl _
   have vp : Valid p := fun a => Fin.elim0 a
-  apply Fintype.card_eq_one_iff.mpr
+  unfold count total
+  rw [Fintype.card_eq_one_iff]
   refine ⟨⟨p,vp⟩,?_⟩
   intro q
   apply Subtype.ext
-  ext a
+  apply DFunLike.ext
+  intro a
   exact Fin.elim0 a
 
 theorem hanna_dotted (n : ℕ) :
