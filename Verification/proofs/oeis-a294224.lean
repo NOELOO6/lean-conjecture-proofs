@@ -124,4 +124,4 @@ theorem row_bound (n : ℕ) (hn : 3<n) :
 
 end OMA.S_oeis_a294224
 
-theorem OMA.proof : type_of% @OMA.S_oeis_a294224.main := OMA.S_oeis_a294224.row_bound
+theorem OMA.solution : type_of% @OMA.S_oeis_a294224.main := OMA.S_oeis_a294224.row_bound
