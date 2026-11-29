@@ -796,7 +796,26 @@ x^(m(m+1)) divided by the product of 1−x^j for j from 1 through m.
 The proof also verifies that every coefficient stabilizes in the
 infinite sum.
 
-[OEIS A224898](https://oeis.org/A224898) · [Even-length counts](https://oeis.org/A286744) · [Odd-length counts](https://oeis.org/A286745) · [Lean theorem](Conjectures/A224898.lean)
+[OEIS A224898](https://oeis.org/A224898) · [Even-length counts](https://oeis.org/A286744) · [Odd-length counts](https://oeis.org/A286745) · [Lean theorem](Conjectures/A224898.lean) · [LeftToSolve #52918](https://github.com/lefttosolve2/open-math-agents/pull/52918)
+
+## Divisors of the Catalan product exponents
+
+Thomas Scheuerle asked whether the exponent of 1+xⁿ in the Catalan
+product is divisible by the multiplicative function with prime-power
+values p^min(e,p−1). In fact every odd prime power dividing n divides
+the exponent, and every even index has even exponent.
+
+The proof pairs factors in central binomial coefficients modulo prime
+powers. Möbius inversion transfers the congruences to primitive balanced
+word counts. Dividing by 2n and summing along successive halvings gives
+natural exponents. To identify them, Lean compares the logarithmic
+derivative of each finite product to that of the Catalan series and
+proves coefficient stabilization and uniqueness in all positive degrees.
+The necklace interpretation and halving recurrence appear in Scheuerle’s
+November 2026 entry. Christian Bower previously gave the primitive-count
+formula in A022553.
+
+[OEIS A378424](https://oeis.org/A378424) · [Divisor A327937](https://oeis.org/A327937) · [Primitive counts A022553](https://oeis.org/A022553) · [Lean theorem](Conjectures/A378424.lean)
 
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
