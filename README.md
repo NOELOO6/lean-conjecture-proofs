@@ -863,7 +863,22 @@ At the selected degree the corresponding coefficient of H gives the
 integer quotient. Abbondandolo and Majer previously established the
 fixed-point and support properties in their study of Cayley trees.
 
-[OEIS A212392](https://oeis.org/A212392) · [Quadratic Lean proof](Conjectures/A212392.lean) · [OEIS A212425](https://oeis.org/A212425) · [Cubic Lean proof](Conjectures/A212425.lean) · [General Lean theorem](Conjectures/HannaSelfComposition.lean) · [Abbondandolo and Majer, Section 7](https://arxiv.org/html/2610.33287v1#S7)
+[OEIS A212392](https://oeis.org/A212392) · [Quadratic Lean proof](Conjectures/A212392.lean) · [LeftToSolve #54353](https://github.com/lefttosolve2/open-math-agents/pull/54353) · [OEIS A212425](https://oeis.org/A212425) · [Cubic Lean proof](Conjectures/A212425.lean) · [LeftToSolve #54356](https://github.com/lefttosolve2/open-math-agents/pull/54356) · [General Lean theorem](Conjectures/HannaSelfComposition.lean) · [Abbondandolo and Majer, Section 7](https://arxiv.org/html/2610.33287v1#S7)
+
+## Generating functions for the INRIA set grammar
+
+A grammar object is a finite set of distinct branches. Each branch
+consists of a nonempty unary string and a child object. Seiichi Manyama
+conjectured two formulas for the first differences of the branch counts.
+
+Lean proves that the differences count objects, constructs every object
+as a unique finite set, and proves Manyama’s double product by grouping
+branches by their weights. Taking the formal logarithm gives the
+exponential formula. Both infinite expressions stabilize coefficient by
+coefficient. Vladeta Jovovic and Ilya Gutkovskiy had previously listed
+the corresponding product and exponential for the branch series.
+
+[OEIS A052870](https://oeis.org/A052870) · [Companion A052829](https://oeis.org/A052829) · [Lean theorem](Conjectures/A052870.lean)
 
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
