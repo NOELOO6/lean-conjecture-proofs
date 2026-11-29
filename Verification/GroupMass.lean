@@ -216,6 +216,6 @@ theorem labelled_lower (α : Type*) [Finite α] (r : ℕ) (order_le : Nat.card �
       exact (f.symm_apply_eq.mp eqx)
     simp [ef]
   have h := Nat.card_le_card_of_injective encode inj
-  simpa [Nat.card_prod,Nat.card_fun,Nat.card_perm] using h
+  simpa only [Nat.card_prod,Nat.card_fun,Nat.card_perm,Nat.card_fin] using h
 
 end GroupLabels

@@ -18,15 +18,16 @@ private theorem prime_height_bound (r : ℕ) (hr : 0 < r) :
     omega
   have two_out : ¬ 2 ∣ n := by
     obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : r ≠ 0)
-    simp [n,pow_succ,Nat.dvd_add_left]
+    simp [n,pow_succ]
   have each (p : ℕ) (hp : p ∈ n.primeFactors) : 3*n.factorization p ≤ 2*(r+1) := by
     obtain ⟨prime,dvd,_⟩ := Nat.mem_primeFactors.mp hp
-    have p3 : 3 ≤ p := by have := prime.two_le; by_contra! h; have : p=2 := by omega; subst p; contradiction
+    have ne : p ≠ 2 := fun eq => two_out (eq ▸ dvd)
+    have p3 : 3 ≤ p := by have := prime.two_le; omega
     let k := n.factorization p
     have pk : p^k ≤ n := Nat.le_of_dvd (by dsimp [n]; positivity) (Nat.ordProj_dvd n p)
     have c : 3^k ≤ 2^(r+1) := (Nat.pow_le_pow_left p3 _).trans (pk.trans upper)
     have z : 2^(3*k) ≤ 2^(2*(r+1)) := calc
-      2^(3*k) = 8^k := by rw [pow_mul]
+      2^(3*k) = 8^k := by rw [pow_mul]; norm_num
       _ ≤ 9^k := Nat.pow_le_pow_left (by decide) _
       _ = (3^k)^2 := by rw [←pow_mul]; rw [Nat.mul_comm]; rw [pow_mul]; rfl
       _ ≤ (2^(r+1))^2 := Nat.pow_le_pow_left c _
@@ -75,7 +76,7 @@ theorem compare_counts (a g : ℕ → ℕ)
       (lower r).trans (Nat.mul_le_mul_right _ (bad.trans (upper _)))
     rw [Nat.factorial_succ] at hh
     have raw : g N ≤ g (N+1)*((N+1)*N^r) := by
-      apply Nat.le_of_mul_le_mul_left (a:=N.factorial) _ (Nat.factorial_pos _)
+      apply Nat.le_of_mul_le_mul_left (c:=N.factorial) _ (Nat.factorial_pos _)
       calc
         _ ≤ _ := hh
         _ = _ := by ring
