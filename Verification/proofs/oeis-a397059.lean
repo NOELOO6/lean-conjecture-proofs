@@ -183,7 +183,7 @@ theorem union_grown {n : ℕ} {s : Shape} (hs : s ∈ grown true n)
     have hvs := site_props (hd (mem_insert_self ..))
     obtain ⟨u,hu,w,_,_,huv,_⟩ := hvs.2
     have fresh : v ∉ s ∪ d := fun h => (mem_union.mp h).elim hvs.1 hv
-    have hnext := mem_child.mpr (t:=false) (s:=s∪d)
+    have hnext : insert v (s∪d) ∈ child false (s∪d) := mem_child.mpr
       ⟨v,fresh,⟨u,mem_union_left _ hu,huv⟩,by simp,rfl⟩
     have hp := ih hds
     have neq : n+d.card = (n+d.card-1)+1 := by omega
@@ -248,7 +248,7 @@ theorem choose_lower (b k : ℕ) (hb : 0 < b) : b^k ≤ (b*k).choose k := by
   induction k with
   | zero => simp
   | succ k ih =>
-    have ha : b*(k+1)-1+1=b*(k+1) := by have := Nat.mul_pos hb (Nat.succ_pos k); omega
+    have ha : b*(k+1)-1+1=b*(k+1) := Nat.sub_add_cancel (Nat.mul_pos hb (Nat.succ_pos k))
     have hm : b*k ≤ b*(k+1)-1 := by rw [Nat.mul_succ]; omega
     have he := Nat.add_one_mul_choose_eq (b*(k+1)-1) k
     rw [ha] at he
@@ -304,7 +304,7 @@ theorem choices_upper (n k : ℕ) : (choices n k).card ≤ (grown false (n+k)).c
           obtain ⟨hc,hu⟩ := mem_filter.mp hsd
           obtain ⟨_,hd,_⟩ := mem_choices.mp hc
           change s∪d=z at hu
-          subst z
+          rw [←hu]
           refine mem_image.mpr ⟨d,mem_powerset.mpr (new_marked hd),?_⟩
           have hdis : Disjoint s d := disjoint_left.mpr fun x hxs hxd => (site_props (hd hxd)).1 hxs
           simp [Finset.union_sdiff_cancel_right hdis]
@@ -421,7 +421,7 @@ theorem animals_nonempty (n : ℕ) : 0 < n → (grown false n).Nonempty := by
       obtain ⟨u,hu,hmax⟩ := s.exists_max_image Prod.fst ⟨_,hroot⟩
       let v : Cell := (u.1+1,u.2)
       have fresh : v ∉ s := fun h => (by have := hmax v h; dsimp [v] at this; omega)
-      have had : Adj u v := by simp [Adj,v,Prod.ext_iff]
+      have had : Adj u v := by simp [Adj,v,Prod.ext_iff] <;> omega
       refine ⟨insert v s,mem_biUnion.mpr ⟨s,hs,mem_child.mpr ⟨v,fresh,⟨u,hu,had⟩,by simp,rfl⟩⟩⟩
 
 theorem no_common_growth :
