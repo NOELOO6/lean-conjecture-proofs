@@ -21,6 +21,28 @@ def protectedPair (s : Points) (v h : Bars) (a b : Pt) : Prop :=
 def Good (s : Points) (v h : Bars) : Prop :=
   ∀ a ∈ s, ∀ b ∈ s, a.1 < b.1 → b.2 < a.2 → protectedPair s v h a b
 
+/-- Standardizing either coordinate preserves extensions and separator tests.
+This applies as well when the increasing coordinate maps have gaps. -/
+theorem reindex {s : Points} {v h : Bars} {f g : ℤ → ℤ}
+    (hf : StrictMono f) (hg : StrictMono g) :
+    Good ((fun a : Pt => (f a.1,g a.2)) '' s) (f '' v) (g '' h) ↔ Good s v h := by
+  constructor
+  · intro good a ha b hb hx hy
+    rcases good _ ⟨a,ha,rfl⟩ _ ⟨b,hb,rfl⟩ (hf hx) (hg hy) with
+      ⟨_,⟨i,hi,rfl⟩,h₁,h₂⟩|⟨_,⟨i,hi,rfl⟩,h₁,h₂⟩|
+      ⟨_,⟨z,hz,rfl⟩,h₁,h₂,h₃⟩|⟨_,⟨z,hz,rfl⟩,h₁,h₂,h₃⟩
+    · exact Or.inl ⟨i,hi,hf.lt_iff_lt.mp h₁,hf.lt_iff_lt.mp h₂⟩
+    · exact Or.inr <| Or.inl ⟨i,hi,hg.lt_iff_lt.mp h₁,hg.lt_iff_lt.mp h₂⟩
+    · exact Or.inr <| Or.inr <| Or.inl ⟨z,hz,hf.lt_iff_lt.mp h₁,hg.lt_iff_lt.mp h₂,hg.lt_iff_lt.mp h₃⟩
+    · exact Or.inr <| Or.inr <| Or.inr ⟨z,hz,hf.lt_iff_lt.mp h₁,hf.lt_iff_lt.mp h₂,hg.lt_iff_lt.mp h₃⟩
+  · rintro good _ ⟨a,ha,rfl⟩ _ ⟨b,hb,rfl⟩ hx hy
+    rcases good a ha b hb (hf.lt_iff_lt.mp hx) (hg.lt_iff_lt.mp hy) with
+      ⟨i,hi,h₁,h₂⟩|⟨i,hi,h₁,h₂⟩|⟨z,hz,h₁,h₂,h₃⟩|⟨z,hz,h₁,h₂,h₃⟩
+    · exact Or.inl ⟨_,⟨i,hi,rfl⟩,hf h₁,hf h₂⟩
+    · exact Or.inr <| Or.inl ⟨_,⟨i,hi,rfl⟩,hg h₁,hg h₂⟩
+    · exact Or.inr <| Or.inr <| Or.inl ⟨_,⟨z,hz,rfl⟩,hf h₁,hg h₂,hg h₃⟩
+    · exact Or.inr <| Or.inr <| Or.inr ⟨_,⟨z,hz,rfl⟩,hf h₁,hf h₂,hg h₃⟩
+
 def reflect (p : Pt) : Pt := (-p.2,-p.1)
 def reverseBars (b : Bars) : Bars := (fun i => -i) '' b
 
