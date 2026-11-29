@@ -6,3 +6,4 @@ import Conjectures.A368593
 import Conjectures.HannaSeries
 import Conjectures.A276051
 import Conjectures.A396695
+import Conjectures.A358612

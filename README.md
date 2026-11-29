@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **147 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **148 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -151,6 +151,7 @@ Lean-verified results for **147 OEIS problems**. Each solution includes the math
 | #145 | A397902 · Four consecutive degrees ending at a power of two | Number theory | Proof | [Read solution](solutions/A397902.md) |
 | #146 | A276051 · Short top arches in connected semi-meanders | Enumerative combinatorics | Proof | [Read solution](solutions/A276051.md) |
 | #147 | A396695 · The largest eigenvalue of the floored prime LCM matrix | Analysis | Proof | [Read solution](solutions/A396695.md) |
+| #148 | A358612 · Three formulas for Kurkov’s binary Stirling triangle | Enumerative combinatorics | Proof | [Read solution](solutions/A358612.md) |
 
 ## Mathematical fields
 
@@ -159,7 +160,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Mathematical field | Problems |
 | --- | ---: |
 | Number theory | 49 |
-| Enumerative combinatorics | 39 |
+| Enumerative combinatorics | 40 |
 | Graph theory | 11 |
 | Analysis | 10 |
 | Combinatorics on words | 9 |
@@ -169,7 +170,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 4 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **147** |
+| **Total** | **148** |
 
 ## Related work
 
