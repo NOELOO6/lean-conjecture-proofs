@@ -1,5 +1,7 @@
 # Lean conjecture proofs
 
+[LeftToSolve proof index](LEFTTOSOLVE.md) · [Independent wild-number project](https://github.com/NOELOO6/wild-number)
+
 ## OEIS A038348 · Terms in the derivatives of the gamma function
 
 David Ulgenes counted four distinct products in the fourth derivative of
