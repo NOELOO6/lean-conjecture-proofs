@@ -16,6 +16,17 @@ collecting these monomials and identifies its generating function with the
 Euler product for parts 2 and all positive odd parts.
 [Log-gamma expansion](https://dlmf.nist.gov/5.7.E3) · [Even zeta values](https://dlmf.nist.gov/25.6.E2)
 
+## OEIS A326411 · Three round-table seating formulas
+
+The three proposed formulas for the diagonals with four, five and six
+missing pairs all fail with the variable printed in the entry. For six
+guests the first two values are 15 and 12, whereas the formulas give 1,550
+and 17,050. For seven guests the third count is 70 and its formula gives
+467,298. Lean checks all three counts by enumerating circular orders with
+one guest fixed and one orientation retained. A separate factorial bound
+refutes each formula without enumeration.
+[OEIS entry](https://oeis.org/A326411) · [Lean counterexamples](Conjectures/A326411.lean)
+
 ## OEIS A357518 · Factor frequencies of Dekking’s two-block word
 
 The limiting frequency of every finite binary word is rational. Restricting
