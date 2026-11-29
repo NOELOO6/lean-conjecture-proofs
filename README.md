@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **169 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **171 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -173,6 +173,8 @@ Lean-verified results for **169 OEIS problems**. Each solution includes the math
 | #167 | A232434 · Weighted partitions in the reversed rows of Hanna’s triangle | Enumerative combinatorics | Proof | [Read solution](solutions/A232434.md) |
 | #168 | A331905 · Spanning trees in the multigraph cube of a cycle | Graph theory | Proof | [Read solution](solutions/A331905.md) |
 | #169 | A299322 · Ranks of alternating power towers | Enumerative combinatorics | Proof | [Read solution](solutions/A299322.md) |
+| #170 | A214979 · Greedy Lucas and Zeckendorf summand totals | Number theory | Proof | [Read solution](solutions/A214979.md) |
+| #171 | A214980 · Infinitely many ties at Lucas endpoints | Number theory | Proof | [Read solution](solutions/A214979.md) |
 
 ## Mathematical fields
 
@@ -181,7 +183,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Mathematical field | Problems |
 | --- | ---: |
 | Enumerative combinatorics | 52 |
-| Number theory | 50 |
+| Number theory | 52 |
 | Discrete geometry | 11 |
 | Graph theory | 12 |
 | Analysis | 10 |
@@ -191,7 +193,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 4 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **169** |
+| **Total** | **171** |
 
 ## Related work
 
