@@ -1579,6 +1579,10 @@ For every positive integer m, the fraction of positive integers n ≤ N for whic
 
 For every n-gon in the next-to-nearest-neighbor construction, the proof gives all rational coefficients of the length of one loop. The printed cubic denominator is wrong exactly when n is congruent to 4 modulo 32, beginning at n = 36, where the correct denominator is 162 and the table gives 324. The proposed fifth-power numerator already fails at n = 22, where the correct value is 3. The cubic numerator at n = 132 is −2, a counterexample also independently submitted by xor2k. [Lean proof](Conjectures/A264906.lean) · [OEIS entry](https://oeis.org/A264906) · [Independent cubic-numerator proof](https://github.com/lefttosolve2/open-math-agents/pull/71454)
 
+## OEIS A227368 · Minimum binary codes for integer partitions
+
+The smallest binary code for a partition of size n+1 has exactly ⌊√(4n+1)⌋ bits. At each bit the algorithm tests whether appending zero leaves a feasible partition sum. The proof shows that the admissible sums for fixed counts of bit changes and repetitions form a complete integer interval, and that this greedy choice gives the least integer code. [Lean proof](Conjectures/A227368.lean) · [OEIS entry](https://oeis.org/A227368)
+
 ## Replay
 
 With elan installed, run the following commands from this directory.
