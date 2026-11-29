@@ -26,6 +26,7 @@ The following solutions passed the pinned LeftToSolve checker in full. For a tra
 | A357097 · Knuth multiplication respects Wythoff row labels | Number theory | [Explanation and proof](solutions/A357097.md) | [Statement and signed proof #105786](https://github.com/lefttosolve2/open-math-agents/pull/105786) |
 | A339950 · Run lengths in arithmetic sections of the Fibonacci word | Combinatorics on words | [Explanation and proof](solutions/A339950.md) | [Proof PR #107948](https://github.com/lefttosolve2/open-math-agents/pull/107948) |
 | A397059 · Tree polyplets and exponential growth | Enumerative combinatorics | [Explanation and disproof](solutions/A397059.md) | [Signed disproof in #108259](https://github.com/lefttosolve2/open-math-agents/pull/108259#issuecomment-7259218674) |
+| A290615 · Binary sums and maximal triangular rook placements | Enumerative combinatorics | [Explanation and proof](solutions/A290615.md) | [Proof PR #110144](https://github.com/lefttosolve2/open-math-agents/pull/110144) |
 
 ## Earlier submission snapshot
 

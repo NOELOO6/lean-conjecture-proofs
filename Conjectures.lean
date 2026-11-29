@@ -43,3 +43,4 @@ import Conjectures.A397059
 import Conjectures.PolypletGrowthGap
 import Conjectures.NanotubeCircuits
 import Conjectures.KurkovDigital
+import Conjectures.A290615
