@@ -208,10 +208,6 @@ theorem disprove_first :
   have eq := tendsto_nhds_unique t limit
   linarith
 
-#print axioms seeds
-#print axioms exact_term
-#print axioms limit
-#print axioms disprove_first
 end OMA.S_oeis_a072893
 
 namespace OMA.S_oeis_a072893
@@ -256,8 +252,6 @@ theorem disprove_third :
     rw [←g] at mem
     norm_num at mem
 
-#print axioms disprove_second
-#print axioms disprove_third
 end OMA.S_oeis_a072893
 
 theorem OMA.disproof : ¬ (type_of% @OMA.S_oeis_a072893.main) :=
