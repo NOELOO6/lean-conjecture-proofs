@@ -764,7 +764,23 @@ C is the Catalan generating function. The coefficient reduces to the
 sum of four consecutive Catalan coefficients. For n > 2 at most one
 of n, n+1, n+2 and n+3 is a power of two, giving the claimed blocks.
 
-[OEIS A397902](https://oeis.org/A397902) · [Lean theorem](Conjectures/A397902.lean)
+[OEIS A397902](https://oeis.org/A397902) · [Lean theorem](Conjectures/A397902.lean) · [Statement PR](https://github.com/lefttosolve2/open-math-agents/pull/52615)
+
+## Internal cutting planes in a row of cubes
+
+Scott Shannon conjectured that the vertices of a row of n adjacent
+cubes determine (n+1)(2(n+1)²−1) distinct planes that cut the row.
+Lean counts sets of real points. Each plane must contain three
+noncollinear vertices and have row vertices strictly on both sides.
+
+An affine graph over the end square is determined by its integer
+heights at three of the four corners. For t = n+1 there are t³
+triples at the first three corners. Each choice of a different missing
+corner contributes another 2 binom(t+1,3) triples. Two constant graphs
+are boundary faces. The two internal diagonal planes parallel to the
+row complete the count.
+
+[OEIS A347753](https://oeis.org/A347753) · [Lean theorem](Conjectures/A347753.lean)
 
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
