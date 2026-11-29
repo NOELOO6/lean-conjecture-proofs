@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **179 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **180 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -183,6 +183,7 @@ Lean-verified results for **179 OEIS problems**. Each solution includes the math
 | #177 | A357097 · Knuth multiplication respects Wythoff row labels | Number theory | Proof | [Read solution](solutions/A357097.md) |
 | #178 | A295089 · The palindrome 313 and odd-cycle colorings | Graph theory | Disproof under dihedral equivalence | [Read solution](solutions/A295089.md) |
 | #179 | A366410 · Neighbour sums on a cubical chessboard | Linear algebra | Proof | [Read solution](solutions/A366410.md) |
+| #180 | A192062 · Successive prime quotients in Ramsey’s arrays | Number theory | Proof | [Read solution](solutions/A192062.md) |
 
 ## Mathematical fields
 
@@ -190,7 +191,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 
 | Mathematical field | Problems |
 | --- | ---: |
-| Number theory | 56 |
+| Number theory | 57 |
 | Enumerative combinatorics | 53 |
 | Graph theory | 14 |
 | Discrete geometry | 11 |
@@ -201,7 +202,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 5 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **179** |
+| **Total** | **180** |
 
 ## Related work
 

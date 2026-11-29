@@ -34,3 +34,4 @@ import Conjectures.A202941
 import Conjectures.A203278
 import Conjectures.A357097
 import Conjectures.A366410
+import Conjectures.RamseyArrays
