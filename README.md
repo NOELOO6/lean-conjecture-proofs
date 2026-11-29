@@ -1,5 +1,18 @@
 # Lean conjecture proofs
 
+## OEIS A287548 · Catalan formulas for five arch-triangle columns
+
+Roger Ford's triangle starts with noncrossing matchings and counts how many
+survive each successive arch reduction. Theorems `column2` through `column6`
+prove the five proposed fixed-column formulas, including Hunter Hogan's
+October 2026 formulas for columns five and six. [OEIS entry](https://oeis.org/A287548) · [Lean proof](Conjectures/A287548.lean)
+
+After each bottom arch joins its two endpoints, a configuration survives
+exactly when the new edge connects two different components. The proof
+checks the possible first ten endpoints and counts every possible suffix
+by reflection. For column six, the surviving prefix counts at heights
+2, 4, 6, 8 and 10 are respectively 24, 36, 24, 8 and 1.
+
 ## OEIS A080894 · The exponential of the Motzkin series
 
 Emanuele Munarini’s sequence is defined by the exponential generating
