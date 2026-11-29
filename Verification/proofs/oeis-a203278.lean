@@ -14,6 +14,7 @@ Guillaume Baud and the Left to Solve contributors. This edition divides the prer
 into modules and retains the lemmas needed for the prime-row corollaries.
 -/
 
+/-!
 The square-power generalized factorial of Shevelev and Moses.
 The Newton expansion gives a pole bound for each partition, and the
 extremal coefficient in the residue field makes the bound exact.
