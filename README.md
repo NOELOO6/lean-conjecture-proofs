@@ -1118,6 +1118,23 @@ simplicial rook graph was obtained earlier by Martin and Wagner.
 
 [OEIS A387631](https://oeis.org/A387631) · [Sombor matrix definition](https://mathworld.wolfram.com/SomborMatrix.html) · [Martin and Wagner](https://arxiv.org/abs/1209.3493) · [Lean refutation for every n > 4](Conjectures/A387631.lean)
 
+## Sloane’s perfect shuffle conjecture
+
+For every deck of 2k+2 cards, the number of cycles of the perfect
+out-shuffle is two more than the number of nonzero binary cyclotomic
+cosets modulo 2k+1, and one more than the number of distinct monic
+irreducible factors of X^(2k+1)−1 over the two-element field.
+
+The proof counts the idempotents of the binary polynomial quotient in
+two ways. The Chinese remainder theorem gives two choices per irreducible
+factor. In the ordinary power basis, squaring doubles the indices, so an
+idempotent is exactly a choice of one bit per doubling orbit. The last
+card and the zero residue account for the offsets in the two formulas.
+
+Blake Stone had already published a separate complete Lean proof using cyclotomic orders. The classical connection also appears in Allouche, Stipulanti and Yao, Remark 3.1.
+
+[Earlier proof and references](https://github.com/lefttosolve2/open-math-agents/pull/18091) · [OEIS A327551](https://oeis.org/A327551) · [Blake Stone’s formal statement](https://github.com/lefttosolve2/open-math-agents/pull/18091) · [Lean proof](Conjectures/A327551.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
