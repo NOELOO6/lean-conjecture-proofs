@@ -42,5 +42,7 @@ theorem strict_growth_gap :
     simpa [Real.pow_rpow_inv_natCast hS.le (by omega : n≠0)] using
       (Real.rpow_le_rpow (by positivity) hn (by positivity : 0≤(n⁻¹:ℝ)))
 
+#print axioms strict_growth_gap
+
 end
 end Conjectures.Polyplet

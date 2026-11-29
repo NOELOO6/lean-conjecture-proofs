@@ -34,7 +34,7 @@ theorem detour {p q : Cell} {xs : List Cell} (h : Walk p xs q) {u v : Cell}
         by ext x; simp; tauto⟩
     · have hu' : u ∈ insert q xs.toFinset := by simpa [he] using hu
       obtain ⟨ys,walk,len,sites⟩ := ih hu'
-      refine ⟨p::ys,.step hp walk,by simp [len];omega,?_⟩
+      refine ⟨p::ys,.step hp walk,by simp [len],?_⟩
       ext y
       have heq := Finset.ext_iff.mp sites y
       simp at heq ⊢
