@@ -1473,6 +1473,23 @@ and gives the claimed frequency.
 
 [Original conjecture](https://oeis.org/A369653) · [Block estimate](Conjectures/PrimorialBlocks.lean) · [Lean theorem](Conjectures/A369653.lean)
 
+## Recurrence orders for marked compositions
+
+A part of size d carries a weakly increasing word of length d on a
+k-letter alphabet. Every letter must occur somewhere. Václav Kotěšovec
+conjectured that the kth counting sequence has minimum recurrence order
+k(k+1)/2. An integer recurrence attains this order. The proof excludes
+every shorter recurrence, even with complex coefficients and an
+arbitrarily long initial exception.
+
+For j available letters the poles are the solutions of (1−x)^j=1/2.
+Inclusion-exclusion preserves all of them because different alphabet
+sizes give disjoint root sets and each residue is nonzero. The unique
+dominant pole also gives the exact leading asymptotic. If s=2^(−1/k),
+the count is asymptotic to [s/(2k(1−s))]·[1/(1−s)]^n.
+
+[OEIS A261781](https://oeis.org/A261781) · [Exact order](Conjectures/MarkedCompositionRecurrence.lean) · [Growth constants](Conjectures/A261781.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
