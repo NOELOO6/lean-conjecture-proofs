@@ -171,6 +171,74 @@ private lemma constant_slice (d m i length : ℕ) (hd : 0<d) (hm : 2≤m) (he : 
   have hh := block_bit d m i (s-i*m) hd hm he (bound _ (by omega))
   rwa [Nat.add_sub_of_le hl] at hh
 
+/-- Alternating runs of length m, with a final run of length m-1. The index
+counts the number of complete pairs before the last pair. -/
+private def alternatingRuns (m : ℕ) : ℕ → List Bool
+  | 0 => List.replicate m false ++ List.replicate (m-1) true
+  | h+1 => List.replicate m false ++ (List.replicate m true ++ alternatingRuns m h)
+
+private lemma even_slice_tail (m : ℕ) (hm : 2≤m) (k i d : ℕ)
+    (hd : d=2*(i+k+1)) :
+    slice (3*(d*m-1)-d) (d*m-1) (2*i*m) (2*(k+1)*m-1)=alternatingRuns m k := by
+  induction k generalizing i with
+  | zero =>
+    have pos : 0<d := by omega
+    have even : Even d := ⟨i+k+1,by omega⟩
+    have zeros := constant_slice d m (2*i) m pos hm even (by
+      intro j hj
+      have b := Nat.mul_le_mul_left d (by omega : j+1≤m)
+      rw [Nat.mul_succ] at b
+      omega)
+    have ones := constant_slice d m (2*i+1) (m-1) pos hm even (by
+      intro j hj
+      have b := Nat.mul_le_mul_left d (by omega : j+2≤m)
+      rw [Nat.mul_add,Nat.mul_two] at b
+      omega)
+    have eo : decide ((2*i+1)%2=1)=true := by simp <;> omega
+    have ez : decide ((2*i)%2=1)=false := by simp <;> omega
+    rw [show 2*(0+1)*m-1=m+(m-1) by omega,split_slice]
+    rw [show 2*i*m+m=(2*i+1)*m by ring]
+    simpa [alternatingRuns,eo,ez] using congrArg₂ List.append zeros ones
+  | succ k ih =>
+    have pos : 0<d := by omega
+    have even : Even d := ⟨i+k+1,by omega⟩
+    have zeros := constant_slice d m (2*i) m pos hm even (by
+      intro j hj
+      have b := Nat.mul_le_mul_left d (by omega : j+1≤m)
+      rw [Nat.mul_succ] at b
+      omega)
+    have ones := constant_slice d m (2*i+1) m pos hm even (by
+      intro j hj
+      have b := Nat.mul_le_mul_left d (by omega : j+1≤m)
+      rw [Nat.mul_succ] at b
+      omega)
+    have eo : decide ((2*i+1)%2=1)=true := by simp <;> omega
+    have ez : decide ((2*i)%2=1)=false := by simp <;> omega
+    have id : 2*(k+1+1)*m-1=m+(m+(2*(k+1)*m-1)) := by
+      have eq : 2*(k+1+1)*m=2*(k+1)*m+2*m := by ring
+      have lb := Nat.mul_le_mul_right m (by omega : 1≤2*(k+1))
+      simp only [one_mul] at lb
+      omega
+    rw [id,split_slice,split_slice _ _ _ m (2*(k+1)*m-1)]
+    rw [show 2*i*m+m=(2*i+1)*m by ring,show (2*i+1)*m+m=2*(i+1)*m by ring]
+    have tail := ih (i+1) (by omega)
+    simpa [alternatingRuns,eo,ez] using congrArg₂ List.append zeros (congrArg₂ List.append ones tail)
+
+private theorem get_alternating (m h : ℕ) (hm : 2≤m) :
+    ∃ n,columnWord n=alternatingRuns m h := by
+  let d := 2*(h+1)
+  obtain ⟨n,_,hp,hq⟩ := witness_pair d m (by dsimp [d];omega) hm
+  refine ⟨n,?_⟩
+  unfold columnWord;rw [hp,hq]
+  simp only [bind_pure_comp]
+  change @List.map ℤ Bool _ (@List.map ℕ ℤ (fun k : ℕ => (k:ℤ)) (List.range (d*m-1)))=_
+  rw [List.map_map]
+  change @List.map ℕ Bool (bit (3*(d*m-1)-d) (d*m-1)) (List.range (d*m-1))=_
+  rw [List.range_eq_range']
+  change slice _ _ 0 (d*m-1)=_
+  simpa [d] using even_slice_tail m hm h 0 d (by dsimp [d];omega)
+#print axioms get_alternating
+
 private def word2 (m : ℕ) := List.replicate m false ++ List.replicate (m-1) true
 
 private lemma get_word2 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word2 m := by
