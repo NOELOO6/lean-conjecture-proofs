@@ -1514,6 +1514,18 @@ positive integer exactly once and its prime terms occur in increasing order.
 
 [OEIS A382868](https://oeis.org/A382868) · [Greedy rule](Conjectures/GreedyPrimeSteps.lean) · [Permutation and prime order](Conjectures/A382868.lean)
 
+## The right-to-left Doudna sequence
+
+Sycamore’s A359416 fills each open dyadic block in reverse order,
+choosing the least unused odd-prime multiple of a previously filled
+parent. Every parent is revisited in all sufficiently large blocks.
+This proves coverage by induction on prime factors, using the same
+observation Karttunen made for the ternary variant A356867. The proof
+also relates the chronological order to the displayed order, proves
+that the prime terms increase, and proves a(2n) = 2a(n).
+
+[OEIS A359416](https://oeis.org/A359416) · [Lean theorem](Conjectures/A359416.lean) · [Related ternary argument](https://oeis.org/A356867)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
