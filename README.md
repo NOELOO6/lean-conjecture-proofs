@@ -1181,6 +1181,22 @@ identity twice the cumulative sum equals the square plus the diagonal.
 
 [Divisor-count conjecture](https://oeis.org/A372709) · [Lean proof for A372709](Conjectures/A372709.lean) · [Divisor-sum conjecture](https://oeis.org/A372710) · [Lean proof for A372710](Conjectures/A372710.lean)
 
+## Nagy’s rotating stars
+
+On revolution m, a marker places m equally spaced points around a circle.
+It starts halfway between the preceding star’s last point and the next
+point already on the circle. Nagy conjectured that only the second point
+of the 2-star ever replaces an existing point.
+
+The Lean proof characterizes every collision. For m ≥ 3 each point of
+the m-star, measured in turns, has exactly 2^(m−1) as the power of two
+in its reduced denominator. Earlier stars therefore cannot contain it.
+The geometric step shows that the next midpoint uses a neighbor from
+a strictly older star. The two endpoints have different 2-adic norms,
+so taking their midpoint adds exactly one power of two to the denominator.
+
+[OEIS A385330](https://oeis.org/A385330) · [Lean collision theorem](Conjectures/A385330.lean) · [Proof of the denominator formula](Conjectures/RotatingStarLevels.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
