@@ -1550,6 +1550,14 @@ Rosario Patanè’s prime counterexample has exact lengths 7 for 3359 and 8 for 
 
 Every nontrivial balanced pair in Wilson’s enumeration contains exactly one prime. Two pairs, (29,820, 35,407) and (34,350, 35,407), refute the strict-increase conjecture and appear in Wilson’s table. The distinct pair (140,140, 141,601) refutes the conjecture that a smaller composite member must be divisible by six. [Lean proof](Conjectures/A260310.lean) · [OEIS entry](https://oeis.org/A260310) · [Wilson’s table](https://oeis.org/A260310/b260310.txt)
 
+## OEIS A266685 · Loops formed by arcs on regular polygons
+
+An arc centered at vertex v joins v−j to v+j. Traversing it advances the cyclic vertex label by 2j, so an N-gon has gcd(N,2j) loops. Substitution gives the proposed even antidiagonals of A109004, with their first column omitted. [Lean proof](Conjectures/A266685.lean) · [Original drawings](https://oeis.org/A266685/a266685.pdf)
+
+## OEIS A297575 · Natural density of divisor-sum multiples
+
+For every positive integer m, the fraction of positive integers n ≤ N for which m divides the sum of the divisors of n tends to one. The OEIS conjecture asks for m = 10. The proof derives divergence of the reciprocal-prime sum in every reduced residue class and uses a finite sieve to find primes p ≡ −1 (mod m) that divide n exactly once. [Lean proof](Conjectures/A297575.lean) · [OEIS entry](https://oeis.org/A297575)
+
 ## Replay
 
 With elan installed, run the following commands from this directory.
