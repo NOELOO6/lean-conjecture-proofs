@@ -643,4 +643,49 @@ theorem five_family_reduction :
 
 #print axioms five_family_reduction
 
+private theorem six_factor_three (t : ℕ) (h3 : t%3=0) (h5 : t%5≠1) :
+    Int.gcd (A6 (t:ℤ)) (B6 (t:ℤ))=3 := by
+  let g := Int.gcd (A6 (t:ℤ)) (B6 (t:ℤ))
+  have bound : g ∣ 30 := bound6 _
+  have z3 : (t:ZMod 3)=0 := (ZMod.natCast_eq_zero_iff t 3).mpr (Nat.dvd_of_mod_eq_zero h3)
+  have has3 : 3 ∣ g := by
+    apply Int.dvd_gcd
+    · apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ 3).mp
+      push_cast [A6];rw [z3];decide
+    · apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ 3).mp
+      push_cast [B6];rw [z3];decide
+  have chk (p : ℕ) (h : p ∣ g) :
+      A6 (t:ZMod p)=0 ∧ B6 (t:ZMod p)=0 := by
+    obtain ⟨ha,hb⟩ := Int.dvd_gcd_iff.mp h
+    exact ⟨by simpa [A6] using (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr ha,
+      by simpa [B6] using (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr hb⟩
+  have no2 : ¬ 2 ∣ g := by
+    intro h
+    have test : ∀ x : ZMod 2, ¬ (A6 x=0 ∧ B6 x=0) := by decide
+    exact test t (chk 2 h)
+  have no5 : ¬ 5 ∣ g := by
+    intro h
+    have test : ∀ x : ZMod 5, A6 x=0 ∧ B6 x=0 → x=1 := by decide
+    exact h5 (by simpa using (ZMod.natCast_eq_natCast_iff' t 1 5).mp (by simpa using test t (chk 5 h)))
+  have possibilities : ∀ k : Fin 31, k.val ∣ 30 → 3 ∣ k.val → ¬ 2 ∣ k.val → ¬ 5 ∣ k.val → k.val=3 := by decide
+  exact possibilities ⟨g,Nat.lt_succ_of_le (Nat.le_of_dvd (by decide) bound)⟩ bound has3 no2 no5
+
+/-- In the remaining progression, all multiples of nine have shorter six-run witnesses. -/
+theorem multiple_nine (m : ℕ) (hm : 0<m) (h : 9∣m) : ∃ n, a n=m := by
+  by_cases e : m%8130≠7137
+  · exact outside_residue m hm e
+  let r := m/3
+  have hr : 2≤r := by dsimp [r];omega
+  obtain ⟨n,hw⟩ := get_word6 r hr
+  refine ⟨n,?_⟩
+  have id : r-1+1=r := by omega
+  rw [content_column,hw,←id,content6,id,six_factor_three _ (by dsimp [r];omega) (by dsimp [r];omega)]
+  dsimp [r];omega
+
+/-- Only two out of 999990 residue classes remain. -/
+theorem final_coverage (m : ℕ) (hm : 0<m)
+    (h : m%333330≠185997 ∨ 9∣m) : ∃ n, a n=m :=
+  h.elim (five_families m hm) (multiple_nine m hm)
+#print axioms final_coverage
+
 end OMA.S_oeis_a400888
