@@ -1782,7 +1782,7 @@ Starting at 1, append the second-smallest larger integer that makes the entire d
 
 ## OEIS A198632 and A185095 · Closed walks on a path
 
-For a path on 2q vertices, half the total number of closed walks of length 2k equals the kth coefficient of Jeffery’s rational generating function for row q of A185095. The Lean proof constructs the generating function for walks between each pair of vertices, including the two boundary vertices, and sums its diagonal. Barbero studied these identities in 2014. [Lean proof](Conjectures/A198632.lean) · [Original conjecture](https://oeis.org/A198632) · [Barbero’s paper](https://cs.uwaterloo.ca/journals/JIS/VOL17/Barbero/barbero15.html)
+For a path on 2q vertices, half the total number of closed walks of length 2k equals the kth coefficient of Jeffery’s rational generating function for row q of A185095. The Lean proof constructs the generating function for walks between each pair of vertices, including the two boundary vertices, and sums its diagonal. The spectral proof gives the corrected cosine sum with q summands, one per eigenvalue pair. The printed upper limit k+1 already fails at q=2 and k=0. A continuant identity proves that each column has zero second differences for k<2q+1 and a generating function with denominator (1−x)². Barbero studied the walk and cosine identities in 2014. [Lean proof](Conjectures/A198632.lean) · [Original conjecture](https://oeis.org/A198632) · [Barbero’s paper](https://cs.uwaterloo.ca/journals/JIS/VOL17/Barbero/barbero15.html)
 
 ## Replay
 
@@ -1799,3 +1799,7 @@ The default build checks every proof module.
 The collection uses Lean 4.33.1 and the Mathlib revision pinned by LeftToSolve. The upstream verifier audits the
 transitive axioms of each submitted solution. The submitted proofs use only `propext`,
 `Classical.choice` and `Quot.sound`.
+
+## OEIS A393039 · Maximum Mahler measure
+
+For ternary polynomials of positive degree d, the maximum Mahler measure is at most √(d+1−1/(d+1)). This proves Charles R. Greathouse IV’s second conjecture. The proof multiplies the polynomial by a binomial that cancels part of its middle coefficient, then applies Landau’s inequality. Multiplication by x also proves that the maximum is nondecreasing. Strict increase in every degree remains open here. [Lean proof](Conjectures/A393039.lean) · [OEIS conjectures](https://oeis.org/A393039)

@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Tactic
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 public import Mathlib.Combinatorics.SimpleGraph.Hasse
 public import Mathlib.RingTheory.PowerSeries.Derivative
@@ -293,5 +295,214 @@ theorem path_identity (q k : ℕ) (_hq : 1≤ q) :
     rw [show (PowerSeries.C 2:S)=2 by exact map_ofNat _ 2];push_cast;ring
   rw [he,mul_assoc,PowerSeries.coeff_C_mul]
   ring
+
+private noncomputable def angle (m : ℕ) (j : Fin m) : ℝ :=
+  ((j.val:ℝ)+1)*Real.pi/((m:ℝ)+1)
+private noncomputable def value (m : ℕ) (j : Fin m) := 2*Real.cos (angle m j)
+private noncomputable def sineCol (m : ℕ) (j i : Fin m) :=
+  Real.sin (((i.val:ℝ)+1)*angle m j)
+private noncomputable def realJ (m : ℕ) := (J m).map (Int.castRingHom ℝ)
+
+private lemma angle_bounds (m : ℕ) (j : Fin m) : 0< angle m j ∧ angle m j< Real.pi := by
+  unfold angle
+  constructor
+  · positivity
+  · apply (div_lt_iff₀ (by positivity)).mpr
+    have hh : (j.val:ℝ)+1<(m:ℝ)+1 := by exact_mod_cast (Nat.succ_lt_succ j.isLt)
+    nlinarith [mul_lt_mul_of_pos_right hh Real.pi_pos]
+
+private lemma value_inj (m : ℕ) : Function.Injective (value m) := by
+  apply StrictAnti.injective
+  intro i j hij
+  have ha : angle m i< angle m j := by
+    apply (div_lt_div_iff_of_pos_right (by positivity)).mpr
+    exact mul_lt_mul_of_pos_right (by exact_mod_cast Nat.succ_lt_succ hij) Real.pi_pos
+  unfold value
+  linarith [Real.cos_lt_cos_of_nonneg_of_le_pi (angle_bounds m i).1.le (angle_bounds m j).2.le ha]
+
+private lemma eigen_column (m : ℕ) (j : Fin m) :
+    Module.End.HasEigenvector (realJ m).mulVecLin (value m j) (sineCol m j) := by
+  classical
+  apply Module.End.hasEigenvector_iff.mpr
+  constructor
+  · rw [Module.End.mem_eigenspace_iff]
+    ext i
+    let f := fun (a : ℕ) => Real.sin ((a:ℝ)*angle m j)
+    have hend : f (m+1)=0 := by
+      have he : ((m+1:ℕ):ℝ)*angle m j=((j.val+1:ℕ):ℝ)*Real.pi := by
+        unfold angle;push_cast;field_simp
+      exact (congrArg Real.sin he).trans (Real.sin_nat_mul_pi _)
+    have hh := neighbor_sum i f (by simp [f]) hend
+    change ∑ s : Fin m, realJ m i s*sineCol m j s= value m j*sineCol m j i
+    calc _ = ∑ s : Fin m, (if (SimpleGraph.pathGraph m).Adj i s then f (s.val+1) else 0) := by
+               apply sum_congr rfl
+               intro s _
+               simp only [realJ,Matrix.map_apply,J,SimpleGraph.adjMatrix_apply]
+               split_ifs <;> simp [f,sineCol]
+         _ = _ := by
+               rw [hh]
+               simp only [f,sineCol,value,Nat.cast_add,Nat.cast_ofNat]
+               rw [show (i.val:ℝ)*angle m j=((i.val:ℝ)+1)*angle m j-angle m j by ring,
+                 show ((i.val:ℝ)+2)*angle m j=((i.val:ℝ)+1)*angle m j+angle m j by ring,
+                 Real.sin_sub,Real.sin_add]
+               ring
+  · intro h
+    have hm : 0< m := Nat.zero_lt_of_lt j.isLt
+    let i : Fin m := ⟨0,hm⟩
+    have he := congrFun h i
+    have hh := Real.sin_pos_of_pos_of_lt_pi (angle_bounds m j).1 (angle_bounds m j).2
+    simpa [sineCol,i,hh.ne'] using he
+
+/-- Diagonalizing the ordinary path adjacency matrix gives its exact
+trigonometric trace formula at every length. -/
+theorem path_spectrum (m l : ℕ) :
+    (w m l:ℝ)=∑ j : Fin m, (2*Real.cos (((j.val:ℝ)+1)*Real.pi/((m:ℝ)+1)))^l := by
+  classical
+  let U : Matrix (Fin m) (Fin m) ℝ := fun i j => sineCol m j i
+  let A := realJ m
+  let B := Matrix.diagonal (value m)
+  have hu : IsUnit U := Matrix.linearIndependent_cols_iff_isUnit.mp
+    (Module.End.eigenvectors_linearIndependent' (realJ m).mulVecLin (value m) (value_inj m) (sineCol m) (eigen_column m))
+  have huAB : A*U=U*B := by
+    ext i j
+    have hv := congrFun (Module.End.mem_eigenspace_iff.mp (eigen_column m j).1) i
+    rw [Matrix.mul_diagonal,Matrix.mul_apply]
+    simpa only [A,U,Matrix.mul_apply,Matrix.mulVecLin_apply,Matrix.mulVec,Matrix.of_apply,dotProduct,
+      Pi.smul_apply,smul_eq_mul,mul_comm (value m j)] using hv
+  have hp : A^l*U=U*B^l := by
+    induction l with
+    | zero => simp
+    | succ l ih => rw [pow_succ,mul_assoc,huAB,←mul_assoc,ih,mul_assoc,←pow_succ]
+  obtain ⟨u,hu⟩ := hu
+  have hc : A^l=(u:Matrix _ _ _)*B^l*(↑u⁻¹:Matrix _ _ _) := by
+    rw [←hu] at hp
+    rw [←hp,mul_assoc,Units.mul_inv,Matrix.mul_one]
+  have traceA : (w m l:ℝ)=Matrix.trace (A^l) := by
+    change (Int.castRingHom ℝ) (Matrix.trace ((J m)^l))=_
+    rw [AddMonoidHom.map_trace]
+    change Matrix.trace (((J m)^l).map (Int.castRingHom ℝ))=_
+    rw [Matrix.map_pow]
+    rfl
+  rw [traceA,hc,Matrix.trace_units_conj]
+  simp only [B,Matrix.diagonal_pow,Matrix.trace_diagonal,Pi.pow_apply,value,angle]
+
+/-- Barbero’s corrected cosine sum runs over the q eigenvalue pairs. -/
+theorem corrected_cosine (q k : ℕ) (hq : 0< q) :
+    (A185095 q k:ℝ)=∑ j ∈ range q,
+      (2*Real.cos (((j:ℝ)+1)*Real.pi/((2*q:ℕ)+1)))^(2*k) := by
+  let f := fun j : ℕ => (2*Real.cos (((j:ℝ)+1)*Real.pi/((2*q:ℕ)+1)))^(2*k)
+  have h := path_spectrum (2*q) (2*k)
+  rw [Fin.sum_univ_eq_sum_range f] at h
+  have hs : ∑ j ∈ range (2*q), f j=2*∑ j ∈ range q, f j := by
+    rw [two_mul q,sum_range_add]
+    have hrefl : (∑ j ∈ range q, f (q+j))=∑ j ∈ range q, f j := by
+      rw [←Finset.sum_range_reflect (fun j => f j) q]
+      apply sum_congr rfl
+      intro j hj
+      have hj' := mem_range.mp hj
+      have ha : (((q+j:ℕ):ℝ)+1)*Real.pi/((2*q:ℕ)+1) =
+          Real.pi-(((q-1-j:ℕ):ℝ)+1)*Real.pi/((2*q:ℕ)+1) := by
+        rw [Nat.cast_sub (by omega : j≤ q-1),Nat.cast_sub (by omega : 1≤ q)]
+        push_cast;field_simp;ring
+      simp only [f,ha,Real.cos_pi_sub,mul_neg,Even.neg_pow (even_two_mul k)]
+    rw [hrefl];ring
+  rw [hs] at h
+  have hx := congrArg (fun z : ℚ => (z:ℝ)) (path_identity q k hq)
+  push_cast at hx
+  linarith
+
+private lemma cassini (n : ℕ) : K (n+2)*K n-K (n+1)^2= -PowerSeries.X^(n+1) := by
+  induction n with
+  | zero => rw [Kstep,K1,K0];ring
+  | succ n ih =>
+    calc _ = PowerSeries.X*(K (n+2)*K n-K (n+1)^2) := by
+               rw [Kstep (n+1),Kstep n];ring
+         _ = _ := by rw [ih,pow_succ];ring
+
+private lemma cassiniTwo (n : ℕ) : K (n+4)*K n-K (n+2)^2= -PowerSeries.X^(n+1) := by
+  rw [←cassini n,Kstep (n+2),Kstep (n+1),Kstep n]
+  ring
+
+private noncomputable def elog (f : S) := PowerSeries.X*(PowerSeries.derivative ℚ f)*f⁻¹
+
+private lemma elog_cancel (f : S) (h : f.constantCoeff≠0) :
+    elog f * f=PowerSeries.X*(PowerSeries.derivative ℚ f) := by
+  rw [elog,mul_assoc,PowerSeries.inv_mul_cancel f h,mul_one]
+
+private lemma elog_prod (a b : S) (ha : a.constantCoeff≠0) (hb : b.constantCoeff≠0) :
+    elog (a*b)=elog a+elog b := by
+  have hu : (a*b).constantCoeff≠0 := by rw [map_mul];exact mul_ne_zero ha hb
+  have hn : a*b≠0 := fun h => hu (by rw [h,map_zero])
+  apply mul_right_cancel₀ hn
+  rw [elog_cancel (a*b) hu,Derivation.leibniz]
+  simp only [smul_eq_mul]
+  linear_combination -b*elog_cancel a ha-a*elog_cancel b hb
+
+private lemma elog_congr (r : ℕ) (a b : S) (ha : a.constantCoeff≠0) (hb : b.constantCoeff≠0)
+    (h : a-b= -PowerSeries.X^r) : PowerSeries.X^r ∣ elog a-elog b := by
+  have hD : PowerSeries.X*(PowerSeries.derivative ℚ (a-b)) = -(r:S)*PowerSeries.X^r := by
+    rw [h,map_neg,Derivation.leibniz_pow]
+    simp only [smul_eq_mul,nsmul_eq_mul,PowerSeries.derivative_X,mul_one]
+    cases r with
+    | zero => simp
+    | succ r => rw [Nat.add_sub_cancel,pow_succ];ring
+  have h' : (elog a-elog b)*(a*b)=PowerSeries.X^r*(-(r:S)*b+PowerSeries.X*(PowerSeries.derivative ℚ b)) := by
+    rw [map_sub] at hD
+    linear_combination b*elog_cancel a ha-a*elog_cancel b hb+b*hD-
+      PowerSeries.X*(PowerSeries.derivative ℚ b)*h
+  refine ⟨(-(r:S)*b+PowerSeries.X*(PowerSeries.derivative ℚ b))*(a⁻¹*b⁻¹),?_⟩
+  calc _ = (elog a-elog b)*(a*b)*(a⁻¹*b⁻¹) := by
+             rw [show (elog a-elog b)*(a*b)*(a⁻¹*b⁻¹)=
+               (elog a-elog b)*(a*a⁻¹)*(b*b⁻¹) by ring,
+               PowerSeries.mul_inv_cancel a ha,PowerSeries.mul_inv_cancel b hb,mul_one,mul_one]
+       _ = _ := by rw [h'];ring
+
+private noncomputable def rowF (q : ℕ) := N q*(D q)⁻¹
+
+private lemma row_elog (q : ℕ) : rowF q=(q:S)-elog (K (2*q)) := by
+  rw [rowF,numerator_eq,den_eq,sub_mul,mul_assoc,PowerSeries.mul_inv_cancel _ (by simp [constantK]),mul_one,elog]
+
+/-- Column entries have zero second difference once 2q+1 exceeds the
+walk half-length k. This includes a quantitative bound on the numerator. -/
+theorem column_affine (q k : ℕ) (hk : k< 2*q+1) :
+    A185095 (q+2) k-2*A185095 (q+1) k+A185095 q k=0 := by
+  let n := 2*q
+  have h := elog_congr (n+1) (K (n+4)*K n) (K (n+2)*K (n+2))
+    (by simp [constantK]) (by simp [constantK]) (by simpa [pow_two] using cassiniTwo n)
+  rw [elog_prod _ _ (by simp [constantK]) (by simp [constantK]),
+    elog_prod _ _ (by simp [constantK]) (by simp [constantK])] at h
+  have hh := PowerSeries.X_pow_dvd_iff.mp h k hk
+  simp only [map_sub,map_add] at hh
+  change (rowF (q+2)).coeff k-2*(rowF (q+1)).coeff k+(rowF q).coeff k=0
+  simp only [row_elog,map_sub]
+  rw [show 2*(q+2)=n+4 by dsimp [n];omega,show 2*(q+1)=n+2 by dsimp [n];omega]
+  have hlin : PowerSeries.coeff k ((q+2:ℕ):S)-2*PowerSeries.coeff k ((q+1:ℕ):S)+PowerSeries.coeff k (q:S)=0 := by
+    push_cast
+    simp only [map_add]
+    have h2 : PowerSeries.coeff k (2:S)=2*PowerSeries.coeff k (1:S) := by
+      rw [show (2:S)=1+1 by ring,map_add];ring
+    rw [h2];ring
+  change _-(PowerSeries.coeff k) (elog (K (n+4)))-2*(_-(PowerSeries.coeff k) (elog (K (n+2))))+
+    (_-(PowerSeries.coeff k) (elog (K n)))=0
+  linarith
+
+/-- Jeffery's fixed-length column has a polynomial numerator above
+the denominator (1-X)^2 for every k. -/
+theorem column_generating_function (k : ℕ) : ∃ p : Polynomial ℚ,
+    PowerSeries.mk (fun q => A185095 (q+1) k)*(1-PowerSeries.X)^2=(p:PowerSeries ℚ) := by
+  let f : S := PowerSeries.mk (fun q => A185095 (q+1) k)
+  let g := f*(1-PowerSeries.X)^2
+  use g.trunc (k+2)
+  ext j
+  rw [Polynomial.coeff_coe,PowerSeries.coeff_trunc]
+  split_ifs with hj
+  · rfl
+  · obtain ⟨s,hs⟩ : ∃ s, j=s+2 := ⟨j-2,by omega⟩
+    subst j
+    change g.coeff (s+2)=0
+    simp only [g,pow_two,←mul_assoc,mul_sub,mul_one,map_sub,
+      PowerSeries.coeff_succ_mul_X,f,PowerSeries.coeff_mk]
+    have h := column_affine (s+1) k (by omega)
+    linarith
 
 end Conjectures.PathWalkArrays
