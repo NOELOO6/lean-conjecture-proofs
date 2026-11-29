@@ -1,3 +1,4 @@
+import Mathlib.Data.Finite.Perm
 import Mathlib.Algebra.Group.TransferInstance
 import Mathlib.Algebra.Group.Ext
 import Mathlib.Data.Fintype.Perm
@@ -154,7 +155,7 @@ theorem labelled_upper (α : Type*) [Finite α] :
     Nat.card (Group α) ≤ Nat.card (IsoClass α) * (Nat.card α).factorial := by
   letI := Fintype.ofFinite α
   have h := Nat.card_le_card_of_surjective (@relabel α) (relabel_surjective α)
-  simpa [Nat.card_prod,Nat.card_eq_fintype_card,Fintype.card_perm] using h
+  simpa only [Nat.card_prod,Nat.card_perm] using h
 
 private theorem tuple_generates (G : Type*) [Group G] [Finite G] (r : ℕ)
     (order_le : Nat.card G ≤ 2^r) :
@@ -193,7 +194,9 @@ theorem labelled_lower (α : Type*) [Finite α] (r : ℕ) (order_le : Nat.card �
     let B := relabel (C,e)
     letI : Group α := A
     have he : Preserves A B e := transport_preserves A e
-    have hf : Preserves A B f := laws ▸ transport_preserves A f
+    have hf : Preserves A B f := by
+      change Preserves C.out (relabel (C,e)) f
+      rw [laws]; exact transport_preserves _ _
     let diff : α ≃* α := {
       toEquiv := e.trans f.symm
       map_mul' := fun x y => by
@@ -213,6 +216,6 @@ theorem labelled_lower (α : Type*) [Finite α] (r : ℕ) (order_le : Nat.card �
       exact (f.symm_apply_eq.mp eqx)
     simp [ef]
   have h := Nat.card_le_card_of_injective encode inj
-  simpa [Nat.card_prod,Nat.card_fun,Nat.card_eq_fintype_card,Fintype.card_perm] using h
+  simpa [Nat.card_prod,Nat.card_fun,Nat.card_perm] using h
 
 end GroupLabels
