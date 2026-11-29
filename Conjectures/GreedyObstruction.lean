@@ -38,7 +38,7 @@ theorem from_two_part (test : TwoPart) : ∀ t : ℕ, 15 ≤ t →
         change m ∣ seedDen
         change m ≤ 31 at hle
         interval_cases m <;> first | decide | norm_num [Nat.odd_iff] at hm
-      · simpa only [Nat.add_zero, candidate, seedDen] using residual_15
+      · convert residual_15 using 1 <;> norm_num [candidate, seedDen]
     | succ n ih =>
       obtain ⟨hD,hod,hs⟩ := ih
       obtain ⟨hd,ho⟩ := odd_step n (candidate n) hod (test n)
@@ -46,7 +46,9 @@ theorem from_two_part (test : TwoPart) : ∀ t : ℕ, 15 ≤ t →
       have hdd : gap (2*(15+n+1)+1) (candidate n) ∣ (candidate n)^2 := by rwa [c]
       refine ⟨Nat.add_pos_left hD _, ?_, ?_⟩
       · simpa only [show 2*(n+1)+31=2*n+33 by omega,candidate] using ho
-      · simpa only [c,candidate,Nat.add_assoc] using explicit_next (15+n) (candidate n) hD hs hdd
+      · have result := explicit_next (15+n) (candidate n) hD hs hdd
+        rw [c] at result
+        exact result
   intro t ht
   obtain ⟨n,rfl⟩ := Nat.exists_eq_add_of_le ht
   exact num_gap_of_unit _ _ (all n).1 (all n).2.2
@@ -73,12 +75,14 @@ private theorem composite_dvd (n D : ℕ) (hD : 0 < D) (old : OddFactors (2*n+31
     have hle := Nat.le_of_dvd hcpos hd
     have hne : c ≠ p^e := by
       intro eq
-      cases e with
-      | zero => simp [c] at eq
-      | succ e =>
-        cases e with
-        | zero => simp only [pow_one] at eq; exact hc (eq ▸ pp)
-        | succ e => exact hp ⟨p,e+2,pp,by omega,eq⟩
+      by_cases ez : e = 0
+      · rw [ez, pow_zero] at eq
+        dsimp [c] at eq
+        omega
+      by_cases eo : e = 1
+      · rw [eo, pow_one] at eq
+        exact hc (eq ▸ pp)
+      exact hp ⟨p,e,pp,by omega,eq⟩
     apply (pp.pow_dvd_iff_le_factorization hD.ne').1
     apply old _ hpo
     obtain ⟨j,hj⟩ := hpo
