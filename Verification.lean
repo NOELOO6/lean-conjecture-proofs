@@ -1,0 +1,3 @@
+import Conjectures.A358359Even
+#print axioms Conjectures.EvenLucasBeatty.rows_of_even_lucas
+#print axioms Conjectures.EvenLucasBeatty.small_even_lucas
