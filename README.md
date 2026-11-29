@@ -1333,6 +1333,25 @@ binomial-coefficient sum.
 
 [Adamson’s conjecture](https://oeis.org/A153197) · [Bessel numbers and references](https://oeis.org/A006789) · [Lean proof](Conjectures/A153197.lean) · [Binomial coefficients](Conjectures/BesselBinomialCoefficients.lean)
 
+## Primitive rows of the Wythoff array
+
+Clark Kimberling conjectured that five is the longest run of Wythoff
+rows in which adjacent entries are coprime. Rows 36 through 40 give
+such a run. Every six consecutive rows contain two adjacent entries
+with a common factor. The exact limiting proportions of primitive
+and nonprimitive rows are **6/π²** and **1 − 6/π²**, respectively,
+which round to the conjectured 0.608 and 0.392.
+
+The gcd of adjacent entries in row n is gcd(n−1, floor(nφ)). Count its
+divisors by viewing the first N rows as integer points in a narrow strip.
+An integer change of coordinates with determinant −1, iterated a suitable
+number of times, puts them in a box of side proportional to √N and
+preserves divisibility. Each horizontal or vertical slice is an interval.
+Counting multiples in these intervals gives a uniform summable bound,
+so Möbius inversion and the Basel sum give the density.
+
+[Primitive-row conjectures](https://oeis.org/A332938) · [Complementary conjecture](https://oeis.org/A360374) · [Lean proof of the run bound](Conjectures/WythoffPrimitiveRows.lean) · [Lean proof of the densities](Conjectures/WythoffDensity.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
