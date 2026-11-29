@@ -1665,6 +1665,12 @@ The difference of the expressions for A and B is exactly (B−A)n/log n. A sharp
 
 [Original conjecture](https://oeis.org/A397443) · [Lean refutation and exact difference](Conjectures/A397443.lean)
 
+## Simultaneous primorial derivative divisibility
+
+Karttunen observed a mean close to 1/18 for the indicator that both n and the arithmetic derivative of the primorial-base encoding of n are divisible by three. Among six consecutive arguments, only the first can satisfy both conditions. One third of those first arguments qualify by equidistribution of the higher digits modulo three. The last incomplete block contributes at most 6/N to the average.
+
+[OEIS A373598](https://oeis.org/A373598) · [Lean limit theorem](Conjectures/A373598.lean) · [Digit equidistribution](Conjectures/PrimorialDensity.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
