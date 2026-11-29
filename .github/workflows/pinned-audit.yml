@@ -44,3 +44,20 @@ jobs:
           cd "$GITHUB_WORKSPACE/LeanAudit"
           lean -o LucasOddTarget.olean LucasOddTarget.lean
           lean -o BinomialPeak.olean BinomialPeak.lean
+          lean -o NonSquare.olean NonSquare.lean
+      - name: SuffixBounds theorem
+        if: always() && !cancelled()
+        working-directory: formal-conjectures
+        run: |
+          export LEAN_PATH="$GITHUB_WORKSPACE/LeanAudit:$(lake env printenv LEAN_PATH)"
+          export PATH="$(dirname "$(lake env which lean)"):$PATH"
+          cd "$GITHUB_WORKSPACE/LeanAudit"
+          lean -o SuffixBounds.olean SuffixBounds.lean
+      - name: LucasOddAnswer theorem
+        if: always() && !cancelled()
+        working-directory: formal-conjectures
+        run: |
+          export LEAN_PATH="$GITHUB_WORKSPACE/LeanAudit:$(lake env printenv LEAN_PATH)"
+          export PATH="$(dirname "$(lake env which lean)"):$PATH"
+          cd "$GITHUB_WORKSPACE/LeanAudit"
+          lean -o LucasOddAnswer.olean LucasOddAnswer.lean

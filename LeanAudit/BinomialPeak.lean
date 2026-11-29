@@ -113,7 +113,7 @@ theorem peak {n d : ℕ} (hd : d ≤ n) (hl : 5*d^2 < (n+1)^2) (hu : (n+1)^2 < 5
   have downs (r : ℕ) (hr : d ≤ r) (hrn : r ≤ n) : middle n (r+1) ≤ middle n r := by
     have H:=(ratio_bounds n r hrn).2
     have hsq:=Nat.pow_le_pow_left hr 2
-    have hsq':=Nat.pow_le_pow_left (Nat.succ_le_succ hr) 2
+    have hsq' : (d+1)^2 ≤ (r+1)^2 := Nat.pow_le_pow_left (show d+1 ≤ r+1 by omega) 2
     have hex : 5*d^2+8*d+4=d^2+4*(d+1)^2 := by ring
     rw [hex] at hu
     apply Nat.le_of_mul_le_mul_right (c:=(r+1)^2)
@@ -135,7 +135,7 @@ theorem peak {n d : ℕ} (hd : d ≤ n) (hl : 5*d^2 < (n+1)^2) (hu : (n+1)^2 < 5
     have descend (k : ℕ) (hk : d+k ≤ n) : middle n (d+k) ≤ middle n d := by
       induction k with
       | zero => simp
-      | succ k ih => exact (downs _ (by omega) (by omega)).trans (ih (by omega))
+      | succ k ih => exact (downs (d+k) (Nat.le_add_right _ _) (by omega)).trans (ih (by omega))
     rw [hk]; apply descend; omega
 
 end Conjectures.LucasOdd
