@@ -51,18 +51,20 @@ theorem transform_neg (f : S) : transform f*transform (-f)=1 := by
 theorem phase_weight (j : ℚ) : weight (phase j)= -rescale (-j) GrammarLog.logOne := by
   ext n
   cases n with
-  | zero => simp [weight,GrammarLog.logOne,coeff_rescale]
+  | zero =>
+    rw [weight,coeff_mk,if_pos rfl,map_neg,coeff_rescale,GrammarLog.logOne,coeff_mk,if_pos rfl]
+    simp
   | succ n =>
     simp only [weight,phase,coeff_mk,if_neg (Nat.succ_ne_zero _),Nat.add_one_sub_one,
-      map_neg,coeff_rescale,coeff_exp,algebraMap_rat_self,GrammarLog.logOne,RingHom.id_apply]
-    rw [Nat.factorial_succ]
+      map_neg,coeff_rescale,coeff_exp,Algebra.algebraMap_self,RingHom.id_apply,GrammarLog.logOne]
+    have sign : (-j)^(n+1)*(-1:ℚ)^(n+1+1)= -j^(n+1) := by
+      rw [pow_succ (-1:ℚ) (n+1),←mul_assoc,←mul_pow]
+      simp
+    rw [←mul_div_assoc,sign,neg_div,neg_neg,Nat.factorial_succ]
     push_cast
     have h : (n.factorial:ℚ)≠0 := by positivity
     have hn : (n:ℚ)+1≠0 := by positivity
-    rw [show -j=(-1)*j by ring,mul_pow,pow_succ (-1:ℚ) (n+1)]
-    have e : (-1:ℚ)^(n+1)*(-1)^(n+1)=1 := by rw [←mul_pow];norm_num
     field_simp
-    linear_combination (j^(n+1) * (n.factorial:ℚ)) * e
 
 theorem exp_scaled_log (a : ℚ) :
     GrammarLog.formalExp (rescale a GrammarLog.logOne)=1+C a*X := by
