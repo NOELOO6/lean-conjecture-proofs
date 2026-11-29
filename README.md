@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **155 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **157 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -159,6 +159,8 @@ Lean-verified results for **155 OEIS problems**. Each solution includes the math
 | #153 | A270668 · Five-row domino tilings with a central hole | Enumerative combinatorics | Proof | [Read solution](solutions/A270668.md) |
 | #154 | A114726 · Fixed points of Quet’s logarithmic greedy permutation | Discrete dynamics | Proof | [Read solution](solutions/A114726.md) |
 | #155 | A188288 · Lunar divisors of a binary number missing its second bit | Enumerative combinatorics | Proof | [Read solution](solutions/A188288.md) |
+| #156 | A338042 · Vertices of two equally spaced fans | Discrete geometry | Proof | [Read solution](solutions/A338042.md) |
+| #157 | A338043 · Edges of two equally spaced fans | Discrete geometry | Proof | [Read solution](solutions/A338043.md) |
 
 ## Mathematical fields
 
@@ -173,11 +175,11 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Combinatorics on words | 9 |
 | Algebra | 8 |
 | Discrete dynamics | 6 |
-| Discrete geometry | 6 |
+| Discrete geometry | 8 |
 | Linear algebra | 4 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **155** |
+| **Total** | **157** |
 
 ## Related work
 
