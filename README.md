@@ -1526,6 +1526,19 @@ that the prime terms increase, and proves a(2n) = 2a(n).
 
 [OEIS A359416](https://oeis.org/A359416) · [Lean theorem](Conjectures/A359416.lean) · [Related ternary argument](https://oeis.org/A356867)
 
+## Coprimality of factorial-base and primorial-base digit sums
+
+Amiram Eldar conjectured that the fraction of integers coprime to their
+digit sum tends to 6/π² in both bases. For each fixed squarefree divisor
+d, the lower digits determine the integer modulo d, and a higher digit
+makes the digit sum asymptotically uniform modulo d. To control primes
+too large for this argument, the proof varies two adjacent digits.
+A large prime can divide both the integer and its digit sum at at most
+two points of each resulting rectangle. Chebyshev’s upper bound for the
+number of primes makes their total contribution tend to zero.
+
+[Factorial-base theorem](Conjectures/A358976.lean) · [Primorial-base theorem](Conjectures/A358977.lean) · [Large-prime bound](Conjectures/MixedDigitLargePrimes.lean) · [A358976](https://oeis.org/A358976) · [A358977](https://oeis.org/A358977)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
