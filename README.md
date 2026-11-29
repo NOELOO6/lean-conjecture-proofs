@@ -1223,6 +1223,20 @@ remaining factorial tail certify the decimal interval.
 
 [OEIS A356459](https://oeis.org/A356459) · [Upstream translation](https://github.com/lefttosolve2/open-math-agents/pull/58901) · [Lean proof](Conjectures/A356459.lean)
 
+## Kotesovec’s factorial harmonic-sum constant
+
+For A356015 the quotient a(n)/n! tends to the sum of log(1+1/k)/k!
+over k ≥ 1. The proof certifies the predicted interval from 0.95488757
+to 0.95488758.
+
+Grouping indices with floor(n/i)=k gives a difference of harmonic
+numbers. Its limit is log(1+1/k), and its uniform bound allows passage
+to the infinite sum. The first eleven logarithms are enclosed by
+rational Taylor sums. The remaining factorial tail is bounded by a
+geometric series. Lean checks the arithmetic enclosures in the kernel.
+
+[OEIS A356015](https://oeis.org/A356015) · [Upstream translation](https://github.com/lefttosolve2/open-math-agents/pull/58601) · [Lean proof](Conjectures/A356015.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
