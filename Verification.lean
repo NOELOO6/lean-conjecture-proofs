@@ -6,3 +6,5 @@ import Conjectures.A022344
 #print axioms Conjectures.WythoffDeterminants.hor_gcd_primitive
 #print axioms Conjectures.WythoffDeterminants.hor_gcd_scaled
 #print axioms Conjectures.WythoffDeterminants.hor_row45
+#print axioms Conjectures.WythoffDeterminants.primePower_primitive
+#print axioms Conjectures.WythoffDeterminants.primePower_horadam
