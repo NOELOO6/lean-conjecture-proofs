@@ -288,7 +288,7 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a376055.main := by
   have from_two_part (test : TwoPart) : ∀ t : ℕ, 15 ≤ t →
       ((S t).den : ℤ) - (S t).num = 1 := by
     have all (n : ℕ) : 0 < candidate n ∧ OddFactors (2*n+31) (candidate n) ∧
-        1-S (15+n) = 1/((candidate n : ℕ) : ℚ) := by
+        1-S (15+n) = 1/(Nat.cast (R := ℚ) (candidate n)) := by
       induction n with
       | zero =>
         refine ⟨by decide, ?_, ?_⟩
@@ -339,7 +339,9 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a376055.main := by
           omega
         by_cases eo : e = 1
         · rw [eo, pow_one] at eq
-          exact hc (eq ▸ pp)
+          apply hc
+          change c.Prime
+          rwa [eq]
         exact hp ⟨p,e,pp,by omega,eq⟩
       apply (pp.pow_dvd_iff_le_factorization hD.ne').1
       apply old _ hpo
@@ -361,7 +363,8 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a376055.main := by
           change m ≤ 31 at hle
           interval_cases m <;> first | decide | norm_num [Nat.odd_iff] at hm
         · intro k hk
-          change 2^k ∣ 33 at hk
+          have h0 : gap (2*0+33) (candidate 0) = 33 := by norm_num [gap,candidate,seedDen]
+          rw [h0] at hk
           cases k with
           | zero => simp
           | succ k =>
@@ -380,7 +383,8 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a376055.main := by
           exact powers _ p e hp he eq
         have hd := composite_dvd (n+1) _ hD old hc hp
         intro k hk
-        rw [gap, Nat.mod_eq_zero_of_dvd hd, Nat.sub_zero] at hk
+        dsimp only [gap] at hk
+        rw [Nat.mod_eq_zero_of_dvd hd, Nat.sub_zero] at hk
         exact hk.trans (hd.trans (by rw [pow_two]; exact dvd_mul_right _ _))
     exact fun n => (both n).2
   exact prime_reduction primes powers
