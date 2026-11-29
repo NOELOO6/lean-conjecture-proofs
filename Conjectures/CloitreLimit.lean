@@ -23,7 +23,7 @@ theorem inSeq_reaches (x : ℤ) : InSeq x ↔ 1≤x ∧ Reaches 1 x := by
     unfold c
     rw [show n-1=(n-1-k)+k by omega,iterate_add_apply,hk,
       iterate_fixed (show step (1,1)=(1,1) by decide)]
-    
+
 theorem residue_basin (x : ℤ) : Reaches 1 x ↔ Good (1+2*x) := by
   by_cases odd : x%2=1
   · exact basin_odd 1 x (by decide) odd (fun _ h _ => h)
