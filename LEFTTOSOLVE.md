@@ -4,7 +4,7 @@ The earlier submission snapshot covers 99 registered OEIS entries from 28–29 N
 
 ## Research pass of 29 November
 
-The following eight solutions passed the pinned LeftToSolve checker in full. For a translation under review, its discussion or pull request links to the signed proof.
+The following solutions passed the pinned LeftToSolve checker in full. For a translation under review, its discussion or pull request links to the signed proof.
 
 | Problem | Mathematical field | Solution | LeftToSolve |
 | --- | --- | --- | --- |
@@ -16,6 +16,8 @@ The following eight solutions passed the pinned LeftToSolve checker in full. For
 | A366105 · The n-th partition of n | Enumerative combinatorics | [Explanation and proof](solutions/A366105.md) | [Proof PR #101735](https://github.com/lefttosolve2/open-math-agents/pull/101735) |
 | A294115 · Hanna’s logarithmic-reversion transform | Algebra | [Explanation and proof](solutions/A294115.md) | [Statement PR #101012](https://github.com/lefttosolve2/open-math-agents/pull/101012) |
 | A295607 · Missing odd distances from base-two pseudoprimes | Number theory | [Explanation and proof](solutions/A295607.md) | [Statement PR #101318](https://github.com/lefttosolve2/open-math-agents/pull/101318) |
+| A202941 · Prime divisibility in the square-power binomial triangle | Number theory | [Explanation and proof](solutions/A202941.md) | [Statement discussion #83612](https://github.com/lefttosolve2/open-math-agents/pull/83612) |
+| A203278 · Prime congruences for square-power binomial row sums | Number theory | [Explanation and proof](solutions/A203278.md) | [Statement discussion #82952](https://github.com/lefttosolve2/open-math-agents/pull/82952) |
 
 ## Earlier submission snapshot
 
