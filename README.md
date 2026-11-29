@@ -1609,6 +1609,8 @@ has a counterexample. At n = 1024 and k = 10 the entry is
 
 [Original conjectures](https://oeis.org/A381810) · [Combined theorem](Conjectures/A381810.lean) · [Binary partition counts](Conjectures/KurkovPartitionCounts.lean) · [Counterexample certificate](Conjectures/KurkovPartitionCertificate.lean)
 
+For every odd prime p, the entry in row 2^(p−1), column p−1 fails divisibility by p. Thus every prime above seven supplies a counterexample within the originally permitted indices. [Uniform proof](Conjectures/KurkovPrimeObstruction.lean)
+
 ## Odd divisors in the symmetric representation of sigma
 
 Split the sorted divisors of n wherever the next divisor is more than
@@ -1753,6 +1755,10 @@ For every k ≥ 0, the integer 23·3^(4k+3)−20 cannot be the quotient of two p
 ## OEIS A357314 · Decimal palindromes and the Tribonacci word
 
 Starting at 1, append the second-smallest larger integer that makes the entire decimal string a palindrome. The length of the nth appended number is the (n+2)nd Tribonacci number. The infinite concatenation is the Tribonacci word with letters 1, 2, 3 coded as 1, 2, 1. The proof identifies the second eligible continuation at every stage and shows that the matching digit prefixes have unbounded lengths. [Lean proof](Conjectures/A357314.lean) · [Original conjectures](https://oeis.org/A357314) · [Digit word A305393](https://oeis.org/A305393)
+
+## OEIS A198632 and A185095 · Closed walks on a path
+
+For a path on 2q vertices, half the total number of closed walks of length 2k equals the kth coefficient of Jeffery’s rational generating function for row q of A185095. The Lean proof constructs the generating function for walks between each pair of vertices, including the two boundary vertices, and sums its diagonal. Barbero studied these identities in 2014. [Lean proof](Conjectures/A198632.lean) · [Original conjecture](https://oeis.org/A198632) · [Barbero’s paper](https://cs.uwaterloo.ca/journals/JIS/VOL17/Barbero/barbero15.html)
 
 ## Replay
 
