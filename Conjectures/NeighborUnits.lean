@@ -17,7 +17,7 @@ open NumberField Complex
 open scoped ComplexConjugate
 
 theorem real_factor {R : Type*} [CommRing R] [IsDomain R]
-    (f : R →+* ℂ) (hf : Function.Injective f) {m : ℕ} (hm : 0<m)
+    (f : R →+* ℂ) (hf : Function.Injective f) {m : ℕ} (hm : 0 < m)
     (z : Rˣ) (hz : (z:R)^m=1) (hn : (z:R)^2≠1) :
     ∃ a : ℝ, f (factor z) = (a:ℂ) ∧ -1 < a ∧ a ≤ 3 := by
   let x := f (z:R)

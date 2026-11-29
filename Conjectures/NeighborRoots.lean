@@ -18,7 +18,7 @@ noncomputable section
 
 def root (m : ℕ) : ℂ := exp (2*Real.pi*I/(2*m : ℕ))
 
-theorem root_primitive {m : ℕ} (hm : 0<m) : IsPrimitiveRoot (root m) (2*m) :=
+theorem root_primitive {m : ℕ} (hm : 0 < m) : IsPrimitiveRoot (root m) (2*m) :=
   Complex.isPrimitiveRoot_exp _ (by omega)
 
 theorem exp_factor {d : ℕ} (j : Fin d) :
@@ -46,7 +46,7 @@ theorem path_obstruction {d : ℕ} (rule : ∀ (K : Type) [Field K] [NumberField
     (1+eigenval i)*(1+eigenval j)*(1+eigenval k) ≠ 2 := by
   intro hit
   let m:=d+1
-  have hm : 0<m := by dsimp [m]; omega
+  have hm : 0 < m := by dsimp [m]; omega
   have hp:=root_primitive hm
   have hi : IsIntegral ℚ (root m) := IsIntegral.of_pow (n:=2*m) (by omega)
     (by rw [hp.pow_eq_one]; exact isIntegral_one)

@@ -55,8 +55,13 @@ theorem original_cube (m : ℕ) :
     (N m - 1).map (Rat.castHom ℝ) = cube (J m) - diagonal (fun _ => (2:ℝ)) := by
   classical
   ext p q
-  simp only [Matrix.map_apply,Matrix.sub_apply,map_sub,Matrix.one_apply,N,cube,
-    Matrix.kronecker_apply,closed_entry,Matrix.diagonal_apply]
+  have hc : cube (J m) p q =
+      (if Close p.1 q.1 then (1 : ℝ) else 0) *
+      ((if Close p.2.1 q.2.1 then 1 else 0) * (if Close p.2.2 q.2.2 then 1 else 0)) := by
+    change J m p.1 q.1 * (J m p.2.1 q.2.1 * J m p.2.2 q.2.2) = _
+    rw [closed_entry, closed_entry, closed_entry]
+  rw [Matrix.map_apply, Matrix.sub_apply, Matrix.sub_apply, hc]
+  simp only [map_sub, Matrix.one_apply, N, Matrix.diagonal_apply]
   by_cases he : p=q
   · subst q
     simp [Close] <;> norm_num

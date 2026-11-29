@@ -21,7 +21,7 @@ private theorem no_reciprocal {K : Type*} [Field K] [NumberField K]
     (hz2 : (z:𝓞 K)^2≠1) (hy2 : (y:𝓞 K)^2≠1) :
     factor z * factor y ≠ 1 := by
   intro he
-  have hmpos : 0<m := by obtain ⟨a,ha⟩ := hm; omega
+  have hmpos : 0 < m := by obtain ⟨a,ha⟩ := hm; omega
   have bound (u : (𝓞 K)ˣ) (hu : (u:𝓞 K)^(2*m)=1) (hne : (u:𝓞 K)^2≠1)
       (σ : K →+* ℂ) := real_factor (σ.comp (algebraMap (𝓞 K) K))
         (σ.injective.comp (FaithfulSMul.algebraMap_injective _ _)) (by omega : 0<2*m) u hu hne
