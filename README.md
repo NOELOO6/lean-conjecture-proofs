@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **196 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **197 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -200,6 +200,7 @@ Lean-verified results for **196 OEIS problems**. Each solution includes the math
 | #194 | A333086 · Prime entries in primitive Wythoff rows | Number theory | Disproof of row infinitude | [Read solution](solutions/A333086.md) |
 | #195 | A072893 · Seed classes and the exact limit of Cloitre’s recurrence | Discrete dynamics | Proof of the exact formula and disproof of all three claims | [Read solution](solutions/A072893.md) |
 | #196 | A294224 · The length of a graph-skewness row | Graph theory | Formalization of a known result | [Read solution](solutions/A294224.md) |
+| #197 | A034383 · Labelled groups at adjacent orders | Algebra | Paper proof and Lean reduction | [Read solution](solutions/A034383.md) |
 
 ## Mathematical fields
 
@@ -213,12 +214,12 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Discrete geometry | 11 |
 | Analysis | 10 |
 | Combinatorics on words | 10 |
-| Algebra | 9 |
+| Algebra | 10 |
 | Discrete dynamics | 7 |
 | Linear algebra | 6 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **196** |
+| **Total** | **197** |
 
 ## Related work
 
