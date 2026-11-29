@@ -28,3 +28,5 @@ import Conjectures.A331905
 import Conjectures.A299322
 import Conjectures.A214979
 import Conjectures.A214981
+import Conjectures.A117414
+import Conjectures.A131649
