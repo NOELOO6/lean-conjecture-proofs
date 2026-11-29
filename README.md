@@ -1828,7 +1828,7 @@ For ternary polynomials of positive degree d, the maximum Mahler measure is at m
 
 ## OEIS A025012 · Central heptanomial coefficients
 
-The largest coefficient of (1+x+⋯+x⁶)ⁿ is the coefficient of x³ⁿ. We prove this by symmetry and unimodality, then prove Mathar’s eight-term recurrence for every n ≥ 7 by an explicit degree-36 polynomial certificate. Zeilberger described creative telescoping for this problem in 2011. A separate Lean proof was already in the registry. [Lean proof](Conjectures/A025012.lean) · [OEIS A025012](https://oeis.org/A025012) · [Earlier registry proof](https://github.com/lefttosolve2/open-math-agents/commit/07a0bae1dead721e8531fe38ef0bf591ed704d42)
+The largest coefficient of (1+x+⋯+x⁶)ⁿ is the coefficient of x³ⁿ. We prove this by symmetry and unimodality, then prove Mathar’s eight-term recurrence for every n ≥ 7 by an explicit degree-36 polynomial certificate. Zeilberger described creative telescoping for this problem in 2011. An independent order-four certificate shows that the printed rational recurrence is strictly negative at every index. Replacing 4n+1 by 4n+11 in the coefficient of a(n+3) makes it exactly zero. At n=0 the printed left side is −214970/121. The registry already held a separate proof of the order-seven recurrence. [Lean proof](Conjectures/A025012.lean) · [OEIS A025012](https://oeis.org/A025012) · [Earlier registry proof](https://github.com/lefttosolve2/open-math-agents/commit/07a0bae1dead721e8531fe38ef0bf591ed704d42)
 
 ## OEIS A345005 · An equivalent form of the odd perfect number problem
 

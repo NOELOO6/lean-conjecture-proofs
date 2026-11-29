@@ -1,13 +1,15 @@
 module
 public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Push
 public import Mathlib.Algebra.Polynomial.Derivative
 /-! # Mathar’s recurrence for central heptanomial coefficients
 
-Unimodality identifies the maximum with the central coefficient. An explicit
-polynomial telescoping identity proves the recurrence for every n ≥ 7.
-Zeilberger discussed creative telescoping for this sequence in 2011. -/
+Unimodality identifies the maximum with the central coefficient. Two explicit
+polynomial telescoping identities prove the order-seven and order-four
+recurrences. The latter corrects the denominator in the OEIS transcription.
+Zeilberger described creative telescoping for this problem in 2011. -/
 
 @[expose] public section
 namespace Conjectures.Heptanomial
@@ -233,5 +235,117 @@ theorem recurrence : ∀ n : ℕ, 7 ≤ n →
   rw [show t+7-7=t by omega]
   push_cast
   linear_combination h
+
+
+/-! A corrected order-four recurrence, with denominators cleared. -/
+def a0 (t : ℤ) := (1*t+1)*(1*t+2)*(1*t+3)*(3*t+10)*(4*t+11)*(4*t+15)*((343)*t^0)
+def a1 (t : ℤ) := (1*t+2)*(1*t+3)*(2*t+7)*(3*t+7)*(4*t+7)*(4*t+15)*((98)*t^0)
+def a2 (t : ℤ) := (1*t+3)*(3*t+10)*(4*t+11)*((-19208)*t^0+(-24458)*t^1+(-9982)*t^2+(-1288)*t^3)
+def a3 (t : ℤ) := (2*t+7)*(3*t+7)*(4*t+7)*(4*t+15)*((-664)*t^0+(-444)*t^1+(-74)*t^2)
+def a4 (t : ℤ) := (1*t+4)*(3*t+7)*(3*t+10)*(3*t+11)*(4*t+7)*(4*t+11)*((3)*t^0)
+private noncomputable def B4 (t : ℤ) : ℤ[X] :=
+  C ((-59290)*t^0+(-114807)*t^1+(-87236)*t^2+(-32559)*t^3+(-5976)*t^4+(-432)*t^5)*X^0 +
+  C ((-199430)*t^0+(-385679)*t^1+(-292615)*t^2+(-109018)*t^3+(-19968)*t^4+(-1440)*t^5)*X^1 +
+  C ((-452760)*t^0+(-873425)*t^1+(-660758)*t^2+(-245365)*t^3+(-44776)*t^4+(-3216)*t^5)*X^2 +
+  C ((-490000)*t^0+(-953687)*t^1+(-728335)*t^2+(-273100)*t^3+(-50320)*t^4+(-3648)*t^5)*X^3 +
+  C ((-630140)*t^0+(-1224559)*t^1+(-933714)*t^2+(-349559)*t^3+(-64312)*t^4+(-4656)*t^5)*X^4 +
+  C ((-931980)*t^0+(-1784461)*t^1+(-1340689)*t^2+(-494930)*t^3+(-89888)*t^4+(-6432)*t^5)*X^5 +
+  C ((-446880)*t^0+(-928921)*t^1+(-744996)*t^2+(-289963)*t^3+(-55000)*t^4+(-4080)*t^5)*X^6 +
+  C ((-570850)*t^0+(-1109752)*t^1+(-846478)*t^2+(-317000)*t^3+(-58336)*t^4+(-4224)*t^5)*X^7 +
+  C ((-290570)*t^0+(-568008)*t^1+(-435720)*t^2+(-164082)*t^3+(-30352)*t^4+(-2208)*t^5)*X^8 +
+  C ((290570)*t^0+(568008)*t^1+(435720)*t^2+(164082)*t^3+(30352)*t^4+(2208)*t^5)*X^10 +
+  C ((570850)*t^0+(1109752)*t^1+(846478)*t^2+(317000)*t^3+(58336)*t^4+(4224)*t^5)*X^11 +
+  C ((446880)*t^0+(928921)*t^1+(744996)*t^2+(289963)*t^3+(55000)*t^4+(4080)*t^5)*X^12 +
+  C ((931980)*t^0+(1784461)*t^1+(1340689)*t^2+(494930)*t^3+(89888)*t^4+(6432)*t^5)*X^13 +
+  C ((630140)*t^0+(1224559)*t^1+(933714)*t^2+(349559)*t^3+(64312)*t^4+(4656)*t^5)*X^14 +
+  C ((490000)*t^0+(953687)*t^1+(728335)*t^2+(273100)*t^3+(50320)*t^4+(3648)*t^5)*X^15 +
+  C ((452760)*t^0+(873425)*t^1+(660758)*t^2+(245365)*t^3+(44776)*t^4+(3216)*t^5)*X^16 +
+  C ((199430)*t^0+(385679)*t^1+(292615)*t^2+(109018)*t^3+(19968)*t^4+(1440)*t^5)*X^17 +
+  C ((59290)*t^0+(114807)*t^1+(87236)*t^2+(32559)*t^3+(5976)*t^4+(432)*t^5)*X^18
+private noncomputable def S4 (t : ℤ) : ℤ[X] :=
+  C (a0 t)*(P ℤ)^0*X^12 +
+  C (a1 t)*(P ℤ)^1*X^9 +
+  C (a2 t)*(P ℤ)^2*X^6 +
+  C (a3 t)*(P ℤ)^3*X^3 +
+  C (a4 t)*(P ℤ)^4*X^0
+set_option maxHeartbeats 10000000 in
+set_option maxRecDepth 8000 in
+private lemma certificate4 (t : ℤ) : S4 t=
+    X*(P ℤ)*(B4 t).derivative+C (t+1)*X*(P ℤ).derivative*B4 t-C (3*(t+4))*(P ℤ)*B4 t := by
+  unfold S4 B4 P
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, derivative_add,
+    derivative_C_mul_X_pow, derivative_X_pow, derivative_zero]
+  simp only [a0, a1, a2, a3, a4, map_add, map_sub, map_mul, map_pow, map_neg, map_one,
+    Polynomial.C_ofNat, Polynomial.C_0, Polynomial.C_1, Nat.reduceSub, Nat.cast_ofNat, Nat.cast_zero, Nat.cast_one, pow_zero, pow_one]
+  ring
+
+private lemma lift_four (t : ℕ) : (P ℤ)^t*S4 t=
+    X*(((P ℤ)^(t+1)*B4 t).derivative)-C (3*((t:ℤ)+4))*((P ℤ)^(t+1)*B4 t) := by
+  rw [certificate4,derivative_mul,derivative_pow_succ,pow_succ]
+  ring
+
+/-- The corrected order-four recurrence for all nonnegative arguments. -/
+theorem order_four (t : ℕ) :
+    a0 t*(a (t+0):ℤ) + a1 t*(a (t+1):ℤ) + a2 t*(a (t+2):ℤ) + a3 t*(a (t+3):ℤ) + a4 t*(a (t+4):ℤ)=0 := by
+  let m := 3*(t+4)
+  have h := congrArg (fun p : ℤ[X] => p.coeff m) (lift_four t)
+  change ((P ℤ)^t*S4 t).coeff m=_ at h
+  have he := euler_coeff ((P ℤ)^(t+1)*B4 t) m
+  have hc : (m:ℤ)=3*((t:ℤ)+4) := by dsimp [m]
+  rw [hc] at he
+  rw [he] at h
+  dsimp only [m] at h
+  unfold S4 at h
+  conv at h => lhs; arg 1; simp only [mul_add]
+  simp only [coeff_add] at h
+  have term (j r : ℕ) (hr : r+j=4) (z : ℤ) :
+      ((P ℤ)^t*(C z*(P ℤ)^r*X^(3*j))).coeff (3*(t+4))=z*a (t+r) := by
+    rw [show (P ℤ)^t*(C z*(P ℤ)^r*X^(3*j))=C z*((P ℤ)^(t+r)*X^(3*j)) by rw [pow_add];ring,
+      coeff_C_mul,show 3*(t+4)=3*(t+r)+3*j by omega,coeff_mul_X_pow,centralZ]
+  rw [term 4 0 (by decide), term 3 1 (by decide), term 2 2 (by decide), term 1 3 (by decide), term 0 4 (by decide)] at h
+  exact h
+
+private lemma positive_entry (n : ℕ) : 0 < a n := by
+  have h := Finset.le_sup (f:=fun k => ((P ℕ)^n).coeff k)
+    (show 0∈range (6*n+1) by simp)
+  have hz : ((P ℕ)^n).coeff 0=1 := by
+    simp [coeff_zero_eq_eval_zero,P,Finset.sum_range_succ]
+  rw [hz] at h
+  exact h
+
+/-- The left side of the fourth-order formula in the OEIS comment.
+The printed parameter is 1 in the coefficient of a(n+3). -/
+noncomputable def shortFormula (n : ℕ) (b : ℚ) : ℚ :=
+  let x : ℚ := n
+  343*(4*x+15)*(x+3)*(x+2)*(x+1)/(3*(3*x+7)*(4*x+7)*(3*x+11)*(x+4))*a n
+    +98*(4*x+15)*(x+3)*(x+2)*(2*x+7)/(3*(3*x+11)*(3*x+10)*(4*x+11)*(x+4))*a (n+1)
+    -14*(x+3)*(92*x^3+713*x^2+1747*x+1372)/(3*(3*x+7)*(4*x+7)*(3*x+11)*(x+4))*a (n+2)
+    -2*(4*x+15)*(2*x+7)*(37*x^2+222*x+332)/(3*(3*x+11)*(3*x+10)*(4*x+b)*(x+4))*a (n+3)
+    +a (n+4)
+
+set_option maxHeartbeats 1500000 in
+/-- Replacing 4n+1 by 4n+11 in the printed third-offset denominator
+makes the rational recurrence hold at every index. -/
+theorem corrected_rational (n : ℕ) : shortFormula n 11=0 := by
+  have h := order_four n
+  have hr := congrArg (fun z : ℤ => (z:ℚ)) h
+  simp only [a0,a1,a2,a3,a4] at hr
+  push_cast at hr
+  dsimp [shortFormula]
+  field_simp
+  linear_combination hr
+
+/-- The literal printed left side is strictly negative for every n. -/
+theorem printed_negative (n : ℕ) : shortFormula n 1 < 0 := by
+  rw [←corrected_rational n]
+  simp only [shortFormula]
+  have hp : 0 < (a (n+3):ℚ) := by exact_mod_cast positive_entry (n+3)
+  have hh : (2*(4*(n:ℚ)+15)*(2*n+7)*(37*(n:ℚ)^2+222*n+332))/
+      (3*(3*n+11)*(3*n+10)*(4*n+11)*(n+4)) <
+      (2*(4*(n:ℚ)+15)*(2*n+7)*(37*(n:ℚ)^2+222*n+332))/
+      (3*(3*n+11)*(3*n+10)*(4*n+1)*(n+4)) := by
+    apply div_lt_div_of_pos_left (by positivity) (by positivity)
+    gcongr <;> linarith
+  linarith [mul_lt_mul_of_pos_right hh hp]
 
 end Conjectures.Heptanomial
