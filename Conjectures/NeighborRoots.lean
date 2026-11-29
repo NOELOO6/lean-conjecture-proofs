@@ -60,11 +60,12 @@ theorem path_obstruction {d : ℕ} (rule : ∀ (K : Type) [Field K] [NumberField
   let U := Units.mkOfMulEqOne A (A^(2*m-1)) (by
     rw [←pow_succ', Nat.sub_add_cancel (by omega : 1≤2*m), hA])
   let φ : 𝓞 K →+* ℂ := K.subtype.comp (algebraMap (𝓞 K) K)
+  have hinj : Function.Injective φ := fun a b e => Subtype.ext (Subtype.ext e)
   have hφ : φ (U:𝓞 K) = root m := rfl
   let z (r : Fin d) := U^(r.val+1)
   have hpz (r : Fin d) : φ (z r:𝓞 K)=root m^(r.val+1) := by simp [z,hφ]
   have hord (r : Fin d) : (z r:𝓞 K)^(2*m)=1 := by
-    apply φ.injective
+    apply hinj
     rw [map_pow,hpz,pow_right_comm,hp.pow_eq_one,one_pow,map_one]
   have hneq (r : Fin d) : (z r:𝓞 K)^2≠1 := by
     intro h
@@ -76,11 +77,14 @@ theorem path_obstruction {d : ℕ} (rule : ∀ (K : Type) [Field K] [NumberField
     omega
   have hf (r : Fin d) : φ (factor (z r)) = ((1+eigenval r : ℝ):ℂ) := by
     have e : φ (↑(z r)⁻¹:𝓞 K) = (φ (z r:𝓞 K))⁻¹ := by
-      exact Units.coe_map_inv φ.toMonoidHom (z r)
+      have hmul : φ (z r:𝓞 K) * φ (↑(z r)⁻¹:𝓞 K) = 1 := by rw [←map_mul,Units.mul_inv,map_one]
+      have hn : φ (z r:𝓞 K) ≠ 0 := fun h => (z r).ne_zero (hinj (h.trans φ.map_zero.symm))
+      apply mul_left_cancel₀ hn
+      simpa [hn] using hmul
     rw [factor,map_add,map_add,map_one,e,hpz]
     exact exp_factor r
   apply rule K (z i) (z j) (z k) (hord i) (hord j) (hord k) (hneq i) (hneq j) (hneq k)
-  apply φ.injective
+  apply hinj
   rw [map_mul,map_mul,hf,hf,hf,map_ofNat]
   exact_mod_cast hit
 

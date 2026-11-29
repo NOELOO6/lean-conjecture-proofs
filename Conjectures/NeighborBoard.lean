@@ -20,7 +20,7 @@ def N (m : ℕ) : Matrix (Fin m × Fin m × Fin m) (Fin m × Fin m × Fin m) ℚ
   fun p q => if p≠q ∧ Close p.1 q.1 ∧ Close p.2.1 q.2.1 ∧ Close p.2.2 q.2.2 then 1 else 0
 def a (n : ℕ) : ℕ := Module.finrank ℚ (LinearMap.ker (Matrix.toLin' (N (3*n-1)-1)))
 
-abbrev J (m : ℕ) := 1 + (SimpleGraph.pathGraph m).adjMatrix ℝ
+def J (m : ℕ) := 1 + (SimpleGraph.pathGraph m).adjMatrix ℝ
 def basisMat (m : ℕ) : Matrix (Fin m) (Fin m) ℝ := fun i j => vec j i
 def value {m : ℕ} (j : Fin m) := 1+eigenval j
 def cube {m : ℕ} (A : Matrix (Fin m) (Fin m) ℝ) := A ⊗ₖ (A ⊗ₖ A)
@@ -45,20 +45,23 @@ theorem closed_entry (m : ℕ) (i j : Fin m) : J m i j = if Close i j then 1 els
   · subst j
     simp [J,Close,Matrix.one_apply,SimpleGraph.adjMatrix_apply]
   · have hn : i.val ≠ j.val := fun h => he (Fin.ext h)
-    simp only [J,Matrix.add_apply,Matrix.one_apply,if_neg he,zero_add,SimpleGraph.adjMatrix_apply,
-      SimpleGraph.pathGraph_adj,Close]
-    split_ifs <;> omega
+    have hh : (SimpleGraph.pathGraph m).Adj i j ↔ Close i j := by
+      rw [SimpleGraph.pathGraph_adj]
+      unfold Close
+      omega
+    simp only [J,Matrix.add_apply,Matrix.one_apply,if_neg he,zero_add,SimpleGraph.adjMatrix_apply,hh]
 
 theorem original_cube (m : ℕ) :
     (N m - 1).map (Rat.castHom ℝ) = cube (J m) - diagonal (fun _ => (2:ℝ)) := by
   classical
   ext p q
+  simp only [Matrix.map_apply,Matrix.sub_apply,map_sub,Matrix.one_apply,N,cube,
+    Matrix.kronecker_apply,closed_entry,Matrix.diagonal_apply]
   by_cases he : p=q
   · subst q
-    simp [N,Matrix.one_apply,cube,closed_entry,Matrix.diagonal_apply,Close] <;> norm_num
+    simp [Close] <;> norm_num
   · by_cases h1 : Close p.1 q.1 <;> by_cases h2 : Close p.2.1 q.2.1 <;>
-      by_cases h3 : Close p.2.2 q.2.2 <;>
-      simp [N,Matrix.one_apply,cube,closed_entry,Matrix.diagonal_apply,he,h1,h2,h3]
+      by_cases h3 : Close p.2.2 q.2.2 <;> simp [he,h1,h2,h3]
 
 theorem cube_mul {m : ℕ} (A B : Matrix (Fin m) (Fin m) ℝ) : cube (A*B)=cube A*cube B := by
   simp only [cube,mul_kronecker_mul]
