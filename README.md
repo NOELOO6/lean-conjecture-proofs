@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **154 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **155 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -158,6 +158,7 @@ Lean-verified results for **154 OEIS problems**. Each solution includes the math
 | #152 | A358631 · Four formulas for the binary first-kind Stirling triangle | Enumerative combinatorics | Proof | [Read solution](solutions/A358631.md) |
 | #153 | A270668 · Five-row domino tilings with a central hole | Enumerative combinatorics | Proof | [Read solution](solutions/A270668.md) |
 | #154 | A114726 · Fixed points of Quet’s logarithmic greedy permutation | Discrete dynamics | Proof | [Read solution](solutions/A114726.md) |
+| #155 | A188288 · Lunar divisors of a binary number missing its second bit | Enumerative combinatorics | Proof | [Read solution](solutions/A188288.md) |
 
 ## Mathematical fields
 
@@ -166,7 +167,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Mathematical field | Problems |
 | --- | ---: |
 | Number theory | 49 |
-| Enumerative combinatorics | 45 |
+| Enumerative combinatorics | 46 |
 | Graph theory | 11 |
 | Analysis | 10 |
 | Combinatorics on words | 9 |
@@ -176,7 +177,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 4 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **154** |
+| **Total** | **155** |
 
 ## Related work
 
