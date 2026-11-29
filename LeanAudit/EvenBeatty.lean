@@ -166,19 +166,19 @@ theorem small_even_lucas (i : ℕ) (hi : 0 < i) :
   have hhi := smallq
   by_cases h₁ : i=1
   · subst i
-    simp only [hit,pow_one,Nat.cast_ofNat,one_ne_ofNat,iff_false,iff_true]
+    simp only [hit,pow_one,Nat.cast_ofNat,show (1:ℕ) ≠ 2 by decide,iff_false,iff_true]
     constructor
-    · rintro ⟨k,_,hk,h₊⟩
+    · rintro ⟨k,_,hk,hupp⟩
       have hk' : 1 < k := by exact_mod_cast (show (1:ℝ) < k by linarith)
       have hk'' : k < 2 := by exact_mod_cast (show (k:ℝ) < 2 by linarith)
       omega
     · exact ⟨2,by decide,by norm_num; linarith,by norm_num; linarith⟩
   by_cases h₂ : i=2
   · subst i
-    simp only [hit,Nat.cast_ofNat,OfNat.ofNat_ne_one,iff_true,iff_false]
+    simp only [hit,Nat.cast_ofNat,show (2:ℕ) ≠ 1 by decide,iff_true,iff_false]
     constructor
     · exact ⟨1,by decide,by norm_num; linarith,by norm_num; linarith⟩
-    · rintro ⟨k,_,hk,h₊⟩
+    · rintro ⟨k,_,hk,hupp⟩
       have hk' : 1 < k := by exact_mod_cast (show (1:ℝ) < k by linarith)
       have hk'' : k < 2 := by exact_mod_cast (show (k:ℝ) < 2 by linarith)
       omega
