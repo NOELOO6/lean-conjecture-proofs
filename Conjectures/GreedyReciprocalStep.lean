@@ -19,18 +19,18 @@ theorem multiplier_eq (s : ℚ) (c a D : ℕ) (hc : 0 < c) (ha : 0 < a)
     calc
       s + 1 / ((c : ℚ) * m) < 1 ↔ 1 / ((c : ℚ)*m) < 1-s := by constructor <;> intro h <;> linarith
       _ ↔ (1 : ℚ) * D < a * ((c : ℚ)*m) := by rw [hs, div_lt_div_iff₀ hcm hqD]
-      _ ↔ D < c*a*m := by push_cast; simp only [one_mul]; rw [mul_left_comm]; exact_mod_cast Iff.rfl
+      _ ↔ D < c*a*m := by push_cast; simp only [one_mul]; rw [mul_left_comm, ← mul_assoc]; exact_mod_cast Iff.rfl
   have hca : 0 < c*a := Nat.mul_pos hc ha
   have hdiv (m : ℕ) : D / (c*a) < m ↔ D < c*a*m := by
     rw [Nat.div_lt_iff_lt_mul hca, Nat.mul_comm m]
+  let m := D / (c*a) + 1
+  have hm : 0 < m := Nat.succ_pos _
+  have good : m ∈ {j : ℕ | 0 < j ∧ s + 1 / ((c : ℚ) * j) < 1} :=
+    ⟨hm, (adm m hm).2 ((hdiv m).1 (Nat.lt_succ_self _))⟩
   unfold leastMultiplier
-  apply le_antisymm
-  · apply Nat.sInf_le
-    exact ⟨by omega, (adm _ (by omega)).2 ((hdiv _).1 (by omega))⟩
-  · apply Nat.le_sInf
-    intro m hm
-    have h := (hdiv m).2 ((adm m hm.1).1 hm.2)
-    omega
+  apply le_antisymm (Nat.sInf_le good)
+  have least := Nat.sInf_mem (Set.nonempty_of_mem good)
+  exact Nat.succ_le_of_lt ((hdiv _).2 ((adm _ least.1).1 least.2))
 
 /-- The amount by which the chosen multiple of c exceeds D. -/
 def gap (c D : ℕ) := c - D % c
