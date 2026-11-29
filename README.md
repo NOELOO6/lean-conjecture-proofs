@@ -968,6 +968,24 @@ common multiples and maxima.
 
 [OEIS A233283](https://oeis.org/A233283) · [Initial divisor intervals A233284](https://oeis.org/A233284) · [Entry ranks A001177](https://oeis.org/A001177) · [Lean theorem](Conjectures/FibonacciRecordFormulas.lean)
 
+## Powers of two in a squared-substitution series
+
+Paul D. Hanna conjectured a congruence for the coefficients of the
+integral series satisfying A(A(x)²)(1−2A(x)) = xA(x), with constant
+term zero and linear coefficient one. For every n ≥ 2 the coefficient
+is 2 modulo 4 exactly when n−1 is a power of two, and 0 otherwise.
+The OEIS comment includes n = 1 in its second clause. The prescribed
+linear coefficient 1 gives the exception at that index.
+
+Lean constructs the unique integral solution by writing A = xU and
+showing that each fixed-point iteration determines another coefficient.
+Modulo four the normalized solution is 1 + 2D, where D is the
+indicator series of the powers of two. The identity D(x) = x + D(x²)
+verifies the functional equation in every degree. The proof checks
+the exact coefficientwise formulation submitted by @Volkopat.
+
+[OEIS A372527](https://oeis.org/A372527) · [Lean theorem](Conjectures/A372527.lean) · [LeftToSolve statement](https://github.com/lefttosolve2/open-math-agents/pull/22019)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
