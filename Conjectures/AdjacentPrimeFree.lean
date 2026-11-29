@@ -86,7 +86,7 @@ private lemma cover (side : Bool) (k : ℕ) : ∃ p, 1 < p ∧ p ≤ 2521 ∧ p 
 private lemma adjacent_coprime (side : Bool) (k : ℕ) : Nat.Coprime (seq side k) (seq side (k + 1)) := by
   induction k with
   | zero =>
-    unfold Nat.Coprime nicol
+    unfold Nat.Coprime
     cases side <;> norm_num [seq,x,y,firstIndex,firstFloor]
   | succ k ih =>
     have h : seq side (k + 1 + 1) = seq side k + seq side (k + 1) := by
@@ -124,7 +124,7 @@ private lemma one_row (side : Bool) : IsPrimitive (x side+1) ∧
     obtain ⟨p,h₁,h₂,hp⟩ := cover side (c+1)
     have hbig : 2521 < seq side (c+1) := by
       have hf : 1 ≤ Nat.fib (c+1+1) := Nat.fib_pos.2 (by omega)
-      unfold seq; cases side <;> simp only [x,y,firstFloor,firstIndex,ite_false,ite_true] <;> omega
+      cases side <;> norm_num [seq,x,y,firstFloor,firstIndex] <;> omega
     rcases hc.eq_one_or_self_of_dvd p hp with h|h <;> omega
 
 theorem two_consecutive_primefree :
