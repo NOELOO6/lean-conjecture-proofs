@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **145 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **146 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -149,6 +149,7 @@ Lean-verified results for **145 OEIS problems**. Each solution includes the math
 | #143 | A396760 · The records of the four-square balance gap | Number theory | Proof | [Read solution](solutions/A396760.md) |
 | #144 | A397443 · Uniqueness of the parameter in a prime-counting asymptotic | Number theory | Disproof | [Read solution](solutions/A397443.md) |
 | #145 | A397902 · Four consecutive degrees ending at a power of two | Number theory | Proof | [Read solution](solutions/A397902.md) |
+| #146 | A276051 · Short top arches in connected semi-meanders | Enumerative combinatorics | Proof | [Read solution](solutions/A276051.md) |
 
 ## Mathematical fields
 
@@ -157,7 +158,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Mathematical field | Problems |
 | --- | ---: |
 | Number theory | 49 |
-| Enumerative combinatorics | 38 |
+| Enumerative combinatorics | 39 |
 | Graph theory | 11 |
 | Analysis | 9 |
 | Combinatorics on words | 9 |
@@ -167,7 +168,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 4 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **145** |
+| **Total** | **146** |
 
 ## Related work
 
