@@ -1446,6 +1446,19 @@ with the odd-denominator construction to prove ordinary integrality.
 
 [Original conjecture](https://oeis.org/A393870) · [Full Lean theorem](Conjectures/A393870.lean) · [Construction](Conjectures/TranslationConstruction.lean) · [Iteration law](Conjectures/TranslationIteration.lean)
 
+## The Kurepa determinant
+
+Václav Kotěšovec conjectured that the determinant of Meštrović’s integer
+matrix of order n−4 is asymptotic to −(−1)ⁿ n! exp(−1)/n⁴. The proof
+evaluates the determinant exactly. Put n = k+6 and let q be the sum of
+(−1)ʲ/j! from j = 0 through k+3. The determinant is
+(−1)^(k+1) (k+1)! [6+(k+3)q]. Subtracting the first row from each
+interior row and forming one linear combination of columns leaves a
+single nonzero entry in the last column. Its cofactor is triangular.
+The signed asymptotic follows from the exponential series.
+
+[OEIS A236401](https://oeis.org/A236401) · [Meštrović’s definition](https://arxiv.org/abs/1312.7037) · [Exact determinant](Conjectures/KurepaDeterminant.lean) · [Limit theorem](Conjectures/A236401.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
