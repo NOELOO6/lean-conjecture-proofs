@@ -641,7 +641,7 @@ Mikhail Kurkov conjectured that summing his sequence b over all n-bit
 masks, including zero, gives Bell(n+2)−2Bell(n+1)+Bell(n). He also
 identified a subsequence of b at the alternating binary masks
 0, 1, 5, 21, 85, … . Both statements hold for every n ≥ 0.
-[Original conjectures](https://oeis.org/A011965) · [Kurkov’s 2021 MathOverflow question and Alekseyev’s answer for the Catalan dyadic sum](https://mathoverflow.net/q/407758) · [Full Lean theorem](Conjectures/A011965.lean)
+[Original conjectures](https://oeis.org/A011965) · [Kurkov’s 2021 MathOverflow question and Alekseyev’s answer for the Catalan dyadic sum](https://mathoverflow.net/q/407758) · [Full Lean theorem](Conjectures/A011965.lean) · [LeftToSolve statement and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/49706)
 
 Writing a positive integer as 2ᵃ(2k+1) gives a recurrence that moves
 its lowest binary one. Summing it over even and odd masks yields two
@@ -656,6 +656,21 @@ that b((4ⁿ−1)/3) is (n+1) times the coefficient of degree n+1 in
 log(1+x+x²+2!x³+3!x⁴+⋯). This is the original logarithmic
 generating function defining A141154.
 [Factorial convolution](Conjectures/KurkovAlternating.lean) · [Formal logarithm proof](Conjectures/KurkovSeries.lean) · [A141154](https://oeis.org/A141154)
+
+## OEIS A113413 · Schulte’s formula for the coordination triangle
+
+Werner Schulte related every entry below the diagonal of a Riordan array
+to the coefficients of a Mittag-Leffler polynomial. This proof starts from
+Barry’s Delannoy sum and Bala’s falling-factorial expansion of the
+polynomials. If `H = (1+x)/(1−x)`, it also proves
+`M(n,m) = n! [xⁿ] Hᵐ` for every pair of nonnegative integers. Exchanging
+the roles of the argument and the coefficient index gives Schulte’s
+factor of `1/k!` and the shift in the powers of `n−k`.
+[OEIS](https://oeis.org/A113413) · [Lean proof](Conjectures/A113413.lean) · [Mittag-Leffler coefficient theorem](Conjectures/MittagLefflerCoordination.lean)
+
+@ivillar contributed the merged LeftToSolve statement and submitted an
+independent proof while this derivation was in progress.
+[Statement](https://github.com/lefttosolve2/open-math-agents/pull/45729) · [Earlier proof submission](https://github.com/lefttosolve2/open-math-agents/pull/49876)
 
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
