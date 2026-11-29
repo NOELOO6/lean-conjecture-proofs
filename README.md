@@ -1099,6 +1099,25 @@ prefixes of 1101 keeps the discrepancy strictly between −1 and 1.
 
 [Original conjecture](https://oeis.org/A284386) · [Kimberling’s companion positions](https://oeis.org/A184482) · [Lean counterexamples and corrected theorem](Conjectures/A284386.lean)
 
+## Sombor energy on a triangular honeycomb board
+
+The cubic proposed for A387631 is strictly smaller than the graph
+quantity defined in the entry at every claimed order. At side length
+five it predicts 135; the certified lower bound already gives 160.
+
+Each vertex has degree 2(n−1). Let P average a function over the row
+containing its argument. The matrix 2P−I is an orthogonal reflection.
+Its trace against the Sombor matrix counts contributions of the row
+cliques and is bounded above by the sum of the absolute eigenvalues.
+Dividing by √2 gives a lower bound of 2n(n−1)². This exceeds the
+conjectured polynomial by n(n+5)(n−4)/2 for every n > 4.
+
+The statement uses the board and degree weights specified by the
+sequence author. The full adjacency spectrum of the equivalent
+simplicial rook graph was obtained earlier by Martin and Wagner.
+
+[OEIS A387631](https://oeis.org/A387631) · [Sombor matrix definition](https://mathworld.wolfram.com/SomborMatrix.html) · [Martin and Wagner](https://arxiv.org/abs/1209.3493) · [Lean refutation for every n > 4](Conjectures/A387631.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
