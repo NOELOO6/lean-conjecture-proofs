@@ -137,6 +137,8 @@ At the 10:58 Warsaw check, 41 full-proof pull requests from NOELOO6 had merged. 
 
 ## Scope and companion results
 
+- For A358359 the rows containing $L_{2e}$ are exactly the even indices up to $e$ for $e\ge2$. [Single-Lucas-number classification](solutions/A358359-even-lucas.md) · [Written proof on LeftToSolve](https://github.com/lefttosolve2/open-math-agents/pull/81590#issuecomment-7261982316)
+
 - A022344 has a written proof of row classification and the determinant product for every integer shift. [Mathematical proof](solutions/A022344.md) · [LeftToSolve statement discussion](https://github.com/lefttosolve2/open-math-agents/pull/114455#issuecomment-7261716854)
 
 - A308669 has two conjectures. The limit and its displayed digits are proved. The question about infinitely many matching increments remains open. [Explanation and proof](solutions/A131357.md)
