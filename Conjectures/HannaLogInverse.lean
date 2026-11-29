@@ -36,17 +36,18 @@ theorem exp_log_right : unitStep.subst (log ℚ)=X := by
   rw [unitStep,subst_sub HasSubst.log,h,GrammarLog.subst_unit HasSubst.log]
   ring
 
-theorem log_exp_right : (log ℚ).subst unitStep=X := by
-  let f := log ℚ
-  have hu : IsUnit (coeff 1 f) := by simpa [f,coeff_one_log] using (isUnit_one : IsUnit (1:ℚ))
-  let v := f.substInvOfIsUnit hu
-  have hv : HasSubst v := HasSubst.substInvOfIsUnit ..
-  have hfv : f.subst v=X := subst_substInvOfIsUnit_right _ constantCoeff_log _
-  have h:=congrArg (subst v : S → S) exp_log_right
-  change (unitStep.subst f).subst v=(X:S).subst v at h
-  rw [subst_comp_subst_apply HasSubst.log hv,hfv,X_subst,subst_X hv] at h
-  rw [h]
-  exact hfv
+private theorem reverse_inverse {a u : S} (ha : Vanish a) (h₁ : coeff 1 a=1) (e : subst a u=X) :
+    subst u a=X := by
+  have unit : IsUnit (coeff 1 a) := h₁ ▸ isUnit_one
+  let v := a.substInvOfIsUnit unit
+  have hvs : HasSubst v := HasSubst.substInvOfIsUnit ..
+  have hl : subst v a=X := subst_substInvOfIsUnit_right _ ha _
+  have eq := congrArg (subst v) e
+  rw [subst_comp_subst_apply (HasSubst.of_constantCoeff_zero' ha) hvs,hl,X_subst,subst_X hvs] at eq
+  rw [eq,hl]
+
+theorem log_exp_right : (log ℚ).subst unitStep=X :=
+  reverse_inverse constantCoeff_log coeff_one_log exp_log_right
 
 theorem lifted_vanish {f : ZS} (h : Vanish f) : Vanish (liftZ f) := by
   rw [Vanish,←coeff_zero_eq_constantCoeff_apply,liftZ,coeff_map,coeff_zero_eq_constantCoeff_apply,h]
@@ -54,10 +55,9 @@ theorem lifted_vanish {f : ZS} (h : Vanish f) : Vanish (liftZ f) := by
 
 theorem lifted_inverse {p h : ZS} (hp : Vanish p) (hh : Vanish h)
     (e : p.subst h=X) : (liftZ p).subst (liftZ h)=X := by
-  have t:=congrArg liftZ e
-  change map (Int.castRingHom ℚ) (p.subst h)=map (Int.castRingHom ℚ) X at t
-  rw [map_subst (HasSubst.of_constantCoeff_zero' hh),map_X] at t
-  exact t
+  calc (liftZ p).subst (liftZ h)=liftZ (p.subst h) :=
+         (PowerSeries.map_subst (h:=Int.castRingHom ℚ) (HasSubst.of_constantCoeff_zero' hh) p).symm
+       _ = X := by rw [e];simp [liftZ]
 
 theorem log_reversion {g : ZS} (hg : constantCoeff g=1) (g₁ : coeff 1 g=1) :
     ∃ l : S,IsReverse (logOf (liftZ g)) l ∧ l∈integralInputs ∧
@@ -88,7 +88,7 @@ theorem log_reversion {g : ZS} (hg : constantCoeff g=1) (g₁ : coeff 1 g=1) :
         change (liftZ p).subst ((liftZ h).subst unitStep)=unitStep
         rw [←subst_comp_subst_apply hhs hes,ph,subst_X hes]
       rw [t,log_exp_right]
-    · change ((liftZ h).subst unitStep).subst (logOf (liftZ g))=X
+    · change PowerSeries.subst (logOf (liftZ g)) (PowerSeries.subst unitStep (liftZ h))=X
       rw [subst_comp_subst_apply hes hls]
       have t : unitStep.subst (logOf (liftZ g))=liftZ p := by
         rw [hlog,←subst_comp_subst_apply HasSubst.log hps,exp_log_right,subst_X hps]
@@ -107,7 +107,7 @@ theorem original_substitution {g l : S} (hg : constantCoeff g=1)
     exp_log_right,subst_X (HasSubst.of_constantCoeff_zero' v),X_subst,
     subst_sub hs,GrammarLog.subst_unit hs] at eq
   change g.subst l-1=exp ℚ-1 at eq
-  exact sub_right_injective eq
+  linear_combination eq
 
 end
 end Conjectures.HannaLog

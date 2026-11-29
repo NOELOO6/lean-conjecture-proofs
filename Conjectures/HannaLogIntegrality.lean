@@ -30,9 +30,9 @@ theorem transform_ne (f : S) : transform f≠0 := by
 
 theorem lift_inv {z : ZS} {f g : S} (hz : liftZ z=f)
     (hc : constantCoeff f=1) (hfg : f*g=1) : ∃ w : ZS,liftZ w=g := by
-  have c : (constantCoeff z : ℚ)=1 := by
-    rw [←hz] at hc
-    simpa [liftZ,constantCoeff_map] using hc
+  have c : ((constantCoeff z : ℤ):ℚ)=1 := by
+    rw [←hz,←coeff_zero_eq_constantCoeff_apply,liftZ,coeff_map,coeff_zero_eq_constantCoeff_apply] at hc
+    exact hc
   have cz : constantCoeff z=1 := by exact_mod_cast c
   refine ⟨invOfUnit z 1,?_⟩
   have ne : f≠0 := by intro h;rw [h,map_zero] at hc;exact zero_ne_one hc
@@ -90,9 +90,9 @@ theorem approx_close (h : ZS) (N : ℕ) :
   intro n hn
   rw [coeff_comp _ _ unitStep_vanish,approx,map_sum]
   simp only [liftZ,coeff_map,Int.coe_castRingHom,coeff_C_mul]
-  apply Finset.sum_subset (Finset.range_mono (by omega : n+1≤N))
+  apply Finset.sum_subset (Finset.range_mono (by omega : n+1 ≤ N))
   intro k hk hkn
-  have hnk : n<k := by simp only [mem_range] at hkn;omega
+  have hnk : n < k := by simp only [mem_range] at hkn;omega
   obtain ⟨u,hu⟩:=X_dvd_iff.mpr unitStep_vanish
   rw [hu,mul_pow,coeff_X_pow_mul',if_neg (by omega),mul_zero]
 

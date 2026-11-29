@@ -60,11 +60,11 @@ theorem phase_weight (j : ℚ) : weight (phase j)= -rescale (-j) GrammarLog.logO
     have sign : (-j)^(n+1)*(-1:ℚ)^(n+1+1)= -j^(n+1) := by
       rw [pow_succ (-1:ℚ) (n+1),←mul_assoc,←mul_pow]
       simp
-    rw [←mul_div_assoc,sign,neg_div,neg_neg,Nat.factorial_succ]
+    rw [←mul_div_assoc ((-j)^(n+1)) ((-1:ℚ)^(n+1+1)) _,sign,neg_div,neg_neg,Nat.factorial_succ]
     push_cast
     have h : (n.factorial:ℚ)≠0 := by positivity
     have hn : (n:ℚ)+1≠0 := by positivity
-    field_simp
+    field_simp <;> ring
 
 theorem exp_scaled_log (a : ℚ) :
     GrammarLog.formalExp (rescale a GrammarLog.logOne)=1+C a*X := by

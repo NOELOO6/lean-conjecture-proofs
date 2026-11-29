@@ -42,16 +42,38 @@ theorem reversed_fuss (m : ℤ) {g l : S} (hg : constantCoeff g=1)
            simpa [phase,sub_eq_add_neg] using phase_add 1 (-(m:ℚ))
          rw [sub_mul,one_mul,h]
 
-theorem closed_fuss (m : ℤ) {g l : S} (hg : constantCoeff g=1)
-    (he : FussEquation m g) (hl : IsReverse (logOf g) l) :
-    transform l*linear (1-(m:ℚ))=linear (-(m:ℚ)) := by
-  have e : transform l*transform (phase (-(m:ℚ)))=transform (phase (1-(m:ℚ))) := by
-    rw [←transform_add,reversed_fuss m hg he hl,sub_add_cancel]
-  apply mul_right_cancel₀ (transform_ne (phase (-(m:ℚ))))
-  calc (transform l*linear (1-(m:ℚ)))*transform (phase (-(m:ℚ))) =
-      (transform l*transform (phase (-(m:ℚ))))*linear (1-(m:ℚ)) := by ring
+theorem closed_difference (m : ℚ) {l : S} (rev : l=phase (1-m)-phase (-m)) :
+    transform l*linear (1-m)=linear (-m) := by
+  have e : transform l*transform (phase (-m))=transform (phase (1-m)) := by
+    rw [←transform_add,rev,sub_add_cancel]
+  apply mul_right_cancel₀ (transform_ne (phase (-m)))
+  calc (transform l*linear (1-m))*transform (phase (-m)) =
+      (transform l*transform (phase (-m)))*linear (1-m) := by ring
        _ = 1 := by rw [e,transform_phase]
        _ = _ := by rw [mul_comm (linear _) _,transform_phase]
+
+/-- Rational powers of a series with constant coefficient one. -/
+def rationalPower (g : S) (m : ℚ) : S := (exp ℚ).subst (C m*logOf g)
+
+theorem rational_fuss (m : ℚ) {g l : S} (hg : constantCoeff g=1)
+    (he : g=1+X*rationalPower g m) (hl : IsReverse (logOf g) l) :
+    transform l*linear (1-m)=linear (-m) := by
+  have hs:=HasSubst.of_constantCoeff_zero' hl.1
+  have hv : Vanish (C m*logOf g) := by simp [Vanish,constantCoeff_logOf hg]
+  have pw : (rationalPower g m).subst l=phase m := by
+    rw [rationalPower,subst_comp_subst_apply (HasSubst.of_constantCoeff_zero' hv) hs,
+      subst_mul hs,subst_C,hl.2.1,phase,rescale_eq_subst,smul_eq_C_mul]
+    rfl
+  have e:=congrArg (subst l : S → S) he
+  rw [original_substitution hg hl,subst_add hs,GrammarLog.subst_unit hs,subst_mul hs,subst_X hs,pw] at e
+  have t : l*phase m=exp ℚ-1 := by rw [e];ring
+  have inv : phase m*phase (-m)=1 := by rw [phase_add,add_neg_cancel,phase_zero]
+  have shift : exp ℚ*phase (-m)=phase (1-m) := by
+    simpa [phase,sub_eq_add_neg] using phase_add 1 (-m)
+  apply closed_difference
+  calc l = l*(phase m*phase (-m)) := by rw [inv,mul_one]
+       _ = (exp ℚ-1)*phase (-m) := by rw [←mul_assoc,t]
+       _ = _ := by rw [sub_mul,one_mul,shift]
 
 /-- The integral-series conclusion includes existence and uniqueness of the
 reverted logarithm. The second identity is expressed without series division. -/
@@ -60,8 +82,12 @@ theorem hanna_logarithmic_reversion :
       ∃ l : S,IsReverse (logOf (liftZ g)) l ∧ (∃ z : ZS,liftZ z=transform l) ∧
         ∀ b : S,IsReverse (logOf (liftZ g)) b → b=l) ∧
     (∀ (m : ℤ) (g l : S),constantCoeff g=1 → FussEquation m g →
-      IsReverse (logOf g) l → transform l*linear (1-(m:ℚ))=linear (-(m:ℚ))) :=
-  ⟨fun _ hg h₁ => log_reversion hg h₁,fun m _ _ hg he hl => closed_fuss m hg he hl⟩
+      IsReverse (logOf g) l → transform l*linear (1-(m:ℚ))=linear (-(m:ℚ))) ∧
+    (∀ (m : ℚ) (g l : S),constantCoeff g=1 → g=1+X*rationalPower g m →
+      IsReverse (logOf g) l → transform l*linear (1-m)=linear (-m)) :=
+  ⟨fun _ hg h₁ => log_reversion hg h₁,
+   fun m _ _ hg he hl => closed_difference _ (reversed_fuss m hg he hl),
+   fun m _ _ hg he hl => rational_fuss m hg he hl⟩
 
 #print axioms hanna_logarithmic_reversion
 end
