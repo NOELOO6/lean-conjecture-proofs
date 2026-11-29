@@ -33,4 +33,4 @@ jobs:
           path: ~/.cache/mathlib
           key: hanna-lean4331-subset-v1
       - name: Check the complete proof
-        run: lake build Conjectures.DottedEFinal
+        run: lake build Conjectures.A072893
