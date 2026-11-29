@@ -1644,6 +1644,10 @@ Let ω(n) count distinct prime factors and Ω(n) count them with multiplicity. T
 
 For a strip of width w hexagons, the number of vertices at graph distance r is 3r for 0 < r < w, then 3w−⌊w/2⌋−1 at r = w, and 2w at every larger distance. This proves both proposed generating functions, including the width-one cylinder. The proof counts the endpoints of walks in the honeycomb and accounts for vertices identified when the strip is rolled up. [Lean proof](Conjectures/A329512.lean) · [Even widths and source diagrams](https://oeis.org/A329512) · [Odd widths and source diagrams](https://oeis.org/A329515)
 
+## OEIS A227370 · First occurrences of partition weights
+
+The order in which the binary codes first represent each partition weight is an involution. It exchanges the adjacent pair (2k−1, 2k) precisely when 2a² ≤ k ≤ 2a²+2a for some integer a ≥ 0, and fixes all other indices. This proves both of Karttunen’s conjectures by comparing the minimum codes for consecutive weights. [Lean proof](Conjectures/A227370.lean) · [OEIS conjectures](https://oeis.org/A227370)
+
 ## Replay
 
 With elan installed, run the following commands from this directory.
