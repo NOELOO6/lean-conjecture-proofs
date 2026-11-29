@@ -25,7 +25,7 @@ def lucas : ℕ → ℕ
   | 1 => 1
   | n+2 => lucas (n+1) + lucas n
 
-def inRow (n i : ℕ) : Prop := ∃ k : ℕ, 0<k ∧ ⌊(k:ℝ)*φ^i⌋₊ = n
+def inRow (n i : ℕ) : Prop := ∃ k : ℕ, 0 < k ∧ ⌊(k:ℝ)*φ^i⌋₊ = n
 
 private def q : ℝ := -ψ
 private theorem hq : 0 < q := neg_pos.mpr Real.goldenConj_neg
@@ -60,7 +60,7 @@ private theorem odd_binet {s : ℕ} (hs : Odd s) : (lucas s:ℝ)=φ^s-q^s := by
   rw [binet]; simp [q,hs.neg_pow]
 
 private theorem hit {n i : ℕ} :
-    inRow n i ↔ ∃ k : ℕ, 0<k ∧ (n:ℝ)*q^i ≤ k ∧ (k:ℝ)<(n+1)*q^i := by
+    inRow n i ↔ ∃ k : ℕ, 0 < k ∧ (n:ℝ)*q^i ≤ k ∧ (k:ℝ) < (n+1)*q^i := by
   have h := pow_pos hq i
   have e (x : ℝ) : (x*φ^i)*q^i=x := by rw [mul_assoc,← mul_pow,phiq,one_pow,mul_one]
   constructor
@@ -73,8 +73,8 @@ private theorem hit {n i : ℕ} :
     · apply (mul_le_mul_iff_of_pos_right h).mp; rwa [e]
     · apply (mul_lt_mul_iff_of_pos_right h).mp; rwa [e]
 
-private theorem near {n i a : ℕ} {d : ℝ} (ha : 0<a)
-    (hs : (n:ℝ)*q^i=a+d) (hl : -1<d) (hu : d+q^i≤1) :
+private theorem near {n i a : ℕ} {d : ℝ} (ha : 0 < a)
+    (hs : (n:ℝ)*q^i=a+d) (hl : -1 < d) (hu : d+q^i≤1) :
     inRow n i ↔ d ≤ 0 ∧ 0 < d+q^i := by
   rw [hit]
   constructor
@@ -84,9 +84,9 @@ private theorem near {n i a : ℕ} {d : ℝ} (ha : 0<a)
     suffices k=a by subst k; constructor <;> linarith
     by_contra hn
     rcases lt_or_gt_of_ne hn with h|h
-    · have hh : (k:ℝ)+1 ≤ a := by exact_mod_cast h; linarith
+    · have hh : (k:ℝ)+1 ≤ a := by exact_mod_cast h
       linarith
-    · have hh : (a:ℝ)+1 ≤ k := by exact_mod_cast h; linarith
+    · have hh : (a:ℝ)+1 ≤ k := by exact_mod_cast h
       linarith
   · rintro ⟨h₁,h₂⟩
     exact ⟨a,ha,by linarith,by rw [add_mul,one_mul,hs]; linarith⟩
@@ -100,7 +100,7 @@ private theorem scaled {s i : ℕ} (hs : Even s) (hi : i ≤ s) :
     _ = _ := by rw [← mul_pow,phiq,one_pow,mul_one]
 
 /-- Complete positive-row classification for even Lucas indices at least four. -/
-theorem rows_of_even_lucas {s i : ℕ} (hs : Even s) (hs₄ : 4 ≤ s) (hi : 0<i) :
+theorem rows_of_even_lucas {s i : ℕ} (hs : Even s) (hs₄ : 4 ≤ s) (hi : 0 < i) :
     inRow (lucas s) i ↔ Even i ∧ 2*i ≤ s := by
   by_cases his : i ≤ s
   · have hscale := scaled hs his
@@ -112,7 +112,7 @@ theorem rows_of_even_lucas {s i : ℕ} (hs : Even s) (hs₄ : 4 ≤ s) (hi : 0<i
       have hle := mono (show s-i ≤ s+i by omega)
       have h₁ := mono (show 0 ≤ s-i by omega)
       have h₂ := bound (show 1 ≤ i by omega)
-      rw [near (luc_pos _) e (by simpa using (show -(q^0)<q^(s+i)-q^(s-i) by linarith))
+      rw [near (luc_pos _) e (by simpa using (show -(q^0) < q^(s+i)-q^(s-i) by linarith))
         (by norm_num at h₂; linarith),and_iff_right (sub_nonpos.mpr hle),and_iff_right ei]
       constructor
       · intro h
