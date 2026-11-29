@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **171 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **172 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -175,6 +175,7 @@ Lean-verified results for **171 OEIS problems**. Each solution includes the math
 | #169 | A299322 · Ranks of alternating power towers | Enumerative combinatorics | Proof | [Read solution](solutions/A299322.md) |
 | #170 | A214979 · Greedy Lucas and Zeckendorf summand totals | Number theory | Proof | [Read solution](solutions/A214979.md) |
 | #171 | A214980 · Infinitely many ties at Lucas endpoints | Number theory | Proof | [Read solution](solutions/A214979.md) |
+| #172 | A214981 · The exact Fibonacci–Lucas summand ratio | Number theory | Proof | [Read solution](solutions/A214981.md) |
 
 ## Mathematical fields
 
@@ -183,7 +184,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Mathematical field | Problems |
 | --- | ---: |
 | Enumerative combinatorics | 52 |
-| Number theory | 52 |
+| Number theory | 53 |
 | Discrete geometry | 11 |
 | Graph theory | 12 |
 | Analysis | 10 |
@@ -193,7 +194,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 4 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **171** |
+| **Total** | **172** |
 
 ## Related work
 
