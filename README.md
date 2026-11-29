@@ -1150,6 +1150,24 @@ in the same binary-weight class gives this bound.
 
 [OEIS A380739](https://oeis.org/A380739) · [Upstream translation by Sudharsan Rajendiran](https://github.com/lefttosolve2/open-math-agents/pull/58006) · [Involution](Conjectures/BinaryGreedyMatching.lean) · [Prime positions](Conjectures/A380739.lean)
 
+## Divisor sums along the last row of a multiplication table
+
+A372709 counts divisors and A372710 sums divisors across the last row
+of the n by n multiplication table. Both entries conjectured that this
+one row is asymptotic to half the total of the entire square.
+
+For both sequences, the row divided by the square tends to **zero**.
+The sum of the sequence’s first n rows divided by the square tends to
+**one half**. For A372710, the last row divided by n⁴ also tends to zero,
+which rules out the proposed positive quartic coefficient for that row.
+
+The proof bounds the divisor count of m by a constant times its fourth
+root using prime factorization. This controls both boundary rows and the
+diagonal. Reflecting the triangle in its diagonal then gives the exact
+identity twice the cumulative sum equals the square plus the diagonal.
+
+[Divisor-count conjecture](https://oeis.org/A372709) · [Lean proof for A372709](Conjectures/A372709.lean) · [Divisor-sum conjecture](https://oeis.org/A372710) · [Lean proof for A372710](Conjectures/A372710.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
