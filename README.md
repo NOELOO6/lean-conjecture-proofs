@@ -1538,6 +1538,14 @@ The cycle-index recurrence for rooted steric trees and the generating function f
 
 The tenth term is 1,069,808,930,190. Dividing it by each of its ten distinct prime factors preserves its decimal digit sum of 54. The term is a multiple of 54, and its quotient by 27 is divisible by 7². Giovanni Resta had identified it as the smallest possible multiple of 54. The proof removes that restriction using congruences modulo 9 and an exhaustive search of 7,210 smaller candidates. Lean checks the finite search with `native_decide`. [Lean proof](Conjectures/A306761.lean) · [OEIS entry and Resta’s observation](https://oeis.org/A306761)
 
+## OEIS A321341 and A327035 · Four-term Padovan windows
+
+David Nacin constructed two unbounded sequences in which the largest of any four successive terms equals the sum of the two smallest. One returns to 1 infinitely often, and the other consists entirely of Fibonacci numbers. The Lean proof verifies the four-term rule at every index and proves that neither sequence satisfies the Padovan recurrence on any tail. [Lean proof](Conjectures/A321341.lean) · [Nacin’s paper](https://cs.uwaterloo.ca/journals/JIS/VOL26/Nacin/nacin5.html)
+
+## OEIS A173419 · Shortest arithmetic programs
+
+Rosario Patanè’s prime counterexample has exact lengths 7 for 3359 and 8 for 3358. The upper bounds are explicit programs starting from 1. For the lower bounds, the proof covers arbitrary signed integer registers and all three operations, then uses native evaluation to check the remaining finite searches. [Lean proof](Conjectures/A173419.lean) · [OEIS entry and Patanè’s examples](https://oeis.org/A173419)
+
 ## Replay
 
 With elan installed, run the following commands from this directory.
