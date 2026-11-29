@@ -1520,6 +1520,10 @@ At every stage, Layman’s rule inserts the sum of two neighbors when the left n
 
 The cycle-index recurrence for rooted steric trees and the generating function for a spine with two marked ends give A005960(n) ≤ (5/2)(15/4)ⁿ. Together with the floor-sum formula for A193418, this places the logarithmic growth rate strictly below the proposed value. The proof checks coefficient stability for both height recurrences and needs no numerical asymptotic estimate. [Lean proof](Conjectures/A193418.lean) · [OEIS conjecture](https://oeis.org/A193418) · [Marked steric trees](https://oeis.org/A005960)
 
+## OEIS A306761 · Exact tenth digital-sum minimum
+
+The tenth term is 1,069,808,930,190. Dividing it by each of its ten distinct prime factors preserves its decimal digit sum of 54. The term is a multiple of 54, and its quotient by 27 is divisible by 7². Giovanni Resta had identified it as the smallest possible multiple of 54. The proof removes that restriction using congruences modulo 9 and an exhaustive search of 7,210 smaller candidates. Lean checks the finite search with `native_decide`. [Lean proof](Conjectures/A306761.lean) · [OEIS entry and Resta’s observation](https://oeis.org/A306761)
+
 ## Replay
 
 With elan installed, run the following commands from this directory.
@@ -1533,5 +1537,5 @@ Import a single proof by its module name, for example `import Conjectures.A00175
 The default build checks every proof module.
 
 The collection uses Lean 4.33.1 and the Mathlib revision pinned by LeftToSolve. The upstream verifier audits the
-transitive axioms of each submitted solution. Lean reports `propext`,
+transitive axioms of each submitted solution. The submitted proofs use only `propext`,
 `Classical.choice` and `Quot.sound`.
