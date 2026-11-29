@@ -1615,6 +1615,10 @@ All terms of A046642 occur in A269870. Every extra term is a square or twice a s
 
 Let ω(n) count distinct prime factors and Ω(n) count them with multiplicity. The integers for which ω(n) properly divides Ω(n) have natural density zero. The ratio of the index to the corresponding sequence term also tends to zero, resolving Sykora’s proposed positive limit. The proof shows that the proportion of integers with at most k distinct prime factors tends to zero for every fixed k, whereas a large difference Ω(n)−ω(n) forces a large square divisor. [Lean proof](Conjectures/A245080.lean) · [OEIS entry and numerical observations](https://oeis.org/A245080)
 
+## OEIS A329512 and A329515 · Hexagonal cylinder growth
+
+For a strip of width w hexagons, the number of vertices at graph distance r is 3r for 0 < r < w, then 3w−⌊w/2⌋−1 at r = w, and 2w at every larger distance. This proves both proposed generating functions, including the width-one cylinder. The proof counts the endpoints of walks in the honeycomb and accounts for vertices identified when the strip is rolled up. [Lean proof](Conjectures/A329512.lean) · [Even widths and source diagrams](https://oeis.org/A329512) · [Odd widths and source diagrams](https://oeis.org/A329515)
+
 ## Replay
 
 With elan installed, run the following commands from this directory.
