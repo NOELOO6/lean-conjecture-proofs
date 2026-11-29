@@ -1396,6 +1396,22 @@ determinants give the squared product of differences in each summand.
 
 [Original conjecture](https://oeis.org/A396563) · [Lean theorem](Conjectures/A396563.lean) · [Complementary minor](Conjectures/StirlingComplement.lean) · [Vandermonde factors](Conjectures/StirlingMinorFactors.lean)
 
+## A carryless quotient missed by a cubic search
+
+Antti Karttunen conjectured that searching multipliers up to n³ finds
+every quotient below n that occurs in row n of A391736. Row **239** has
+an extra quotient. Multiplying 239 by **302775165** in binary without
+carries gives **65096660475**, which is **215 × 302775165** in ordinary
+arithmetic. No positive multiplier up to **239³ = 13651919** realizes 215.
+
+Lean checks the witness and the exclusion. Reading one multiplier bit
+at a time gives a pair of carries. Different output bits rule out the
+whole branch. The proof also shows every quotient counted in the bounded
+search occurs in the unrestricted row and that the row has finitely
+many distinct values.
+
+[Conjecture](https://oeis.org/A391736) · [Bounded search](https://oeis.org/A115861) · [Lean disproof](Conjectures/A391736.lean) · [Binary carry check](Conjectures/CarrylessSearch.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
