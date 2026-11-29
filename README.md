@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **145 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. A row names the claim covered when an entry also has open questions.
+Lean-verified results for **146 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. A row names the claim covered when an entry also has open questions.
 
 | # | Problem | Result | Solution |
 | ---: | --- | --- | --- |
@@ -149,6 +149,7 @@ Lean-verified results for **145 OEIS problems**. Each solution includes the math
 | #143 | A396760 · The records of the four-square balance gap | Proof | [Read solution](solutions/A396760.md) |
 | #144 | A397443 · Uniqueness of the parameter in a prime-counting asymptotic | Disproof | [Read solution](solutions/A397443.md) |
 | #145 | A397902 · Four consecutive degrees ending at a power of two | Proof | [Read solution](solutions/A397902.md) |
+| #146 | A276051 · Short top arches in connected semi-meanders | Proof | [Read solution](solutions/A276051.md) |
 
 ## Related work
 
