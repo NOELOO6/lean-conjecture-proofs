@@ -1,3 +1,4 @@
+import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.NumberTheory.Real.GoldenRatio
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -154,6 +155,25 @@ theorem rows_of_even_lucas {s i : ℕ} (hs : Even s) (hs₄ : 4 ≤ s) (hi : 0 <
     have hc := bound (show 5 ≤ i by omega)
     have hk' : (1:ℝ) ≤ k := by exact_mod_cast hk
     norm_num at ha hb hc; linarith
+
+/-- The full set of positive rows containing L_s has cardinality floor(s/4). -/
+theorem even_lucas_multiplicity {s : ℕ} (hs : Even s) (hs₄ : 4 ≤ s) :
+    ∃ rows : Finset ℕ, (∀ i, i ∈ rows ↔ 0 < i ∧ inRow (lucas s) i) ∧
+      rows.card = s / 4 := by
+  refine ⟨(Finset.Icc 1 (s/4)).image (fun j => 2*j), ?_, ?_⟩
+  · intro i
+    simp only [Finset.mem_image, Finset.mem_Icc]
+    constructor
+    · rintro ⟨j, ⟨hj,hb⟩, rfl⟩
+      have hp : 0 < 2*j := by omega
+      exact ⟨hp,(rows_of_even_lucas hs hs₄ hp).mpr ⟨⟨j,by omega⟩,by omega⟩⟩
+    · rintro ⟨hi,hrow⟩
+      obtain ⟨⟨j,hj⟩,hb⟩ := (rows_of_even_lucas hs hs₄ hi).mp hrow
+      exact ⟨j,⟨by omega,by omega⟩,by omega⟩
+  · have hinj : Function.Injective (fun j : ℕ => 2*j) := by
+      intro a b h; change 2*a=2*b at h; omega
+    rw [Finset.card_image_of_injective _ hinj,Nat.card_Icc]
+    omega
 
 /-- The two exceptional even-indexed Lucas numbers are 2 and 3. -/
 theorem small_even_lucas (i : ℕ) (hi : 0 < i) :
