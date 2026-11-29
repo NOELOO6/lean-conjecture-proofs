@@ -81,7 +81,9 @@ private theorem composite_dvd (n D : ℕ) (hD : 0 < D) (old : OddFactors (2*n+31
         omega
       by_cases eo : e = 1
       · rw [eo, pow_one] at eq
-        exact hc (eq ▸ pp)
+        apply hc
+        change c.Prime
+        rwa [eq]
       exact hp ⟨p,e,pp,by omega,eq⟩
     apply (pp.pow_dvd_iff_le_factorization hD.ne').1
     apply old _ hpo
