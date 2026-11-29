@@ -214,7 +214,7 @@ open NumberField Complex
 open scoped ComplexConjugate
 
 theorem real_factor {R : Type*} [CommRing R] [IsDomain R]
-    (f : R →+* ℂ) (hf : Function.Injective f) {m : ℕ} (hm : 0<m)
+    (f : R →+* ℂ) (hf : Function.Injective f) {m : ℕ} (hm : 0 < m)
     (z : Rˣ) (hz : (z:R)^m=1) (hn : (z:R)^2≠1) :
     ∃ a : ℝ, f (factor z) = (a:ℂ) ∧ -1 < a ∧ a ≤ 3 := by
   let x := f (z:R)
@@ -310,7 +310,7 @@ private theorem no_reciprocal {K : Type*} [Field K] [NumberField K]
     (hz2 : (z:𝓞 K)^2≠1) (hy2 : (y:𝓞 K)^2≠1) :
     factor z * factor y ≠ 1 := by
   intro he
-  have hmpos : 0<m := by obtain ⟨a,ha⟩ := hm; omega
+  have hmpos : 0 < m := by obtain ⟨a,ha⟩ := hm; omega
   have bound (u : (𝓞 K)ˣ) (hu : (u:𝓞 K)^(2*m)=1) (hne : (u:𝓞 K)^2≠1)
       (σ : K →+* ℂ) := real_factor (σ.comp (algebraMap (𝓞 K) K))
         (σ.injective.comp (FaithfulSMul.algebraMap_injective _ _)) (by omega : 0<2*m) u hu hne
@@ -433,8 +433,13 @@ theorem original_cube (m : ℕ) :
     (N m - 1).map (Rat.castHom ℝ) = cube (J m) - diagonal (fun _ => (2:ℝ)) := by
   classical
   ext p q
-  simp only [Matrix.map_apply,Matrix.sub_apply,map_sub,Matrix.one_apply,N,cube,
-    Matrix.kronecker_apply,closed_entry,Matrix.diagonal_apply]
+  have hc : cube (J m) p q =
+      (if Close p.1 q.1 then (1 : ℝ) else 0) *
+      ((if Close p.2.1 q.2.1 then 1 else 0) * (if Close p.2.2 q.2.2 then 1 else 0)) := by
+    change J m p.1 q.1 * (J m p.2.1 q.2.1 * J m p.2.2 q.2.2) = _
+    rw [closed_entry, closed_entry, closed_entry]
+  rw [Matrix.map_apply, Matrix.sub_apply, Matrix.sub_apply, hc]
+  simp only [map_sub, Matrix.one_apply, N, Matrix.diagonal_apply]
   by_cases he : p=q
   · subst q
     simp [Close] <;> norm_num
@@ -511,7 +516,7 @@ noncomputable section
 
 def root (m : ℕ) : ℂ := exp (2*Real.pi*I/(2*m : ℕ))
 
-theorem root_primitive {m : ℕ} (hm : 0<m) : IsPrimitiveRoot (root m) (2*m) :=
+theorem root_primitive {m : ℕ} (hm : 0 < m) : IsPrimitiveRoot (root m) (2*m) :=
   Complex.isPrimitiveRoot_exp _ (by omega)
 
 theorem exp_factor {d : ℕ} (j : Fin d) :
@@ -539,7 +544,7 @@ theorem path_obstruction {d : ℕ} (rule : ∀ (K : Type) [Field K] [NumberField
     (1+eigenval i)*(1+eigenval j)*(1+eigenval k) ≠ 2 := by
   intro hit
   let m:=d+1
-  have hm : 0<m := by dsimp [m]; omega
+  have hm : 0 < m := by dsimp [m]; omega
   have hp:=root_primitive hm
   have hi : IsIntegral ℚ (root m) := IsIntegral.of_pow (n:=2*m) (by omega)
     (by rw [hp.pow_eq_one]; exact isIntegral_one)
