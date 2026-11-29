@@ -51,3 +51,4 @@ import Conjectures.InverseDerivativeDigits
 import Conjectures.A022344
 import Conjectures.KimberlingRow
 import Conjectures.DottedEFinal
+import Conjectures.KimberlingPrefix
