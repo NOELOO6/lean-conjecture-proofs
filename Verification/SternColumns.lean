@@ -986,7 +986,7 @@ private lemma sixteen_unit (m : ℕ) (ho : m%2=1) (h37 : m%37≠32)
   obtain ⟨dA,dB⟩ := Int.dvd_gcd_iff.mp hpg
   have ha : A16 (m:ZMod p)=0 := by simpa [A16] using (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr dA
   have hb : B16 (m:ZMod p)=0 := by simpa [B16] using (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr dB
-  have inv {R : Type*} [CommRing R] (z : R) :
+  have inv (z : ZMod p) :
       let x := A16 z + B16 z
       let y := B16 z - 8
       2*x-2*y+z*(x^2-y^2-x-y)-z^2*x*y=0 := by
@@ -1007,8 +1007,16 @@ private lemma sixteen_unit (m : ℕ) (ho : m%2=1) (h37 : m%37≠32)
   · have test : ∀ x : ZMod 2, A16 x=0 → B16 x=0 → x=0 := by decide
     have hh := (ZMod.natCast_eq_natCast_iff' m 0 2).mp (by simpa using test m ha hb)
     omega
-  · omega
-  · omega
+  · obtain ⟨k,hk⟩ := dvdlinear
+    have eq : (m:ℤ)=37*(35*k+53*(m:ℤ)+(-16))+32 := by
+      push_cast at hk
+      linarith
+    omega
+  · obtain ⟨k,hk⟩ := dvdlinear
+    have eq : (m:ℤ)=461323*(90617*k+11*(m:ℤ)+(-4))+395420 := by
+      push_cast at hk
+      linarith
+    omega
 
 /-- An affirmative answer is equivalent to coverage of these two progressions
 inside the last class modulo 999990. -/
