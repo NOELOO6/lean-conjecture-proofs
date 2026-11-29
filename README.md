@@ -1412,6 +1412,21 @@ many distinct values.
 
 [Conjecture](https://oeis.org/A391736) · [Bounded search](https://oeis.org/A115861) · [Lean disproof](Conjectures/A391736.lean) · [Binary carry check](Conjectures/CarrylessSearch.lean)
 
+## Five identities between carryless multiplication rows
+
+Karttunen marked five proposed identities in rows 5, 15, 19, and 21
+of A391925. Each identifies two equations that hold for exactly the
+same binary multipliers. All five hold for every nonnegative multiplier.
+The proof follows each pair of products one binary digit at a time.
+The largest certificate has 69 pairs of states. Lean checks closure
+under both possible next digits and agreement at the end of every input.
+
+The identities in rows 5 and 15 had already been verified separately
+under A115770 and A115801. The common argument also covers the three
+marked identities in rows 19 and 21.
+
+[Original conjectures](https://oeis.org/A391925) · [Five Lean proofs](Conjectures/A391925.lean) · [Certificate theorem](Conjectures/CarrylessAutomata.lean) · [Prior row-5 proof](https://github.com/lefttosolve2/open-math-agents/pull/31242) · [Prior row-15 proof](https://github.com/lefttosolve2/open-math-agents/pull/31249)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
