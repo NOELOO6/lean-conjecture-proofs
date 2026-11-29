@@ -1171,13 +1171,15 @@ statement. [Statement by @ivillar](https://github.com/lefttosolve2/open-math-age
 
 ## Related research · Wild numbers
 
-The independent wild-number project studies minimum proper edge colorings of
-complete graphs. Its end-to-end Lean proof establishes that the wild number
-is 40 at both orders 59 and 60. The full conjecture remains open. The project
-maintains an inventory by order, including proofs, finite certificates and
-bounds for the remaining cases.
+The independent wild-number project studies minimum proper edge colorings
+of complete graphs. It proves the wild number is 36 for orders 53 and 54,
+40 for orders 59 and 60, and 41 for orders 61 and 62. At order 61 the
+attachment vertex can be prescribed. The full conjecture remains open.
+The proof for orders 61 and 62 uses Lean’s native reduction axiom
+`Lean.ofReduceBool` for 51 finite arithmetic intervals. The canonical
+repository records the verification method and scope for each order.
 
-[Canonical repository and results by order](https://github.com/NOELOO6/wild-number) · [Lean theorem for orders 59 and 60](https://github.com/NOELOO6/wild-number/blob/47ecea82c8c593c1c98b9bffd9034fc103b29a49/cases/absorption/two-leaves/Exact59.lean)
+[Canonical repository](https://github.com/NOELOO6/wild-number) · [Orders 53 and 54](https://github.com/NOELOO6/wild-number/blob/0a8bc070d2d116610aeae1ef60beafc009558b3f/cases/absorption/mean-cuts/Exact53.lean) · [Orders 59 and 60](https://github.com/NOELOO6/wild-number/blob/47ecea82c8c593c1c98b9bffd9034fc103b29a49/cases/absorption/two-leaves/Exact59.lean) · [Orders 61 and 62](https://github.com/NOELOO6/wild-number/blob/fa2ec9b3bf7a3ed44a3b7354635ec0641883b89d/cases/absorption/mean-cuts/Exact61.lean)
 
 ## Replay
 
@@ -1191,6 +1193,6 @@ LEAN_NUM_THREADS=1 MIMALLOC_PURGE_DELAY=0 lake build
 Import a single proof by its module name, for example `import Conjectures.A001752`.
 The default build checks every proof module.
 
-The collection uses Lean 4.33.1 and the Mathlib revision pinned by LeftToSolve. Each proof file prints the
-transitive axioms of its public result. Lean reports `propext`,
+The collection uses Lean 4.33.1 and the Mathlib revision pinned by LeftToSolve. The upstream verifier audits the
+transitive axioms of each submitted solution. Lean reports `propext`,
 `Classical.choice` and `Quot.sound`.
