@@ -1,3 +1,4 @@
+import Conjectures.DottedECount
 import Conjectures.DottedEStatement
 import Conjectures.DottedEBoundary
 import Conjectures.DottedPermutationTriangle

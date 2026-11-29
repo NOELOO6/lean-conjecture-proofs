@@ -1,13 +1,8 @@
-import Conjectures.DottedEBijection
-import Mathlib.Order.Interval.Finset.Fin
-
+import Conjectures.DottedEBase
 namespace Conjectures.DottedEmbedding
 open Function Set Finset
 noncomputable section
 open Classical
-
-def total (N m : ℕ) : ℕ := Fintype.card (Draw (Fin N) (Fin m))
-def count (m k : ℕ) : ℕ := total (m+k) m
 
 theorem draw_card (X Y : Type*) [LinearOrder X] [LinearOrder Y] [Fintype X] [Fintype Y] :
     Fintype.card (Draw X Y) = total (Fintype.card X) (Fintype.card Y) := by
@@ -27,6 +22,7 @@ theorem free_card {A B : Type*} [Fintype A] [Fintype B] (r : A ↪ B) :
   change Fintype.card {y : B // y ∉ Set.range r}=_
   rw [Fintype.card_subtype_compl,Fintype.card_range]
 
+set_option maxHeartbeats 1900000 in
 theorem sum_cut (N m : ℕ) (h : m < N) :
     total N m = ∑ c : Fin N, total m (N-1-c.val) * total c.val (m-(N-1-c.val)) := by
   have eq := Fintype.card_congr (Equiv.ofBijective (glue (X:=Fin N) (Y:=Fin m))
@@ -45,7 +41,8 @@ theorem sum_cut (N m : ℕ) (h : m < N) :
     let rr : Right c ↪ Fin m := r.val
     calc
       _ = Fintype.card (Free rr) := Fintype.card_congr (Equiv.refl _)
-      _ = _ := by simpa only [Fintype.card_fin,right_card] using (free_card (A:=Right c) (B:=Fin m) rr)
+      _ = Fintype.card (Fin m) - Fintype.card (Right c) := free_card rr
+      _ = _ := congrArg₂ Nat.sub (Fintype.card_fin m) (right_card c)
   simp_rw [a]
   simp only [sum_const,card_univ,nsmul_eq_mul]
   congr 1

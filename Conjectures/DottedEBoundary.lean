@@ -1,5 +1,5 @@
 import Conjectures.DottedEToggle
-import Conjectures.DottedECount
+import Conjectures.DottedEBase
 import Mathlib.Algebra.BigOperators.Intervals
 
 namespace Conjectures.DottedEmbedding
