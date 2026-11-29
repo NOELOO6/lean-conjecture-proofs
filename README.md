@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **166 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **167 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -170,6 +170,7 @@ Lean-verified results for **166 OEIS problems**. Each solution includes the math
 | #164 | A360753 · Three identities for the inverse 2-Stirling triangle | Enumerative combinatorics | Proof | [Read solution](solutions/A360753.md) |
 | #165 | A294115 · Hanna’s logarithmic-reversion transform | Algebra | Proof | [Read solution](solutions/A294115.md) |
 | #166 | A295607 · Missing odd distances from base-two pseudoprimes | Number theory | Proof | [Read solution](solutions/A295607.md) |
+| #167 | A232434 · Weighted partitions in the reversed rows of Hanna’s triangle | Enumerative combinatorics | Proof | [Read solution](solutions/A232434.md) |
 
 ## Mathematical fields
 
@@ -177,7 +178,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 
 | Mathematical field | Problems |
 | --- | ---: |
-| Enumerative combinatorics | 50 |
+| Enumerative combinatorics | 51 |
 | Number theory | 50 |
 | Discrete geometry | 11 |
 | Graph theory | 11 |
@@ -188,7 +189,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 4 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **166** |
+| **Total** | **167** |
 
 ## Related work
 
