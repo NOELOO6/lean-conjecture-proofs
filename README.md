@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **194 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **193 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -197,7 +197,6 @@ Lean-verified results for **194 OEIS problems**. Each solution includes the math
 | #191 | A022344 · The Wythoff determinant product and its characteristic | Number theory | Proof | [Read solution](solutions/A022344.md) |
 | #192 | A185726 · A first-row obstruction for Kimberling’s array | Enumerative combinatorics | Disproof of the proposed numerator and recurrence together | [Read solution](solutions/A185726.md) |
 | #193 | A101900 · Baril’s dotted permutation pattern and Hanna’s triangle | Enumerative combinatorics | Proof (independent) | [Read solution](solutions/A101900.md) |
-| #194 | A400888 · Surjectivity of corrected Stern-vector contents | Combinatorics on words | Reduction to one progression modulo 333330 | [Read solution](solutions/A400888.md) |
 
 ## Mathematical fields
 
@@ -210,15 +209,19 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Graph theory | 16 |
 | Discrete geometry | 11 |
 | Analysis | 10 |
-| Combinatorics on words | 11 |
+| Combinatorics on words | 10 |
 | Algebra | 9 |
 | Discrete dynamics | 6 |
 | Linear algebra | 6 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **194** |
+| **Total** | **193** |
 
 ## Related work
+
+| Open problem | Mathematical field | Verified result |
+| --- | --- | --- |
+| A400888 · Surjectivity of corrected Stern-vector contents | Combinatorics on words | [All values outside one residue class modulo 333330](solutions/A400888.md) |
 
 The odd perfect number problem has a formal reduction in A345005. The wild-number project has exact results for specific graph orders. Both general questions remain open. [A345005 reduction](solutions/A345005.md) · [Wild-number results](solutions/wild-numbers.md)
 
