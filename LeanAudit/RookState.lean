@@ -84,7 +84,7 @@ theorem strip_head {t : ℕ} {U : Finset α} {locked b : Bool} {s : α} {v : Fin
     · exact hb.mpr hb'
   · intro i hi
     obtain ⟨hl,hh⟩ := h.maximal i.succ hi
-    have hb' := hb.mp (((uses_cons ..).mp (hh 0 (Fin.zero_lt_succ _))).resolve_left hzs)
+    have hb' := hb.mp (((uses_cons ..).mp (hh 0 (show 0<i.succ from Nat.zero_lt_succ _))).resolve_left hzs)
     exact ⟨by simp [hl,hb'],fun j hj => ((uses_cons ..).mp (hh j.succ (Fin.succ_lt_succ_iff.mpr hj))).resolve_left (hzv j)⟩
 
 theorem add_head {t : ℕ} {U : Finset α} {locked b : Bool} {s : α} {v : Fin t→α}
@@ -109,7 +109,7 @@ theorem add_head {t : ℕ} {U : Finset α} {locked b : Bool} {s : α} {v : Fin t
       rcases h.allowed i x hi with H|⟨j,hj,he⟩
       · rcases (mem_avail ..).mp H with ⟨hx,_⟩|⟨rfl,_⟩
         · exact Or.inl hx
-        · exact Or.inr ⟨0,Fin.zero_lt_succ _,rfl⟩
+        · exact Or.inr ⟨0,(show 0<i.succ from Nat.zero_lt_succ _),rfl⟩
       · exact Or.inr ⟨j.succ,Fin.succ_lt_succ_iff.mpr hj,he⟩
   · intro i j x hi hj
     cases i using Fin.cases with

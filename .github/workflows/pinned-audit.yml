@@ -85,3 +85,11 @@ jobs:
           export PATH="$(dirname "$(lake env which lean)"):$PATH"
           cd "$GITHUB_WORKSPACE/LeanAudit"
           lean -o RookTranslate.olean RookTranslate.lean
+      - name: RookAnswer theorem
+        if: always() && !cancelled()
+        working-directory: formal-conjectures
+        run: |
+          export LEAN_PATH="$GITHUB_WORKSPACE/LeanAudit:$(lake env printenv LEAN_PATH)"
+          export PATH="$(dirname "$(lake env which lean)"):$PATH"
+          cd "$GITHUB_WORKSPACE/LeanAudit"
+          lean -o RookAnswer.olean RookAnswer.lean
