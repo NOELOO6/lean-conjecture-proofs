@@ -1,4 +1,10 @@
-import Mathlib
+import Mathlib.NumberTheory.Bernoulli
+import Mathlib.NumberTheory.Padics.PadicNumbers
+import Mathlib.RingTheory.PowerSeries.Derivative
+import Mathlib.RingTheory.PowerSeries.Exp
+import Mathlib.RingTheory.PowerSeries.Substitution
+import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+import Mathlib.Tactic
 
 /-!
 Adapted from RoaringRagnar's Lean proof of the square-power factorial denominator formula
@@ -8,6 +14,7 @@ Guillaume Baud and the Left to Solve contributors. This edition divides the prer
 into modules and retains the lemmas needed for the prime-row corollaries.
 -/
 
+/-!
 The square-power generalized factorial of Shevelev and Moses.
 The Newton expansion gives a pole bound for each partition, and the
 extremal coefficient in the residue field makes the bound exact.
