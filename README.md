@@ -1609,6 +1609,8 @@ has a counterexample. At n = 1024 and k = 10 the entry is
 
 [Original conjectures](https://oeis.org/A381810) · [Combined theorem](Conjectures/A381810.lean) · [Binary partition counts](Conjectures/KurkovPartitionCounts.lean) · [Counterexample certificate](Conjectures/KurkovPartitionCertificate.lean)
 
+For every odd prime p, the entry in row 2^(p−1), column p−1 fails divisibility by p. Thus every prime above seven supplies a counterexample within the originally permitted indices. [Uniform proof](Conjectures/KurkovPrimeObstruction.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
