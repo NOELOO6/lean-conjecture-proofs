@@ -1,0 +1,3 @@
+import Conjectures.KimberlingZeroPositions
+#print axioms Conjectures.KimberlingDigitTotals.exact_zero_positions
+#print axioms Conjectures.KimberlingDigitTotals.exact_fuel_zeros
