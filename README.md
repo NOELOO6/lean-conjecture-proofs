@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **176 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **177 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -180,6 +180,7 @@ Lean-verified results for **176 OEIS problems**. Each solution includes the math
 | #174 | A131649 · Improper two-colorings of odd cycles | Graph theory | Disproof under dihedral equivalence | [Read solution](solutions/A131649.md) |
 | #175 | A202941 · Prime divisibility in the square-power binomial triangle | Number theory | Proof | [Read solution](solutions/A202941.md) |
 | #176 | A203278 · Prime congruences for square-power binomial row sums | Number theory | Proof | [Read solution](solutions/A203278.md) |
+| #177 | A357097 · Knuth multiplication respects Wythoff row labels | Number theory | Proof | [Read solution](solutions/A357097.md) |
 
 ## Mathematical fields
 
@@ -187,7 +188,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 
 | Mathematical field | Problems |
 | --- | ---: |
-| Number theory | 55 |
+| Number theory | 56 |
 | Enumerative combinatorics | 53 |
 | Graph theory | 13 |
 | Discrete geometry | 11 |
@@ -198,7 +199,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 4 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **176** |
+| **Total** | **177** |
 
 ## Related work
 
