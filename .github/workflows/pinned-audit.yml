@@ -42,6 +42,9 @@ jobs:
         working-directory: oma
         run: |
           export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          for statement in statements/*.lean; do
+            tools/check.sh "$statement"
+          done
           for proof in proofs/*.lean; do
             tools/check.sh "$proof"
           done
