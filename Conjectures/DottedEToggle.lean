@@ -17,8 +17,8 @@ def add (p : Fin m ↪ X) (c : X) (hc : c ∉ range p) : Fin (m+1) ↪ X where
     · simp only [Fin.snoc_castSucc] at h; exact congrArg Fin.castSucc (p.injective h)
 
 @[simp] theorem add_old (p : Fin m ↪ X) {c hc} (i : Fin m) :
-    add p c hc i.castSucc=p i := Fin.snoc_castSucc ..
-@[simp] theorem add_top (p : Fin m ↪ X) {c hc} : add p c hc (Fin.last m)=c := Fin.snoc_last ..
+    add p c hc i.castSucc=p i := by change Fin.snoc (α:=fun _ => X) p c i.castSucc = _; rw [Fin.snoc_castSucc]
+@[simp] theorem add_top (p : Fin m ↪ X) {c hc} : add p c hc (Fin.last m)=c := by change Fin.snoc (α:=fun _ => X) p c (Fin.last m) = _; rw [Fin.snoc_last]
 
 theorem gap_add (p : Fin m ↪ X) {c hc} (x : X) :
     x ∉ range (add p c hc) ↔ x ∉ range p ∧ x≠c := by

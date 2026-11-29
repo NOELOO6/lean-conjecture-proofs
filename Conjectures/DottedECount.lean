@@ -15,13 +15,11 @@ theorem draw_card (X Y : Type*) [LinearOrder X] [LinearOrder Y] [Fintype X] [Fin
     (Fintype.orderIsoFinOfCardEq Y rfl).symm)
 
 theorem left_card {N : ℕ} (c : Fin N) : Fintype.card (Left c) = c.val := by
-  change Fintype.card (Set.Iio c) = _
-  rw [Fintype.card_ofFinset (Finset.Iio c) (by simp)]
+  rw [Fintype.card_of_subtype (Finset.Iio c) (by simp)]
   exact Fin.card_Iio _
 
 theorem right_card {N : ℕ} (c : Fin N) : Fintype.card (Right c) = N-1-c.val := by
-  change Fintype.card (Set.Ioi c) = _
-  rw [Fintype.card_ofFinset (Finset.Ioi c) (by simp)]
+  rw [Fintype.card_of_subtype (Finset.Ioi c) (by simp)]
   exact Fin.card_Ioi _
 
 theorem free_card {A B : Type*} [Fintype A] [Fintype B] (r : A ↪ B) :
@@ -42,15 +40,16 @@ theorem sum_cut (N m : ℕ) (h : m < N) :
   rw [Fintype.card_sigma]
   have a (r : Draw (Fin m)ᵒᵈ (Right c)ᵒᵈ) :
       Fintype.card (Draw (Left c) (Free (B:=Fin m) r.val)) = total c.val (m-(N-1-c.val)) := by
-    rw [draw_card, left_card,free_card,Fintype.card_fin]
-    change total c.val (m-Fintype.card (Right c)) = _
-    rw [right_card]
+    rw [draw_card,left_card]
+    congr 1
+    let rr : Right c ↪ Fin m := r.val
+    calc
+      _ = Fintype.card (Free rr) := Fintype.card_congr (Equiv.refl _)
+      _ = _ := by rw [free_card,Fintype.card_fin,right_card]
   simp_rw [a]
   simp only [sum_const,card_univ,nsmul_eq_mul]
   congr 1
-  rw [draw_card]
-  change total m (Fintype.card (Right c)) = _
-  rw [right_card]
+  rw [draw_card,Fintype.card_orderDual,Fintype.card_orderDual,Fintype.card_fin,right_card]
 
 theorem total_impossible {N m : ℕ} (h : N < m) : total N m = 0 := by
   classical
