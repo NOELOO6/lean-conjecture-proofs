@@ -22,7 +22,7 @@ In 2024, Stefano Spezia conjectured an algebraic generating function for
 Seiichi Manyama’s alternating binomial sum. The two public theorems are
 `A371798.generating_function`, for any normalized square root of `1−4x`,
 and `A371798.generating_function_quotient`, with the canonical root and
-division by the original denominator. [OEIS entry](https://oeis.org/A371798) · [LeftToSolve problem](https://lefttosolve.com/p/oeis-a371798) · [Lean proof](Conjectures/A371798.lean) · [Proposed statement by @Harsha0912](https://github.com/lefttosolve2/open-math-agents/pull/23395)
+division by the original denominator. [OEIS entry](https://oeis.org/A371798) · [LeftToSolve problem](https://lefttosolve.com/p/oeis-a371798) · [Lean proof](Conjectures/A371798.lean) · [Proposed statement by @Harsha0912](https://github.com/lefttosolve2/open-math-agents/pull/23395) · [Full proof PR](https://github.com/lefttosolve2/open-math-agents/pull/48981)
 
 The binomial sum is the coefficient of `tⁿ` in `(1+t²)⁻¹(1−t)⁻ⁿ`.
 Writing `y=t(1−t)` gives the polynomial identity
@@ -347,7 +347,7 @@ interval whose starting point can be chosen explicitly. Both counts
 satisfy a(n+2) = 4a(n+1) − 2a(n).
 [Block labels](Conjectures/A007052.lean) · [Prefix enumeration](Conjectures/PartitionWordEnumeration.lean) · [Interval partitions](Conjectures/ConsecutivePartitions.lean)
 
-[A007052 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/43526)
+[A007052 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/43526) · [Full proof PR](https://github.com/lefttosolve2/open-math-agents/pull/48986)
 
 ## OEIS A332709 · Kagey’s ménage triangle
 
@@ -369,7 +369,7 @@ coefficient by coefficient identifies that count with A127548(n + 4 − 2k).
 Kagey’s paper develops the general rook method for restricted permutations.
 [Permutation bijection](Conjectures/MenagePermutations.lean) · [Path difference and unimodality](Conjectures/MenageDifferences.lean) · [Kagey’s paper](https://arxiv.org/abs/2210.17021)
 
-[A332709 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/43880)
+[A332709 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/43880) · [Full proof PR](https://github.com/lefttosolve2/open-math-agents/pull/48990)
 
 ## OEIS A342235 · Distances in the tetrastix graph
 
@@ -390,7 +390,7 @@ nonnegative integers of a prescribed sum. Earlier crystal-net
 tables list the first ten shell sizes of the NbO net.
 [Distance proof](Conjectures/TetrastixMetric.lean) · [Shell enumeration](Conjectures/TetrastixShells.lean) · [Closed formula](Conjectures/A342235.lean) · [Epinet coordination data](https://epinet.anu.edu.au/sqc35)
 
-[A342235 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/44129)
+[A342235 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/44129) · [Full proof PR](https://github.com/lefttosolve2/open-math-agents/pull/48998)
 
 ## OEIS A336633 · Bala’s three conjectures for the ascent triangle
 
@@ -413,7 +413,7 @@ differential equation after series reversion, and the derivative
 coefficients identify that reverted series with the enumerated words.
 [Word bijection](Conjectures/HerscoviciWords.lean) · [Numerical triangle](Conjectures/HerscoviciTriangle.lean) · [Differentiation and insertion](Conjectures/HerscoviciDerivation.lean) · [Formal inverse](Conjectures/HerscoviciFlow.lean)
 
-[A336633 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/44436)
+[A336633 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/44436) · [Full proof PR](https://github.com/lefttosolve2/open-math-agents/pull/49007)
 
 ## OEIS A273464 · Counting lozenge tilings of a triangle
 
@@ -610,6 +610,28 @@ gap, including ties. In particular the support ends at ⌊2n/3⌋, and
 row n has ⌊(n−1)/3⌋ trailing zeroes. The companion diameter A322042
 has an earlier accepted Lean proof.
 [Distance](Conjectures/EisensteinDistance.lean) · [Counting the interior](Conjectures/EisensteinInterior.lean) · [All shell sizes](Conjectures/EisensteinFormula.lean) · [Earlier companion proof](https://github.com/lefttosolve2/open-math-agents/pull/39108)
+
+[A322041 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/48617)
+
+## OEIS A306653 · Granvik’s shifted Möbius sums
+
+Granvik’s double sum counts pairs satisfying two divisibility conditions
+and weights them by the Möbius function. Its normalized value is the same
+for every positive shift exponent p, including when 16 divides n. The Lean
+proof establishes the divisor-count and Liouville formula and both proposed
+forms of the Dirichlet generating function throughout Re(s) > 1. The
+headline double sum equals n times the normalized sequence displayed in
+the OEIS table and programs.
+[OEIS entry](https://oeis.org/A306653) · [Full Lean theorem](Conjectures/A306653.lean)
+
+For each complementary divisor pair d,e, the simultaneous congruences
+have gcd(d,e) solutions in one period when this gcd divides the shift.
+After Möbius weighting, only gcd 1 or 2 can contribute. The local
+factor at every odd prime q is 1−2q⁻ˢ. At two it is 1−2·2⁻ˢ+2·4⁻ˢ.
+The proof derives absolute convergence from the divisor-count series
+and sums the geometric correction at two. The related unweighted
+problem A306652 has a previous CRT-based Lean proof.
+[Congruence count](Conjectures/GranvikCongruences.lean) · [Coefficient formula](Conjectures/GranvikCoefficients.lean) · [Euler product](Conjectures/GranvikEulerProduct.lean) · [Unweighted companion](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/oeis-a306652.lean)
 
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
