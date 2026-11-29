@@ -55,9 +55,68 @@ Counts prime_counts(Integer n) {
     return large[1];
 }
 
+// Initialize the four counts just before the interval, then visit each prime in order.
+void scan_window(Integer first, Integer last) {
+    if (first < 2 || last < first || last > 10000000000000LL)
+        throw std::invalid_argument("expected 2 <= first <= last <= 10^13");
+    Counts counts = prime_counts(first - 1);
+    std::vector<int> primes;
+    const int root = integer_sqrt(last);
+    std::vector<bool> base(root + 1, true);
+    for (int p = 3; p <= root; p += 2) {
+        if (!base[p]) continue;
+        primes.push_back(p);
+        if (p <= root / p)
+            for (int j = p*p; j <= root; j += 2*p) base[j] = false;
+    }
+
+    constexpr int block_size = 1 << 17;
+    std::vector<std::uint8_t> candidate(block_size);
+    Integer negative = 0, visits = 0, runs = 0, deepest = 0;
+    Integer first_visit = 0, last_visit = 0, first_deepest = 0;
+    bool previous_on_axis = false;
+    for (Integer low = first | 1; low <= last; low += 2*block_size) {
+        const int size = static_cast<int>(std::min<Integer>(block_size, (last-low)/2 + 1));
+        const Integer high = low + 2*(size-1);
+        std::fill_n(candidate.begin(), size, 1);
+        for (Integer p : primes) {
+            if (p*p > high) break;
+            Integer multiple = std::max(p*p, ((low+p-1)/p)*p);
+            if (multiple % 2 == 0) multiple += p;
+            for (Integer j = (multiple-low)/2; j < size; j += p) candidate[j] = 0;
+        }
+        for (int j = 0; j < size; ++j) {
+            if (!candidate[j]) continue;
+            const Integer p = low + 2*j;
+            ++counts[(p%8)/2];
+            const Integer y = counts[2] - counts[0];
+            if (y < 0) ++negative;
+            const bool on_axis = y < 0 && counts[1] == counts[3];
+            if (on_axis) {
+                if (visits++ == 0) first_visit = p;
+                if (!previous_on_axis) ++runs;
+                last_visit = p;
+                if (y < deepest) {
+                    deepest = y;
+                    first_deepest = p;
+                }
+                std::cout << p << ' ' << y << '\n';
+            }
+            previous_on_axis = on_axis;
+        }
+    }
+    std::cout << "negative=" << negative << " visits=" << visits << " runs=" << runs
+              << " first=" << first_visit << " last=" << last_visit
+              << " deepest=" << deepest << " first_deepest=" << first_deepest << '\n';
+}
+
 int main(int argc, char** argv) {
     try {
-        if (argc != 2) throw std::invalid_argument("usage: prime_race_counts N");
+        if (argc == 4 && std::string(argv[1]) == "--window") {
+            scan_window(std::stoll(argv[2]), std::stoll(argv[3]));
+            return 0;
+        }
+        if (argc != 2) throw std::invalid_argument("usage: prime_race_counts N or --window first last");
         const Integer n = std::stoll(argv[1]);
         if (n < 1 || n > 10000000000000LL)
             throw std::invalid_argument("expected an integer from 1 through 10^13");
