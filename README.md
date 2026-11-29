@@ -1738,6 +1738,10 @@ For every k ≥ 0, the integer 23·3^(4k+3)−20 cannot be the quotient of two p
 
 Starting at 1, append the second-smallest larger integer that makes the entire decimal string a palindrome. The length of the nth appended number is the (n+2)nd Tribonacci number. The infinite concatenation is the Tribonacci word with letters 1, 2, 3 coded as 1, 2, 1. The proof identifies the second eligible continuation at every stage and shows that the matching digit prefixes have unbounded lengths. [Lean proof](Conjectures/A357314.lean) · [Original conjectures](https://oeis.org/A357314) · [Digit word A305393](https://oeis.org/A305393)
 
+## OEIS A198632 and A185095 · Closed walks on a path
+
+For a path on 2q vertices, half the total number of closed walks of length 2k equals the kth coefficient of Jeffery’s rational generating function for row q of A185095. The Lean proof constructs the generating function for walks between each pair of vertices, including the two boundary vertices, and sums its diagonal. Barbero studied these identities in 2014. [Lean proof](Conjectures/A198632.lean) · [Original conjecture](https://oeis.org/A198632) · [Barbero’s paper](https://cs.uwaterloo.ca/journals/JIS/VOL17/Barbero/barbero15.html)
+
 ## Replay
 
 With elan installed, run the following commands from this directory.
