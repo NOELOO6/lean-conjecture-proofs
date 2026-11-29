@@ -93,7 +93,7 @@ theorem find_row {F : ℤ → ℤ} (hF : IsFibSeq F) (he : EventuallyPos F) :
   have hv : 0 ≤ v := abs_nonneg _
   obtain ⟨k,hk⟩ := exists_pow_lt_of_lt_one (show 0 < (v+1)⁻¹ by positivity)
     (show |1-φ| < 1 by rw [abs_lt]; constructor <;> linarith [phi_bounds.1,phi_bounds.2])
-  have hh : |1-φ|^k*(v+1) < 1 := (lt_inv_iff₀' (by positivity : 0<v+1)).mp hk
+  have hh : |1-φ|^k*(v+1) < 1 := (lt_div_iff₀ (by positivity : 0<v+1)).mp (by simpa only [one_div] using hk)
   have hm : |1-φ|^k*v < 1 := by nlinarith [pow_nonneg (abs_nonneg (1-φ)) k]
   have hgap : |gap (pair F (i+k))| < 1 := by
     rw [pair_iter hF,gap_iter,abs_mul,abs_pow]; exact hm
