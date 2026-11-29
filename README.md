@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **189 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **190 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -193,6 +193,7 @@ Lean-verified results for **189 OEIS problems**. Each solution includes the math
 | #187 | A290615 · Binary sums and maximal triangular rook placements | Enumerative combinatorics | Proof | [Read solution](solutions/A290615.md) |
 | #188 | A081278 · Intervals in a Hochschild triword poset | Enumerative combinatorics | Proof for an explicit poset | [Read solution](solutions/A081278.md) |
 | #189 | A399306 · Lucas suffixes and nonsquare binomial maxima | Number theory | Proof | [Read solution](solutions/A399306.md) |
+| #190 | A274377 · Last digits of a reverted series | Number theory | Proof via series reversion | [Read solution](solutions/A274377.md) |
 
 ## Mathematical fields
 
@@ -200,7 +201,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 
 | Mathematical field | Problems |
 | --- | ---: |
-| Number theory | 58 |
+| Number theory | 59 |
 | Enumerative combinatorics | 57 |
 | Graph theory | 16 |
 | Discrete geometry | 11 |
@@ -211,7 +212,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 6 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **189** |
+| **Total** | **190** |
 
 ## Related work
 
