@@ -1627,6 +1627,24 @@ shows that their bands separate precisely at the divisor gaps.
 
 [Original conjectures](https://oeis.org/A395160) · [Lean theorem](Conjectures/A395160.lean) · [Geometric sections](Conjectures/DenseDivisorBands.lean) · [Höft’s earlier full-divisor theorem](https://oeis.org/A237270/a237270_4.pdf)
 
+## The periods and partition interpretations of divisor-width columns
+
+Column k of Pol’s width triangle counts divisors of n in (k/2,k] once
+the triangular row is long enough to contain that column. Its least
+period is lcm(1,…,k). A multiple of every divisor in the interval attains
+the maximum possible count. Any period must preserve that maximum and
+must therefore be divisible by all of 1,…,k.
+
+The fourth column counts the partitions in A337976 for every n ≥ 10. The
+smaller part is n/3 or n/4 because the ratio q of the parts satisfies
+q−1 dividing 2. The fifth column counts divisors in {3,4,5} for every
+n ≥ 15, answering Pol’s last comparison question. The proof begins with
+consecutive positive parts and also checks the two period-six patterns
+in the third column. Höft previously identified the divisor interval
+and discussed the periods and the third and fourth columns.
+
+[Original questions](https://oeis.org/A249223) · [Lean theorem](Conjectures/A249223.lean) · [Fourth-column bijection](Conjectures/DivisorPartitionColumnFour.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
