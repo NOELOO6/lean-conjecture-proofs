@@ -1648,6 +1648,10 @@ For a strip of width w hexagons, the number of vertices at graph distance r is 3
 
 The order in which the binary codes first represent each partition weight is an involution. It exchanges the adjacent pair (2k−1, 2k) precisely when 2a² ≤ k ≤ 2a²+2a for some integer a ≥ 0, and fixes all other indices. This proves both of Karttunen’s conjectures by comparing the minimum codes for consecutive weights. [Lean proof](Conjectures/A227370.lean) · [OEIS conjectures](https://oeis.org/A227370)
 
+## OEIS A109035 and A109036 · Growth of irreducible square partitions
+
+For every K, all sufficiently large integers have at least K irreducible partitions into smaller squares. At nonsquare indices the same bound holds when every subpartition, including the whole partition, is tested for irreducibility. The proof gives an explicit threshold of degree eight in K. It constructs K different largest parts, chooses a second square by modular arithmetic, then merges residual parts until they are irreducible. This resolves the two growth conjectures Adams-Watters recorded in 2005. The question about which exact counts occur remains open. [Lean proof and threshold](Conjectures/A109035.lean) · [A109035](https://oeis.org/A109035) · [A109036](https://oeis.org/A109036)
+
 ## Replay
 
 With elan installed, run the following commands from this directory.
