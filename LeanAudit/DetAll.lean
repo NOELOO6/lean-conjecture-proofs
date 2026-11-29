@@ -216,7 +216,7 @@ def pair (F : ℤ → ℤ) (i : ℤ) : ℤ × ℤ := (F (i+1), F i)
 theorem pair_succ {F : ℤ → ℤ} (hF : IsFibSeq F) (i : ℤ) :
     pair F (i+1) = step (pair F i) := by
   apply Prod.ext
-  · simpa only [pair,step,add_assoc] using hF i
+  · simpa only [pair,step,show i+1+1=i+2 by omega] using hF i
   · rfl
 
 theorem pair_iter {F : ℤ → ℤ} (hF : IsFibSeq F) (i : ℤ) (k : ℕ) :
@@ -233,7 +233,7 @@ theorem pair_same {F : ℤ → ℤ} (hF : IsFibSeq F) (i j : ℤ) :
   have hj : j ≤ t := le_max_right _ _
   refine ⟨(t-i).toNat,(t-j).toNat,?_⟩
   rw [← pair_iter hF, ← pair_iter hF]
-  congr 1 <;> omega
+  congr 1; omega
 
 theorem fib_ext_rec (a b : ℤ) : IsFibSeq (fibExt a b) := by
   intro i
@@ -366,7 +366,7 @@ theorem pos_from_pair {F : ℤ → ℤ} (hF : IsFibSeq F) (i : ℤ) (hx : 0 < F 
     | zero => simpa using And.intro hx hy
     | succ k ih =>
       rw [Nat.cast_succ,← add_assoc]
-      exact ⟨ih.2,by change 0 < F ((i+k)+2); rw [hF]; omega⟩
+      exact ⟨ih.2,by rw [show i+(k:ℤ)+1+1=i+k+2 by omega,hF]; omega⟩
   have e : i+((t-i).toNat:ℤ) = t := by omega
   simpa only [e] using (h (t-i).toNat).1
 
@@ -383,24 +383,24 @@ theorem orientation_aux {F : ℤ → ℤ} (hF : IsFibSeq F) (i : ℤ)
   by_cases hp : 0 ≤ F i ∧ 0 ≤ F (i+1)
   · left
     have h₂ := hF i
-    have h₃ := hF (i+1)
-    apply pos_from_pair hF (i+2) <;> omega
+    have h₃ : F (i+3) = F (i+2)+F (i+1) := by simpa only [show i+1+1=i+2 by omega,show i+1+2=i+3 by omega] using hF (i+1)
+    apply pos_from_pair hF (i+2) <;> simp only [show i+2+1=i+3 by omega] <;> omega
   by_cases hn : F i ≤ 0 ∧ F (i+1) ≤ 0
   · right
     have h₂ := hF i
-    have h₃ := hF (i+1)
-    apply pos_from_pair (neg_rec hF) (i+2) <;> dsimp <;> omega
+    have h₃ : F (i+3) = F (i+2)+F (i+1) := by simpa only [show i+1+1=i+2 by omega,show i+1+2=i+3 by omega] using hF (i+1)
+    apply pos_from_pair (neg_rec hF) (i+2) <;> simp only [show i+2+1=i+3 by omega] <;> omega
   have h₂ := hF i
   by_cases hp' : 0 ≤ F (i+1) ∧ 0 ≤ F (i+2)
   · left
-    have h₃ := hF (i+1)
-    have h₄ := hF (i+2)
-    apply pos_from_pair hF (i+3) <;> omega
+    have h₃ : F (i+3) = F (i+2)+F (i+1) := by simpa only [show i+1+1=i+2 by omega,show i+1+2=i+3 by omega] using hF (i+1)
+    have h₄ : F (i+4) = F (i+3)+F (i+2) := by simpa only [show i+2+1=i+3 by omega,show i+2+2=i+4 by omega] using hF (i+2)
+    apply pos_from_pair hF (i+3) <;> simp only [show i+3+1=i+4 by omega] <;> omega
   by_cases hn' : F (i+1) ≤ 0 ∧ F (i+2) ≤ 0
   · right
-    have h₃ := hF (i+1)
-    have h₄ := hF (i+2)
-    apply pos_from_pair (neg_rec hF) (i+3) <;> dsimp <;> omega
+    have h₃ : F (i+3) = F (i+2)+F (i+1) := by simpa only [show i+1+1=i+2 by omega,show i+1+2=i+3 by omega] using hF (i+1)
+    have h₄ : F (i+4) = F (i+3)+F (i+2) := by simpa only [show i+2+1=i+3 by omega,show i+2+2=i+4 by omega] using hF (i+2)
+    apply pos_from_pair (neg_rec hF) (i+3) <;> simp only [show i+3+1=i+4 by omega] <;> omega
   exact orientation_aux hF (i+1) (by omega)
 termination_by (F i).natAbs
 decreasing_by
@@ -434,7 +434,7 @@ theorem det_rec {F : ℤ → ℤ} (hF : IsFibSeq F) (G : ℤ → ℤ) (j : ℤ) 
 theorem det_step {F G : ℤ → ℤ} (hF : IsFibSeq F) (hG : IsFibSeq G) (j i : ℤ) :
     detSeq F G (j+1) (i+1) = -detSeq F G j i := by
   unfold detSeq
-  change F (i+1) * G (j+2) - F (i+2)*G (j+1) = _
+  rw [show i+1+1=i+2 by omega,show j+1+1=j+2 by omega]
   rw [hF i,hG j]; ring
 
 theorem det_char {F G : ℤ → ℤ} (hF : IsFibSeq F) (hG : IsFibSeq G) (j : ℤ) :
@@ -457,7 +457,7 @@ theorem row_positive (n : ℕ) : EventuallyPos (wythoffRow n) := by
     change 0 < (pair (wythoffRow n) 0).1; rwa [row_pair]
   have h₀ : 0 ≤ wythoffRow n 0 := by change 0 ≤ (n:ℤ); positivity
   exact pos_from_pair (row_rec n) 1 h₁ (by
-    change 0 < wythoffRow n 2; rw [show wythoffRow n 2 = _ from row_rec n 0]; omega)
+    change 0 < wythoffRow n 2; rw [show wythoffRow n 2 = wythoffRow n 1 + wythoffRow n 0 from row_rec n 0]; omega)
 
 theorem positive_of_row {F : ℤ → ℤ} {n : ℕ} (h : AppearsInRow F n) : EventuallyPos F := by
   obtain ⟨a,ha⟩ := h
@@ -472,6 +472,7 @@ theorem signed_transport {F G : ℤ → ℤ} {r : ℕ} {d : ℤ} (e : ∀ i, G (
     AppearsInRow G r ∨ AppearsInRow (fun i => -G i) r := by
   rcases h with ⟨s,hs⟩|⟨s,hs⟩
   · right; refine ⟨s+d,fun i => ?_⟩
+    change -G (i+(s+d)) = _
     rw [← add_assoc,e,neg_neg,hs]
   · left; refine ⟨s+d,fun i => ?_⟩
     rw [← add_assoc,e]; exact hs i
@@ -480,9 +481,9 @@ theorem all_signed {F G : ℤ → ℤ} (hF : IsFibSeq F) (hG : IsFibSeq G) (j₀
     (h : AppearsInRow (detSeq F G j₀) r) (j : ℤ) :
     AppearsInRow (detSeq F G j) r ∨ AppearsInRow (fun i => -detSeq F G j i) r := by
   induction j using Int.inductionOn' (b := j₀) with
-  | H0 => exact Or.inl h
-  | Hs j _ ih => exact signed_transport (det_step hF hG j) ih
-  | Hp j _ ih =>
+  | zero => exact Or.inl h
+  | succ j _ ih => exact signed_transport (det_step hF hG j) ih
+  | pred j _ ih =>
     apply signed_transport (d := -1) _ ih
     intro i
     have hh := det_step hF hG (j-1) (i-1)
