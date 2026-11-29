@@ -1581,7 +1581,11 @@ For every n-gon in the next-to-nearest-neighbor construction, the proof gives al
 
 ## OEIS A227368 · Minimum binary codes for integer partitions
 
-The smallest binary code for a partition of size n+1 has exactly ⌊√(4n+1)⌋ bits. At each bit the algorithm tests whether appending zero leaves a feasible partition sum. The proof shows that the admissible sums for fixed counts of bit changes and repetitions form a complete integer interval, and that this greedy choice gives the least integer code. [Lean proof](Conjectures/A227368.lean) · [OEIS entry](https://oeis.org/A227368)
+Bondyboy2001 and ivillar previously formalized the bit-width conjecture in the [LeftToSolve registry](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/oeis-a227368.lean). The smallest binary code for a partition of size n+1 has exactly ⌊√(4n+1)⌋ bits. At each bit the algorithm tests whether appending zero leaves a feasible partition sum. The proof shows that the admissible sums for fixed counts of bit changes and repetitions form a complete integer interval, and that this greedy choice gives the least integer code. [Lean proof](Conjectures/A227368.lean) · [OEIS entry](https://oeis.org/A227368)
+
+## OEIS A269870 · Coprimality with the number of odd divisors
+
+All terms of A046642 occur in A269870. Every extra term is a square or twice a square. Consequently the difference in counts up to N is at most 2⌊√N⌋, and the two counting proportions approach each other. Spiro proved that A046642 has a natural density in 1981, so A269870 has that same density. [Lean comparison and finite bound](Conjectures/A269870.lean) · [OEIS conjecture](https://oeis.org/A269870) · [A046642 and Spiro’s reference](https://oeis.org/A046642)
 
 ## Replay
 
