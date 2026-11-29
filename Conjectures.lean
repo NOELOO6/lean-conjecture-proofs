@@ -49,3 +49,4 @@ import Conjectures.A399306
 import Conjectures.LucasOddCriterion
 import Conjectures.InverseDerivativeDigits
 import Conjectures.A022344
+import Conjectures.KimberlingRow
