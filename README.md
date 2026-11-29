@@ -1210,6 +1210,19 @@ so taking their midpoint adds exactly one power of two to the denominator.
 
 [OEIS A385330](https://oeis.org/A385330) · [Lean collision theorem](Conjectures/A385330.lean) · [Proof of the denominator formula](Conjectures/RotatingStarLevels.lean)
 
+## Kotesovec’s factorial divisor-sum constant
+
+For A356459, divide the sequence by n! n². The result tends to the
+sum over k ≥ 1 of 1/(2k²k!). Lean proves that the constant lies between
+0.5732 and 0.5733, as conjectured by Václav Kotešovec.
+
+Writing each multiple as kd turns its divisor contribution into the sum
+of the first floor(n/k) positive integers. Dominated convergence gives
+the infinite series. Eight exact terms and a geometric bound on the
+remaining factorial tail certify the decimal interval.
+
+[OEIS A356459](https://oeis.org/A356459) · [Upstream translation](https://github.com/lefttosolve2/open-math-agents/pull/58901) · [Lean proof](Conjectures/A356459.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
