@@ -19,7 +19,7 @@ The following solutions passed the pinned LeftToSolve checker in full. For a tra
 | A202941 · Prime divisibility in the square-power binomial triangle | Number theory | [Explanation and proof](solutions/A202941.md) | [Proof PR #107322](https://github.com/lefttosolve2/open-math-agents/pull/107322) |
 | A203278 · Prime congruences for square-power binomial row sums | Number theory | [Explanation and proof](solutions/A203278.md) | [Proof PR #106341](https://github.com/lefttosolve2/open-math-agents/pull/106341) |
 | A232434 · Partition counts in the reversed rows of Hanna’s triangle | Enumerative combinatorics | [Explanation and proof](solutions/A232434.md) | [Signed proof on statement #88927](https://github.com/lefttosolve2/open-math-agents/pull/88927#issuecomment-7258237275) |
-| A214979 · Comparing cumulative Fibonacci and Lucas summand counts | Number theory | [Explanation and proof](solutions/A214979.md) | [Signed proof on statement #88720](https://github.com/lefttosolve2/open-math-agents/pull/88720#issuecomment-7258453303) |
+| A214979 · Comparing cumulative Fibonacci and Lucas summand counts | Number theory | [Explanation and proof](solutions/A214979.md) | [Proof PR #116128](https://github.com/lefttosolve2/open-math-agents/pull/116128) |
 | A214980 · Infinitely many ties at Lucas endpoints | Number theory | [Explanation and proof](solutions/A214979.md) | [Proof PR #103386](https://github.com/lefttosolve2/open-math-agents/pull/103386) |
 | A214981 · The exact Fibonacci–Lucas summand ratio | Number theory | [Explanation and proof](solutions/A214981.md) | [Proof PR #104194](https://github.com/lefttosolve2/open-math-agents/pull/104194) |
 | A366410 · Neighbour sums on a cubical chessboard | Linear algebra | [Explanation and proof](solutions/A366410.md) | [Signed proof in #88756](https://github.com/lefttosolve2/open-math-agents/pull/88756#issuecomment-7258848332) |
@@ -136,6 +136,8 @@ At the 10:58 Warsaw check, 41 full-proof pull requests from NOELOO6 had merged. 
 | [A397902](https://oeis.org/A397902) | [Explanation and proof](solutions/A397902.md) | [Proof #57756](https://github.com/lefttosolve2/open-math-agents/pull/57756) · merged |
 
 ## Scope and companion results
+
+- A022344 has a written proof of row classification and the determinant product for every integer shift. [Mathematical proof](solutions/A022344.md) · [LeftToSolve statement discussion](https://github.com/lefttosolve2/open-math-agents/pull/114455#issuecomment-7261716854)
 
 - A308669 has two conjectures. The limit and its displayed digits are proved. The question about infinitely many matching increments remains open. [Explanation and proof](solutions/A131357.md)
 - A268601 and A327551 have earlier independent work. A374385 credits the earlier identification of the cyclotomic denominator. The README records additional prior work entry by entry.
