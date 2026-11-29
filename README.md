@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **185 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **186 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -189,6 +189,7 @@ Lean-verified results for **185 OEIS problems**. Each solution includes the math
 | #183 | A397059 · Tree polyplets and exponential growth | Enumerative combinatorics | Disproof | [Read solution](solutions/A397059.md) |
 | #184 | A121254 · Six-carbon conjugated circuits | Graph theory | Proof | [Read solution](solutions/A121254.md) |
 | #185 | A121255 · Ten-carbon conjugated circuits | Graph theory | Proof | [Read solution](solutions/A121255.md) |
+| #186 | A354387 · Two-concentric-arch semi-meanders | Enumerative combinatorics | Proof | [Read solution](solutions/A354387.md) |
 
 ## Mathematical fields
 
@@ -197,7 +198,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Mathematical field | Problems |
 | --- | ---: |
 | Number theory | 57 |
-| Enumerative combinatorics | 54 |
+| Enumerative combinatorics | 55 |
 | Graph theory | 16 |
 | Discrete geometry | 11 |
 | Analysis | 10 |
@@ -207,7 +208,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 6 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **185** |
+| **Total** | **186** |
 
 ## Related work
 
