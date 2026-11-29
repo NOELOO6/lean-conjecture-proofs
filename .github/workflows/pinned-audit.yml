@@ -45,6 +45,7 @@ jobs:
           lean -o LucasOddTarget.olean LucasOddTarget.lean
           lean -o BinomialPeak.olean BinomialPeak.lean
           lean -o NonSquare.olean NonSquare.lean
+          lean -o ExactTest.olean ExactTest.lean
       - name: SuffixBounds theorem
         if: always() && !cancelled()
         working-directory: formal-conjectures

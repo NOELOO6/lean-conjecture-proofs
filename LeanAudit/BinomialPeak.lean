@@ -70,7 +70,7 @@ theorem middle_le_M (n r : ℕ) (hr : r ≤ n) : middle n r ≤ M n := by
   change i.choose j*(n-j).choose (n-i) ≤ M n at hh
   rwa [eq1,eq2,he] at hh
 
-private theorem ratio (n r : ℕ) :
+theorem middle_ratio (n r : ℕ) :
     middle n (r+1)*(r+1)^2=middle n r*(((n+r+1)/2-r)*((n+r)/2+1)) := by
   let a:=(n+r)/2
   let b:=(n+r+1)/2
@@ -106,7 +106,7 @@ theorem peak {n d : ℕ} (hd : d ≤ n) (hl : 5*d^2 < (n+1)^2) (hu : (n+1)^2 < 5
   have ups (r : ℕ) (hr : r < d) : middle n r ≤ middle n (r+1) := by
     have H:=(ratio_bounds n r (by omega)).1
     have hsq:=Nat.pow_le_pow_left (show r+1 ≤ d by omega) 2
-    have rat:=ratio n r
+    have rat:=middle_ratio n r
     apply Nat.le_of_mul_le_mul_right (c:=(r+1)^2)
     · rw [rat]; apply Nat.mul_le_mul_left; omega
     · positivity
@@ -117,7 +117,7 @@ theorem peak {n d : ℕ} (hd : d ≤ n) (hl : 5*d^2 < (n+1)^2) (hu : (n+1)^2 < 5
     have hex : 5*d^2+8*d+4=d^2+4*(d+1)^2 := by ring
     rw [hex] at hu
     apply Nat.le_of_mul_le_mul_right (c:=(r+1)^2)
-    · rw [ratio]; apply Nat.mul_le_mul_left; omega
+    · rw [middle_ratio]; apply Nat.mul_le_mul_left; omega
     · positivity
   apply le_antisymm _ (middle_le_M n d hd)
   apply Finset.sup_le
