@@ -27,7 +27,9 @@ theorem erase_inj (N m : ℕ) : Injective (erase N m) := by
   have pos : e (Fin.last m)=f (Fin.last m) :=
     Last.unique (p:=drop f) (h ▸ back_last e be) (back_last f bf)
   apply Subtype.ext; apply Subtype.ext
-  ext i
+  change e = f
+  apply DFunLike.ext
+  intro i
   induction i using Fin.lastCases with
   | last => exact pos
   | cast i => exact congrArg (fun p : Fin m ↪ Fin N => p i) h
@@ -43,20 +45,21 @@ theorem erase_surj (N m : ℕ) (h : m < N) : Surjective (erase N m) := by
     exact ⟨_,add_old p i⟩
   refine ⟨⟨⟨q,vq⟩,bq⟩,?_⟩
   apply Subtype.ext; apply Subtype.ext
-  exact drop_add p
+  change drop (add p c hc.1) = p
+  exact drop_add p (hc:=hc.1)
 
 def frontCount (N m : ℕ) := Fintype.card (F N m)
 
 theorem successive (N m : ℕ) (hm : m < N) :
     total N (m+1) = frontCount N (m+1) + frontCount N m := by
-  have eq := Fintype.card_congr (Equiv.ofBijective (erase N m) ⟨erase_inj ..,erase_surj N m hm⟩)
-  change Fintype.card {p : Draw (Fin N) (Fin (m+1)) // Back p.val} = frontCount N m at eq
-  have le := Fintype.card_le_of_embedding (Function.Embedding.subtype (fun p : Draw (Fin N) (Fin (m+1)) => Back p.val))
-  unfold total frontCount F
-  change Fintype.card _ = Fintype.card {p : Draw (Fin N) (Fin (m+1)) // ¬ Back p.val} + _
-  rw [Fintype.card_subtype_compl]
-  change _ = Fintype.card (F N m) at eq
-  omega
+  let halves : Draw (Fin N) (Fin (m+1)) ≃ B N m ⊕ F N (m+1) :=
+    (Equiv.sumCompl (fun p : Draw (Fin N) (Fin (m+1)) => Back p.val)).symm
+  have eq : Fintype.card (B N m) = frontCount N m :=
+    Fintype.card_congr (Equiv.ofBijective (erase N m) ⟨erase_inj N m,erase_surj N m hm⟩)
+  calc
+    _ = Fintype.card (B N m ⊕ F N (m+1)) := Fintype.card_congr halves
+    _ = Fintype.card (B N m) + Fintype.card (F N (m+1)) := by rw [Fintype.card_sum]
+    _ = _ := by rw [eq,Nat.add_comm]; rfl
 
 theorem front_start (N : ℕ) : total N 0=frontCount N 0 := by
   apply Fintype.card_congr

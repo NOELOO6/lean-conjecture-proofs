@@ -22,6 +22,11 @@ theorem free_card {A B : Type*} [Fintype A] [Fintype B] (r : A ↪ B) :
   change Fintype.card {y : B // y ∉ Set.range r}=_
   rw [Fintype.card_subtype_compl,Fintype.card_range]
 
+theorem nat_free_card {A B : Type*} [Fintype A] [Fintype B] (r : A ↪ B) :
+    Nat.card (Free r) = Fintype.card B - Fintype.card A := by
+  rw [Nat.card_eq_fintype_card]
+  exact free_card r
+
 set_option maxHeartbeats 1900000 in
 theorem sum_cut (N m : ℕ) (h : m < N) :
     total N m = ∑ c : Fin N, total m (N-1-c.val) * total c.val (m-(N-1-c.val)) := by
@@ -40,8 +45,8 @@ theorem sum_cut (N m : ℕ) (h : m < N) :
     congr 1
     let rr : Right c ↪ Fin m := r.val
     calc
-      _ = Fintype.card (Free rr) := Fintype.card_congr (Equiv.refl _)
-      _ = Fintype.card (Fin m) - Fintype.card (Right c) := free_card rr
+      _ = Nat.card (Free rr) := (Nat.card_eq_fintype_card (α:=Free rr)).symm
+      _ = Fintype.card (Fin m) - Fintype.card (Right c) := nat_free_card rr
       _ = _ := congrArg₂ Nat.sub (Fintype.card_fin m) (right_card c)
   simp_rw [a]
   simp only [sum_const,card_univ,nsmul_eq_mul]
