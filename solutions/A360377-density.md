@@ -35,3 +35,5 @@ $$
 Here the cover uses the primes $2,3,5,7,11,17,19,23,31,41,47,61,107,181,541,1103,2521$.
 
 [Written proof on LeftToSolve](https://github.com/lefttosolve2/open-math-agents/pull/87775#issuecomment-7262407364)
+
+The modular refinement gives an exact density for the 20-prime certificate and proves that two consecutive rows can both be primitive and prime-free. [Density refinement and consecutive rows](A360377-covers.md)

@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **193 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **194 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -197,6 +197,7 @@ Lean-verified results for **193 OEIS problems**. Each solution includes the math
 | #191 | A022344 · The Wythoff determinant product and its characteristic | Number theory | Proof | [Read solution](solutions/A022344.md) |
 | #192 | A185726 · A first-row obstruction for Kimberling’s array | Enumerative combinatorics | Disproof of the proposed numerator and recurrence together | [Read solution](solutions/A185726.md) |
 | #193 | A101900 · Baril’s dotted permutation pattern and Hanna’s triangle | Enumerative combinatorics | Proof (independent) | [Read solution](solutions/A101900.md) |
+| #194 | A333086 · Prime entries in primitive Wythoff rows | Number theory | Disproof of row infinitude | [Read solution](solutions/A333086.md) |
 
 ## Mathematical fields
 
@@ -204,7 +205,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 
 | Mathematical field | Problems |
 | --- | ---: |
-| Number theory | 60 |
+| Number theory | 61 |
 | Enumerative combinatorics | 59 |
 | Graph theory | 16 |
 | Discrete geometry | 11 |
@@ -215,7 +216,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 6 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **193** |
+| **Total** | **194** |
 
 ## Related work
 
