@@ -920,7 +920,32 @@ bounds, the carry rule, and the represented value at every step.
 Knuth supplied the mergesort counter, and Joerg Arndt recorded the
 skew-binary observation in A215020.
 
-[OEIS A339451](https://oeis.org/A339451) · [Bit positions A215020](https://oeis.org/A215020) · [Merge sizes A182105](https://oeis.org/A182105) · [Lean theorem](Conjectures/A339451.lean)
+[OEIS A339451](https://oeis.org/A339451) · [Bit positions A215020](https://oeis.org/A215020) · [Merge sizes A182105](https://oeis.org/A182105) · [Lean theorem](Conjectures/A339451.lean) · [LeftToSolve #55985](https://github.com/lefttosolve2/open-math-agents/pull/55985)
+
+## Eventual period 48 for polycube symmetry orbits
+
+Let a(n) be the least possible number of inequivalent cells in a
+face-connected n-cell polycube, counting reflections as symmetries.
+Pontus von Brömssen proved in 2024 that a(n)−n/48 is bounded and
+conjectured that it eventually has period 48. Lean proves that
+a(n+48)=a(n)+1 for all sufficiently large n. It also proves that
+every eventual period of the offset is divisible by 48.
+
+A cell has at most 48 symmetry images. Given a cell with 48 images,
+follow its largest absolute centred coordinate outwards until the first
+vacant cell. Clipping back to the original coordinate bound recovers
+the starting cell and commutes with every signed coordinate permutation.
+The new orbit therefore adds exactly 48 cells, each adjacent to the
+old shape, at the cost of at most one new orbit.
+
+Explicit connected shapes with a 48-cell orbit serve as seeds in all
+48 size classes. Their extensions eventually beat every shape with
+orbits of size at most 47. The resulting integer difference a(n)−t
+along n=m+48t is bounded below and eventually nonincreasing, so it
+stabilizes. The proof constructs its own seeds and checks their
+connectivity and orbit sizes.
+
+[OEIS A376798](https://oeis.org/A376798) · [Von Brömssen’s earlier bound](https://oeis.org/A376798/a376798.pdf) · [Lean theorem](Conjectures/A376798.lean) · [Orbit extension](Conjectures/PolycubeExtension.lean)
 
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
