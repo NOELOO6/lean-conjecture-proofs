@@ -1,5 +1,21 @@
 # Lean conjecture proofs
 
+## OEIS A038348 · Terms in the derivatives of the gamma function
+
+David Ulgenes counted four distinct products in the fourth derivative of
+Γ(1+x) at zero. The coefficient of degree four in the defining Euler
+product is 4, the fifth displayed term of this zero-based sequence.
+The proof treats every derivative order and uses this indexing throughout.
+[OEIS entry](https://oeis.org/A038348) · [Lean proof](Conjectures/A038348.lean)
+
+Expanding the classical log-gamma Taylor series gives a term for each
+partition. Euler’s even-zeta formula turns every even part into copies of
+π². Odd parts mark Euler’s constant or an odd zeta value. Every contribution
+in a fixed degree has the same sign. Lean proves the exact support after
+collecting these monomials and identifies its generating function with the
+Euler product for parts 2 and all positive odd parts.
+[Log-gamma expansion](https://dlmf.nist.gov/5.7.E3) · [Even zeta values](https://dlmf.nist.gov/25.6.E2)
+
 ## OEIS A297440 · Total variation of ternary digits
 
 For each nonnegative row number `n`, list the positive integers whose ternary
