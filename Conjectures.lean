@@ -40,3 +40,4 @@ import Conjectures.A339950
 import Conjectures.KimberlingZeroPositions
 import Conjectures.SubstochasticVertices
 import Conjectures.A397059
+import Conjectures.NanotubeCircuits
