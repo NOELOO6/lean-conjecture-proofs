@@ -80,7 +80,8 @@ theorem small_house {K : Type*} [Field K] [NumberField K]
       · nlinarith [sq_nonneg (t-1/2)]
       · nlinarith [mul_nonneg hlow (sub_nonneg.mpr hhigh)]
     have hval : σ ((w*(w-1):𝓞 K):K) = ((t*(t-1):ℝ):ℂ) := by
-      simp [w,t,hx,hy] <;> norm_num <;> push_cast <;> ring
+      have ht : σ ((algebraMap (𝓞 K) K) (2:𝓞 K)) = 2 := by change σ (2:K)=2; exact map_ofNat _ _
+      simp [w,t,hx,hy,ht] <;> push_cast <;> ring
     rw [hval,Complex.norm_real,Real.norm_eq_abs] at hσ
     exact hsmall.not_ge hσ
   rcases mul_eq_zero.mp hz with h|h

@@ -14,7 +14,7 @@ open Finset Matrix Conjectures.PathCosines
 open scoped Kronecker Matrix
 noncomputable section
 
-def Close {m : ℕ} (i j : Fin m) : Prop := (i:ℕ)≤j+1 ∧ (j:ℕ)≤i+1
+def Close {m : ℕ} (i j : Fin m) : Prop := i.val ≤ j.val + 1 ∧ j.val ≤ i.val + 1
 open Classical in
 def N (m : ℕ) : Matrix (Fin m × Fin m × Fin m) (Fin m × Fin m × Fin m) ℚ :=
   fun p q => if p≠q ∧ Close p.1 q.1 ∧ Close p.2.1 q.2.1 ∧ Close p.2.2 q.2.2 then 1 else 0
@@ -38,6 +38,7 @@ theorem basis_diagonal (m : ℕ) : J m * basisMat m = basisMat m * diagonal (@va
   change vec j i+eigenval j * vec j i = _
   ring
 
+open Classical in
 theorem closed_entry (m : ℕ) (i j : Fin m) : J m i j = if Close i j then 1 else 0 := by
   classical
   simp only [J,Matrix.add_apply,Matrix.one_apply,SimpleGraph.adjMatrix_apply,
@@ -70,8 +71,10 @@ theorem spectrum_of_cube {n : ℕ} (h : a n ≠ 0) :
   have dV : V.det ≠ 0 := det_cube_ne _ (isUnit_iff_ne_zero.mp <|
     (Matrix.isUnit_iff_isUnit_det _).mp (Matrix.linearIndependent_cols_iff_isUnit.mp (eigen_independent m)))
   have e : cube (J m) * V = V * D := by
-    have hd := congrArg cube (basis_diagonal m)
-    simpa only [cube_mul,cube,Matrix.diagonal_kronecker_diagonal,D,f,V] using hd
+    change cube (J m) * cube (basisMat m) = cube (basisMat m) * D
+    rw [←cube_mul,basis_diagonal,cube_mul]
+    congr 1
+    simp only [cube,Matrix.diagonal_kronecker_diagonal,D,f]
   let H := (N m-1).map (Rat.castHom ℝ)
   have commute : H*V = V*diagonal (fun p => f p-2) := by
     have hD : diagonal (fun p => f p-2) = D-diagonal (fun _ => (2:ℝ)) := by
@@ -95,7 +98,7 @@ theorem spectrum_of_cube {n : ℕ} (h : a n ≠ 0) :
     intro he
     apply hH
     change ((N m-1).map (Rat.castHom ℝ)).det=0
-    rw [←RingHom.map_det,he,map_zero]
+    exact ((Rat.castHom ℝ).map_det (N m-1)).symm.trans (by rw [he,map_zero])
   have unit := (Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr hr)
   have inj : Function.Injective (Matrix.toLin' (N m-1)) := Matrix.mulVec_injective_of_isUnit unit
   apply h

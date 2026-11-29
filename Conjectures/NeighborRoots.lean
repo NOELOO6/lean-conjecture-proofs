@@ -30,8 +30,7 @@ theorem exp_factor {d : ℕ} (j : Fin d) :
     congr 1
     simp only [theta, Nat.cast_mul,Nat.cast_ofNat,Nat.cast_add,Nat.cast_one,
       Complex.ofReal_div,Complex.ofReal_mul,Complex.ofReal_add,Complex.ofReal_natCast,Complex.ofReal_one]
-    field_simp
-    ring
+    field_simp <;> ring
   rw [hw,←Complex.exp_neg,show -((theta j:ℂ)*I)=(-(theta j:ℂ))*I by ring,
     Complex.exp_mul_I,Complex.exp_mul_I,Complex.sin_neg,Complex.cos_neg]
   simp [eigenval,Complex.ofReal_cos]
@@ -54,7 +53,7 @@ theorem path_obstruction {d : ℕ} (rule : ∀ (K : Type) [Field K] [NumberField
   let K := ℚ⟮root m⟯
   letI : FiniteDimensional ℚ K := IntermediateField.adjoin.finiteDimensional hi
   letI : NumberField K := {}
-  let ω : K := ⟨root m,IntermediateField.mem_adjoin_simple_self ..⟩
+  let ω : K := ⟨root m,IntermediateField.mem_adjoin_simple_self ℚ (root m)⟩
   have hw : ω^(2*m) = 1 := by apply Subtype.ext; exact hp.pow_eq_one
   let A : 𝓞 K := ⟨ω,IsIntegral.of_pow (n:=2*m) (by omega) (by rw [hw]; exact isIntegral_one)⟩
   have hA : A^(2*m)=1 := by apply Subtype.ext; exact hw
