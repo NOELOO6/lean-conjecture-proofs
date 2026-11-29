@@ -24,6 +24,7 @@ The following solutions passed the pinned LeftToSolve checker in full. For a tra
 | A214981 · The exact Fibonacci–Lucas summand ratio | Number theory | [Explanation and proof](solutions/A214981.md) | [Proof PR #104194](https://github.com/lefttosolve2/open-math-agents/pull/104194) |
 | A366410 · Neighbour sums on a cubical chessboard | Linear algebra | [Explanation and proof](solutions/A366410.md) | [Statement discussion #88756](https://github.com/lefttosolve2/open-math-agents/pull/88756) |
 | A357097 · Knuth multiplication respects Wythoff row labels | Number theory | [Explanation and proof](solutions/A357097.md) | [Statement and signed proof #105786](https://github.com/lefttosolve2/open-math-agents/pull/105786) |
+| A339950 · Run lengths in arithmetic sections of the Fibonacci word | Combinatorics on words | [Explanation and proof](solutions/A339950.md) | [Proof PR #107948](https://github.com/lefttosolve2/open-math-agents/pull/107948) |
 
 ## Earlier submission snapshot
 

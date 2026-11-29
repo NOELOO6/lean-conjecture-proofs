@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **180 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **181 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -184,6 +184,7 @@ Lean-verified results for **180 OEIS problems**. Each solution includes the math
 | #178 | A295089 · The palindrome 313 and odd-cycle colorings | Graph theory | Disproof under dihedral equivalence | [Read solution](solutions/A295089.md) |
 | #179 | A366410 · Neighbour sums on a cubical chessboard | Linear algebra | Proof | [Read solution](solutions/A366410.md) |
 | #180 | A192062 · Successive prime quotients in Ramsey’s arrays | Number theory | Proof | [Read solution](solutions/A192062.md) |
+| #181 | A339950 · Run lengths in arithmetic sections of the Fibonacci word | Combinatorics on words | Proof | [Read solution](solutions/A339950.md) |
 
 ## Mathematical fields
 
@@ -197,12 +198,12 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Discrete geometry | 11 |
 | Analysis | 10 |
 | Algebra | 9 |
-| Combinatorics on words | 9 |
+| Combinatorics on words | 10 |
 | Discrete dynamics | 6 |
 | Linear algebra | 5 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **180** |
+| **Total** | **181** |
 
 ## Related work
 
