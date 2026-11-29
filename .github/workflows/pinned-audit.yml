@@ -54,6 +54,7 @@ jobs:
           export PATH="$(dirname "$(lake env which lean)"):$PATH"
           cd "$GITHUB_WORKSPACE/LeanAudit"
           lean -o SuffixBounds.olean SuffixBounds.lean
+          lean -o SuffixWords.olean SuffixWords.lean
       - name: LucasOddAnswer theorem
         if: always() && !cancelled()
         working-directory: formal-conjectures
