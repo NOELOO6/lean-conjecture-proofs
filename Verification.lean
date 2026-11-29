@@ -1,0 +1,2 @@
+import Conjectures.AdjacentPrimeFree
+#print axioms Conjectures.AdjacentPrimeFree.two_consecutive_primefree
