@@ -29,7 +29,7 @@ theorem shifted_diagonal (P : ℕ → ℕ → ℤ) (n : ℕ) :
   intro i _
   ring
 
-theorem truncate_col (P : ℕ → ℕ → ℤ) (tri : ∀ i j, j<i → P i j=0)
+theorem truncate_col (P : ℕ → ℕ → ℤ) (tri : ∀ i j, j < i → P i j=0)
     (j n : ℕ) (hj : j ≤ n) :
     ∑ i ∈ range (n+1), (-1:ℤ)^i * P i j = diagonal P j := by
   unfold diagonal
@@ -39,7 +39,7 @@ theorem truncate_col (P : ℕ → ℕ → ℤ) (tri : ∀ i j, j<i → P i j=0)
   rw [tri i j (by simpa using hi),mul_zero]
 
 theorem alternating_boundary (P : ℕ → ℕ → ℤ) (initial : P 0 0=1)
-    (tri : ∀ i j, j<i → P i j=0)
+    (tri : ∀ i j, j < i → P i j=0)
     (step : ∀ i n, P i (n+1) = shifted P i (n+1) +
       ∑ j ∈ range (n+1), P i j * shifted P j n) :
     ∀ n, diagonal P n = if n=0 then 1 else 0 := by
