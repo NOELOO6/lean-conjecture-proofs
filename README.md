@@ -1104,13 +1104,13 @@ statement. [Statement by @ivillar](https://github.com/lefttosolve2/open-math-age
 
 ## Related research · Wild numbers
 
-The independent wild-number project studies minimum proper edge colorings
-of complete graphs. It proves the conjectured wild number at orders 13, 14,
-17 and 18 and at every order from 77 onward. It also establishes the formula
-at every positive multiple of six. At order 24 the counting argument uses
-a Lean-checked finite certificate. The unrestricted cases at orders 15 and
-16 still have bounds 10–11 in the linked snapshot.
-[Canonical repository](https://github.com/NOELOO6/wild-number) · [Results and verification by order](https://github.com/NOELOO6/wild-number/tree/63c0ed7824940736de49af0a401f47207964d3df)
+The independent wild-number project studies minimum proper edge colorings of
+complete graphs. Its end-to-end Lean proof establishes that the wild number
+is 40 at both orders 59 and 60. The full conjecture remains open. The project
+maintains an inventory by order, including proofs, finite certificates and
+bounds for the remaining cases.
+
+[Canonical repository and results by order](https://github.com/NOELOO6/wild-number) · [Lean theorem for orders 59 and 60](https://github.com/NOELOO6/wild-number/blob/47ecea82c8c593c1c98b9bffd9034fc103b29a49/cases/absorption/two-leaves/Exact59.lean)
 
 ## Replay
 
