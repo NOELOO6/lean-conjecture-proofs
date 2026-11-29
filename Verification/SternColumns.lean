@@ -96,7 +96,7 @@ private lemma witness_pair (d m : ℕ) (hd : 2≤d) (hm : 2≤m) :
     Reach (3*(d*m-1)-d) (d*m-1) := by
   obtain ⟨e,rfl⟩ := Nat.exists_eq_add_of_le hd
   obtain ⟨k,rfl⟩ := Nat.exists_eq_add_of_le hm
-  have base : Reach 1 1 := ⟨1,by decide,by decide,by decide⟩
+  have base : Reach 1 1 := ⟨1,by decide,by rw [stern],by change stern (2*1)=1;rw [stern_even 1 (by decide),stern]⟩
   have a : Reach (1+e) 1 := by simpa using reach_right_iter base e
   have b : Reach (1+e) (2+e) := by simpa [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm] using reach_left a
   have c := reach_right_iter b k
@@ -110,8 +110,10 @@ private lemma block_bit (d m i j : ℕ) (hd : 0<d) (hm : 2≤m) (he : Even d)
     (hs : i+d*j+1≤d*m-1) :
     bit (3*(d*m-1)-d) (d*m-1) (i*m+j) = decide (i%2=1) := by
   let q : ℤ := (d:ℤ)*m-1
-  have hdm : d≤d*m-1 := by nlinarith [Nat.mul_le_mul_left d hm]
-  have hq : 0<q := by dsimp [q];exact_mod_cast (by omega : 1<d*m)
+  have hdm : d≤d*m-1 := by have h := Nat.mul_le_mul_left d hm;omega
+  have hq : 0<q := by
+    have h : (1:ℤ)<(d:ℤ)*m := by exact_mod_cast (by omega : 1<d*m)
+    dsimp [q];omega
   have hp : d≤3*(d*m-1) := by omega
   have r0 : 0≤q-(i+(d:ℤ)*j+1) := by
     dsimp [q];zify [show 1≤d*m by omega] at hs;linarith
@@ -145,5 +147,217 @@ private lemma fold_ones (k : ℕ) (x y : ℕ) :
   | zero => simp
   | succ k ih => rw [List.replicate_succ,List.foldl_cons]
                  rw [show step (x,y) true=(x+y,y) by rfl,ih];congr 1 <;> ring
+
+private def slice (p q start length : ℕ) : List Bool :=
+  (List.range' start length).map (bit p q)
+
+private lemma split_slice (p q s k j : ℕ) :
+    slice p q s (k+j)=slice p q s k ++ slice p q (s+k) j := by
+  unfold slice;rw [← List.range'_append_1,List.map_append]
+
+private lemma constant_slice (d m i length : ℕ) (hd : 0<d) (hm : 2≤m) (he : Even d)
+    (bound : ∀ j<length,i+d*j+1≤d*m-1) :
+    slice (3*(d*m-1)-d) (d*m-1) (i*m) length=List.replicate length (decide (i%2=1)) := by
+  unfold slice
+  apply List.eq_replicate_iff.mpr
+  refine ⟨by simp,?_⟩
+  intro b hb
+  obtain ⟨s,hs,rfl⟩ := List.mem_map.mp hb
+  obtain ⟨hl,hu⟩ := List.mem_range'_1.mp hs
+  have hh := block_bit d m i (s-i*m) hd hm he (bound _ (by omega))
+  rwa [Nat.add_sub_of_le hl] at hh
+
+private def word2 (m : ℕ) := List.replicate m false ++ List.replicate (m-1) true
+
+private lemma get_word2 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word2 m := by
+  obtain ⟨n,_,hp,hq⟩ := witness_pair 2 m (by decide) hm
+  refine ⟨n,?_⟩
+  unfold columnWord;rw [hp,hq]
+  change (List.range (2*m-1)).map (bit _ _)=_
+  rw [List.range_eq_range']
+  change slice _ _ 0 (2*m-1)=_
+  rw [show (2*m-1)=m+(1*m-1) by omega,split_slice]
+  unfold word2
+  simp only [List.append_assoc]
+  have b0 := constant_slice 2 m 0 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 0*m=0 by omega] at b0
+  have b1 := constant_slice 2 m 1 (m-1) (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 1*m=0+m by omega] at b1
+  simp only [b0,b1]
+  <;> rfl
+
+private def word4 (m : ℕ) := List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate (m-1) true
+
+private lemma get_word4 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word4 m := by
+  obtain ⟨n,_,hp,hq⟩ := witness_pair 4 m (by decide) hm
+  refine ⟨n,?_⟩
+  unfold columnWord;rw [hp,hq]
+  change (List.range (4*m-1)).map (bit _ _)=_
+  rw [List.range_eq_range']
+  change slice _ _ 0 (4*m-1)=_
+  rw [show (4*m-1)=m+(3*m-1) by omega,split_slice]
+  rw [show (3*m-1)=m+(2*m-1) by omega,split_slice]
+  rw [show (2*m-1)=m+(1*m-1) by omega,split_slice]
+  unfold word4
+  simp only [List.append_assoc]
+  have b0 := constant_slice 4 m 0 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 0*m=0 by omega] at b0
+  have b1 := constant_slice 4 m 1 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 1*m=0+m by omega] at b1
+  have b2 := constant_slice 4 m 2 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 2*m=0+m+m by omega] at b2
+  have b3 := constant_slice 4 m 3 (m-1) (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 3*m=0+m+m+m by omega] at b3
+  simp only [b0,b1,b2,b3]
+  <;> rfl
+
+private def word6 (m : ℕ) := List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate (m-1) true
+
+private lemma get_word6 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word6 m := by
+  obtain ⟨n,_,hp,hq⟩ := witness_pair 6 m (by decide) hm
+  refine ⟨n,?_⟩
+  unfold columnWord;rw [hp,hq]
+  change (List.range (6*m-1)).map (bit _ _)=_
+  rw [List.range_eq_range']
+  change slice _ _ 0 (6*m-1)=_
+  rw [show (6*m-1)=m+(5*m-1) by omega,split_slice]
+  rw [show (5*m-1)=m+(4*m-1) by omega,split_slice]
+  rw [show (4*m-1)=m+(3*m-1) by omega,split_slice]
+  rw [show (3*m-1)=m+(2*m-1) by omega,split_slice]
+  rw [show (2*m-1)=m+(1*m-1) by omega,split_slice]
+  unfold word6
+  simp only [List.append_assoc]
+  have b0 := constant_slice 6 m 0 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 0*m=0 by omega] at b0
+  have b1 := constant_slice 6 m 1 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 1*m=0+m by omega] at b1
+  have b2 := constant_slice 6 m 2 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 2*m=0+m+m by omega] at b2
+  have b3 := constant_slice 6 m 3 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 3*m=0+m+m+m by omega] at b3
+  have b4 := constant_slice 6 m 4 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 4*m=0+m+m+m+m by omega] at b4
+  have b5 := constant_slice 6 m 5 (m-1) (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 5*m=0+m+m+m+m+m by omega] at b5
+  simp only [b0,b1,b2,b3,b4,b5]
+  <;> rfl
+
+private def word8 (m : ℕ) := List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate (m-1) true
+
+private lemma get_word8 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word8 m := by
+  obtain ⟨n,_,hp,hq⟩ := witness_pair 8 m (by decide) hm
+  refine ⟨n,?_⟩
+  unfold columnWord;rw [hp,hq]
+  change (List.range (8*m-1)).map (bit _ _)=_
+  rw [List.range_eq_range']
+  change slice _ _ 0 (8*m-1)=_
+  rw [show (8*m-1)=m+(7*m-1) by omega,split_slice]
+  rw [show (7*m-1)=m+(6*m-1) by omega,split_slice]
+  rw [show (6*m-1)=m+(5*m-1) by omega,split_slice]
+  rw [show (5*m-1)=m+(4*m-1) by omega,split_slice]
+  rw [show (4*m-1)=m+(3*m-1) by omega,split_slice]
+  rw [show (3*m-1)=m+(2*m-1) by omega,split_slice]
+  rw [show (2*m-1)=m+(1*m-1) by omega,split_slice]
+  unfold word8
+  simp only [List.append_assoc]
+  have b0 := constant_slice 8 m 0 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 0*m=0 by omega] at b0
+  have b1 := constant_slice 8 m 1 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 1*m=0+m by omega] at b1
+  have b2 := constant_slice 8 m 2 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 2*m=0+m+m by omega] at b2
+  have b3 := constant_slice 8 m 3 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 3*m=0+m+m+m by omega] at b3
+  have b4 := constant_slice 8 m 4 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 4*m=0+m+m+m+m by omega] at b4
+  have b5 := constant_slice 8 m 5 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 5*m=0+m+m+m+m+m by omega] at b5
+  have b6 := constant_slice 8 m 6 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 6*m=0+m+m+m+m+m+m by omega] at b6
+  have b7 := constant_slice 8 m 7 (m-1) (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 7*m=0+m+m+m+m+m+m+m by omega] at b7
+  simp only [b0,b1,b2,b3,b4,b5,b6,b7]
+  <;> rfl
+
+private def content (w : List Bool) : ℕ :=
+  Int.gcd (((w.foldl step (1,1)).1 : ℤ)-w.count false) (((w.foldl step (1,1)).2 : ℤ)+w.count true)
+
+private lemma content_column (n : ℕ) : a n=content (columnWord n) := rfl
+private def A2 {R : Type*} [CommRing R] (z : R) : R := (-1) + (1)*z^1
+private def B2 {R : Type*} [CommRing R] (z : R) : R := (2)
+private lemma content2 (t : ℕ) : content (word2 (t+1)) =
+    (t+1)*Int.gcd (A2 ((t+1:ℕ):ℤ)) (B2 ((t+1:ℕ):ℤ)) := by
+  unfold content word2
+  simp only [List.foldl_append,List.count_append,List.count_replicate,fold_zeros,fold_ones,
+    Nat.add_sub_cancel]
+  calc
+    _ = Int.gcd (((t+1:ℕ):ℤ)*A2 ((t+1:ℕ):ℤ)) (((t+1:ℕ):ℤ)*B2 ((t+1:ℕ):ℤ)) := by
+      congr 1 <;> simp [A2,B2] <;> push_cast <;> ring
+    _ = _ := by rw [Int.gcd_mul_left];rfl
+
+private lemma bound2 (z : ℤ) : Int.gcd (A2 z) (B2 z) ∣ 2 := by
+  have a := Int.gcd_dvd_left (A2 z) (B2 z)
+  have b := Int.gcd_dvd_right (A2 z) (B2 z)
+  have c := dvd_add (dvd_mul_of_dvd_right a (0)) (dvd_mul_of_dvd_right b ((1)))
+  have e : (0)*A2 z + ((1))*B2 z = 2 := by unfold A2 B2;ring
+  rw [e] at c
+  exact_mod_cast c
+private def A4 {R : Type*} [CommRing R] (z : R) : R := (-2) + (2)*z^1 + (1)*z^3
+private def B4 {R : Type*} [CommRing R] (z : R) : R := (4) + (1)*z^1 + (1)*z^2
+private lemma content4 (t : ℕ) : content (word4 (t+1)) =
+    (t+1)*Int.gcd (A4 ((t+1:ℕ):ℤ)) (B4 ((t+1:ℕ):ℤ)) := by
+  unfold content word4
+  simp only [List.foldl_append,List.count_append,List.count_replicate,fold_zeros,fold_ones,
+    Nat.add_sub_cancel]
+  calc
+    _ = Int.gcd (((t+1:ℕ):ℤ)*A4 ((t+1:ℕ):ℤ)) (((t+1:ℕ):ℤ)*B4 ((t+1:ℕ):ℤ)) := by
+      congr 1 <;> simp [A4,B4] <;> push_cast <;> ring
+    _ = _ := by rw [Int.gcd_mul_left];rfl
+
+private lemma bound4 (z : ℤ) : Int.gcd (A4 z) (B4 z) ∣ 10 := by
+  have a := Int.gcd_dvd_left (A4 z) (B4 z)
+  have b := Int.gcd_dvd_right (A4 z) (B4 z)
+  have c := dvd_add (dvd_mul_of_dvd_right a ((3) + (1)*z^1)) (dvd_mul_of_dvd_right b ((4) + (-2)*z^1 + (-1)*z^2))
+  have e : ((3) + (1)*z^1)*A4 z + ((4) + (-2)*z^1 + (-1)*z^2)*B4 z = 10 := by unfold A4 B4;ring
+  rw [e] at c
+  exact_mod_cast c
+private def A6 {R : Type*} [CommRing R] (z : R) : R := (-3) + (3)*z^1 + (4)*z^3 + (1)*z^5
+private def B6 {R : Type*} [CommRing R] (z : R) : R := (6) + (3)*z^1 + (4)*z^2 + (1)*z^3 + (1)*z^4
+private lemma content6 (t : ℕ) : content (word6 (t+1)) =
+    (t+1)*Int.gcd (A6 ((t+1:ℕ):ℤ)) (B6 ((t+1:ℕ):ℤ)) := by
+  unfold content word6
+  simp only [List.foldl_append,List.count_append,List.count_replicate,fold_zeros,fold_ones,
+    Nat.add_sub_cancel]
+  calc
+    _ = Int.gcd (((t+1:ℕ):ℤ)*A6 ((t+1:ℕ):ℤ)) (((t+1:ℕ):ℤ)*B6 ((t+1:ℕ):ℤ)) := by
+      congr 1 <;> simp [A6,B6] <;> push_cast <;> ring
+    _ = _ := by rw [Int.gcd_mul_left];rfl
+
+private lemma bound6 (z : ℤ) : Int.gcd (A6 z) (B6 z) ∣ 30 := by
+  have a := Int.gcd_dvd_left (A6 z) (B6 z)
+  have b := Int.gcd_dvd_right (A6 z) (B6 z)
+  have c := dvd_add (dvd_mul_of_dvd_right a ((8) + (7)*z^1 + (4)*z^2 + (2)*z^3)) (dvd_mul_of_dvd_right b ((9) + (-5)*z^1 + (-5)*z^2 + (-2)*z^3 + (-2)*z^4))
+  have e : ((8) + (7)*z^1 + (4)*z^2 + (2)*z^3)*A6 z + ((9) + (-5)*z^1 + (-5)*z^2 + (-2)*z^3 + (-2)*z^4)*B6 z = 30 := by unfold A6 B6;ring
+  rw [e] at c
+  exact_mod_cast c
+private def A8 {R : Type*} [CommRing R] (z : R) : R := (-4) + (4)*z^1 + (10)*z^3 + (6)*z^5 + (1)*z^7
+private def B8 {R : Type*} [CommRing R] (z : R) : R := (8) + (6)*z^1 + (10)*z^2 + (5)*z^3 + (6)*z^4 + (1)*z^5 + (1)*z^6
+private lemma content8 (t : ℕ) : content (word8 (t+1)) =
+    (t+1)*Int.gcd (A8 ((t+1:ℕ):ℤ)) (B8 ((t+1:ℕ):ℤ)) := by
+  unfold content word8
+  simp only [List.foldl_append,List.count_append,List.count_replicate,fold_zeros,fold_ones,
+    Nat.add_sub_cancel]
+  calc
+    _ = Int.gcd (((t+1:ℕ):ℤ)*A8 ((t+1:ℕ):ℤ)) (((t+1:ℕ):ℤ)*B8 ((t+1:ℕ):ℤ)) := by
+      congr 1 <;> simp [A8,B8] <;> push_cast <;> ring
+    _ = _ := by rw [Int.gcd_mul_left];rfl
+
+private lemma bound8 (z : ℤ) : Int.gcd (A8 z) (B8 z) ∣ 1084 := by
+  have a := Int.gcd_dvd_left (A8 z) (B8 z)
+  have b := Int.gcd_dvd_right (A8 z) (B8 z)
+  have c := dvd_add (dvd_mul_of_dvd_right a ((237) + (330)*z^1 + (317)*z^2 + (251)*z^3 + (80)*z^4 + (48)*z^5)) (dvd_mul_of_dvd_right b ((254) + (-144)*z^1 + (-216)*z^2 + (-146)*z^3 + (-219)*z^4 + (-32)*z^5 + (-48)*z^6))
+  have e : ((237) + (330)*z^1 + (317)*z^2 + (251)*z^3 + (80)*z^4 + (48)*z^5)*A8 z + ((254) + (-144)*z^1 + (-216)*z^2 + (-146)*z^3 + (-219)*z^4 + (-32)*z^5 + (-48)*z^6)*B8 z = 1084 := by unfold A8 B8;ring
+  rw [e] at c
+  exact_mod_cast c
 
 end OMA.S_oeis_a400888
