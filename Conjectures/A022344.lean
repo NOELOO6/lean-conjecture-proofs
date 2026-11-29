@@ -5,6 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Data.Nat.GCD.Basic
+import Mathlib.Data.Nat.Prime.Basic
 
 /-!
 # Ramsey’s Wythoff determinant theorem (A022344)
@@ -631,5 +632,60 @@ theorem hor_row45 :
   constructor
   · push_cast; by_contra! h; nlinarith [mul_pos (by linarith : 0 < 74-46*φ) (by linarith : 0 < 74+46*φ-46)]
   · push_cast; by_contra! h; nlinarith [mul_nonneg (by linarith : 0 ≤ 46*φ-75) (by linarith : 0 ≤ 46*φ+75-46)]
+
+/-- Successive coefficient pairs for powers of 4−φ, indexed from exponent one. -/
+def primePowerPair : ℕ → ℕ × ℕ
+  | 0 => (1,4)
+  | k+1 => let (x,y) := primePowerPair k; (3*x+y,x+4*y)
+
+private theorem primePower_identity (k : ℕ) :
+    (primePowerPair k).2^2 = 11^(k+1) + (primePowerPair k).1*(primePowerPair k).2
+      + (primePowerPair k).1^2 := by
+  induction k with
+  | zero => decide
+  | succ k ih =>
+    change ((primePowerPair k).1+4*(primePowerPair k).2)^2 = _
+    simp only [primePowerPair]
+    rw [pow_succ 11 (k+1)]
+    nlinarith only [ih]
+
+private theorem primePower_residues (k : ℕ) :
+    (primePowerPair k).1%11 ≠ 0 ∧
+    (primePowerPair k).2%11 = (4*(primePowerPair k).1)%11 ∧
+    (2*(primePowerPair k).1+(primePowerPair k).2)%5=1 := by
+  induction k with
+  | zero => decide
+  | succ k ih =>
+    simp only [primePowerPair]
+    omega
+
+theorem primePower_primitive (k : ℕ) : (primePowerPair k).1.Coprime (primePowerPair k).2 := by
+  apply Nat.coprime_of_dvd
+  intro p hp hx hy
+  let x := (primePowerPair k).1
+  let y := (primePowerPair k).2
+  have h₁ : p ∣ y^2 := dvd_pow hy (by decide)
+  have h₂ : p ∣ x*y+x^2 := dvd_add (dvd_mul_of_dvd_left hx _) (dvd_pow hx (by decide))
+  rw [show y^2=11^(k+1)+(x*y+x^2) by simpa [x,y,add_assoc] using primePower_identity k] at h₁
+  have h₃ := hp.dvd_of_dvd_pow ((Nat.dvd_add_left h₂).mp h₁)
+  rcases (Nat.dvd_prime (by decide : Nat.Prime 11)).mp h₃ with hh|hh
+  · exact hp.ne_one hh
+  · subst p; exact (primePower_residues k).1 (Nat.mod_eq_zero_of_dvd hx)
+
+theorem primePower_horadam (k : ℕ) :
+    let (x,y) := primePowerPair k
+    Nat.gcd (horOdd x y) (horEven x y) = 1 ∧
+    normQ ((horEven x y:ℤ),(horOdd x y:ℤ)) = -(11:ℤ)^(2*(k+1)) := by
+  let x := (primePowerPair k).1
+  let y := (primePowerPair k).2
+  change Nat.gcd (horOdd x y) (horEven x y) = 1 ∧ _
+  constructor
+  · rw [hor_gcd_primitive x y (primePower_primitive k),Nat.gcd_rec,show (2*x+y)%5=1 from (primePower_residues k).2.2]
+    decide
+  · rw [hor_norm]
+    have h := primePower_identity k
+    have hc : (y:ℤ)^2=(11:ℤ)^(k+1)+(x:ℤ)*y+(x:ℤ)^2 := by exact_mod_cast h
+    have hq : normQ ((y:ℤ),(x:ℤ))=(11:ℤ)^(k+1) := by unfold normQ; dsimp; linarith
+    rw [hq,show 2*(k+1)=(k+1)*2 by omega,pow_mul]
 
 end Conjectures.WythoffDeterminants
