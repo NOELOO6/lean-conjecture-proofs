@@ -24,4 +24,14 @@ Distinct seeds give distinct rows. Seeds have $y/x>2$, whereas every strictly la
 
 Finally, $|Q|=|(y-\phi x)(y-\psi x)|$ is invariant under the recurrence and is at most $35T^2$ on the chosen rectangle. At the reached pair, $|Q|=D'(D'+\sqrt5\,r)>(\phi-1)\sqrt5\,r>r$. Each seed therefore gives a different row numbered at most $35T^2+1$. Taking $T=\lfloor\sqrt{(X-1)/35}\rfloor$ proves the stated positive lower density.
 
+
+An explicit bound follows by using all unit multiples of the seed modulo $M$. For each $u\in(\mathbb Z/M\mathbb Z)^\times$, replace $(a,b)$ by $(ua,ub)$. The new recurrence is termwise congruent to $u$ times the original, so the same primes cover it. These $\varphi(M)$ residue classes are distinct because $\gcd(a,b)=1$. The counting argument applies to each class, and injectivity still holds over their union. Consequently
+$$
+\liminf_{X\to\infty}\frac{B(X)}{X}
+\ \ge\ \frac{\varphi(M)}{35M^2}\prod_{p\nmid M}(1-p^{-2})
+\ =\ \frac{6}{35\pi^2\prod_{p\mid M}(p+1)}
+\ >\ 2.45\times 10^{-30}.
+$$
+Here the cover uses the primes $2,3,5,7,11,17,19,23,31,41,47,61,107,181,541,1103,2521$.
+
 [Written proof on LeftToSolve](https://github.com/lefttosolve2/open-math-agents/pull/87775#issuecomment-7262407364)
