@@ -225,4 +225,4 @@ lake exe cache get
 LEAN_NUM_THREADS=1 MIMALLOC_PURGE_DELAY=0 lake build
 ```
 
-The LeftToSolve submission history records upstream review separately. [November 28–29 submissions](LEFTTOSOLVE.md)
+The full catalogue built successfully at commit `9e3d699`, covering entries #1–#183. [Lean build log](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46287679373) · [LeftToSolve submission history](LEFTTOSOLVE.md)
