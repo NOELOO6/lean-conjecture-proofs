@@ -69,3 +69,10 @@ To avoid counting isomorphic branches separately, fix previously chosen phases. 
 [Residue-class density proof](https://github.com/lefttosolve2/open-math-agents/pull/87775#issuecomment-7262649733) · [Nicol (1999)](https://doi.org/10.37236/1476) · [Vsemirnov (2004)](https://cs.uwaterloo.ca/journals/JIS/VOL7/Vsemirnov/vsem5.pdf)
 
 [Reproduce the counts and the adjacent-row certificate](../Research/primefree_covers.py) · [LeftToSolve discussion](https://github.com/lefttosolve2/open-math-agents/pull/87775#issuecomment-7262753631)
+
+An explicit pair of adjacent one-based row numbers is
+```text
+301002015710492190141651019646097650244999300992740978457
+301002015710492190141651019646097650244999300992740978458
+```
+For the first row number $n$, the exact floor $\lfloor n\phi\rfloor$ is $487031492101806192738244086685587887727110497511300095669$; the second floor is one larger. Both consecutive seed pairs have gcd 1 and have the residues in the displayed table. Thus neither row contains a prime. The floors can be checked using $\lfloor n\phi\rfloor=(n+\lfloor\sqrt{5n^2}\rfloor)\mathbin{\mathrm{div}}2$.

@@ -1,5 +1,5 @@
 """Count Fibonacci prime covers by grouping indistinguishable phase choices."""
-from math import gcd, lcm, prod
+from math import gcd, isqrt, lcm, prod
 import sys
 
 VSEMIRNOV = {2: 3, 3: 4, 5: 5, 7: 8, 17: 9, 11: 10, 61: 15, 47: 16,
@@ -48,6 +48,14 @@ def verify_adjacent_rows():
     phases = [0, 2, 3, 4, 1, 5, 8, 13, 11, 16, 17, 29, 32, 7, 79, 61, 47]
     x = [0, 1, 1, 4, 3, 1, 13, 15, 10, 5, 5, 19, 372, 42, 120, 213, 2520]
     y = [1, 1, 4, 6, 0, 3, 0, 9, 55, 0, 2, 3, 7, 56, 59, 348, 1679]
+    row = 301002015710492190141651019646097650244999300992740978457
+    def beat(n):
+        return (n + isqrt(5*n*n)) // 2
+    first_floor = beat(row)
+    assert beat(row+1) == first_floor+1
+    assert gcd(row-1, first_floor) == gcd(row, first_floor+1) == 1
+    assert [(row-1) % p for p in primes] == x
+    assert [first_floor % p for p in primes] == y
     for i in range(720):
         assert any((i-t) % VSEMIRNOV[p] == 0 for p, t in zip(primes, phases))
     for p, t, a, b in zip(primes, phases, x, y):
