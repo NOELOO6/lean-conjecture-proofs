@@ -26,7 +26,7 @@ Lean-verified results for **195 OEIS problems**. Each solution includes the math
 | #20 | A124380 · Logarithmic growth of a generating-function coefficient | Analysis | Proof | [Read solution](solutions/A124380.md) |
 | #21 | A125312 · The prime-input Moessner triangle | Number theory | Disproof | [Read solution](solutions/A125312.md) |
 | #22 | A131357 · Doubling rate of the greedy coprime-sum sequence starting at 2 | Number theory | Proof | [Read solution](solutions/A131357.md) |
-| #23 | A131388 · Permutation conjecture for arbitrary starts in Kimberling’s Rule 1 | Discrete dynamics | Disproof | [Read solution](solutions/A131388.md) |
+| #23 | A131388 · Kimberling’s written Rule 1 with arbitrary starts | Discrete dynamics | Disproof | [Read solution](solutions/A131388.md) |
 | #24 | A133135 · Curtz’s inverse polynomial triangle | Algebra | Proof and disproof | [Read solution](solutions/A133135.md) |
 | #25 | A144841 · Five points and 54 regions of a ball | Discrete geometry | Disproof | [Read solution](solutions/A144841.md) |
 | #26 | A153197 · Adamson’s Bessel-number two-cycle | Enumerative combinatorics | Proof | [Read solution](solutions/A153197.md) |
