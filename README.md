@@ -1301,6 +1301,24 @@ including the parity constraint on the odd denominator.
 
 [OEIS A309666](https://oeis.org/A309666) · [Related periodic continued fractions](https://oeis.org/A071296) · [Lean proof of the minimum](Conjectures/FibonacciRootMinimum.lean) · [Lean recurrence and generating function](Conjectures/A309666.lean)
 
+## Adamson’s Bessel-number two-cycle
+
+Gary W. Adamson conjectured that alternating the binomial transform and
+the padded INVERT transform converges to the Bessel numbers A006789 and
+their binomial transform A153197. For **every rational starting sequence**,
+after r pairs of transforms the first 2r terms agree with the relevant
+limit. The theorem handles both starting orders and both intermediate
+phases.
+
+The proof uses the Jacobi continued fraction for the Bessel numbers from
+Flajolet and Schott. The binomial transform raises every diagonal entry
+of the fraction by one. Applying padded INVERT restores the initial
+entry. Each restored level fixes two more coefficients. Lean also
+identifies the generating-series binomial transform with its finite
+binomial-coefficient sum.
+
+[Adamson’s conjecture](https://oeis.org/A153197) · [Bessel numbers and references](https://oeis.org/A006789) · [Lean proof](Conjectures/A153197.lean) · [Binomial coefficients](Conjectures/BesselBinomialCoefficients.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
