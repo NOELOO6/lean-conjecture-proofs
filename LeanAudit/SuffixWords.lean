@@ -23,11 +23,11 @@ private theorem small_sqrt : (2.236:ℝ) < Real.sqrt 5 ∧ Real.sqrt 5 < 2.237 :
 
 private theorem all_bounds (w : List Bool) : -1 < wordVal w ∧ wordVal w < φ := by
   induction w with
-  | nil => simp [wordVal,Real.goldenRatio_pos]
+  | nil => exact ⟨by norm_num [wordVal],Real.goldenRatio_pos⟩
   | cons b w h =>
     have lo:=mul_lt_mul_of_neg_left h.2 Real.goldenConj_neg
     have hi:=mul_lt_mul_of_neg_left h.1 Real.goldenConj_neg
-    cases b <;> simp only [wordVal,Bool.false_eq_true,ite_false,ite_true,zero_add,true_eq]
+    cases b <;> simp only [wordVal,Bool.false_eq_true,ite_false,ite_true,zero_add]
     all_goals constructor <;> nlinarith [Real.goldenRatio_mul_goldenConj,Real.goldenRatio_add_goldenConj,Real.goldenRatio_pos]
 
 private theorem identities :
@@ -57,7 +57,7 @@ theorem words_below (w : List Bool) (h : noNeighbors w) :
   have hq : (-0.619:ℝ) < ψ ∧ ψ < -0.618 := by
     unfold Real.goldenConj; constructor <;> linarith [small_sqrt.1,small_sqrt.2]
   have neg5 : ψ^5 < 0 := by rw [h5]; linarith [hq.2]
-  have pos4 : 0 < ψ^4 := by positivity
+  have pos4 : 0 < ψ^4 := by rw [show (4:ℕ)=2+2 by decide,pow_add]; exact mul_pos (sq_pos_of_neg Real.goldenConj_neg) (sq_pos_of_neg Real.goldenConj_neg)
   induction w using extraSuffix.induct with
   | case1 w =>
     simp only [extraSuffix,Bool.true_eq,iff_true]
@@ -80,9 +80,13 @@ theorem words_below (w : List Bool) (h : noNeighbors w) :
       cases w with
       | nil => trivial
       | cons a w => exact h.2.2.2.2
-    rw [hv,extraSuffix,←ih hw]
+    change wordVal (false::true::false::false::w) < threshold ↔ extraSuffix w=true
+    refine Iff.trans ?_ (ih hw)
+    rw [hv]
     conv_lhs => rhs; rw [hfix]
-    exact add_lt_add_iff_left.trans (mul_lt_mul_iff_right₀ pos4)
+    constructor
+    · intro hh; by_contra! H; linarith [mul_le_mul_of_nonneg_left H pos4.le]
+    · intro hh; linarith [mul_lt_mul_of_pos_left hh pos4]
   | case3 w hw1 hw2 =>
     have hb : ¬wordVal w < threshold := by
       cases w with
@@ -98,7 +102,7 @@ theorem words_below (w : List Bool) (h : noNeighbors w) :
           | cons b w =>
             cases b with
             | false =>
-              have term : wordVal (false::false::w)=ψ^2*wordVal w := by simp [wordVal]; ring
+              have term : wordVal (false::false::w)=ψ^2*wordVal w := by change 0+ψ*(0+ψ*wordVal w)=_; ring
               have hpos := sq_pos_of_neg Real.goldenConj_neg
               have lo:=mul_lt_mul_of_pos_left (all_bounds w).1 hpos
               rw [term,hE]
@@ -119,5 +123,10 @@ theorem words_below (w : List Bool) (h : noNeighbors w) :
                     · exact (hw1 w rfl).elim
     constructor
     · intro hh; exact (hb hh).elim
-    · intro hh; rw [extraSuffix] at hh <;> simp_all
+    · intro hh
+      rw [extraSuffix] at hh
+      split at hh
+      · exact (hw1 _ rfl).elim
+      · exact (hw2 _ rfl).elim
+      · contradiction
 end Conjectures.LucasOdd
