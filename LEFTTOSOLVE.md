@@ -8,6 +8,7 @@ The following solutions passed the pinned LeftToSolve checker in full. For a tra
 
 | Problem | Mathematical field | Solution | LeftToSolve |
 | --- | --- | --- | --- |
+| A022344 · Wythoff determinant multiplication | Number theory | [Explanation, proof, and Horadam correction](solutions/A022344.md) | [Signed proof on statement #114455](https://github.com/lefttosolve2/open-math-agents/pull/114455#issuecomment-7262078948) |
 | A396695 · The largest eigenvalue of the floored prime LCM matrix | Analysis | [Explanation and proof](solutions/A396695.md) | [Statement discussion #89013](https://github.com/lefttosolve2/open-math-agents/pull/89013#issuecomment-7256395213) |
 | A226729 · A continued fraction for colored compositions and Dyck paths | Enumerative combinatorics | [Explanation and proof](solutions/A226729.md) | [Proof PR #104318](https://github.com/lefttosolve2/open-math-agents/pull/104318) |
 | A270668 · Five-row domino tilings with a central hole | Enumerative combinatorics | [Explanation and proof](solutions/A270668.md) | [Proof PR #104313](https://github.com/lefttosolve2/open-math-agents/pull/104313) |
@@ -139,7 +140,6 @@ At the 10:58 Warsaw check, 41 full-proof pull requests from NOELOO6 had merged. 
 
 - For A358359 the rows containing $L_{2e}$ are exactly the even indices up to $e$ for $e\ge2$. [Single-Lucas-number classification](solutions/A358359-even-lucas.md) · [Written proof on LeftToSolve](https://github.com/lefttosolve2/open-math-agents/pull/81590#issuecomment-7261982316)
 
-- A022344 has a written proof of row classification and the determinant product for every integer shift. [Mathematical proof](solutions/A022344.md) · [LeftToSolve statement discussion](https://github.com/lefttosolve2/open-math-agents/pull/114455#issuecomment-7261716854)
 
 - A308669 has two conjectures. The limit and its displayed digits are proved. The question about infinitely many matching increments remains open. [Explanation and proof](solutions/A131357.md)
 - A268601 and A327551 have earlier independent work. A374385 credits the earlier identification of the cyclotomic denominator. The README records additional prior work entry by entry.

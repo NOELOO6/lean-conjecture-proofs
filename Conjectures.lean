@@ -48,3 +48,4 @@ import Conjectures.TriwordIntervals
 import Conjectures.A399306
 import Conjectures.LucasOddCriterion
 import Conjectures.InverseDerivativeDigits
+import Conjectures.A022344
