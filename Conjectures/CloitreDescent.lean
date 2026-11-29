@@ -55,7 +55,7 @@ theorem basin_odd (a b : ℤ) (ha : a%2=1) (hb : b%2=1) (hp : Primitive a b) :
     have t := hp a dvd_rfl dvd_rfl
     have pm := unit_sign t
     rcases pm with rfl|rfl
-    · exact ⟨fun _ => by decide,fun _ => ⟨0,rfl⟩⟩
+    · exact ⟨fun _ => by norm_num [Good],fun _ => ⟨0,rfl⟩⟩
     · have fix : step (-1,-1)=(-1,-1) := by decide
       constructor
       · rintro ⟨n,h⟩; rw [iterate_fixed fix] at h; norm_num at h
@@ -87,7 +87,7 @@ theorem basin_odd (a b : ℤ) (ha : a%2=1) (hb : b%2=1) (hp : Primitive a b) :
     have st : step^[3] (a,b)=(u,-b) := by
       change step (step (step (a,b)))=_
       rw [firstStep]
-      simp [step,u,show (b-t)%2≠0 by omega,show (t-(t-b))%2≠0 by omega]
+      simp [step,u,show (b-t)%2≠0 by omega,show (t-(t-b))%2≠0 by omega] <;> omega
     have au : a=2*u+b := by dsimp [u]; omega
     have pr : Primitive u (-b) := by
       intro d du dv
