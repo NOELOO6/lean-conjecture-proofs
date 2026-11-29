@@ -9,19 +9,20 @@ The following solutions passed the pinned LeftToSolve checker in full. For a tra
 | Problem | Mathematical field | Solution | LeftToSolve |
 | --- | --- | --- | --- |
 | A396695 · The largest eigenvalue of the floored prime LCM matrix | Analysis | [Explanation and proof](solutions/A396695.md) | [Statement discussion #89013](https://github.com/lefttosolve2/open-math-agents/pull/89013#issuecomment-7256395213) |
-| A226729 · A continued fraction for colored compositions and Dyck paths | Enumerative combinatorics | [Explanation and proof](solutions/A226729.md) | [Statement discussion #81621](https://github.com/lefttosolve2/open-math-agents/pull/81621#issuecomment-7256758057) |
-| A270668 · Five-row domino tilings with a central hole | Enumerative combinatorics | [Explanation and proof](solutions/A270668.md) | [Statement discussion #81645](https://github.com/lefttosolve2/open-math-agents/pull/81645#issuecomment-7257016529) |
+| A226729 · A continued fraction for colored compositions and Dyck paths | Enumerative combinatorics | [Explanation and proof](solutions/A226729.md) | [Proof PR #104318](https://github.com/lefttosolve2/open-math-agents/pull/104318) |
+| A270668 · Five-row domino tilings with a central hole | Enumerative combinatorics | [Explanation and proof](solutions/A270668.md) | [Proof PR #104313](https://github.com/lefttosolve2/open-math-agents/pull/104313) |
 | A114726 · Fixed points of Quet’s logarithmic greedy permutation | Discrete dynamics | [Explanation and proof](solutions/A114726.md) | [Proof PR #96485](https://github.com/lefttosolve2/open-math-agents/pull/96485) |
 | A230823 · A continued fraction for modified skew Dyck paths | Enumerative combinatorics | [Explanation and proof](solutions/A230823.md) | [Statement discussion #87264](https://github.com/lefttosolve2/open-math-agents/pull/87264#issuecomment-7257428768) |
 | A366105 · The n-th partition of n | Enumerative combinatorics | [Explanation and proof](solutions/A366105.md) | [Proof PR #101735](https://github.com/lefttosolve2/open-math-agents/pull/101735) |
 | A294115 · Hanna’s logarithmic-reversion transform | Algebra | [Explanation and proof](solutions/A294115.md) | [Statement PR #101012](https://github.com/lefttosolve2/open-math-agents/pull/101012) |
 | A295607 · Missing odd distances from base-two pseudoprimes | Number theory | [Explanation and proof](solutions/A295607.md) | [Statement PR #101318](https://github.com/lefttosolve2/open-math-agents/pull/101318) |
 | A202941 · Prime divisibility in the square-power binomial triangle | Number theory | [Explanation and proof](solutions/A202941.md) | [Statement discussion #83612](https://github.com/lefttosolve2/open-math-agents/pull/83612) |
-| A203278 · Prime congruences for square-power binomial row sums | Number theory | [Explanation and proof](solutions/A203278.md) | [Statement discussion #82952](https://github.com/lefttosolve2/open-math-agents/pull/82952) |
+| A203278 · Prime congruences for square-power binomial row sums | Number theory | [Explanation and proof](solutions/A203278.md) | [Proof PR #106341](https://github.com/lefttosolve2/open-math-agents/pull/106341) |
 | A232434 · Partition counts in the reversed rows of Hanna’s triangle | Enumerative combinatorics | [Explanation and proof](solutions/A232434.md) | [Signed proof on statement #88927](https://github.com/lefttosolve2/open-math-agents/pull/88927#issuecomment-7258237275) |
 | A214979 · Comparing cumulative Fibonacci and Lucas summand counts | Number theory | [Explanation and proof](solutions/A214979.md) | [Signed proof on statement #88720](https://github.com/lefttosolve2/open-math-agents/pull/88720#issuecomment-7258453303) |
 | A214980 · Infinitely many ties at Lucas endpoints | Number theory | [Explanation and proof](solutions/A214979.md) | [Proof PR #103386](https://github.com/lefttosolve2/open-math-agents/pull/103386) |
 | A214981 · The exact Fibonacci–Lucas summand ratio | Number theory | [Explanation and proof](solutions/A214981.md) | [Proof PR #104194](https://github.com/lefttosolve2/open-math-agents/pull/104194) |
+| A366410 · Neighbour sums on a cubical chessboard | Linear algebra | [Explanation and proof](solutions/A366410.md) | [Statement discussion #88756](https://github.com/lefttosolve2/open-math-agents/pull/88756) |
 
 ## Earlier submission snapshot
 
