@@ -459,10 +459,14 @@ private noncomputable def headFalse (U : Finset α) :
     | none =>
       cases y with
       | none => rfl
-      | some y => exact Option.noConfusion he
+      | some y =>
+        have hne : (none : Option α)=some y.val := he
+        cases hne
     | some x =>
       cases y with
-      | none => exact Option.noConfusion he
+      | none =>
+        have hne : some x.val=(none : Option α) := he
+        cases hne
       | some y =>
         have hval : some x.val=some y.val := he
         exact congrArg some (Subtype.ext (Option.some.inj hval))
