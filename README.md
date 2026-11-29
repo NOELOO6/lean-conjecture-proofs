@@ -1461,6 +1461,10 @@ Every finite binary word has a rational limiting frequency in Dekking’s two-bl
 
 The proof uses the authors’ representation of Dekking’s word as the image of the base-3/2 Thue–Morse word under 0 ↦ 010 and 1 ↦ 101. For the underlying word, applying the substitution twice to a periodic signed weight multiplies its squared norm by at most 15 as the period grows by a factor of 4. This gives cancellation on blocks of length 9ᵏ and yields the one-letter frequencies on dyadic residue classes. Pulling a factor of length L back through its three possible starting positions leaves at most 2(L−1) unresolved adjacent pairs in total. After d rounds their normalized contribution is bounded by (L−1)(2/3)ᵈ. The resulting rational recursion also pairs each reversed factor with the reflected starting position.
 
+## OEIS A144841 · Five points and 54 regions of a ball
+
+Five integer points on the sphere of radius 3990 determine ten planes. The proof gives 54 integer points strictly inside the ball, each with a different pattern of signs against the ten planes. The intermediate value theorem puts them in distinct connected components of the complement. This refutes the proposed maximum of 41. Sugaku_day and Taichi Aoki had already reported a configuration with 54 regions in 2025. [Lean certificate](Conjectures/A144841.lean) · [OEIS entry and earlier examples](https://oeis.org/A144841)
+
 ## Replay
 
 With elan installed, run the following commands from this directory.
