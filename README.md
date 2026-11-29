@@ -1657,6 +1657,14 @@ Granvik verified the signed exponential parametrization numerically through 200.
 
 [Original conjecture](https://oeis.org/A374412) · [Exponent formula and uniqueness](Conjectures/A374412.lean) · [Original generating series](Conjectures/CyclotomicOriginalSeries.lean)
 
+## The parameter in the truncated prime-counting asymptotic
+
+Rocchelli asked whether the displayed expression is asymptotic to the inverse truncated Riemann counting function exactly when A = 2. Under the usual ratio-one definition, all values of A give asymptotically equivalent expressions. If 2 works, then 0 works as well. This disproves the biconditional for the source sequence, for every integration cutoff, and indeed for any sequence.
+
+The difference of the expressions for A and B is exactly (B−A)n/log n. A sharper error term could therefore distinguish a coefficient at that scale. Its value for the actual inverse counting sequence is a separate question.
+
+[Original conjecture](https://oeis.org/A397443) · [Lean refutation and exact difference](Conjectures/A397443.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
