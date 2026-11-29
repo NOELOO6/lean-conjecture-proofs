@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **159 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **183 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -163,6 +163,30 @@ Lean-verified results for **159 OEIS problems**. Each solution includes the math
 | #157 | A338043 · Edges of two equally spaced fans | Discrete geometry | Proof | [Read solution](solutions/A338043.md) |
 | #158 | A307804 · Column recurrences for labelled digraph components | Enumerative combinatorics | Proof | [Read solution](solutions/A307804.md) |
 | #159 | A230823 · A continued fraction for modified skew Dyck paths | Enumerative combinatorics | Proof | [Read solution](solutions/A230823.md) |
+| #160 | A286429 · Highest island in a number square | Discrete geometry | Proof | [Read solution](solutions/A286429.md) |
+| #161 | A286430 · Water around the largest island | Discrete geometry | Proof and disproof | [Read solution](solutions/A286430.md) |
+| #162 | A366105 · The n-th partition of n | Enumerative combinatorics | Proof | [Read solution](solutions/A366105.md) |
+| #163 | A285766 · Maximum spillway height of a once-bent lake | Discrete geometry | Proof | [Read solution](solutions/A285766.md) |
+| #164 | A360753 · Three identities for the inverse 2-Stirling triangle | Enumerative combinatorics | Proof | [Read solution](solutions/A360753.md) |
+| #165 | A294115 · Hanna’s logarithmic-reversion transform | Algebra | Proof | [Read solution](solutions/A294115.md) |
+| #166 | A295607 · Missing odd distances from base-two pseudoprimes | Number theory | Proof | [Read solution](solutions/A295607.md) |
+| #167 | A232434 · Weighted partitions in the reversed rows of Hanna’s triangle | Enumerative combinatorics | Proof | [Read solution](solutions/A232434.md) |
+| #168 | A331905 · Spanning trees in the multigraph cube of a cycle | Graph theory | Proof | [Read solution](solutions/A331905.md) |
+| #169 | A299322 · Ranks of alternating power towers | Enumerative combinatorics | Proof | [Read solution](solutions/A299322.md) |
+| #170 | A214979 · Greedy Lucas and Zeckendorf summand totals | Number theory | Proof | [Read solution](solutions/A214979.md) |
+| #171 | A214980 · Infinitely many ties at Lucas endpoints | Number theory | Proof | [Read solution](solutions/A214979.md) |
+| #172 | A214981 · The exact Fibonacci–Lucas summand ratio | Number theory | Proof | [Read solution](solutions/A214981.md) |
+| #173 | A117414 · Euler triangle and binomial moments | Enumerative combinatorics | Proof | [Read solution](solutions/A117414.md) |
+| #174 | A131649 · Improper two-colorings of odd cycles | Graph theory | Disproof under dihedral equivalence | [Read solution](solutions/A131649.md) |
+| #175 | A202941 · Prime divisibility in the square-power binomial triangle | Number theory | Proof | [Read solution](solutions/A202941.md) |
+| #176 | A203278 · Prime congruences for square-power binomial row sums | Number theory | Proof | [Read solution](solutions/A203278.md) |
+| #177 | A357097 · Knuth multiplication respects Wythoff row labels | Number theory | Proof | [Read solution](solutions/A357097.md) |
+| #178 | A295089 · The palindrome 313 and odd-cycle colorings | Graph theory | Disproof under dihedral equivalence | [Read solution](solutions/A295089.md) |
+| #179 | A366410 · Neighbour sums on a cubical chessboard | Linear algebra | Proof | [Read solution](solutions/A366410.md) |
+| #180 | A192062 · Successive prime quotients in Ramsey’s arrays | Number theory | Proof | [Read solution](solutions/A192062.md) |
+| #181 | A339950 · Run lengths in arithmetic sections of the Fibonacci word | Combinatorics on words | Proof | [Read solution](solutions/A339950.md) |
+| #182 | A006848 · Extreme symmetric doubly substochastic matrices | Linear algebra | Disproof | [Read solution](solutions/A006848.md) |
+| #183 | A397059 · Tree polyplets and exponential growth | Enumerative combinatorics | Disproof | [Read solution](solutions/A397059.md) |
 
 ## Mathematical fields
 
@@ -170,18 +194,18 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 
 | Mathematical field | Problems |
 | --- | ---: |
-| Number theory | 49 |
-| Enumerative combinatorics | 48 |
-| Graph theory | 11 |
+| Number theory | 57 |
+| Enumerative combinatorics | 54 |
+| Graph theory | 14 |
+| Discrete geometry | 11 |
 | Analysis | 10 |
-| Combinatorics on words | 9 |
-| Algebra | 8 |
-| Discrete geometry | 8 |
+| Combinatorics on words | 10 |
+| Algebra | 9 |
 | Discrete dynamics | 6 |
-| Linear algebra | 4 |
+| Linear algebra | 6 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **159** |
+| **Total** | **183** |
 
 ## Related work
 
