@@ -1,6 +1,6 @@
 # LeftToSolve proof index, 29 November 2026
 
-This index covers 99 registered OEIS entries formalized during the November 28–29 session. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. Each Lean link opens the theorems and their exact hypotheses. The repository README gives mathematical context and credits.
+This index covers 99 registered OEIS entries formalized during the November 28–29 session. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. Each Lean link opens the theorems and their exact hypotheses. The [solution catalogue](README.md) links to the mathematical explanations and credits.
 
 At the 10:58 Warsaw check, 41 full-proof pull requests from NOELOO6 had merged. For entries awaiting translation review, the discussion links to the full proof when available. LeftToSolve reviews the translation before accepting a separate proof pull request. The links below open the live discussions.
 
