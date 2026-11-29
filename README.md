@@ -1546,6 +1546,10 @@ David Nacin constructed two unbounded sequences in which the largest of any four
 
 Rosario Patanè’s prime counterexample has exact lengths 7 for 3359 and 8 for 3358. The upper bounds are explicit programs starting from 1. For the lower bounds, the proof covers arbitrary signed integer registers and all three operations, then uses native evaluation to check the remaining finite searches. [Lean proof](Conjectures/A173419.lean) · [OEIS entry and Patanè’s examples](https://oeis.org/A173419)
 
+## OEIS A260310 · Balanced prime-divisor sums
+
+Every nontrivial balanced pair in Wilson’s enumeration contains exactly one prime. Two pairs, (29,820, 35,407) and (34,350, 35,407), refute the strict-increase conjecture and appear in Wilson’s table. The distinct pair (140,140, 141,601) refutes the conjecture that a smaller composite member must be divisible by six. [Lean proof](Conjectures/A260310.lean) · [OEIS entry](https://oeis.org/A260310) · [Wilson’s table](https://oeis.org/A260310/b260310.txt)
+
 ## Replay
 
 With elan installed, run the following commands from this directory.
