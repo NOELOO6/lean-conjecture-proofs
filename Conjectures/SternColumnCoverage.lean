@@ -171,6 +171,74 @@ private lemma constant_slice (d m i length : ℕ) (hd : 0<d) (hm : 2≤m) (he : 
   have hh := block_bit d m i (s-i*m) hd hm he (bound _ (by omega))
   rwa [Nat.add_sub_of_le hl] at hh
 
+/-- Alternating runs of length m, with a final run of length m-1. The index
+counts the number of complete pairs before the last pair. -/
+private def alternatingRuns (m : ℕ) : ℕ → List Bool
+  | 0 => List.replicate m false ++ List.replicate (m-1) true
+  | h+1 => List.replicate m false ++ (List.replicate m true ++ alternatingRuns m h)
+
+private lemma even_slice_tail (m : ℕ) (hm : 2≤m) (k i d : ℕ)
+    (hd : d=2*(i+k+1)) :
+    slice (3*(d*m-1)-d) (d*m-1) (2*i*m) (2*(k+1)*m-1)=alternatingRuns m k := by
+  induction k generalizing i with
+  | zero =>
+    have pos : 0<d := by omega
+    have even : Even d := ⟨d/2,by omega⟩
+    have zeros := constant_slice d m (2*i) m pos hm even (by
+      intro j hj
+      have b := Nat.mul_le_mul_left d (by omega : j+1≤m)
+      rw [Nat.mul_succ] at b
+      omega)
+    have ones := constant_slice d m (2*i+1) (m-1) pos hm even (by
+      intro j hj
+      have b := Nat.mul_le_mul_left d (by omega : j+2≤m)
+      rw [Nat.mul_add,Nat.mul_two] at b
+      omega)
+    have eo : decide ((2*i+1)%2=1)=true := by simp <;> omega
+    have ez : decide ((2*i)%2=1)=false := by simp <;> omega
+    rw [show 2*(0+1)*m-1=m+(m-1) by omega,split_slice]
+    rw [show 2*i*m+m=(2*i+1)*m by ring]
+    simpa [alternatingRuns,eo,ez] using congrArg₂ List.append zeros ones
+  | succ k ih =>
+    have pos : 0<d := by omega
+    have even : Even d := ⟨d/2,by omega⟩
+    have zeros := constant_slice d m (2*i) m pos hm even (by
+      intro j hj
+      have b := Nat.mul_le_mul_left d (by omega : j+1≤m)
+      rw [Nat.mul_succ] at b
+      omega)
+    have ones := constant_slice d m (2*i+1) m pos hm even (by
+      intro j hj
+      have b := Nat.mul_le_mul_left d (by omega : j+1≤m)
+      rw [Nat.mul_succ] at b
+      omega)
+    have eo : decide ((2*i+1)%2=1)=true := by simp <;> omega
+    have ez : decide ((2*i)%2=1)=false := by simp <;> omega
+    have id : 2*(k+1+1)*m-1=m+(m+(2*(k+1)*m-1)) := by
+      have eq : 2*(k+1+1)*m=2*(k+1)*m+2*m := by ring
+      have lb := Nat.mul_le_mul_right m (by omega : 1≤2*(k+1))
+      simp only [one_mul] at lb
+      omega
+    rw [id,split_slice,split_slice _ _ _ m (2*(k+1)*m-1)]
+    rw [show 2*i*m+m=(2*i+1)*m by ring,show (2*i+1)*m+m=2*(i+1)*m by ring]
+    have tail := ih (i+1) (by omega)
+    simpa [alternatingRuns,eo,ez] using congrArg₂ List.append zeros (congrArg₂ List.append ones tail)
+
+private theorem get_alternating (m h : ℕ) (hm : 2≤m) :
+    ∃ n,columnWord n=alternatingRuns m h := by
+  let d := 2*(h+1)
+  obtain ⟨n,_,hp,hq⟩ := witness_pair d m (by dsimp [d];omega) hm
+  refine ⟨n,?_⟩
+  unfold columnWord;rw [hp,hq]
+  simp only [bind_pure_comp]
+  change @List.map ℤ Bool _ (@List.map ℕ ℤ (fun k : ℕ => (k:ℤ)) (List.range (d*m-1)))=_
+  rw [List.map_map]
+  change @List.map ℕ Bool (bit (3*(d*m-1)-d) (d*m-1)) (List.range (d*m-1))=_
+  rw [List.range_eq_range']
+  change slice _ _ 0 (d*m-1)=_
+  simpa [d] using even_slice_tail m hm h 0 d (by dsimp [d];omega)
+#print axioms get_alternating
+
 private def word2 (m : ℕ) := List.replicate m false ++ List.replicate (m-1) true
 
 private lemma get_word2 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word2 m := by
@@ -341,6 +409,73 @@ private lemma get_word10 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word10 m :=
   simp only [one_mul,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9]
   <;> rfl
 
+private def word16 (m : ℕ) := List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate (m-1) true
+
+private lemma get_word16 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word16 m := by
+  obtain ⟨n,_,hp,hq⟩ := witness_pair 16 m (by decide) hm
+  refine ⟨n,?_⟩
+  unfold columnWord;rw [hp,hq]
+  simp only [bind_pure_comp]
+  change @List.map ℤ Bool _ (@List.map ℕ ℤ (fun k : ℕ => (k:ℤ)) (List.range (16*m-1)))=_
+  rw [List.map_map]
+  change @List.map ℕ Bool (bit (3*(16*m-1)-16) (16*m-1)) (List.range (16*m-1))=_
+  rw [List.range_eq_range']
+  change slice _ _ 0 (16*m-1)=_
+  rw [split_at _ _ _ (16*m-1) m (15*m-1) (by omega)]
+  rw [split_at _ _ _ (15*m-1) m (14*m-1) (by omega)]
+  rw [split_at _ _ _ (14*m-1) m (13*m-1) (by omega)]
+  rw [split_at _ _ _ (13*m-1) m (12*m-1) (by omega)]
+  rw [split_at _ _ _ (12*m-1) m (11*m-1) (by omega)]
+  rw [split_at _ _ _ (11*m-1) m (10*m-1) (by omega)]
+  rw [split_at _ _ _ (10*m-1) m (9*m-1) (by omega)]
+  rw [split_at _ _ _ (9*m-1) m (8*m-1) (by omega)]
+  rw [split_at _ _ _ (8*m-1) m (7*m-1) (by omega)]
+  rw [split_at _ _ _ (7*m-1) m (6*m-1) (by omega)]
+  rw [split_at _ _ _ (6*m-1) m (5*m-1) (by omega)]
+  rw [split_at _ _ _ (5*m-1) m (4*m-1) (by omega)]
+  rw [split_at _ _ _ (4*m-1) m (3*m-1) (by omega)]
+  rw [split_at _ _ _ (3*m-1) m (2*m-1) (by omega)]
+  rw [split_at _ _ _ (2*m-1) m (1*m-1) (by omega)]
+  unfold word16
+  try simp only [List.append_assoc]
+  have b0 := constant_slice 16 m 0 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 0*m=0 by omega] at b0
+  have b1 := constant_slice 16 m 1 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 1*m=0+m by omega] at b1
+  have b2 := constant_slice 16 m 2 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 2*m=0+m+m by omega] at b2
+  have b3 := constant_slice 16 m 3 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 3*m=0+m+m+m by omega] at b3
+  have b4 := constant_slice 16 m 4 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 4*m=0+m+m+m+m by omega] at b4
+  have b5 := constant_slice 16 m 5 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 5*m=0+m+m+m+m+m by omega] at b5
+  have b6 := constant_slice 16 m 6 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 6*m=0+m+m+m+m+m+m by omega] at b6
+  have b7 := constant_slice 16 m 7 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 7*m=0+m+m+m+m+m+m+m by omega] at b7
+  have b8 := constant_slice 16 m 8 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 8*m=0+m+m+m+m+m+m+m+m by omega] at b8
+  have b9 := constant_slice 16 m 9 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 9*m=0+m+m+m+m+m+m+m+m+m by omega] at b9
+  have b10 := constant_slice 16 m 10 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 10*m=0+m+m+m+m+m+m+m+m+m+m by omega] at b10
+  have b11 := constant_slice 16 m 11 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 11*m=0+m+m+m+m+m+m+m+m+m+m+m by omega] at b11
+  have b12 := constant_slice 16 m 12 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 12*m=0+m+m+m+m+m+m+m+m+m+m+m+m by omega] at b12
+  have b13 := constant_slice 16 m 13 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 13*m=0+m+m+m+m+m+m+m+m+m+m+m+m+m by omega] at b13
+  have b14 := constant_slice 16 m 14 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 14*m=0+m+m+m+m+m+m+m+m+m+m+m+m+m+m by omega] at b14
+  have b15 := constant_slice 16 m 15 (m-1) (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 15*m=0+m+m+m+m+m+m+m+m+m+m+m+m+m+m+m by omega] at b15
+  simp only [one_mul,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,b10,b11,b12,b13,b14,b15]
+  <;> rfl
+
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 8192
+
 private def content (w : List Bool) : ℕ :=
   Int.gcd (((w.foldl step (1,1)).1 : ℤ)-w.count false) (((w.foldl step (1,1)).2 : ℤ)+w.count true)
 
@@ -438,6 +573,25 @@ private lemma bound10 (z : ℤ) : Int.gcd (A10 z) (B10 z) ∣ 1230 := by
   have b := Int.gcd_dvd_right (A10 z) (B10 z)
   have c := dvd_add (dvd_mul_of_dvd_right a ((224) + (426)*z^1 + (562)*z^2 + (599)*z^3 + (340)*z^4 + (271)*z^5 + (57)*z^6 + (38)*z^7)) (dvd_mul_of_dvd_right b ((235) + (-134)*z^1 + (-268)*z^2 + (-246)*z^3 + (-492)*z^4 + (-126)*z^5 + (-252)*z^6 + (-19)*z^7 + (-38)*z^8))
   have e : ((224) + (426)*z^1 + (562)*z^2 + (599)*z^3 + (340)*z^4 + (271)*z^5 + (57)*z^6 + (38)*z^7)*A10 z + ((235) + (-134)*z^1 + (-268)*z^2 + (-246)*z^3 + (-492)*z^4 + (-126)*z^5 + (-252)*z^6 + (-19)*z^7 + (-38)*z^8)*B10 z = 1230 := by unfold A10 B10;ring
+  rw [e] at c
+  exact_mod_cast c
+private def A16 {R : Type*} [CommRing R] (z : R) : R := (-8) + (8)*z^1 + (84)*z^3 + (252)*z^5 + (330)*z^7 + (220)*z^9 + (78)*z^11 + (14)*z^13 + (1)*z^15
+private def B16 {R : Type*} [CommRing R] (z : R) : R := (16) + (28)*z^1 + (84)*z^2 + (126)*z^3 + (252)*z^4 + (210)*z^5 + (330)*z^6 + (165)*z^7 + (220)*z^8 + (66)*z^9 + (78)*z^10 + (13)*z^11 + (14)*z^12 + (1)*z^13 + (1)*z^14
+private lemma content16 (t : ℕ) : content (word16 (t+1)) =
+    (t+1)*Int.gcd (A16 ((t+1:ℕ):ℤ)) (B16 ((t+1:ℕ):ℤ)) := by
+  unfold content word16
+  simp only [List.foldl_append,List.count_append,List.count_replicate,fold_zeros,fold_ones,
+    Nat.add_sub_cancel]
+  calc
+    _ = Int.gcd (((t+1:ℕ):ℤ)*A16 ((t+1:ℕ):ℤ)) (((t+1:ℕ):ℤ)*B16 ((t+1:ℕ):ℤ)) := by
+      congr 1 <;> simp [A16,B16] <;> push_cast <;> ring
+    _ = _ := by rw [Int.gcd_mul_left];rfl
+
+private lemma bound16 (z : ℤ) : Int.gcd (A16 z) (B16 z) ∣ 273103216 := by
+  have a := Int.gcd_dvd_left (A16 z) (B16 z)
+  have b := Int.gcd_dvd_right (A16 z) (B16 z)
+  have c := dvd_add (dvd_mul_of_dvd_right a ((32547130) + (111131104)*z^1 + (261124654)*z^2 + (483219660)*z^3 + (590870238)*z^4 + (792599052)*z^5 + (564995757)*z^6 + (616900422)*z^7 + (259693752)*z^8 + (245211584)*z^9 + (56779309)*z^10 + (48081758)*z^11 + (4739193)*z^12 + (3686039)*z^13)) (dvd_mul_of_dvd_right b ((33342516) + (-19057416)*z^1 + (-66700956)*z^2 + (-105619136)*z^3 + (-369666976)*z^4 + (-193435844)*z^5 + (-677025454)*z^6 + (-160488164)*z^7 + (-561708574)*z^8 + (-66522284)*z^9 + (-232827994)*z^10 + (-13436744)*z^11 + (-47028604)*z^12 + (-1053154)*z^13 + (-3686039)*z^14))
+  have e : ((32547130) + (111131104)*z^1 + (261124654)*z^2 + (483219660)*z^3 + (590870238)*z^4 + (792599052)*z^5 + (564995757)*z^6 + (616900422)*z^7 + (259693752)*z^8 + (245211584)*z^9 + (56779309)*z^10 + (48081758)*z^11 + (4739193)*z^12 + (3686039)*z^13)*A16 z + ((33342516) + (-19057416)*z^1 + (-66700956)*z^2 + (-105619136)*z^3 + (-369666976)*z^4 + (-193435844)*z^5 + (-677025454)*z^6 + (-160488164)*z^7 + (-561708574)*z^8 + (-66522284)*z^9 + (-232827994)*z^10 + (-13436744)*z^11 + (-47028604)*z^12 + (-1053154)*z^13 + (-3686039)*z^14)*B16 z = 273103216 := by unfold A16 B16;ring
   rw [e] at c
   exact_mod_cast c
 
@@ -687,5 +841,92 @@ theorem final_coverage (m : ℕ) (hm : 0<m)
     (h : m%333330≠185997 ∨ 9∣m) : ∃ n, a n=m :=
   h.elim (five_families m hm) (multiple_nine m hm)
 #print axioms final_coverage
+
+
+/-- The ten-run construction at one third of the desired length covers the
+second of the three classes modulo nine. -/
+private lemma ten_factor_three (t : ℕ) (h3 : t%3=2) (h5 : t%5≠0) (h41 : t%41≠21) :
+    Int.gcd (A10 (t:ℤ)) (B10 (t:ℤ))=3 := by
+  let g := Int.gcd (A10 (t:ℤ)) (B10 (t:ℤ))
+  have bound : g ∣ 1230 := bound10 _
+  have z3 : (t:ZMod 3)=2 := (ZMod.natCast_eq_natCast_iff' t 2 3).mpr (by simpa using h3)
+  have has3 : 3 ∣ g := by
+    apply Int.dvd_gcd
+    · apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ 3).mp
+      push_cast [A10];rw [z3];decide
+    · apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ 3).mp
+      push_cast [B10];rw [z3];decide
+  have chk (p : ℕ) (h : p ∣ g) :
+      A10 (t:ZMod p)=0 ∧ B10 (t:ZMod p)=0 := by
+    obtain ⟨ha,hb⟩ := Int.dvd_gcd_iff.mp h
+    exact ⟨by simpa [A10] using (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr ha,
+      by simpa [B10] using (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr hb⟩
+  have no2 : ¬ 2 ∣ g := by
+    intro h
+    have test : ∀ x : ZMod 2, ¬ (A10 x=0 ∧ B10 x=0) := by decide
+    exact test t (chk 2 h)
+  have no5 : ¬ 5 ∣ g := by
+    intro h
+    have test : ∀ x : ZMod 5, A10 x=0 ∧ B10 x=0 → x=0 := by decide
+    exact h5 (by simpa using (ZMod.natCast_eq_natCast_iff' t 0 5).mp (by simpa using test t (chk 5 h)))
+  have no41 : ¬ 41 ∣ g := by
+    intro h
+    have test : ∀ x : ZMod 41, A10 x=0 ∧ B10 x=0 → x=21 := by decide
+    exact h41 (by simpa using (ZMod.natCast_eq_natCast_iff' t 21 41).mp (by simpa using test t (chk 41 h)))
+  have possibilities : ∀ k : Fin 1231, k.val ∣ 1230 → 3 ∣ k.val → ¬ 2 ∣ k.val →
+      ¬ 5 ∣ k.val → ¬ 41 ∣ k.val → k.val=3 := by decide
+  exact possibilities ⟨g,Nat.lt_succ_of_le (Nat.le_of_dvd (by decide) bound)⟩ bound has3 no2 no5 no41
+
+private lemma realize_ten_triple (r : ℕ) (hr : 2≤r) (h3 : r%3=2) (h5 : r%5≠0)
+    (h41 : r%41≠21) : ∃ n, a n=r*3 := by
+  obtain ⟨t,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : r≠0)
+  obtain ⟨n,hw⟩ := get_word10 (t+1) hr
+  exact ⟨n,by rw [content_column,hw,content10,ten_factor_three _ h3 h5 h41]⟩
+
+theorem third_length_ten_runs (m : ℕ) (hm : 0<m) (h : m%9=6) : ∃ n, a n=m := by
+  by_cases e : m%333330≠185997
+  · exact five_families m hm e
+  let k := m/333330
+  let r := 111110*k+61999
+  have back : r*3=m := by dsimp [r,k];omega
+  have h3 : r%3=2 := by omega
+  have h5 : r%5≠0 := by dsimp [r];omega
+  have h41 : r%41≠21 := by dsimp [r];omega
+  simpa only [back] using realize_ten_triple r (by dsimp [r];omega) h3 h5 h41
+
+theorem single_class (m : ℕ) (hm : 0<m) (h : m%999990≠185997) : ∃ n, a n=m := by
+  by_cases e : m%333330≠185997
+  · exact five_families m hm e
+  by_cases d : 9∣m
+  · exact multiple_nine m hm d
+  exact third_length_ten_runs m hm (by omega)
+#print axioms single_class
+
+
+/-- A finite certificate on 30 indices, together with the infinite construction,
+supplies witnesses for the first ten million positive targets. -/
+theorem first_ten_million (m : ℕ) (hm : 0<m) (hi : m≤10000000) : ∃ n,a n=m := by
+  by_cases e : m%333330=185997
+  · let k := m/333330
+    have hk : k<30 := by dsimp [k];omega
+    have recover : 333330*k+185997=m := by dsimp [k];omega
+    by_cases one : k=1
+    · have special : m=519327 := by omega
+      rw [special]
+      obtain ⟨n,hw⟩ := get_word6 173109 (by decide)
+      refine ⟨n,?_⟩
+      rw [content_column,hw,show 173109=173108+1 by decide,content6]
+      decide
+    · have table : ∀ j : Fin 30, j.val≠1 →
+          Int.gcd (A16 ((333330*j.val+185997:ℕ):ℤ)) (B16 ((333330*j.val+185997:ℕ):ℤ))=1 := by decide
+      have unit := table ⟨k,hk⟩ one
+      change Int.gcd (A16 ((333330*k+185997:ℕ):ℤ)) (B16 ((333330*k+185997:ℕ):ℤ))=1 at unit
+      rw [recover] at unit
+      have hl : 2≤m := by omega
+      obtain ⟨n,hw⟩ := get_word16 _ hl
+      have id : m-1+1=m := by omega
+      exact ⟨n,by rw [content_column,hw,←id,content16,id,unit,Nat.mul_one]⟩
+  · exact five_families m hm e
+#print axioms first_ten_million
 
 end OMA.S_oeis_a400888
