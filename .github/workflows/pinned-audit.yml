@@ -35,6 +35,16 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib
+      - name: Check the first-row statement and disproof
+        working-directory: oma
+        run: |
+          mkdir -p statements proofs
+          cp ../Verification/statements/oeis-a185726.lean statements/
+          cp ../Verification/proofs/oeis-a185726.lean proofs/
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          tools/check.sh statements/oeis-a185726.lean
+          tools/check.sh proofs/oeis-a185726.lean
       - name: Check the Stern-vector construction
+        if: always() && !cancelled()
         working-directory: formal-conjectures
         run: lake env lean "$GITHUB_WORKSPACE/Verification/SternColumns.lean"
