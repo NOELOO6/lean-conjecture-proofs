@@ -847,7 +847,23 @@ After summation with weights cⁿ/n!, the result times E(x) is
 E((1+c)x). Taking c = q−1 and c = −1 gives Hanna’s two identities.
 Lean also proves coefficient stabilization in the infinite sums.
 
-[OEIS A177780](https://oeis.org/A177780) · [Lean proof for q = 3](Conjectures/A177780.lean) · [OEIS A177781](https://oeis.org/A177781) · [Lean proof for q = 4](Conjectures/A177781.lean) · [Parameter theorem](Conjectures/HannaProductTranslation.lean)
+[OEIS A177780](https://oeis.org/A177780) · [Lean proof for q = 3](Conjectures/A177780.lean) · [LeftToSolve #54207](https://github.com/lefttosolve2/open-math-agents/pull/54207) · [OEIS A177781](https://oeis.org/A177781) · [Lean proof for q = 4](Conjectures/A177781.lean) · [LeftToSolve #54211](https://github.com/lefttosolve2/open-math-agents/pull/54211) · [Parameter theorem](Conjectures/HannaProductTranslation.lean)
+
+## Divisibility in Hanna’s self-composition equation
+
+Hanna’s two entries use A(x) = (x+A(A(x)))ᵇ with b = 2 and b = 3.
+For every b ≥ 2, the coefficient in degree (b²−1)j+b is divisible
+by (b−1)j+1. Lean constructs the unique normalized rational solution,
+proves it has integral coefficients and the stated support, and proves
+the divisibility for every j ≥ 0.
+
+Write B = x+A(A). The proof constructs an integral series H satisfying
+H = Bᵇ⁺¹ − (b+1)A·A(A) + H(A). Differentiating shows H′ = (b+1)A.
+At the selected degree the corresponding coefficient of H gives the
+integer quotient. Abbondandolo and Majer previously established the
+fixed-point and support properties in their study of Cayley trees.
+
+[OEIS A212392](https://oeis.org/A212392) · [Quadratic Lean proof](Conjectures/A212392.lean) · [OEIS A212425](https://oeis.org/A212425) · [Cubic Lean proof](Conjectures/A212425.lean) · [General Lean theorem](Conjectures/HannaSelfComposition.lean) · [Abbondandolo and Majer, Section 7](https://arxiv.org/html/2610.33287v1#S7)
 
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
