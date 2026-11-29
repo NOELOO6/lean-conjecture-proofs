@@ -1,0 +1,27 @@
+name: Check optimal opening coins
+on:
+  push:
+    branches: [research/two-basket-first-moves]
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [23, 24, 25]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Evaluate the integer Bellman recurrence
+        env:
+          COINS: ${{ matrix.n }}
+          OMP_NUM_THREADS: 4
+        run: |
+          g++ -std=c++20 -O3 -march=native -fopenmp Research/baskets.cpp -o /tmp/baskets
+          /tmp/baskets 13 | head -1 | grep -Fx 'n=13 a(n)=287044 optimal 8'
+          if [ "$COINS" = 23 ]; then /tmp/baskets 22; fi
+          /tmp/baskets "$COINS"
