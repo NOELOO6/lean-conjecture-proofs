@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **182 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **183 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -186,6 +186,7 @@ Lean-verified results for **182 OEIS problems**. Each solution includes the math
 | #180 | A192062 · Successive prime quotients in Ramsey’s arrays | Number theory | Proof | [Read solution](solutions/A192062.md) |
 | #181 | A339950 · Run lengths in arithmetic sections of the Fibonacci word | Combinatorics on words | Proof | [Read solution](solutions/A339950.md) |
 | #182 | A006848 · Extreme symmetric doubly substochastic matrices | Linear algebra | Disproof | [Read solution](solutions/A006848.md) |
+| #183 | A397059 · Tree polyplets and exponential growth | Enumerative combinatorics | Disproof | [Read solution](solutions/A397059.md) |
 
 ## Mathematical fields
 
@@ -194,17 +195,17 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Mathematical field | Problems |
 | --- | ---: |
 | Number theory | 57 |
-| Enumerative combinatorics | 53 |
+| Enumerative combinatorics | 54 |
 | Graph theory | 14 |
 | Discrete geometry | 11 |
 | Analysis | 10 |
-| Algebra | 9 |
 | Combinatorics on words | 10 |
+| Algebra | 9 |
 | Discrete dynamics | 6 |
 | Linear algebra | 6 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **182** |
+| **Total** | **183** |
 
 ## Related work
 

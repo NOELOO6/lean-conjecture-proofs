@@ -16,15 +16,16 @@ The following solutions passed the pinned LeftToSolve checker in full. For a tra
 | A366105 · The n-th partition of n | Enumerative combinatorics | [Explanation and proof](solutions/A366105.md) | [Proof PR #101735](https://github.com/lefttosolve2/open-math-agents/pull/101735) |
 | A294115 · Hanna’s logarithmic-reversion transform | Algebra | [Explanation and proof](solutions/A294115.md) | [Statement PR #101012](https://github.com/lefttosolve2/open-math-agents/pull/101012) |
 | A295607 · Missing odd distances from base-two pseudoprimes | Number theory | [Explanation and proof](solutions/A295607.md) | [Statement PR #101318](https://github.com/lefttosolve2/open-math-agents/pull/101318) |
-| A202941 · Prime divisibility in the square-power binomial triangle | Number theory | [Explanation and proof](solutions/A202941.md) | [Statement discussion #83612](https://github.com/lefttosolve2/open-math-agents/pull/83612) |
+| A202941 · Prime divisibility in the square-power binomial triangle | Number theory | [Explanation and proof](solutions/A202941.md) | [Proof PR #107322](https://github.com/lefttosolve2/open-math-agents/pull/107322) |
 | A203278 · Prime congruences for square-power binomial row sums | Number theory | [Explanation and proof](solutions/A203278.md) | [Proof PR #106341](https://github.com/lefttosolve2/open-math-agents/pull/106341) |
 | A232434 · Partition counts in the reversed rows of Hanna’s triangle | Enumerative combinatorics | [Explanation and proof](solutions/A232434.md) | [Signed proof on statement #88927](https://github.com/lefttosolve2/open-math-agents/pull/88927#issuecomment-7258237275) |
 | A214979 · Comparing cumulative Fibonacci and Lucas summand counts | Number theory | [Explanation and proof](solutions/A214979.md) | [Signed proof on statement #88720](https://github.com/lefttosolve2/open-math-agents/pull/88720#issuecomment-7258453303) |
 | A214980 · Infinitely many ties at Lucas endpoints | Number theory | [Explanation and proof](solutions/A214979.md) | [Proof PR #103386](https://github.com/lefttosolve2/open-math-agents/pull/103386) |
 | A214981 · The exact Fibonacci–Lucas summand ratio | Number theory | [Explanation and proof](solutions/A214981.md) | [Proof PR #104194](https://github.com/lefttosolve2/open-math-agents/pull/104194) |
-| A366410 · Neighbour sums on a cubical chessboard | Linear algebra | [Explanation and proof](solutions/A366410.md) | [Statement discussion #88756](https://github.com/lefttosolve2/open-math-agents/pull/88756) |
+| A366410 · Neighbour sums on a cubical chessboard | Linear algebra | [Explanation and proof](solutions/A366410.md) | [Signed proof in #88756](https://github.com/lefttosolve2/open-math-agents/pull/88756#issuecomment-7258848332) |
 | A357097 · Knuth multiplication respects Wythoff row labels | Number theory | [Explanation and proof](solutions/A357097.md) | [Statement and signed proof #105786](https://github.com/lefttosolve2/open-math-agents/pull/105786) |
 | A339950 · Run lengths in arithmetic sections of the Fibonacci word | Combinatorics on words | [Explanation and proof](solutions/A339950.md) | [Proof PR #107948](https://github.com/lefttosolve2/open-math-agents/pull/107948) |
+| A397059 · Tree polyplets and exponential growth | Enumerative combinatorics | [Explanation and disproof](solutions/A397059.md) | [Signed disproof in #108259](https://github.com/lefttosolve2/open-math-agents/pull/108259#issuecomment-7259218674) |
 
 ## Earlier submission snapshot
 
