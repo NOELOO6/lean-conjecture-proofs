@@ -66,6 +66,7 @@ def deletionCounts (v : Finset ℕ) (g : Finset Face) : Set ℕ :=
 private lemma spoke_count (f : Face) (z : ℕ) : (spokes f z).card=f.card := by
   apply Finset.card_image_of_injOn
   intro a ha b hb e
+  change ({z,a}:Face)={z,b} at e
   have ha' : a ∈ ({z,b}:Face) := by rw [←e];simp
   have hb' : b ∈ ({z,a}:Face) := by rw [e];simp
   simp only [Finset.mem_insert,Finset.mem_singleton] at ha' hb'
@@ -74,11 +75,12 @@ private lemma spoke_count (f : Face) (z : ℕ) : (spokes f z).card=f.card := by
 private lemma move_count {K L : Mesh} (h : Move K L) :
     (K.edges.card+6=3*K.vertices.card) ↔ (L.edges.card+6=3*L.vertices.card) := by
   cases h with
-  | split K f z hf h3 hv hz fresh =>
+  | split f z hf h3 hv hz fresh =>
     simp only [splitFace,Finset.card_union_of_disjoint fresh,spoke_count,h3,
       Finset.card_insert_of_notMem hz]
     omega
-  | flip K d e hd he hs ht disj adjacent =>
+  | flip d e hd he hs ht disj adjacent =>
+    rename_i K
     have out : e ∉ K.edges.erase d := fun h => he (Finset.mem_of_mem_erase h)
     simp only [flipEdge,Finset.card_insert_of_notMem out,Finset.card_erase_of_mem hd]
     have := Finset.card_pos.mpr ⟨d,hd⟩
@@ -86,7 +88,7 @@ private lemma move_count {K L : Mesh} (h : Move K L) :
 
 private lemma sphere_count {K : Mesh} (h : Sphere K) : K.edges.card+6=3*K.vertices.card := by
   induction h with
-  | tetra v hv => simp [tetrahedron,Finset.card_powersetCard,hv]
+  | tetra v hv => simp [tetrahedron,Finset.card_powersetCard,hv] <;> decide
   | forward h step ih => exact (move_count step).mp ih
   | backward h step valid ih => exact (move_count step).mpr ih
 
@@ -131,7 +133,10 @@ private lemma stacked (n : ℕ) (hn : 4≤n) : ∃ K, Sphere K ∧ K.vertices=Fi
         apply Finset.mem_powersetCard.mpr
         exact ⟨by intro x hx;simp [f] at hx ⊢;aesop,by decide⟩
       have add := Finset.mem_image_of_mem (insert n) e
-      simpa [cone,Finset.insert_comm,Finset.insert_left_comm] using add
+      change insert n ({0,1}:Face) ∈ cone f n at add
+      have same : insert n ({0,1}:Face) = {0,1,n} := by ext x;simp;tauto
+      rw [same] at add
+      simpa using add
 
 private lemma size_identity (n : ℕ) (hn : 4≤n) :
     n.choose 2-(3*n-6)=(n-4)*((n-4)+1)/2 := by
@@ -141,7 +146,7 @@ private lemma size_identity (n : ℕ) (hn : 4≤n) :
     have e : 4+k-1=k+3 := by omega
     have f : 3*(4+k)-6=3*k+6 := by omega
     rw [e,f];ring
-  rw [h]
+  rw [h,show 4+k-4=k by omega]
   omega
 
 private lemma row_bound (n : ℕ) (hn : 3<n) :
@@ -165,7 +170,8 @@ private lemma row_bound (n : ℕ) (hn : 3<n) :
       rw [lv,Finset.card_range] at sc
       have se := Finset.card_le_card le
       rw [Finset.card_sdiff_of_subset E,Finset.card_sdiff_of_subset es]
-      omega
+      change allEdges.card-K.edges.card ≤ allEdges.card-e.card
+      exact Nat.sub_le_sub_left (by omega) _
   · rintro len ⟨g,hg,k,hk,rfl⟩
     let e := g ∩ K.edges
     have member : (g \ e).card ∈ deletionCounts v g :=
