@@ -341,6 +341,70 @@ private lemma get_word10 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word10 m :=
   simp only [one_mul,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9]
   <;> rfl
 
+private def word16 (m : ℕ) := List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate (m-1) true
+
+private lemma get_word16 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word16 m := by
+  obtain ⟨n,_,hp,hq⟩ := witness_pair 16 m (by decide) hm
+  refine ⟨n,?_⟩
+  unfold columnWord;rw [hp,hq]
+  simp only [bind_pure_comp]
+  change @List.map ℤ Bool _ (@List.map ℕ ℤ (fun k : ℕ => (k:ℤ)) (List.range (16*m-1)))=_
+  rw [List.map_map]
+  change @List.map ℕ Bool (bit (3*(16*m-1)-16) (16*m-1)) (List.range (16*m-1))=_
+  rw [List.range_eq_range']
+  change slice _ _ 0 (16*m-1)=_
+  rw [split_at _ _ _ (16*m-1) m (15*m-1) (by omega)]
+  rw [split_at _ _ _ (15*m-1) m (14*m-1) (by omega)]
+  rw [split_at _ _ _ (14*m-1) m (13*m-1) (by omega)]
+  rw [split_at _ _ _ (13*m-1) m (12*m-1) (by omega)]
+  rw [split_at _ _ _ (12*m-1) m (11*m-1) (by omega)]
+  rw [split_at _ _ _ (11*m-1) m (10*m-1) (by omega)]
+  rw [split_at _ _ _ (10*m-1) m (9*m-1) (by omega)]
+  rw [split_at _ _ _ (9*m-1) m (8*m-1) (by omega)]
+  rw [split_at _ _ _ (8*m-1) m (7*m-1) (by omega)]
+  rw [split_at _ _ _ (7*m-1) m (6*m-1) (by omega)]
+  rw [split_at _ _ _ (6*m-1) m (5*m-1) (by omega)]
+  rw [split_at _ _ _ (5*m-1) m (4*m-1) (by omega)]
+  rw [split_at _ _ _ (4*m-1) m (3*m-1) (by omega)]
+  rw [split_at _ _ _ (3*m-1) m (2*m-1) (by omega)]
+  rw [split_at _ _ _ (2*m-1) m (1*m-1) (by omega)]
+  unfold word16
+  try simp only [List.append_assoc]
+  have b0 := constant_slice 16 m 0 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 0*m=0 by omega] at b0
+  have b1 := constant_slice 16 m 1 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 1*m=0+m by omega] at b1
+  have b2 := constant_slice 16 m 2 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 2*m=0+m+m by omega] at b2
+  have b3 := constant_slice 16 m 3 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 3*m=0+m+m+m by omega] at b3
+  have b4 := constant_slice 16 m 4 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 4*m=0+m+m+m+m by omega] at b4
+  have b5 := constant_slice 16 m 5 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 5*m=0+m+m+m+m+m by omega] at b5
+  have b6 := constant_slice 16 m 6 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 6*m=0+m+m+m+m+m+m by omega] at b6
+  have b7 := constant_slice 16 m 7 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 7*m=0+m+m+m+m+m+m+m by omega] at b7
+  have b8 := constant_slice 16 m 8 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 8*m=0+m+m+m+m+m+m+m+m by omega] at b8
+  have b9 := constant_slice 16 m 9 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 9*m=0+m+m+m+m+m+m+m+m+m by omega] at b9
+  have b10 := constant_slice 16 m 10 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 10*m=0+m+m+m+m+m+m+m+m+m+m by omega] at b10
+  have b11 := constant_slice 16 m 11 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 11*m=0+m+m+m+m+m+m+m+m+m+m+m by omega] at b11
+  have b12 := constant_slice 16 m 12 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 12*m=0+m+m+m+m+m+m+m+m+m+m+m+m by omega] at b12
+  have b13 := constant_slice 16 m 13 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 13*m=0+m+m+m+m+m+m+m+m+m+m+m+m+m by omega] at b13
+  have b14 := constant_slice 16 m 14 m (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 14*m=0+m+m+m+m+m+m+m+m+m+m+m+m+m+m by omega] at b14
+  have b15 := constant_slice 16 m 15 (m-1) (by decide) hm (by decide) (by intro j h;omega)
+  rw [show 15*m=0+m+m+m+m+m+m+m+m+m+m+m+m+m+m+m by omega] at b15
+  simp only [one_mul,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,b10,b11,b12,b13,b14,b15]
+  <;> rfl
+
 private def content (w : List Bool) : ℕ :=
   Int.gcd (((w.foldl step (1,1)).1 : ℤ)-w.count false) (((w.foldl step (1,1)).2 : ℤ)+w.count true)
 
@@ -438,6 +502,25 @@ private lemma bound10 (z : ℤ) : Int.gcd (A10 z) (B10 z) ∣ 1230 := by
   have b := Int.gcd_dvd_right (A10 z) (B10 z)
   have c := dvd_add (dvd_mul_of_dvd_right a ((224) + (426)*z^1 + (562)*z^2 + (599)*z^3 + (340)*z^4 + (271)*z^5 + (57)*z^6 + (38)*z^7)) (dvd_mul_of_dvd_right b ((235) + (-134)*z^1 + (-268)*z^2 + (-246)*z^3 + (-492)*z^4 + (-126)*z^5 + (-252)*z^6 + (-19)*z^7 + (-38)*z^8))
   have e : ((224) + (426)*z^1 + (562)*z^2 + (599)*z^3 + (340)*z^4 + (271)*z^5 + (57)*z^6 + (38)*z^7)*A10 z + ((235) + (-134)*z^1 + (-268)*z^2 + (-246)*z^3 + (-492)*z^4 + (-126)*z^5 + (-252)*z^6 + (-19)*z^7 + (-38)*z^8)*B10 z = 1230 := by unfold A10 B10;ring
+  rw [e] at c
+  exact_mod_cast c
+private def A16 {R : Type*} [CommRing R] (z : R) : R := (-8) + (8)*z^1 + (84)*z^3 + (252)*z^5 + (330)*z^7 + (220)*z^9 + (78)*z^11 + (14)*z^13 + (1)*z^15
+private def B16 {R : Type*} [CommRing R] (z : R) : R := (16) + (28)*z^1 + (84)*z^2 + (126)*z^3 + (252)*z^4 + (210)*z^5 + (330)*z^6 + (165)*z^7 + (220)*z^8 + (66)*z^9 + (78)*z^10 + (13)*z^11 + (14)*z^12 + (1)*z^13 + (1)*z^14
+private lemma content16 (t : ℕ) : content (word16 (t+1)) =
+    (t+1)*Int.gcd (A16 ((t+1:ℕ):ℤ)) (B16 ((t+1:ℕ):ℤ)) := by
+  unfold content word16
+  simp only [List.foldl_append,List.count_append,List.count_replicate,fold_zeros,fold_ones,
+    Nat.add_sub_cancel]
+  calc
+    _ = Int.gcd (((t+1:ℕ):ℤ)*A16 ((t+1:ℕ):ℤ)) (((t+1:ℕ):ℤ)*B16 ((t+1:ℕ):ℤ)) := by
+      congr 1 <;> simp [A16,B16] <;> push_cast <;> ring
+    _ = _ := by rw [Int.gcd_mul_left];rfl
+
+private lemma bound16 (z : ℤ) : Int.gcd (A16 z) (B16 z) ∣ 273103216 := by
+  have a := Int.gcd_dvd_left (A16 z) (B16 z)
+  have b := Int.gcd_dvd_right (A16 z) (B16 z)
+  have c := dvd_add (dvd_mul_of_dvd_right a ((32547130) + (111131104)*z^1 + (261124654)*z^2 + (483219660)*z^3 + (590870238)*z^4 + (792599052)*z^5 + (564995757)*z^6 + (616900422)*z^7 + (259693752)*z^8 + (245211584)*z^9 + (56779309)*z^10 + (48081758)*z^11 + (4739193)*z^12 + (3686039)*z^13)) (dvd_mul_of_dvd_right b ((33342516) + (-19057416)*z^1 + (-66700956)*z^2 + (-105619136)*z^3 + (-369666976)*z^4 + (-193435844)*z^5 + (-677025454)*z^6 + (-160488164)*z^7 + (-561708574)*z^8 + (-66522284)*z^9 + (-232827994)*z^10 + (-13436744)*z^11 + (-47028604)*z^12 + (-1053154)*z^13 + (-3686039)*z^14))
+  have e : ((32547130) + (111131104)*z^1 + (261124654)*z^2 + (483219660)*z^3 + (590870238)*z^4 + (792599052)*z^5 + (564995757)*z^6 + (616900422)*z^7 + (259693752)*z^8 + (245211584)*z^9 + (56779309)*z^10 + (48081758)*z^11 + (4739193)*z^12 + (3686039)*z^13)*A16 z + ((33342516) + (-19057416)*z^1 + (-66700956)*z^2 + (-105619136)*z^3 + (-369666976)*z^4 + (-193435844)*z^5 + (-677025454)*z^6 + (-160488164)*z^7 + (-561708574)*z^8 + (-66522284)*z^9 + (-232827994)*z^10 + (-13436744)*z^11 + (-47028604)*z^12 + (-1053154)*z^13 + (-3686039)*z^14)*B16 z = 273103216 := by unfold A16 B16;ring
   rw [e] at c
   exact_mod_cast c
 
@@ -687,5 +770,31 @@ theorem final_coverage (m : ℕ) (hm : 0<m)
     (h : m%333330≠185997 ∨ 9∣m) : ∃ n, a n=m :=
   h.elim (five_families m hm) (multiple_nine m hm)
 #print axioms final_coverage
+
+/-- A finite certificate on 30 indices, together with the infinite construction,
+supplies witnesses for the first ten million positive targets. -/
+theorem first_ten_million (m : ℕ) (hm : 0<m) (hi : m≤10000000) : ∃ n,a n=m := by
+  by_cases e : m%333330=185997
+  · let k := m/333330
+    have hk : k<30 := by dsimp [k];omega
+    have recover : 333330*k+185997=m := by dsimp [k];omega
+    by_cases one : k=1
+    · have special : m=519327 := by rw [←recover,one];decide
+      subst m
+      obtain ⟨n,hw⟩ := get_word6 173109 (by decide)
+      refine ⟨n,?_⟩
+      rw [content_column,hw,show 173109=173108+1 by decide,content6]
+      decide
+    · have table : ∀ j : Fin 30, j.val≠1 →
+          Int.gcd (A16 ((333330*j.val+185997:ℕ):ℤ)) (B16 ((333330*j.val+185997:ℕ):ℤ))=1 := by decide
+      have unit := table ⟨k,hk⟩ one
+      change Int.gcd (A16 ((333330*k+185997:ℕ):ℤ)) (B16 ((333330*k+185997:ℕ):ℤ))=1 at unit
+      rw [recover] at unit
+      have hl : 2≤m := by omega
+      obtain ⟨n,hw⟩ := get_word16 _ hl
+      have id : m-1+1=m := by omega
+      exact ⟨n,by rw [content_column,hw,←id,content16,id,unit,Nat.mul_one]⟩
+  · exact five_families m hm e
+#print axioms first_ten_million
 
 end OMA.S_oeis_a400888
