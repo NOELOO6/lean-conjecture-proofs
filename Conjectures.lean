@@ -18,3 +18,4 @@ import Conjectures.EqualFans
 import Conjectures.A307804
 import Conjectures.A230823
 import Conjectures.NumberSquareIslands
+import Conjectures.A366105
