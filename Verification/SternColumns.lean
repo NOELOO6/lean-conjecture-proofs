@@ -190,7 +190,7 @@ private lemma get_word2 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word2 m := b
   rw [show 0*m=0 by omega] at b0
   have b1 := constant_slice 2 m 1 (m-1) (by decide) hm (by decide) (by intro j h;omega)
   rw [show 1*m=0+m by omega] at b1
-  simp only [b0,b1]
+  simp only [one_mul,b0,b1]
   <;> rfl
 
 private def word4 (m : ℕ) := List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate (m-1) true
@@ -218,7 +218,7 @@ private lemma get_word4 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word4 m := b
   rw [show 2*m=0+m+m by omega] at b2
   have b3 := constant_slice 4 m 3 (m-1) (by decide) hm (by decide) (by intro j h;omega)
   rw [show 3*m=0+m+m+m by omega] at b3
-  simp only [b0,b1,b2,b3]
+  simp only [one_mul,b0,b1,b2,b3]
   <;> rfl
 
 private def word6 (m : ℕ) := List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate (m-1) true
@@ -252,7 +252,7 @@ private lemma get_word6 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word6 m := b
   rw [show 4*m=0+m+m+m+m by omega] at b4
   have b5 := constant_slice 6 m 5 (m-1) (by decide) hm (by decide) (by intro j h;omega)
   rw [show 5*m=0+m+m+m+m+m by omega] at b5
-  simp only [b0,b1,b2,b3,b4,b5]
+  simp only [one_mul,b0,b1,b2,b3,b4,b5]
   <;> rfl
 
 private def word8 (m : ℕ) := List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate m true ++ List.replicate m false ++ List.replicate (m-1) true
@@ -292,7 +292,7 @@ private lemma get_word8 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word8 m := b
   rw [show 6*m=0+m+m+m+m+m+m by omega] at b6
   have b7 := constant_slice 8 m 7 (m-1) (by decide) hm (by decide) (by intro j h;omega)
   rw [show 7*m=0+m+m+m+m+m+m+m by omega] at b7
-  simp only [b0,b1,b2,b3,b4,b5,b6,b7]
+  simp only [one_mul,b0,b1,b2,b3,b4,b5,b6,b7]
   <;> rfl
 
 private def content (w : List Bool) : ℕ :=
@@ -496,5 +496,32 @@ theorem outside_residue (m : ℕ) (hm : 0<m) (hex : m%8130≠7137) : ∃ n, a n=
   exact ⟨n,by rw [content_column,hw,content8,good8 _ (by omega) (by omega),Nat.mul_one]⟩
 
 #print axioms outside_residue
+
+
+/-- Surjectivity is equivalent to finding witnesses in one explicit progression. -/
+theorem remaining_progression :
+    (∀ m : ℕ, 0<m → ∃ n, a n=m) ↔ ∀ k : ℕ, ∃ n, a n=8130*k+7137 := by
+  constructor
+  · intro h k;exact h _ (by omega)
+  · intro h m hm
+    by_cases e : m%8130=7137
+    · simpa only [show 8130*(m/8130)+7137=m by omega] using h (m/8130)
+    · exact outside_residue m hm e
+
+/-- The smallest member of the remaining progression has a witness from the
+six-block construction, using the shorter run length 2379. -/
+theorem first_exception : ∃ n, a n=7137 := by
+  obtain ⟨n,hw⟩ := get_word6 2379 (by decide)
+  refine ⟨n,?_⟩
+  rw [content_column,hw,show 2379=2378+1 by decide,content6]
+  decide
+
+theorem initial_coverage (m : ℕ) (hm : 0<m) (h : m<15267) : ∃ n,a n=m := by
+  by_cases ex : m%8130=7137
+  · have : m=7137 := by omega
+    simpa only [this] using first_exception
+  · exact outside_residue m hm ex
+#print axioms remaining_progression
+#print axioms initial_coverage
 
 end OMA.S_oeis_a400888

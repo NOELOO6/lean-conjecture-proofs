@@ -4,12 +4,12 @@ namespace Conjectures.KimberlingPrefix
 
 /-- Kimberling's A185725 with both coordinates indexed from zero. -/
 def shell (u v : ℕ) : ℤ :=
-  if u≤v then (v:ℤ)^2+2*u+1 else (u:ℤ)^2+2*v+2
+  if u ≤ v then (v:ℤ)^2+2*u+1 else (u:ℤ)^2+2*v+2
 
 def box (h w : ℕ) : ℤ :=
   ∑ u ∈ Finset.range h, ∑ v ∈ Finset.range w, shell u v
 
-private lemma column (i j : ℕ) (h : i≤j+1) :
+private lemma column (i j : ℕ) (h : i ≤ j+1) :
     ∑ u ∈ Finset.range i,shell u j = (i:ℤ)*j^2+i^2 := by
   induction i with
   | zero => simp
@@ -17,7 +17,7 @@ private lemma column (i j : ℕ) (h : i≤j+1) :
     rw [Finset.sum_range_succ,ih (by omega),shell,if_pos (by omega)]
     push_cast;ring
 
-private lemma row (i j : ℕ) (h : j≤i) :
+private lemma row (i j : ℕ) (h : j ≤ i) :
     ∑ v ∈ Finset.range j,shell i v = (j:ℤ)*i^2+j*((j:ℤ)+1) := by
   induction j with
   | zero => simp
@@ -25,14 +25,14 @@ private lemma row (i j : ℕ) (h : j≤i) :
     rw [Finset.sum_range_succ,ih (by omega),shell,if_neg (by omega)]
     push_cast;ring
 
-theorem add_column (i j : ℕ) (h : i≤j+1) :
+theorem add_column (i j : ℕ) (h : i ≤ j+1) :
     box i (j+1)=box i j+(i:ℤ)*j^2+i^2 := by
   unfold box
   rw [Finset.sum_comm (s:=Finset.range i) (t:=Finset.range (j+1)),Finset.sum_range_succ,
     Finset.sum_comm (s:=Finset.range j),column i j h]
   ring
 
-theorem add_row (i j : ℕ) (h : j≤i) :
+theorem add_row (i j : ℕ) (h : j ≤ i) :
     box (i+1) j=box i j+(j:ℤ)*i^2+j*((j:ℤ)+1) := by
   unfold box;rw [Finset.sum_range_succ,row i j h];ring
 
@@ -40,7 +40,7 @@ theorem diagonal (n : ℕ) : 2*box n n=(n:ℤ)^2*((n:ℤ)^2+1) := by
   induction n with
   | zero => simp [box]
   | succ n ih =>
-    rw [add_column _ _ (by omega),add_row _ _ (by omega)]
+    rw [add_column (n+1) n (by omega),add_row n n (by omega)]
     push_cast;linear_combination ih
 
 /-- A081489, including the empty first-row prefix. -/
@@ -54,9 +54,9 @@ theorem first_column (n : ℕ) : 6*box (n+1) 1 =
     (2*((n:ℤ)+1)-1)*(((n:ℤ)+1)^2-((n:ℤ)+1)+6) := by
   induction n with
   | zero => decide
-  | succ n ih => rw [add_row _ _ (by omega)];push_cast;linear_combination ih
+  | succ n ih => rw [add_row (n+1) 1 (by omega)];push_cast;linear_combination ih
 
-theorem row_recurrence (i j : ℕ) (h : i≤j+1) :
+theorem row_recurrence (i j : ℕ) (h : i ≤ j+1) :
     box i (j+4)-4*box i (j+3)+6*box i (j+2)-4*box i (j+1)+box i j=0 := by
   rw [add_column i (j+3) (by omega),add_column i (j+2) (by omega),
       add_column i (j+1) (by omega),add_column i j h]
