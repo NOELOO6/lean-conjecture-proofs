@@ -24,17 +24,18 @@ private theorem strictBeat : StrictMono beat := by
   linarith
 
 private theorem beat_grows {n : ℕ} (hn : 2 ≤ n) : n < beat n := by
-  suffices (fun i : ℕ => i+2 < beat (i+2)) (n-2) by simpa [Nat.sub_add_cancel hn] using this
-  intro i
-  induction i with
-  | zero =>
-    have := beat_upper 2
-    norm_num at this
-    have := golden_bounds.1
-    by_contra! h
-    have h' : (beat 2:ℝ) ≤ 2 := by exact_mod_cast h
-    linarith
-  | succ i ih => have := strictBeat (Nat.lt_succ_self (i+2)); omega
+  have grow : ∀ i : ℕ, i+2 < beat (i+2) := by
+    intro i
+    induction i with
+    | zero =>
+      have := beat_upper 2
+      norm_num at this
+      have := golden_bounds.1
+      by_contra! h
+      have h' : (beat 2:ℝ) ≤ 2 := by exact_mod_cast h
+      linarith
+    | succ i ih => have := strictBeat (Nat.lt_succ_self (i+2)); omega
+  simpa [Nat.sub_add_cancel hn] using grow (n-2)
 
 private theorem beat_identities (n : ℕ) (hn : 0<n) :
     beat (upper n) = n+2*beat n ∧ beat (beat n)+1=n+beat n := by
@@ -54,13 +55,13 @@ private theorem beat_identities (n : ℕ) (hn : 0<n) :
   constructor
   · unfold beat upper
     apply (Nat.floor_eq_iff (by positivity)).mpr
-    fold beat
+    change ((n+2*beat n:ℕ):ℝ) ≤ ((n+beat n:ℕ):ℝ)*φ ∧ ((n+beat n:ℕ):ℝ)*φ < ((n+2*beat n:ℕ):ℝ)+1
     push_cast
     constructor <;> nlinarith only [id,es,hpos,hupp]
   · have b : beat (beat n) = n+beat n-1 := by
       unfold beat at ⊢
       apply (Nat.floor_eq_iff (by positivity)).mpr
-      fold beat
+      change ((n+beat n-1:ℕ):ℝ) ≤ (beat n:ℝ)*φ ∧ (beat n:ℝ)*φ < ((n+beat n-1:ℕ):ℝ)+1
       rw [Nat.cast_sub (by omega)]
       push_cast
       constructor <;> linarith
@@ -86,7 +87,7 @@ private theorem label_step (r c : ℕ) : label r (c+1)=beat (label r c) := by
 private theorem dichotomy (v : ℕ) (hv : 0<v) :
     ( (∃ n : ℕ, 0<n ∧ beat n=v) ∧ ¬∃ n : ℕ, 0<n ∧ upper n=v ) ∨
     ( (∃ n : ℕ, 0<n ∧ upper n=v) ∧ ¬∃ n : ℕ, 0<n ∧ beat n=v ) := by
-  have hc : φ.HolderConjugate (φ+1) := by
+  have hc : Real.HolderConjugate φ (φ+1) := by
     apply Real.holderConjugate_iff.mpr
     refine ⟨Real.one_lt_goldenRatio,?_⟩
     field_simp [Real.goldenRatio_pos.ne',show φ+1≠0 by positivity]
@@ -119,7 +120,8 @@ private theorem label_ge (r c : ℕ) : 2≤label r c := by
   | zero =>
     rw [first_label];unfold upper
     have h := strictBeat (Nat.zero_lt_succ r)
-    simp [beat] at h; omega
+    have hz : beat 0 = 0 := by simp [beat]
+    omega
   | succ c ih => rw [label_step];exact (beat_grows ih).le.trans' ih
 
 private theorem label_inj {r c s d : ℕ} (h : label r c = label s d) : r=s ∧ c=d := by
@@ -172,7 +174,7 @@ private theorem label_surj (v : ℕ) (hv : 2≤v) : ∃ r c, label r c=v := by
 
 /-- Every positive integer occurs exactly once in the positive Wythoff array. -/
 theorem unique_wythoff_position (v : ℕ) (hv : 0<v) :
-    ∃! index : ℕ × ℕ, 0<index.1 ∧ 0<index.2 ∧ row index.1 index.2=v := by
+    ∃! index : ℕ × ℕ, 0 < index.1 ∧ 0 < index.2 ∧ row index.1 index.2 = v := by
   obtain ⟨r,c,h⟩ := label_surj (v+1) (by omega)
   refine ⟨(r+1,c+1),⟨by simp,by simp,by simpa [label] using h⟩,?_⟩
   rintro ⟨n,k⟩ ⟨hn,hk,he⟩
