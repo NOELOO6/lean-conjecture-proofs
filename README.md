@@ -1776,7 +1776,7 @@ Starting at 1, append the second-smallest larger integer that makes the entire d
 
 ## OEIS A198632 and A185095 · Closed walks on a path
 
-For a path on 2q vertices, half the total number of closed walks of length 2k equals the kth coefficient of Jeffery’s rational generating function for row q of A185095. The Lean proof constructs the generating function for walks between each pair of vertices, including the two boundary vertices, and sums its diagonal. Barbero studied these identities in 2014. [Lean proof](Conjectures/A198632.lean) · [Original conjecture](https://oeis.org/A198632) · [Barbero’s paper](https://cs.uwaterloo.ca/journals/JIS/VOL17/Barbero/barbero15.html)
+For a path on 2q vertices, half the total number of closed walks of length 2k equals the kth coefficient of Jeffery’s rational generating function for row q of A185095. The Lean proof constructs the generating function for walks between each pair of vertices, including the two boundary vertices, and sums its diagonal. The spectral proof gives the corrected cosine sum with q summands, one per eigenvalue pair. The printed upper limit k+1 already fails at q=2 and k=0. A continuant identity proves that each column has zero second differences for k<2q+1 and a generating function with denominator (1−x)². Barbero studied the walk and cosine identities in 2014. [Lean proof](Conjectures/A198632.lean) · [Original conjecture](https://oeis.org/A198632) · [Barbero’s paper](https://cs.uwaterloo.ca/journals/JIS/VOL17/Barbero/barbero15.html)
 
 ## Replay
 
