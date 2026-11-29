@@ -878,7 +878,26 @@ exponential formula. Both infinite expressions stabilize coefficient by
 coefficient. Vladeta Jovovic and Ilya Gutkovskiy had previously listed
 the corresponding product and exponential for the branch series.
 
-[OEIS A052870](https://oeis.org/A052870) · [Companion A052829](https://oeis.org/A052829) · [Lean theorem](Conjectures/A052870.lean)
+[OEIS A052870](https://oeis.org/A052870) · [Companion A052829](https://oeis.org/A052829) · [Lean theorem](Conjectures/A052870.lean) · [LeftToSolve #54715](https://github.com/lefttosolve2/open-math-agents/pull/54715)
+
+## Reading the right half-axis of rule 262
+
+Chai Wah Wu conjectured that the binary readout of the half-axis from
+the origin to the right edge repeats every two generations after step
+29. The theorem proves that it reads 1 at every even step from 30 and
+7 at every odd step from 31, and derives the stated rational generating
+function including its degree-31 numerator.
+
+The kernel checks the first 38 steps of the cellular automaton from its
+single-cell seed. A strip four cells behind the front repeats every
+eight steps after translating eight cells. Reflection keeps the
+interior of the half-axis dark. Pavel Pleskov previously proved the
+common axis pattern for the reverse readout A280415. This proof
+independently establishes the pattern and verifies the exact A280416
+readout and generating function. Clément Trécourt supplied its
+upstream statement.
+
+[OEIS A280416](https://oeis.org/A280416) · [Lean theorem](Conjectures/A280416.lean) · [Earlier reverse-readout proof](https://github.com/lefttosolve2/open-math-agents/pull/38796) · [Upstream translation](https://github.com/lefttosolve2/open-math-agents/pull/18084)
 
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
