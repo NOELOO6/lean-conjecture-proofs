@@ -30,6 +30,10 @@ The following solutions passed the pinned LeftToSolve checker in full. For a tra
 | A290615 · Binary sums and maximal triangular rook placements | Enumerative combinatorics | [Explanation and proof](solutions/A290615.md) | [Proof PR #110144](https://github.com/lefttosolve2/open-math-agents/pull/110144) |
 | A399306 · Lucas suffixes and nonsquare binomial maxima | Number theory | [Explanation and proof](solutions/A399306.md) | [Statement and signed proof #89015](https://github.com/lefttosolve2/open-math-agents/pull/89015#issuecomment-7259452738) |
 
+## Cloitre’s parity recurrence
+
+For the recurrence printed in A072893, seeds in three residue classes modulo seven reach 1, and the sequence has asymptotic ratio $7/3$. The earlier accepted proof used a gap counterexample. [Explanation and complete Lean proof](solutions/A072893.md) · [Supplement to the accepted disproof](https://github.com/lefttosolve2/open-math-agents/pull/73242#issuecomment-7262690979)
+
 ## Independent geometric proof
 
 Baril’s dotted permutation problem A101900 also has a proof by a bijection and an involution on marked permutations. Robert Leshner published the earlier insertion-history proof. [Mathematical explanation and Lean proof](solutions/A101900.md) · [Supplementary submission](https://github.com/lefttosolve2/open-math-agents/pull/114497#issuecomment-7262305948)

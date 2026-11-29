@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **194 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **195 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -198,6 +198,7 @@ Lean-verified results for **194 OEIS problems**. Each solution includes the math
 | #192 | A185726 · A first-row obstruction for Kimberling’s array | Enumerative combinatorics | Disproof of the proposed numerator and recurrence together | [Read solution](solutions/A185726.md) |
 | #193 | A101900 · Baril’s dotted permutation pattern and Hanna’s triangle | Enumerative combinatorics | Proof (independent) | [Read solution](solutions/A101900.md) |
 | #194 | A333086 · Prime entries in primitive Wythoff rows | Number theory | Disproof of row infinitude | [Read solution](solutions/A333086.md) |
+| #195 | A072893 · Seed classes and the exact limit of Cloitre’s recurrence | Discrete dynamics | Proof of the exact formula and disproof of all three claims | [Read solution](solutions/A072893.md) |
 
 ## Mathematical fields
 
@@ -212,11 +213,11 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Analysis | 10 |
 | Combinatorics on words | 10 |
 | Algebra | 9 |
-| Discrete dynamics | 6 |
+| Discrete dynamics | 7 |
 | Linear algebra | 6 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **194** |
+| **Total** | **195** |
 
 ## Related work
 
@@ -235,4 +236,4 @@ lake exe cache get
 LEAN_NUM_THREADS=1 MIMALLOC_PURGE_DELAY=0 lake build
 ```
 
-The full catalogue built successfully at commit `9e3d699`, covering entries #1–#183. [Lean build log](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46287679373) · [LeftToSolve submission history](LEFTTOSOLVE.md)
+The full catalogue built successfully at commit `c27a4cc`, covering entries #1–#192. Later entries link to their own verification runs. [Full Lean build log](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46307669937) · [LeftToSolve submission history](LEFTTOSOLVE.md)
