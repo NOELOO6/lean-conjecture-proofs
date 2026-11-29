@@ -61,32 +61,45 @@ private theorem p1_mod_four {k : ℕ} (h : P1 k) : k % 4 ≠ 3 := by
   rcases sq_mod_four x with h | h <;> rcases sq_mod_four y with g | g <;> simp [h, g]
 
 private theorem halve_term {k : ℕ} (h : P1 (2*k)) : P1 k := by
-  rcases k.eq_zero_or_pos with rfl | hk
-  · exact ⟨0, 0, rfl⟩
-  have char (v : ℕ) : P1 v ↔ ∀ {q : ℕ}, q.Prime → q % 4 = 3 → Even (padicValNat q v) := by
-    simpa [P1, eq_comm] using (Nat.eq_sq_add_sq_iff (n := v))
-  apply (char k).2
-  intro q hq hmod
-  haveI : Fact q.Prime := ⟨hq⟩
-  have hn : ¬ q ∣ 2 := by
-    intro hd
-    have := (Nat.dvd_prime Nat.prime_two).1 hd
-    rcases this with h | h <;> omega
-  have g := (char _).1 h hq hmod
-  simpa [padicValNat.mul (by decide : 2 ≠ 0) hk.ne', padicValNat.eq_zero_of_not_dvd hn] using g
+  obtain ⟨x,y,hxy⟩ := h
+  have parity (u : ℕ) : u^2 % 2 = u%2 := by
+    have hu := Nat.mod_lt u (by decide : 0 < 2)
+    rw [Nat.pow_mod]
+    interval_cases u%2 <;> decide
+  have ordered (a b : ℕ) (hab : b ≤ a) (hs : a^2+b^2=2*k) : P1 k := by
+    obtain ⟨c,rfl⟩ := Nat.exists_eq_add_of_le hab
+    have g := congrArg (fun z : ℕ => z % 2) hs
+    change ((b+c)^2+b^2)%2 = (2*k)%2 at g
+    rw [Nat.add_mod, parity, parity] at g
+    have hc : c = 2*(c/2) := by omega
+    refine ⟨b+c/2, c/2, ?_⟩
+    calc
+      (b+c/2)^2+(c/2)^2 = k := by
+        have hs' : (b+2*(c/2))^2+b^2=2*k := by simpa only [← hc] using hs
+        nlinarith [hs']
+  rcases le_total y x with hle | hle
+  · exact ordered x y hle hxy
+  · exact ordered y x hle (by simpa [Nat.add_comm] using hxy)
 
 private theorem normal_residues {n m d : ℕ} (hn : 4 ≤ n) (hb : d*(n-1) ≤ m)
     (hp : ∀ i < n, P1 (m-d*i)) :
     d % 2 = 0 ∧ (m % 2 = 1 → d % 4 = 0) := by
-  have h0 := p1_mod_four (hp 0 (by omega))
-  have h1 := p1_mod_four (hp 1 (by omega))
-  have h2 := p1_mod_four (hp 2 (by omega))
-  have h3 := p1_mod_four (hp 3 (by omega))
+  let a := m-d*3
   have hlen := (Nat.mul_le_mul_left d (show 3 ≤ n-1 by omega)).trans hb
-  simp only [Nat.mul_zero, Nat.sub_zero, Nat.mul_one] at h0 h1
-  have hr := Nat.mod_lt m (by decide : 0 < 4)
-  have hs := Nat.mod_lt d (by decide : 0 < 4)
-  interval_cases m % 4 <;> interval_cases d % 4 <;> omega
+  have forward (i : ℕ) (hi : i ≤ 3) : (a%4 + ((d%4)*(i%4))%4)%4 ≠ 3 := by
+    have him := Nat.mul_le_mul_left d hi
+    have eq : m-d*(3-i) = a+d*i := by dsimp [a]; rw [Nat.mul_sub]; omega
+    have h := p1_mod_four (hp (3-i) (by omega))
+    rw [eq, Nat.add_mod, Nat.mul_mod d i] at h
+    exact h
+  have table : ∀ a d : Fin 4,
+      (∀ i : Fin 4, (a.val+(d.val*(i.val%4))%4)%4 ≠ 3) →
+      d.val=0 ∨ (d.val=2 ∧ a.val%2=0) := by decide
+  have g := table ⟨a%4,Nat.mod_lt _ (by decide)⟩ ⟨d%4,Nat.mod_lt _ (by decide)⟩
+    (fun i => forward i.val (by omega))
+  change d%4=0 ∨ (d%4=2 ∧ (a%4)%2=0) at g
+  dsimp [a] at g
+  rcases g with e | ⟨e,f⟩ <;> omega
 
 private theorem prime_not_square {p : ℕ} (hp : p.Prime) (b : ℕ) : b^2 ≠ p := by
   intro h
