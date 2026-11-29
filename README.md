@@ -1555,6 +1555,26 @@ The cycle-index recurrence for rooted steric trees and the generating function f
 
 The tenth term is 1,069,808,930,190. Dividing it by each of its ten distinct prime factors preserves its decimal digit sum of 54. The term is a multiple of 54, and its quotient by 27 is divisible by 7². Giovanni Resta had identified it as the smallest possible multiple of 54. The proof removes that restriction using congruences modulo 9 and an exhaustive search of 7,210 smaller candidates. Lean checks the finite search with `native_decide`. [Lean proof](Conjectures/A306761.lean) · [OEIS entry and Resta’s observation](https://oeis.org/A306761)
 
+## OEIS A321341 and A327035 · Four-term Padovan windows
+
+David Nacin constructed two unbounded sequences in which the largest of any four successive terms equals the sum of the two smallest. One returns to 1 infinitely often, and the other consists entirely of Fibonacci numbers. The Lean proof verifies the four-term rule at every index and proves that neither sequence satisfies the Padovan recurrence on any tail. [Lean proof](Conjectures/A321341.lean) · [Nacin’s paper](https://cs.uwaterloo.ca/journals/JIS/VOL26/Nacin/nacin5.html)
+
+## OEIS A173419 · Shortest arithmetic programs
+
+Rosario Patanè’s prime counterexample has exact lengths 7 for 3359 and 8 for 3358. The upper bounds are explicit programs starting from 1. For the lower bounds, the proof covers arbitrary signed integer registers and all three operations, then uses native evaluation to check the remaining finite searches. [Lean proof](Conjectures/A173419.lean) · [OEIS entry and Patanè’s examples](https://oeis.org/A173419)
+
+## OEIS A260310 · Balanced prime-divisor sums
+
+Every nontrivial balanced pair in Wilson’s enumeration contains exactly one prime. Two pairs, (29,820, 35,407) and (34,350, 35,407), refute the strict-increase conjecture and appear in Wilson’s table. The distinct pair (140,140, 141,601) refutes the conjecture that a smaller composite member must be divisible by six. [Lean proof](Conjectures/A260310.lean) · [OEIS entry](https://oeis.org/A260310) · [Wilson’s table](https://oeis.org/A260310/b260310.txt)
+
+## OEIS A266685 · Loops formed by arcs on regular polygons
+
+An arc centered at vertex v joins v−j to v+j. Traversing it advances the cyclic vertex label by 2j, so an N-gon has gcd(N,2j) loops. Substitution gives the proposed even antidiagonals of A109004, with their first column omitted. [Lean proof](Conjectures/A266685.lean) · [Original drawings](https://oeis.org/A266685/a266685.pdf)
+
+## OEIS A297575 · Natural density of divisor-sum multiples
+
+For every positive integer m, the fraction of positive integers n ≤ N for which m divides the sum of the divisors of n tends to one. The OEIS conjecture asks for m = 10. The proof derives divergence of the reciprocal-prime sum in every reduced residue class and uses a finite sieve to find primes p ≡ −1 (mod m) that divide n exactly once. [Lean proof](Conjectures/A297575.lean) · [OEIS entry](https://oeis.org/A297575)
+
 ## Replay
 
 With elan installed, run the following commands from this directory.
