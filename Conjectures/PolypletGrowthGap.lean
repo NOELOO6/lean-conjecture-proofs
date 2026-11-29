@@ -12,6 +12,7 @@ theorem strict_growth_gap :
   let L := limsup (rate (count false)) atTop
   have upper : atTop.IsBoundedUnder (· ≤ ·) (rate (count false)) := by
     refine ⟨81,?_⟩
+    change ∀ᶠ n : ℕ in atTop, rate (count false) n ≤ 81
     filter_upwards [eventually_ge_atTop 1] with n hn
     change (count false n:ℝ)^(n⁻¹:ℝ) ≤ _
     have hh : (count false n:ℝ) ≤ (81:ℝ)^n := by exact_mod_cast count_bound n
@@ -36,7 +37,9 @@ theorem strict_growth_gap :
   have hT := small_tree_tail (9*b) b rfl hbpos hS (hSL.trans hLR) hgap hA
   apply lt_of_le_of_lt (limsup_le_of_le ?_ ?_) hSL
   · apply Filter.IsBoundedUnder.isCoboundedUnder_flip (r:=(· ≥ ·))
-    exact ⟨0, Eventually.of_forall fun n => Real.rpow_nonneg (by positivity) _⟩
+    refine ⟨0, ?_⟩
+    change ∀ᶠ n : ℕ in atTop, 0 ≤ rate (count true) n
+    exact Eventually.of_forall fun n => Real.rpow_nonneg (Nat.cast_nonneg _) _
   · filter_upwards [hT,eventually_ge_atTop 1] with n hn hk
     change (count true n:ℝ)^(n⁻¹:ℝ) ≤ S
     simpa [Real.pow_rpow_inv_natCast hS.le (by omega : n≠0)] using
