@@ -13,7 +13,11 @@ private theorem first_generic (n : ℕ) (P : ℤ × ℤ → Prop) (t : ℝ)
   · simp only [if_neg h]
     by_cases ht : testValue n<t
     · rw [if_pos ht]
-      exact ⟨h₁.mpr ht,fun i hi => by have : i=0 := by omega; subst i; exact fun H => h (h₀.mp H)⟩
+      refine ⟨h₁.mpr ht,?_⟩
+      intro i hi hP
+      have e : i=0 := by omega
+      subst i
+      exact h (h₀.mp hP)
     · rw [if_neg ht]
       refine ⟨hy (le_of_not_gt ht),?_⟩
       intro i hi
@@ -47,7 +51,7 @@ theorem first_game (n : ℕ) : firstAt (fun j => gamePair (firstPair n j))
         linarith
       have hi := Real.goldenRatio_irrational.mul_intCast (m:=(firstPair n 1).2) (by
         have := (first_shape n 1).1; omega)
-      exact hi.ne_int _ (by unfold gap at h'; linarith)
+      exact hi.ne_int ((firstPair n 1).1) (by unfold gap at h'; linarith)
     have ht : 1<testValue n := lt_of_le_of_ne h hne.symm
     simpa [ht] using (second_game n).1
 

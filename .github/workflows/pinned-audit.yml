@@ -57,3 +57,6 @@ jobs:
           cd "$GITHUB_WORKSPACE/LeanAudit"
           lean -o FibWordTarget.olean FibWordTarget.lean
           lean -o Rotation.olean Rotation.lean
+          lean -o Triples.olean Triples.lean
+          lean -o Enumerate.olean Enumerate.lean
+          lean -o RunAnswer.olean RunAnswer.lean

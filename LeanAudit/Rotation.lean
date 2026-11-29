@@ -22,7 +22,7 @@ theorem t_bounds (k : ℕ) : 0≤t k ∧ t k<1 := ⟨Int.fract_nonneg _,Int.frac
 
 theorem W_flag (n : ℕ) : W n = flag (phase n) := by
   let h := ⌊((n:ℝ)+1)*φ⌋
-  have he : phase n=((n:ℝ)+1)*φ-h := by simp [phase,t,Int.fract,h]
+  have he : phase n=((n:ℝ)+1)*φ-h := by simp only [phase,t,Int.fract,h,Nat.cast_add,Nat.cast_one]
   have hb := t_bounds (n+1)
   change 0≤phase n ∧ phase n<1 at hb
   unfold W flag
@@ -47,9 +47,9 @@ theorem word_shift (n k j : ℕ) : W (n+j*k)=word (phase n+(j:ℝ)*t k) := by
   congr 1
   let a := ⌊((n:ℝ)+1)*φ⌋
   let b := ⌊(k:ℝ)*φ⌋
-  rw [← Int.fract_add_intCast _ (a+(j:ℤ)*b)]
+  conv_rhs => rw [← Int.fract_add_intCast _ (a+(j:ℤ)*b)]
   congr 1
-  simp [Int.fract,a,b]
+  simp only [Int.fract,a,b,Nat.cast_add,Nat.cast_mul,Nat.cast_one,Int.cast_add,Int.cast_mul,Int.cast_natCast]
   ring
 
 theorem word_at (z : ℝ) (m : ℤ) (hl : (m:ℝ)≤z) (hu : z<m+1) : word z=flag (z-m) := by
@@ -73,7 +73,7 @@ private theorem small_step (ε : ℝ) (hε : 0<ε) :
   obtain ⟨j,hj⟩ := exists_pow_lt_of_lt_one hε hs
   let m:=2*j+1
   have he := Real.fib_succ_sub_goldenRatio_mul_fib m
-  have hp : ψ^m=(ψ^2)^j*ψ := by rw [←pow_mul,←pow_succ]; rfl
+  have hp : ψ^m=(ψ^2)^j*ψ := by rw [←pow_mul,←pow_succ]
   rw [hp] at he
   have hz : 0<(ψ^2)^j := pow_pos (sq_pos_of_neg hc.2) _
   have hb := mul_lt_mul_of_pos_left (show -ψ<1 by linarith [hc.1]) hz
