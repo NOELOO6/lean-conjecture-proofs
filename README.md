@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **159 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **161 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -163,6 +163,8 @@ Lean-verified results for **159 OEIS problems**. Each solution includes the math
 | #157 | A338043 · Edges of two equally spaced fans | Discrete geometry | Proof | [Read solution](solutions/A338043.md) |
 | #158 | A307804 · Column recurrences for labelled digraph components | Enumerative combinatorics | Proof | [Read solution](solutions/A307804.md) |
 | #159 | A230823 · A continued fraction for modified skew Dyck paths | Enumerative combinatorics | Proof | [Read solution](solutions/A230823.md) |
+| #160 | A286429 · Highest island in a number square | Discrete geometry | Proof | [Read solution](solutions/A286429.md) |
+| #161 | A286430 · Water around the largest island | Discrete geometry | Proof and disproof | [Read solution](solutions/A286430.md) |
 
 ## Mathematical fields
 
@@ -176,12 +178,12 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Analysis | 10 |
 | Combinatorics on words | 9 |
 | Algebra | 8 |
-| Discrete geometry | 8 |
+| Discrete geometry | 10 |
 | Discrete dynamics | 6 |
 | Linear algebra | 4 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **159** |
+| **Total** | **161** |
 
 ## Related work
 
