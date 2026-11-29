@@ -1,5 +1,20 @@
 # Lean conjecture proofs
 
+## OEIS A297441 and A297442 · Ternary down- and up-variation
+
+Clark Kimberling asked whether every column in two arrays of ternary
+integers eventually satisfies the same recurrence. For zero-based column
+`k`, the proof gives the explicit threshold `n ≥ 2k+4`. Beyond it, moving
+from row `n` to row `n+2` appends the ternary digits `20` for down-variation
+and `02` for up-variation. This proves the recurrence for both arrays.
+[Down-variation](https://oeis.org/A297441) · [Up-variation](https://oeis.org/A297442) · [Lean proof](Conjectures/TernaryVariation.lean)
+
+The proof identifies an initial interval in each row containing at least
+`k+1` qualifying integers. On this interval the suffix that increases the
+variation by two is unique, so appending it preserves the rank in the row.
+The registry translations were proposed by @blakestone-x.
+[Down-variation statement](https://github.com/lefttosolve2/open-math-agents/pull/18229) · [Up-variation statement](https://github.com/lefttosolve2/open-math-agents/pull/18231)
+
 ## OEIS A113676 · Rows cut from Golomb’s sequence
 
 Floor van Lamoen and Paul D. Hanna conjectured in 2005 that the row lengths
