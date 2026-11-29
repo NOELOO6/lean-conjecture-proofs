@@ -45,11 +45,12 @@ theorem sum_cut (N m : ℕ) (h : m < N) :
     let rr : Right c ↪ Fin m := r.val
     calc
       _ = Fintype.card (Free rr) := Fintype.card_congr (Equiv.refl _)
-      _ = _ := by rw [free_card,Fintype.card_fin,right_card]
+      _ = _ := by simpa only [Fintype.card_fin,right_card] using (free_card (A:=Right c) (B:=Fin m) rr)
   simp_rw [a]
   simp only [sum_const,card_univ,nsmul_eq_mul]
   congr 1
   rw [draw_card,Fintype.card_orderDual,Fintype.card_orderDual,Fintype.card_fin,right_card]
+  rfl
 
 theorem total_impossible {N m : ℕ} (h : N < m) : total N m = 0 := by
   classical
