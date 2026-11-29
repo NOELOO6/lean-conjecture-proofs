@@ -4,6 +4,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
+import Mathlib.Data.Nat.GCD.Basic
 
 
 /-!
@@ -540,5 +541,80 @@ theorem ramsey_product {F G : ℤ → ℤ} (hF : IsFibSeq F) (hG : IsFibSeq G) {
   · exact (sign_exclusive hl (positive_of_row h)).elim
 
 end
+end Ramsey
+namespace Ramsey
+open scoped goldenRatio
+
+/-- The odd Horadam term based at two successive original terms. -/
+def horOdd (x y : ℕ) := x^2+2*x*y+2*y^2
+
+/-- The intervening even term, the difference between consecutive odd terms. -/
+def horEven (x y : ℕ) := x^2+4*x*y+3*y^2
+
+theorem hor_shift (x y : ℕ) :
+    horOdd y (x+y) = horOdd x y + horEven x y ∧
+    horEven y (x+y) = horOdd x y + 2*horEven x y := by
+  constructor <;> unfold horOdd horEven <;> ring
+
+theorem hor_norm (x y : ℕ) :
+    normQ ((horEven x y:ℤ),(horOdd x y:ℤ)) = -(normQ ((y:ℤ),(x:ℤ)))^2 := by
+  simp [normQ,horEven,horOdd]; ring
+
+theorem hor_gcd_primitive (x y : ℕ) (h : x.Coprime y) :
+    Nat.gcd (horOdd x y) (horEven x y) = Nat.gcd 5 (2*x+y) := by
+  let u := horOdd x y
+  let v := horEven x y
+  let t := 2*x+y
+  let g := Nat.gcd u v
+  have hg₁ : g ∣ u := Nat.gcd_dvd_left _ _
+  have hg₂ : g ∣ v := Nat.gcd_dvd_right _ _
+  have hv : v = u+y*t := by dsimp [v,u,t,horOdd,horEven]; ring
+  have hu : u = x^2+(2*x+2*y)*y := by dsimp [u,horOdd]; ring
+  have hY : g.Coprime y := by
+    apply Nat.Coprime.of_dvd_left hg₁
+    apply Nat.Coprime.symm
+    rw [hu,Nat.coprime_add_mul_right_right]
+    exact (Nat.coprime_pow_right_iff (by decide : 0<2) _ _).mpr h.symm
+  have ht : g ∣ t := hY.dvd_mul_left.mp ((Nat.dvd_add_right hg₁).mp (hv ▸ hg₂))
+  have hX : g.Coprime x := by
+    apply Nat.Coprime.of_dvd_left ht
+    apply Nat.Coprime.symm
+    dsimp [t]; rw [add_comm,Nat.coprime_add_mul_right_right]; exact h
+  have eid : u + (2*x)*t = 5*x^2+(2*y)*t := by dsimp [u,t,horOdd]; ring
+  have hg5 : g ∣ 5 := by
+    have hx := (Nat.coprime_pow_right_iff (by decide : 0<2) _ _).mpr hX
+    apply hx.dvd_mul_right.mp
+    apply (Nat.dvd_add_left (dvd_mul_of_dvd_right ht (2*y))).mp
+    rw [← eid]
+    exact dvd_add hg₁ (dvd_mul_of_dvd_right ht _)
+  apply Nat.dvd_antisymm (Nat.dvd_gcd hg5 ht)
+  let e := Nat.gcd 5 t
+  have he₅ : e ∣ 5 := Nat.gcd_dvd_left _ _
+  have het : e ∣ t := Nat.gcd_dvd_right _ _
+  have heu : e ∣ u := by
+    apply (Nat.dvd_add_left (dvd_mul_of_dvd_right het (2*x))).mp
+    rw [eid]
+    exact dvd_add (dvd_mul_of_dvd_left he₅ _) (dvd_mul_of_dvd_right het _)
+  exact Nat.dvd_gcd heu (hv ▸ dvd_add heu (dvd_mul_of_dvd_right het _))
+
+theorem hor_gcd_scaled (d x y : ℕ) (h : x.Coprime y) :
+    Nat.gcd (horOdd (d*x) (d*y)) (horEven (d*x) (d*y)) = d^2 * Nat.gcd 5 (2*x+y) := by
+  have hu : horOdd (d*x) (d*y)=d^2*horOdd x y := by unfold horOdd; ring
+  have hv : horEven (d*x) (d*y)=d^2*horEven x y := by unfold horEven; ring
+  rw [hu,hv,Nat.gcd_mul_left,hor_gcd_primitive x y h]
+
+theorem hor_row45 :
+    basePair 45 = (74,45) ∧ normQ (74,45)=121 ∧
+    horOdd 45 74=19637 ∧ horEven 45 74=31773 ∧
+    Nat.gcd (horOdd 45 74) (horEven 45 74)=1 ∧ normQ (31773,19637) = -14641 := by
+  refine ⟨Prod.ext ?_ rfl,by decide,by decide,by decide,by decide,by decide⟩
+  change ⌊((45:ℝ)+1)*φ⌋ = (74:ℤ)
+  apply Int.floor_eq_iff.mpr
+  have hp := phi_eq
+  have hb := phi_bounds
+  constructor
+  · push_cast; by_contra! h; nlinarith [mul_pos (by linarith : 0 < 74-46*φ) (by linarith : 0 < 74+46*φ-46)]
+  · push_cast; by_contra! h; nlinarith [mul_nonneg (by linarith : 0 ≤ 46*φ-75) (by linarith : 0 ≤ 46*φ+75-46)]
+
 end Ramsey
 #print axioms Ramsey.ramsey_product
