@@ -104,4 +104,10 @@ theorem alt_formula (R : Rules b) (n d : ℕ) :
     rw [←ha]
     dsimp [a,c]; ring
 
+/-- The second assertion in the registered statement, including n = 0. -/
+theorem factorial_cube (R : Rules b) (n : ℕ) :
+    b ((4^n-1)/3) = ((n+1)/2).factorial^3 := by
+  have h := alt_pow n
+  have ha : (4^n-1)/3=alt n := by omega
+  simpa [ha] using alt_formula b R n 0
 end Conjectures.KurkovRooks

@@ -1,5 +1,6 @@
 import Mathlib.Combinatorics.Enumerative.Stirling
 import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 namespace Conjectures.KurkovRooks
@@ -56,8 +57,8 @@ theorem Q_succ (n j : ℕ) : Q (n+1) j=(j+1)*(Q n j+P n j) := by
   rw [show n+1+2=n+2+1 by omega,conv_next,conv_symm (n+2) (j+1) j,Nat.factorial_succ]
   ring
 theorem P_far (n j : ℕ) (h : n<j) : P n j=0 := by
-  unfold P; rw [conv_small (by omega : n+2<j+(j+1)),mul_zero]
+  unfold P; rw [conv_small (n+2) j (j+1) (by omega),mul_zero]
 theorem Q_far (n j : ℕ) (h : n<j) : Q n j=0 := by
-  unfold Q; rw [conv_small (by omega : n+2<(j+1)+(j+1)),mul_zero]
+  unfold Q; rw [conv_small (n+2) (j+1) (j+1) (by omega),mul_zero]
 theorem Q_initial : Q 0 0=1 := by decide
 end Conjectures.KurkovRooks
