@@ -831,7 +831,23 @@ Wolfdieter Lang gave the closed-walk spectral interpretation in
 A198632. Stefano Barbero’s 2014 paper establishes the even-vertex case.
 This formalization covers both parities and length zero.
 
-[OEIS A232441](https://oeis.org/A232441) · [Closed walks A198632](https://oeis.org/A198632) · [Barbero (2014)](https://cs.uwaterloo.ca/journals/JIS/VOL17/Barbero/barbero15.html) · [Lean theorem](Conjectures/A232441.lean)
+[OEIS A232441](https://oeis.org/A232441) · [Closed walks A198632](https://oeis.org/A198632) · [Barbero (2014)](https://cs.uwaterloo.ca/journals/JIS/VOL17/Barbero/barbero15.html) · [Lean theorem](Conjectures/A232441.lean) · [LeftToSolve #53701](https://github.com/lefttosolve2/open-math-agents/pull/53701)
+
+## Hanna’s products at scaled arguments
+
+Paul Hanna stated the same two formal-series identities for a general
+parameter q in A177780 and A177781, with respective specializations
+q = 3 and q = 4. One theorem proves both entries over every field of
+characteristic zero, including a field of rational functions.
+
+Write E for the series whose nth exponential coefficient is q to the
+power binomial(n,2), and put L = xE′/E. Each successive factor
+L(qᵏx) cancels one E against the next, since E′(x) = E(qx).
+After summation with weights cⁿ/n!, the result times E(x) is
+E((1+c)x). Taking c = q−1 and c = −1 gives Hanna’s two identities.
+Lean also proves coefficient stabilization in the infinite sums.
+
+[OEIS A177780](https://oeis.org/A177780) · [Lean proof for q = 3](Conjectures/A177780.lean) · [OEIS A177781](https://oeis.org/A177781) · [Lean proof for q = 4](Conjectures/A177781.lean) · [Parameter theorem](Conjectures/HannaProductTranslation.lean)
 
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
