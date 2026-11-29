@@ -10,12 +10,12 @@ noncomputable def slack {n : ℕ} (M : Mat n) : Ix n → ℝ
   | .inl (i,j) => M i j
   | .inr i => 1-row M i
 
-private lemma slack_nonneg {n : ℕ} {M : Mat n} (h : M∈poly n) (k : Ix n) : 0≤slack M k := by
+private lemma slack_nonneg {n : ℕ} {M : Mat n} (h : M∈poly n) (k : Ix n) : 0 ≤ slack M k := by
   cases k with | inl p => exact h.2.1 _ _ | inr i => exact sub_nonneg.mpr (h.2.2 _)
 
 private lemma small {ι : Type} (s : Finset ι) (a b : ι → ℝ)
-    (ha : ∀ i,0≤a i) (h : ∀ i,0<b i → 0<a i) :
-    ∃ t : ℝ,0<t ∧ t<1 ∧ ∀ i∈s,t*b i≤a i := by
+    (ha : ∀ i,0 ≤ a i) (h : ∀ i,0<b i → 0<a i) :
+    ∃ t : ℝ,0<t ∧ t<1 ∧ ∀ i∈s,t*b i ≤ a i := by
   classical
   induction s using Finset.induction_on with
   | empty => exact ⟨1/2,by norm_num,by norm_num,by simp⟩
@@ -24,11 +24,11 @@ private lemma small {ι : Type} (s : Finset ι) (a b : ι → ℝ)
     by_cases hb : 0<b i
     · let u := min t (a i/b i)
       have hu : 0<u := lt_min ht (div_pos (h i hb) hb)
-      have ut : u≤t := min_le_left .. 
+      have ut : u ≤ t := min_le_left .. 
       refine ⟨u,hu,lt_of_le_of_lt ut h1,?_⟩
       intro j hj;rcases mem_insert.mp hj with rfl|hs
       · exact (le_div_iff₀ hb).mp (min_le_right ..)
-      · by_cases bpos : 0≤b j
+      · by_cases bpos : 0 ≤ b j
         · exact (mul_le_mul_of_nonneg_right ut bpos).trans (e _ hs)
         · exact (mul_nonpos_of_nonneg_of_nonpos hu.le (le_of_lt (lt_of_not_ge bpos))).trans (ha j)
     · refine ⟨t,ht,h1,?_⟩
@@ -46,11 +46,11 @@ theorem supported_eq {n : ℕ} {M V : Mat n} (hm : M∈(poly n).extremePoints �
     refine ⟨fun i j => by simp [W,hm.1.1 i j,hv.1 i j],fun i j => div_nonneg
       (sub_nonneg.mpr (bounds (.inl (i,j)))) pos.le,?_⟩
     intro i
-    have hh := bounds (.inr i);change t*(1-row V i)≤1-row M i at hh
-    change ∑ j,(M i j-t*V i j)/(1-t)≤1
+    have hh := bounds (.inr i);change t*(1-row V i) ≤ 1-row M i at hh
+    change ∑ j,(M i j-t*V i j)/(1-t) ≤ 1
     simp only [div_eq_mul_inv]
     rw [←sum_mul,←div_eq_mul_inv,sum_sub_distrib,←mul_sum,div_le_iff₀ pos]
-    change row M i-t*row V i≤_;linarith
+    change row M i-t*row V i ≤ _;linarith
   apply (mem_extremePoints_iff_left.mp hm).2 V hv W hw
   refine ⟨t,1-t,ht,pos,by ring,?_⟩
   ext i j;change t*V i j+(1-t)*((M i j-t*V i j)/(1-t))=M i j
@@ -68,14 +68,14 @@ noncomputable def model (p : Pattern) : Mat 3 := fun i j => (twice p i j:ℝ)/2
 
 private lemma model_feasible (p : Pattern) : model p∈poly 3 := by
   have symm : ∀ (p : Pattern) i j,twice p i j=twice p j i := by decide
-  have sums : ∀ (p : Pattern) i,twice p i 0+twice p i 1+twice p i 2≤2 := by decide
+  have sums : ∀ (p : Pattern) i,twice p i 0+twice p i 1+twice p i 2 ≤ 2 := by decide
   refine ⟨fun i j => by simp [model,symm p i j],fun i j => by dsimp [model];positivity,?_⟩
-  intro i;change ∑ j,(twice p i j:ℝ)/2≤1
-  rw [Fin.sum_univ_three];have h : (twice p i 0:ℝ)+twice p i 1+twice p i 2≤2 := by exact_mod_cast sums p i
+  intro i;change ∑ j,(twice p i j:ℝ)/2 ≤ 1
+  rw [Fin.sum_univ_three];have h : (twice p i 0:ℝ)+twice p i 1+twice p i 2 ≤ 2 := by exact_mod_cast sums p i
   linarith
 
-private lemma choice (z₀ z₁ z₂ a b c : ℝ) (z0 : 0≤z₀) (z1 : 0≤z₁) (z2 : 0≤z₂)
-    (ha : 0≤a) (hb : 0≤b) (hc : 0≤c) (h0 : z₀+a+b=1) (h1 : z₁+a+c=1) (h2 : z₂+b+c=1) :
+private lemma choice (z₀ z₁ z₂ a b c : ℝ) (z0 : 0 ≤ z₀) (z1 : 0 ≤ z₁) (z2 : 0 ≤ z₂)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (h0 : z₀+a+b=1) (h1 : z₁+a+c=1) (h2 : z₂+b+c=1) :
     (0<z₀ ∧ 0<z₁ ∧ 0<z₂) ∨ (0<a ∧ 0<z₂) ∨ (0<b ∧ 0<z₁) ∨
       (0<c ∧ 0<z₀) ∨ (0<a ∧ 0<b ∧ 0<c) := by grind
 
@@ -86,7 +86,7 @@ private def weight (p : Pattern) : Ix 3 → ℕ
   | .inr i => 2-used p i
 
 private lemma scaled (p : Pattern) (k : Ix 3) : slack (model p) k=(weight p k:ℝ)/2 := by
-  have bound : ∀ (p : Pattern) i,used p i≤2 := by decide
+  have bound : ∀ (p : Pattern) i,used p i ≤ 2 := by decide
   cases k with
   | inl x => rfl
   | inr i =>
@@ -103,7 +103,7 @@ private lemma match_pattern {M : Mat 3} (hm : M∈poly 3) :
   let s (i : Fin 3) := 1-row M i
   let z (i : Fin 3) := M i i+s i
   let bits (i : Fin 3) := decide (0<M i i)
-  have z0 (i : Fin 3) : 0≤z i := add_nonneg (hm.2.1 ..) (sub_nonneg.mpr (hm.2.2 ..))
+  have z0 (i : Fin 3) : 0 ≤ z i := add_nonneg (hm.2.1 ..) (sub_nonneg.mpr (hm.2.2 ..))
   have pick (i : Fin 3) (h : 0<z i) : if bits i then 0<M i i else 0<s i := by
     dsimp [z] at h;simp only [bits,decide_eq_true_eq];split <;> linarith
   have bitpos (i : Fin 3) (e : bits i=true) : 0<M i i := of_decide_eq_true e
@@ -169,11 +169,11 @@ theorem classified {M : Mat 3} (h : M∈(poly 3).extremePoints ℝ) :
   obtain ⟨p,hp⟩ := match_pattern h.1
   exact ⟨p,(supported_eq h (model_feasible p) hp).symm⟩
 
-private lemma bounded {n : ℕ} {M : Mat n} (h : M∈poly n) (i j) : M i j≤1 := by
-  calc M i j ≤ row M i := single_le_sum (fun k _ => h.2.1 i k) (mem_univ j)
-       _ ≤ 1 := h.2.2 i
+private lemma bounded {n : ℕ} {M : Mat n} (h : M∈poly n) (i j) : M i j ≤ 1 := by
+  calc M i j  ≤  row M i := single_le_sum (fun k _ => h.2.1 i k) (mem_univ j)
+       _  ≤  1 := h.2.2 i
 
-private lemma endpoint (x y t u c : ℝ) (hx : 0≤x) (hX : x≤1) (hy : 0≤y) (hY : y≤1)
+private lemma endpoint (x y t u c : ℝ) (hx : 0 ≤ x) (hX : x ≤ 1) (hy : 0 ≤ y) (hY : y ≤ 1)
     (ht : 0<t) (hu : 0<u) (hs : t+u=1) (eq : t*x+u*y=c) (h : c=0 ∨ c=1) : x=c := by
   rcases h with rfl|rfl
   · have := mul_nonneg hu.le hy

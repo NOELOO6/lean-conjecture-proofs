@@ -18,7 +18,7 @@ abbrev Mat (n : ℕ) := Matrix (Fin n) (Fin n) ℝ
 noncomputable def row {n : ℕ} (M : Mat n) (i : Fin n) := ∑ j,M i j
 
 def poly (n : ℕ) : Set (Mat n) := {M |
-  (∀ i j,M i j=M j i) ∧ (∀ i j,0≤M i j) ∧ ∀ i,row M i≤1}
+  (∀ i j,M i j=M j i) ∧ (∀ i j,0 ≤ M i j) ∧ ∀ i,row M i ≤ 1}
 
 noncomputable def vertexCount (n : ℕ) : ℕ := ((poly n).extremePoints ℝ).ncard
 

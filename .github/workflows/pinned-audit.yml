@@ -42,9 +42,11 @@ jobs:
         working-directory: oma
         run: |
           export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          failed=0
           for statement in statements/*.lean; do
-            tools/check.sh "$statement"
+            tools/check.sh "$statement" || failed=1
           done
           for proof in proofs/*.lean; do
-            tools/check.sh "$proof"
+            tools/check.sh "$proof" || failed=1
           done
+          exit "$failed"
