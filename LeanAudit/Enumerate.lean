@@ -41,7 +41,7 @@ theorem entry_formula (m : ℕ) : num m=b m+1 := by
   have q₂ : (m:ℝ)*φ/(φ-1)=(m:ℝ)*φ+m := by
     apply (div_eq_iff hne).mpr
     nlinarith only [congrArg (· * (m:ℝ)) phi_sq]
-  have hd : (m:ℝ)*φ=(whole m:ℝ)+t m := by simp [whole,t,Int.fract]
+  have hd : (m:ℝ)*φ=(whole m:ℝ)+t m := by simp only [whole,t,Int.fract]; ring
   have hf : ⌊2*((m:ℝ)*φ)⌋=2*whole m+carryBit m := by
     apply Int.floor_eq_iff.mpr
     have ht := t_bounds m
@@ -49,7 +49,7 @@ theorem entry_formula (m : ℕ) : num m=b m+1 := by
     split <;> push_cast <;> constructor <;> linarith [ht.1,ht.2]
   unfold b
   rw [hs,hphi,q₁,q₂,hf]
-  have h : ⌊(m:ℝ)*φ + m⌋=whole m+(m:ℤ) := by simpa [whole] using Int.floor_add_intCast ((m:ℝ)*φ) (m:ℤ)
+  have h : ⌊(m:ℝ)*φ + m⌋=whole m+(m:ℤ) := by simp [whole]
   rw [h,num]; ring
 
 theorem entry_in_bands (m : ℕ) : bands (t (entry m)) := by
@@ -60,7 +60,7 @@ theorem entry_in_bands (m : ℕ) : bands (t (entry m)) := by
     have hh := form (m:ℤ) a e
     have hh' : (((entry m:ℕ):ℤ):ℝ) = ((num m:ℤ):ℝ) := by exact_mod_cast entry_cast m
     rw [← show num m=2*(m:ℤ)+3*a+1+e from rfl,←hh'] at hh
-    simpa [h,a,whole,t,Int.fract] using hh
+    simpa only [h,a,whole,t,Int.fract,Int.cast_natCast] using hh
   have ht := t_bounds m
   have low := mul_nonneg eps_pos.le ht.1
   have high := mul_lt_mul_of_pos_left ht.2 eps_pos
