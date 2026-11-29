@@ -526,7 +526,7 @@ formula. LeftToSolve lists A237591, and its signed proof includes this
 companion theorem.
 [OEIS companion](https://oeis.org/A285356) · [Höft’s illustrated formula](https://oeis.org/A285356/a285356.pdf) · [Four conjectures in Lean](Conjectures/StaircaseClassification.lean) · [Rightmost inversion](Conjectures/StaircaseInversions.lean)
 
-[A237591 submission and signed proof, including A285356](https://github.com/lefttosolve2/open-math-agents/pull/46683)
+[A237591 submission and signed proof, including A285356](https://github.com/lefttosolve2/open-math-agents/pull/46683) · [Full proof PR](https://github.com/lefttosolve2/open-math-agents/pull/52307)
 
 ## OEIS A237593 · Nested symmetric Dyck paths
 
@@ -546,7 +546,7 @@ gives the inequality along the edges. Reversing and reflecting the
 first half doubles its shoelace sum.
 [Pairing of odd divisors](Conjectures/StaircaseWidths.lean) · [Heights](Conjectures/StaircaseHeights.lean) · [Reflection and full area](Conjectures/StaircaseReflection.lean)
 
-[A237593 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/46958)
+[A237593 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/46958) · [Full proof PR](https://github.com/lefttosolve2/open-math-agents/pull/52310)
 
 ## OEIS A133135 · Curtz’s inverse polynomial triangle
 
@@ -743,13 +743,28 @@ reduce to A = x and B = x² + B^p, which determines every residue.
 
 | Entry | Source | Lean |
 | --- | --- | --- |
-| Ternary divisibility | [A259268](https://oeis.org/A259268) | [Theorem](Conjectures/A259268.lean) |
-| Binary divisibility | [A259270](https://oeis.org/A259270) | [Theorem](Conjectures/A259270.lean) |
-| Odd quotients | [A259271](https://oeis.org/A259271) | [Theorem](Conjectures/A259271.lean) |
+| Ternary divisibility | [A259268](https://oeis.org/A259268) | [Theorem](Conjectures/A259268.lean) · [Statement PR](https://github.com/lefttosolve2/open-math-agents/pull/52103) |
+| Binary divisibility | [A259270](https://oeis.org/A259270) | [Theorem](Conjectures/A259270.lean) · [Statement PR](https://github.com/lefttosolve2/open-math-agents/pull/52107) |
+| Odd quotients | [A259271](https://oeis.org/A259271) | [Theorem](Conjectures/A259271.lean) · [Statement PR](https://github.com/lefttosolve2/open-math-agents/pull/52109) |
 
 The related ternary quotient congruence A259269 has an earlier
 LeftToSolve proof by @Luckylamb666, using Lagrange inversion and a
 binomial congruence. [Earlier submission](https://github.com/lefttosolve2/open-math-agents/pull/36100)
+
+## Four consecutive degrees ending at a power of two
+
+Paul Hanna’s A397902 defines a rational power series A by the vanishing
+of the coefficient of degree n−1 in (1−A)^(n²)/(1−n²x) for every n > 1.
+He conjectured that, after degree two, its odd coefficients occur in
+blocks of four ending at powers of two.
+
+The proof constructs the unique rational solution and proves it has
+integer coefficients. Modulo two, the series 1−A is (1+x)²C³, where
+C is the Catalan generating function. The coefficient reduces to the
+sum of four consecutive Catalan coefficients. For n > 2 at most one
+of n, n+1, n+2 and n+3 is a power of two, giving the claimed blocks.
+
+[OEIS A397902](https://oeis.org/A397902) · [Lean theorem](Conjectures/A397902.lean)
 
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 

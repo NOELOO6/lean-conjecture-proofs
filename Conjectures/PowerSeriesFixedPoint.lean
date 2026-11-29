@@ -1,4 +1,6 @@
-import Mathlib.RingTheory.PowerSeries.Basic
+module
+
+public import Mathlib.RingTheory.PowerSeries.Basic
 
 /-!
 # Fixed points of coefficientwise contracting maps
@@ -7,6 +9,7 @@ If agreement through degree n−1 implies that the next iterates agree through
 degree n, iteration starting at zero determines a unique formal power series.
 -/
 
+@[expose] public section
 namespace Conjectures.SeriesFixedPoint
 open PowerSeries
 open scoped PowerSeries

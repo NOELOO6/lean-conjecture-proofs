@@ -1,6 +1,7 @@
 module
 
 public import Conjectures.A352408
+public import Conjectures.BinaryFrobenius
 
 /-! # Binary descent for the geometric series
 
@@ -16,8 +17,6 @@ open PowerSeries
 open scoped PowerSeries
 noncomputable section
 
-abbrev R := (ZMod 2)⟦X⟧
-abbrev E := expand 2 (by decide : (2:ℕ)≠0) (R := ZMod 2)
 def ones {S : Type*} [Semiring S] : PowerSeries S := mk fun _ => 1
 abbrev g : R := ones
 
@@ -27,17 +26,6 @@ theorem ones_eq {S : Type*} [CommRing S] :
   cases n with
   | zero => simp [ones]
   | succ n => simp [ones,coeff_succ_X_mul]
-
-theorem two_zero : (2:R)=0 := by
-  rw [← map_ofNat (C (R := ZMod 2)) 2,show (2:ZMod 2)=0 by decide,map_zero]
-
-theorem square (v : R) : v^2=E v := by
-  have h := MvPowerSeries.map_frobenius_expand (R := ZMod 2) (f := v) 2 (by decide)
-  rw [ZMod.frobenius_zmod,MvPowerSeries.map_id] at h
-  exact h.symm
-
-theorem double_pow (v : R) (k : ℕ) : v^(2*k)=E (v^k) := by
-  rw [mul_comm,pow_mul,square]
 
 theorem deriv_g : derivative (ZMod 2) g=g^2 := by
   have h₁ : (1-X)*g=1 := by linear_combination (ones_eq (S := ZMod 2))
