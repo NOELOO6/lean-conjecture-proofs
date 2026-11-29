@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **146 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **147 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -150,6 +150,7 @@ Lean-verified results for **146 OEIS problems**. Each solution includes the math
 | #144 | A397443 · Uniqueness of the parameter in a prime-counting asymptotic | Number theory | Disproof | [Read solution](solutions/A397443.md) |
 | #145 | A397902 · Four consecutive degrees ending at a power of two | Number theory | Proof | [Read solution](solutions/A397902.md) |
 | #146 | A276051 · Short top arches in connected semi-meanders | Enumerative combinatorics | Proof | [Read solution](solutions/A276051.md) |
+| #147 | A396695 · The largest eigenvalue of the floored prime LCM matrix | Analysis | Proof | [Read solution](solutions/A396695.md) |
 
 ## Mathematical fields
 
@@ -160,7 +161,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Number theory | 49 |
 | Enumerative combinatorics | 39 |
 | Graph theory | 11 |
-| Analysis | 9 |
+| Analysis | 10 |
 | Combinatorics on words | 9 |
 | Algebra | 8 |
 | Discrete geometry | 6 |
@@ -168,7 +169,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 4 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **146** |
+| **Total** | **147** |
 
 ## Related work
 
