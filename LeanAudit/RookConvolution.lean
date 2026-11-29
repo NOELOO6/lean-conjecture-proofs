@@ -84,7 +84,7 @@ theorem openConv (n : ℕ) : openCount (n+2) 0=∑ j ∈ range (n+1), j.factoria
   rw [Finset.sum_comm]
   have folded (h : ℕ) :
       (∑ x ∈ range (n+2), h.factorial*stirlingSecond (x+1) (h+1)*stirlingSecond (n+2-1-x) h)=h.factorial*conv (n+2) h (h+1) := by
-    rw [conv_symm,conv,Finset.sum_range_succ']
+    conv_rhs => rw [conv_symm,conv,Finset.sum_range_succ']
     simp only [Nat.stirlingSecond_zero_succ,zero_mul,add_zero,Finset.mul_sum,Nat.mul_assoc]
     apply sum_congr rfl; intro x _
     rw [show n+2-(x+1)=n+2-1-x by omega]

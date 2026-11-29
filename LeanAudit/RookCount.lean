@@ -1,5 +1,7 @@
 import RookState
 import RookNumbers
+import Mathlib.SetTheory.Cardinal.Finite
+import Mathlib.Tactic.Ring
 import Mathlib.Data.Fintype.Sum
 import Mathlib.Data.Fintype.Sigma
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
@@ -59,7 +61,7 @@ private noncomputable def headFalse (U : Finset α) :
   apply Equiv.ofBijective f
   constructor
   · intro x y h; have he := congrArg Subtype.val h
-    cases x <;> cases y <;> simpa [f] using he
+    cases x <;> cases y <;> simpa [f,Subtype.ext_iff] using he
   · rintro ⟨z,h⟩
     cases z with
     | none => exact ⟨none,rfl⟩
@@ -107,9 +109,9 @@ theorem count_formula {t : ℕ} (U : Finset α) (l : Bool) (v : Fin t→α)
         closedCount t (U.card-1)+(if l then closedCount t U.card else openCount t U.card) := by
       have hf:=hc (some x.val) false
       have ht:=hc (some x.val) true
-      have hc' : (U.erase x.val).card+1=U.card := Finset.card_erase_add_one x.property
-      simp [F,avail,rest,Finset.card_insert_of_notMem (ins (some x.val)),Finset.card_erase_of_mem x.property] at hf ht ⊢
-      simpa [hc'] using congrArg₂ (·+·) hf ht
+      have hs' : s∉U.erase x.val := fun h => hs (Finset.mem_of_mem_erase h)
+      have hc' : U.card-1+1=U.card := by have := Finset.card_pos.mpr ⟨x.val,x.property⟩; omega
+      simpa [F,avail,rest,Finset.card_insert_of_notMem hs',Finset.card_erase_of_mem x.property,hc'] using congrArg₂ (·+·) hf ht
     rw [step]
     cases l with
     | false =>
