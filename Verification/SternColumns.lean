@@ -508,6 +508,69 @@ private def normalized (m : ℕ) : ℕ → ℕ × ℕ
     let y := v.2+1+m*v.1
     (v.1+1+m*y,y)
 
+private def cycleSix (j : Fin 12) : Fin 6 × Fin 6 :=
+  match j.val with
+  | 0 => (0,0)
+  | 1 => (2,1)
+  | 2 => (1,4)
+  | 3 => (2,0)
+  | 4 => (0,3)
+  | 5 => (5,4)
+  | 6 => (4,4)
+  | 7 => (2,3)
+  | 8 => (3,0)
+  | 9 => (2,4)
+  | 10 => (4,1)
+  | _ => (5, 0)
+
+private lemma cycleSix_step : ∀ j : Fin 12,
+    let v := cycleSix j
+    let y := v.2+1+v.1
+    cycleSix (j+1)=(v.1+1+y,y) := by decide
+
+private lemma normalized_cycle (m h : ℕ) (hm : m%6=1) :
+    (((normalized m h).1:Fin 6), ((normalized m h).2:Fin 6))=cycleSix (h:Fin 12) := by
+  have castm : (m:Fin 6)=1 := Fin.ext (by exact hm)
+  induction h with
+  | zero => rfl
+  | succ h ih =>
+    have hx := congrArg Prod.fst ih
+    have hy := congrArg Prod.snd ih
+    change ((normalized m h).1:Fin 6)=(cycleSix (h:Fin 12)).1 at hx
+    change ((normalized m h).2:Fin 6)=(cycleSix (h:Fin 12)).2 at hy
+    simp only [normalized,Nat.cast_add,Nat.cast_mul,Nat.cast_one,hx,hy,castm,one_mul,Nat.cast_succ]
+    exact (cycleSix_step (h:Fin 12)).symm
+
+/-- A target congruent to 3 modulo 18 cannot be obtained from any number
+of these alternating pairs at one third of the target length. -/
+theorem no_triple_factor (m h : ℕ) (hm : m%6=1) :
+    Int.gcd (((normalized m h).1:ℤ)-(normalized m h).2-(h:ℤ))
+        (((normalized m h).2:ℤ)+(h:ℤ))≠3 := by
+  intro bad
+  let x := (normalized m h).1
+  let y := (normalized m h).2
+  have g3 : 3 ∣ Int.gcd ((x:ℤ)-y-h) ((y:ℤ)+h) := by rw [bad]
+  obtain ⟨ha,hb⟩ := Int.dvd_gcd_iff.mp g3
+  have c := normalized_cycle m h hm
+  let j : Fin 12 := h
+  have hx := congrArg (fun p : Fin 6 × Fin 6 => p.1.val) c
+  have hy := congrArg (fun p : Fin 6 × Fin 6 => p.2.val) c
+  change x%6=(cycleSix j).1.val at hx
+  change y%6=(cycleSix j).2.val at hy
+  have jval : j.val=h%12 := rfl
+  have test : ∀ i : Fin 12,
+      (3:ℤ) ∣ ((cycleSix i).1.val:ℤ)-(cycleSix i).2.val-i.val →
+      (3:ℤ) ∣ ((cycleSix i).2.val:ℤ)+i.val → i.val=0 := by decide
+  have hz := test j (by omega) (by omega)
+  have key : j=0 := Fin.ext hz
+  rw [key] at hx hy
+  change x%6=0 at hx
+  change y%6=0 at hy
+  have g2 : 2 ∣ Int.gcd ((x:ℤ)-y-h) ((y:ℤ)+h) := Int.dvd_gcd (by omega) (by omega)
+  rw [bad] at g2
+  omega
+#print axioms no_triple_factor
+
 private def normalizedInvariant {R : Type*} [CommRing R] (z x y : R) : R :=
   2*x-2*y+z*(x^2-y^2-x-y)-z^2*x*y
 
@@ -1047,7 +1110,7 @@ private lemma sixteen_unit (m : ℕ) (ho : m%2=1) (h37 : m%37≠32)
     rcases pc with pc | pc | pc
     · exact Or.inl (((Nat.dvd_prime (by decide : Nat.Prime 2)).mp (hp.dvd_of_dvd_pow pc)).resolve_left hp.ne_one)
     · exact Or.inr (Or.inl (((Nat.dvd_prime (by decide : Nat.Prime 37)).mp pc).resolve_left hp.ne_one))
-    · exact Or.inr (Or.inr (((Nat.dvd_prime (by norm_num : Nat.Prime 461323)).mp pc).resolve_left hp.ne_one))
+    · exact Or.inr (Or.inr (((Nat.dvd_prime (by decide : Nat.Prime 461323)).mp pc).resolve_left hp.ne_one))
   rcases cases with rfl | rfl | rfl
   · have test : ∀ x : ZMod 2, A16 x=0 → B16 x=0 → x=0 := by decide
     have hh := (ZMod.natCast_eq_natCast_iff' m 0 2).mp (by simpa using test m ha hb)
