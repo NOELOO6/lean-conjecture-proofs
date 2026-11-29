@@ -508,69 +508,6 @@ private def normalized (m : ℕ) : ℕ → ℕ × ℕ
     let y := v.2+1+m*v.1
     (v.1+1+m*y,y)
 
-private def cycleSix (j : Fin 12) : Fin 6 × Fin 6 :=
-  match j.val with
-  | 0 => (0,0)
-  | 1 => (2,1)
-  | 2 => (1,4)
-  | 3 => (2,0)
-  | 4 => (0,3)
-  | 5 => (5,4)
-  | 6 => (4,4)
-  | 7 => (2,3)
-  | 8 => (3,0)
-  | 9 => (2,4)
-  | 10 => (4,1)
-  | _ => (5, 0)
-
-private lemma cycleSix_step : ∀ j : Fin 12,
-    let v := cycleSix j
-    let y := v.2+1+v.1
-    cycleSix (j+1)=(v.1+1+y,y) := by decide
-
-private lemma normalized_cycle (m h : ℕ) (hm : m%6=1) :
-    (((normalized m h).1:Fin 6), ((normalized m h).2:Fin 6))=cycleSix (h:Fin 12) := by
-  have castm : (m:Fin 6)=1 := Fin.ext (by exact hm)
-  induction h with
-  | zero => rfl
-  | succ h ih =>
-    have hx := congrArg Prod.fst ih
-    have hy := congrArg Prod.snd ih
-    change ((normalized m h).1:Fin 6)=(cycleSix (h:Fin 12)).1 at hx
-    change ((normalized m h).2:Fin 6)=(cycleSix (h:Fin 12)).2 at hy
-    simp only [normalized,Nat.cast_add,Nat.cast_mul,Nat.cast_one,hx,hy,castm,one_mul,Nat.cast_succ]
-    exact (cycleSix_step (h:Fin 12)).symm
-
-/-- A target congruent to 3 modulo 18 cannot be obtained from any number
-of these alternating pairs at one third of the target length. -/
-theorem no_triple_factor (m h : ℕ) (hm : m%6=1) :
-    Int.gcd (((normalized m h).1:ℤ)-(normalized m h).2-(h:ℤ))
-        (((normalized m h).2:ℤ)+(h:ℤ))≠3 := by
-  intro bad
-  let x := (normalized m h).1
-  let y := (normalized m h).2
-  have g3 : 3 ∣ Int.gcd ((x:ℤ)-y-h) ((y:ℤ)+h) := by rw [bad]
-  obtain ⟨ha,hb⟩ := Int.dvd_gcd_iff.mp g3
-  have c := normalized_cycle m h hm
-  let j : Fin 12 := h
-  have hx := congrArg (fun p : Fin 6 × Fin 6 => p.1.val) c
-  have hy := congrArg (fun p : Fin 6 × Fin 6 => p.2.val) c
-  change x%6=(cycleSix j).1.val at hx
-  change y%6=(cycleSix j).2.val at hy
-  have jval : j.val=h%12 := rfl
-  have test : ∀ i : Fin 12,
-      (3:ℤ) ∣ ((cycleSix i).1.val:ℤ)-(cycleSix i).2.val-i.val →
-      (3:ℤ) ∣ ((cycleSix i).2.val:ℤ)+i.val → i.val=0 := by decide
-  have hz := test j (by omega) (by omega)
-  have key : j=0 := Fin.ext hz
-  rw [key] at hx hy
-  change x%6=0 at hx
-  change y%6=0 at hy
-  have g2 : 2 ∣ Int.gcd ((x:ℤ)-y-h) ((y:ℤ)+h) := Int.dvd_gcd (by omega) (by omega)
-  rw [bad] at g2
-  omega
-#print axioms no_triple_factor
-
 private def normalizedInvariant {R : Type*} [CommRing R] (z x y : R) : R :=
   2*x-2*y+z*(x^2-y^2-x-y)-z^2*x*y
 
@@ -1084,60 +1021,6 @@ theorem single_class (m : ℕ) (hm : 0<m) (h : m%999990≠185997) : ∃ n, a n=m
 #print axioms single_class
 
 
-/-- A sixteen-run witness can fail on an odd target only if one of two
-particular odd primes divides the linear expression seven times the target minus two. -/
-private lemma sixteen_unit (m : ℕ) (ho : m%2=1) (h37 : m%37≠32)
-    (h461323 : m%461323≠395420) : Int.gcd (A16 (m:ℤ)) (B16 (m:ℤ))=1 := by
-  by_contra hn
-  obtain ⟨p,hp,hpg⟩ := Nat.exists_prime_and_dvd hn
-  have pc := dvd_trans hpg (bound16 m)
-  obtain ⟨dA,dB⟩ := Int.dvd_gcd_iff.mp hpg
-  have ha : A16 (m:ZMod p)=0 := by simpa [A16] using (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr dA
-  have hb : B16 (m:ZMod p)=0 := by simpa [B16] using (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr dB
-  have inv (z : ZMod p) :
-      let x := A16 z + B16 z
-      let y := B16 z - 8
-      2*x-2*y+z*(x^2-y^2-x-y)-z^2*x*y=0 := by
-    dsimp [A16,B16]; ring
-  have linear := inv (m:ZMod p)
-  simp only [ha,hb,zero_add,zero_sub] at linear
-  have eqz : (((16-56*(m:ℤ)):ℤ):ZMod p)=0 := by
-    push_cast
-    linear_combination linear
-  have dvdlinear := (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mp eqz
-  have cases : p=2 ∨ p=37 ∨ p=461323 := by
-    rw [show 273103216=2^4*(37*461323) by decide,hp.dvd_mul,hp.dvd_mul] at pc
-    rcases pc with pc | pc | pc
-    · exact Or.inl (((Nat.dvd_prime (by decide : Nat.Prime 2)).mp (hp.dvd_of_dvd_pow pc)).resolve_left hp.ne_one)
-    · exact Or.inr (Or.inl (((Nat.dvd_prime (by decide : Nat.Prime 37)).mp pc).resolve_left hp.ne_one))
-    · exact Or.inr (Or.inr (((Nat.dvd_prime (by decide : Nat.Prime 461323)).mp pc).resolve_left hp.ne_one))
-  rcases cases with rfl | rfl | rfl
-  · have test : ∀ x : ZMod 2, A16 x=0 → B16 x=0 → x=0 := by decide
-    have hh := (ZMod.natCast_eq_natCast_iff' m 0 2).mp (by simpa using test m ha hb)
-    omega
-  · obtain ⟨k,hk⟩ := dvdlinear
-    have eq : (m:ℤ)=37*(35*k+53*(m:ℤ)+(-16))+32 := by
-      push_cast at hk
-      linarith
-    omega
-  · obtain ⟨k,hk⟩ := dvdlinear
-    have eq : (m:ℤ)=461323*(90617*k+11*(m:ℤ)+(-4))+395420 := by
-      push_cast at hk
-      linarith
-    omega
-
-/-- An affirmative answer is equivalent to coverage of these two progressions
-inside the last class modulo 999990. -/
-theorem sixteen_coverage (m : ℕ) (hm : 0<m)
-    (h : m%999990≠185997 ∨ (m%37≠32 ∧ m%461323≠395420)) : ∃ n, a n=m := by
-  by_cases ex : m%999990≠185997
-  · exact single_class m hm ex
-  obtain ⟨hp,hq⟩ := h.resolve_left ex
-  obtain ⟨n,hw⟩ := get_word16 m (by omega)
-  have id : m-1+1=m := by omega
-  exact ⟨n,by rw [content_column,hw,←id,content16,id,sixteen_unit m (by omega) hp hq,Nat.mul_one]⟩
-#print axioms sixteen_coverage
-
 /-- A finite certificate on 30 indices, together with the infinite construction,
 supplies witnesses for the first ten million positive targets. -/
 theorem first_ten_million (m : ℕ) (hm : 0<m) (hi : m≤10000000) : ∃ n,a n=m := by
@@ -1163,36 +1046,5 @@ theorem first_ten_million (m : ℕ) (hm : 0<m) (hi : m≤10000000) : ∃ n,a n=m
       exact ⟨n,by rw [content_column,hw,←id,content16,id,unit,Nat.mul_one]⟩
   · exact five_families m hm e
 #print axioms first_ten_million
-
-/-- The index step recorded in OEIS preserves the entire column word. -/
-theorem repeat_column (n : ℕ) : columnWord (4*n+3)=columnWord n := by
-  by_cases hn : n=0
-  · subst n;decide
-  have hp : stern (4*n+3)=stern n+2*stern (n+1) := by
-    rw [show 4*n+3=2*(2*n+1)+1 by omega,stern_odd _ (by omega),
-      show 2*n+1+1=2*(n+1) by omega,stern_even _ (by omega),stern_odd _ (by omega)]
-    omega
-  have hq : stern (4*n+3+1)=stern (n+1) := by
-    rw [show 4*n+3+1=2*(2*(n+1)) by omega,stern_even _ (by omega),stern_even _ (by omega)]
-  unfold columnWord
-  rw [hp,hq]
-  simp only [bind_pure_comp]
-  congr 1
-  funext j
-  push_cast
-  let p : ℤ := stern n
-  let q : ℤ := stern (n+1)
-  change (((j*(p+2*q)-1)%q+1-(p+2*q))%2 == 1) = (((j*p-1)%q+1-p)%2 == 1)
-  rw [show j*(p+2*q)-1=j*p-1+(2*j)*q by ring,Int.add_mul_emod_self_right]
-  rw [show (j*p-1)%q+1-(p+2*q)=(j*p-1)%q+1-p+(-q)*2 by ring,Int.add_mul_emod_self_right]
-
-theorem occurrence_above (n B : ℕ) : ∃ k, B≤k ∧ a k=a n := by
-  induction B with
-  | zero => exact ⟨n,Nat.zero_le n,rfl⟩
-  | succ B ih =>
-    obtain ⟨k,hk,he⟩ := ih
-    refine ⟨4*k+3,by omega,?_⟩
-    rw [content_column,repeat_column,←content_column,he]
-#print axioms occurrence_above
 
 end OMA.S_oeis_a400888
