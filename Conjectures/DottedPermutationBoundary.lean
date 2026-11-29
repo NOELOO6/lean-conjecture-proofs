@@ -59,6 +59,7 @@ theorem alternating_boundary (P : ℕ → ℕ → ℤ) (initial : P 0 0=1)
         intro j hj
         simp_rw [←mul_assoc]
         rw [←Finset.sum_mul,truncate_col P tri j (n+1) (by simpa using (Nat.le_of_lt (mem_range.mp hj)))]
+        rfl
       rw [hrec,shifted_diagonal,ih n (by omega)]
       have reduce : ∑ j ∈ range (n+1), diagonal P j * shifted P j n = shifted P 0 n := by
         rw [Finset.sum_eq_single 0]
