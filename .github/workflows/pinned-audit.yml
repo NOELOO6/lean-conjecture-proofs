@@ -25,8 +25,8 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
-        run: lake exe cache get Mathlib.Data.Finset.Powerset Mathlib.Data.Nat.Choose.Basic Mathlib.Tactic.Ring
-      - name: Check Skew
+        run: lake exe cache get Mathlib.Algebra.Group.Subgroup.Finite Mathlib.Data.Finset.Max Mathlib.Data.Set.Card Mathlib.GroupTheory.Coset.Card Mathlib.GroupTheory.Rank Mathlib.Tactic
+      - name: Check GroupLabels
         if: always() && !cancelled()
         working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/Skew.lean"
+        run: lake env lean "$GITHUB_WORKSPACE/Verification/GroupLabels.lean"
