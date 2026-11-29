@@ -1083,6 +1083,22 @@ The rectangular-band characterization is classical. Theorem 1.1.3 in Howie’s *
 
 [Howie, Theorem 1.1.3](https://ndl.ethernet.edu.et/bitstream/123456789/53763/1/John%20M.%20Howie.pdf) · [OEIS A079243](https://oeis.org/A079243) · [Lean theorem](Conjectures/A079243.lean) · [Rectangular-band classification](Conjectures/RectangularClassification.lean)
 
+## Kimberling’s substitution word
+
+Starting from 1, repeatedly replace 0 by 1 and 1 by 1101.
+The published prefix-count estimates fail already at lengths one and
+three. Its two printed slopes also fail the stated reciprocal identity.
+
+Kimberling’s own code refers to the positions of the zeros and ones.
+With s = (√13 − 1)/2 and r = (5 + √13)/2, the j-th zero U and j-th
+one V satisfy 0 < jr − U < 2 and −1 < js − V < 1 at every rank.
+Each input one produces exactly one zero at U = V + 3j − 1. Under a
+whole substitution the discrepancy of a prefix, its length minus s
+times its number of ones, is multiplied by 1 − s. Checking the proper
+prefixes of 1101 keeps the discrepancy strictly between −1 and 1.
+
+[Original conjecture](https://oeis.org/A284386) · [Kimberling’s companion positions](https://oeis.org/A184482) · [Lean counterexamples and corrected theorem](Conjectures/A284386.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
