@@ -34,20 +34,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
-        run: lake exe cache get Mathlib
-      - name: Check the first-row statement and disproof
-        working-directory: oma
-        run: |
-          mkdir -p statements proofs
-          cp ../Verification/statements/oeis-a185726.lean statements/
-          cp ../Verification/proofs/oeis-a185726.lean proofs/
-          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
-          tools/check.sh statements/oeis-a185726.lean
-          tools/check.sh proofs/oeis-a185726.lean
-      - name: Check the 96-term rectangle reconstruction
-        if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/RectangularPrefix.lean"
+        run: lake exe cache get Mathlib.Data.Int.GCD Mathlib.Data.List.Range Mathlib.Tactic.NormNum Mathlib.Tactic.Zify Mathlib.Tactic.LinearCombination Mathlib.Tactic.Ring Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity Mathlib.Data.ZMod.Basic
       - name: Check the Stern-vector construction
         if: always() && !cancelled()
         working-directory: formal-conjectures

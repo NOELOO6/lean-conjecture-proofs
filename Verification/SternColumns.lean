@@ -1164,4 +1164,35 @@ theorem first_ten_million (m : ℕ) (hm : 0<m) (hi : m≤10000000) : ∃ n,a n=m
   · exact five_families m hm e
 #print axioms first_ten_million
 
+/-- The index step recorded in OEIS preserves the entire column word. -/
+theorem repeat_column (n : ℕ) : columnWord (4*n+3)=columnWord n := by
+  by_cases hn : n=0
+  · subst n;decide
+  have hp : stern (4*n+3)=stern n+2*stern (n+1) := by
+    rw [show 4*n+3=2*(2*n+1)+1 by omega,stern_odd _ (by omega),
+      show 2*n+1+1=2*(n+1) by omega,stern_even _ (by omega),stern_odd _ (by omega)]
+    omega
+  have hq : stern (4*n+3+1)=stern (n+1) := by
+    rw [show 4*n+3+1=2*(2*(n+1)) by omega,stern_even _ (by omega),stern_even _ (by omega)]
+  unfold columnWord
+  rw [hp,hq]
+  simp only [bind_pure_comp]
+  congr 1
+  funext j
+  push_cast
+  let p : ℤ := stern n
+  let q : ℤ := stern (n+1)
+  change (((j*(p+2*q)-1)%q+1-(p+2*q))%2 == 1) = (((j*p-1)%q+1-p)%2 == 1)
+  rw [show j*(p+2*q)-1=j*p-1+(2*j)*q by ring,Int.add_mul_emod_self_right]
+  rw [show (j*p-1)%q+1-(p+2*q)=(j*p-1)%q+1-p+(-q)*2 by ring,Int.add_mul_emod_self_right]
+
+theorem occurrence_above (n B : ℕ) : ∃ k, B≤k ∧ a k=a n := by
+  induction B with
+  | zero => exact ⟨n,Nat.zero_le n,rfl⟩
+  | succ B ih =>
+    obtain ⟨k,hk,he⟩ := ih
+    refine ⟨4*k+3,by omega,?_⟩
+    rw [content_column,repeat_column,←content_column,he]
+#print axioms occurrence_above
+
 end OMA.S_oeis_a400888
