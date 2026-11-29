@@ -945,7 +945,28 @@ along n=m+48t is bounded below and eventually nonincreasing, so it
 stabilizes. The proof constructs its own seeds and checks their
 connectivity and orbit sizes.
 
-[OEIS A376798](https://oeis.org/A376798) · [Von Brömssen’s earlier bound](https://oeis.org/A376798/a376798.pdf) · [Lean theorem](Conjectures/A376798.lean) · [Orbit extension](Conjectures/PolycubeExtension.lean)
+[OEIS A376798](https://oeis.org/A376798) · [Von Brömssen’s earlier bound](https://oeis.org/A376798/a376798.pdf) · [Lean theorem](Conjectures/A376798.lean) · [Orbit extension](Conjectures/PolycubeExtension.lean) · [LeftToSolve #56876](https://github.com/lefttosolve2/open-math-agents/pull/56876)
+
+## Record positions of consecutive Fibonacci divisors
+
+For each positive m, take the least positive Fibonacci index whose
+term is divisible by m. Antti Karttunen conjectured that the record
+values of the successive least common multiples of these entry ranks
+are exactly the record positions of A233284, the longest initial
+interval of positive integers dividing a Fibonacci number.
+
+Let L(m) be the prefix least common multiple and let H(n) be the length
+of that interval for F(n). The proof establishes L(m) divides n if and
+only if m ≤ H(n). Hence L(m) is the first index at which the interval
+can reach m. Every record position n satisfies n = L(H(n)), and every
+positive value of L is a record position. These records are unbounded.
+
+Lean proves that positive entry ranks exist by iterating the invertible
+Fibonacci-pair map modulo m. It uses the Fibonacci gcd identity to
+characterize all multiples, then checks the original finite least
+common multiples and maxima.
+
+[OEIS A233283](https://oeis.org/A233283) · [Initial divisor intervals A233284](https://oeis.org/A233284) · [Entry ranks A001177](https://oeis.org/A001177) · [Lean theorem](Conjectures/FibonacciRecordFormulas.lean)
 
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
