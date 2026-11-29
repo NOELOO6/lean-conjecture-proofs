@@ -1556,6 +1556,26 @@ nilpotent-block weight.
 
 [Original conjecture](https://oeis.org/A385355) · [Full Lean theorem](Conjectures/A385355.lean) · [Counting bijection](Conjectures/FittingFrames.lean)
 
+## Doubling rates of two greedy coprime-sum sequences
+
+Start with 1 and either 2 or 3. At each step, add the two least integers
+greater than the last term that are coprime to the running sum.
+Petros Hadjicostas predicted the leading constants when the nth term is
+divided by 2ⁿ⁺¹. Lean proves both limits exist and certifies the digits.
+
+| Second term | Limit begins | OEIS claim |
+| ---: | --- | --- |
+| 2 | 0.9873393997556885598467… | [A131357](https://oeis.org/A131357) |
+| 3 | 1.0136719224974731811… | [A308669, conjecture 1](https://oeis.org/A308669) |
+
+Inclusion–exclusion bounds the gap to the next coprime number uniformly
+in the starting point. This controls the entire tail after 300 recurrence
+steps, each computed by the Lean kernel. A308669 also asks whether the
+two sequences have equal increments above doubling infinitely often.
+That second conjecture remains open here.
+
+[First limit](Conjectures/A131357.lean) · [Second limit](Conjectures/A308669.lean) · [Tail bound](Conjectures/GreedyCoprimeLimit.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
