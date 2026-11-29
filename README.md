@@ -1011,6 +1011,34 @@ The red proof checks the original Lean game formalization by
 @julianibarz. The black statement uses the same coordinates and moves.
 [Earlier red statement](https://github.com/lefttosolve2/open-math-agents/pull/53363) · [Greedy shell proof](Conjectures/QueenRounds.lean)
 
+## The records of the four-square balance gap
+
+Write n as four squares of nonnegative integers and minimize the largest
+coordinate, M(n). Nenad Micic conjectured that the positions of the
+strict records of M(n) − ceil(√n/2) are exactly 1, 11, 53 and the three
+chains 96·4ᵏ, 224·4ᵏ, 2816·4ᵏ for k ≥ 0. His retained scan checked
+all n below one billion. The Lean theorem proves the classification
+for every positive integer.
+
+For n ≥ 18 with 8 ∤ n, let t = floor(√(n/2)). Choose t or t + 1
+with the parity that makes the complement an admissible sum of three
+squares. Each remaining coordinate is at most t + 1. For 8 ∣ n,
+every representation has four even coordinates, giving M(n) = 2M(n/4).
+
+The proof compares M(n) − √n/2 before rounding. Three scaled values
+bound every regular case between successive candidates. Small
+exceptions are excluded by exact comparisons. Lean checks four
+explicit coordinates for each n from 0 through 4607, the finite
+prefix of record heights, and strict growth on the three infinite
+chains. The endpoint uses the published minimum over decreasing
+quadruples and the actual real square root and ceiling.
+
+The three-square theorem is the Apache-licensed ATLAS formalization,
+as ported to the pinned Mathlib in the A004215
+submission. The source file preserves its attribution and license.
+
+[Micic’s OEIS conjecture](https://oeis.org/A396760) · [Original computation](https://github.com/nmicic/four-square-balance) · [Lean theorem](Conjectures/A396760.lean) · [ATLAS source](https://github.com/deicyde/atlas-lean/blob/bbef716f89863df0205ca6a4cbb8512e5c894d09/MathlibExt/NumberTheory/QuadraticForms/LegendreThreeSquare.lean) · [Lean port](https://github.com/lefttosolve2/open-math-agents/pull/9992)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
