@@ -226,7 +226,7 @@ private theorem lucas_par (i : ℕ) : lucas i%2=Nat.fib i%2 := by
   | zero => decide
   | one => decide
   | more i h1 h2 =>
-    rw [lucas,Nat.fib_add_two,Nat.add_mod,Nat.add_mod (Nat.fib (i+1)),h1,h2]
+    rw [lucas,Nat.fib_add_two,Nat.add_mod,Nat.add_mod (Nat.fib i),h1,h2,Nat.add_comm (Nat.fib (i+1)%2)]
 
 private theorem sum_par (S : Finset ℕ) : (∑ i ∈ S,lucas i)%2=(∑ i ∈ S,Nat.fib i)%2 := by
   induction S using Finset.induction with
@@ -256,7 +256,7 @@ private theorem certify (n d : ℕ) (H : 0 < (n:ℝ)+1-Real.sqrt 5*d ∧ (n:ℝ)
         _ = (Real.sqrt 5*(d:ℝ))^2+7/2*(Real.sqrt 5*d)+49/16 := by ring
         _ = _ := by rw [hh]
     rw [hsq] at hb
-    exact_mod_cast (show ((n:ℝ)+1)^2 < 5*(d:ℝ)^2+8*d+4 by linarith [Nat.cast_nonneg d])
+    exact_mod_cast (show ((n:ℝ)+1)^2 < 5*(d:ℝ)^2+8*d+4 by linarith [show (0:ℝ) ≤ d from Nat.cast_nonneg d])
 
 theorem suffix_test {n : ℕ} (H : InA399306 n) :
     ∃ d : ℕ, d ≤ n ∧ (n+1)%2=d%2 ∧ 5*d^2 < (n+1)^2 ∧ (n+1)^2 < 5*d^2+8*d+4 := by
@@ -299,7 +299,9 @@ theorem suffix_test {n : ℕ} (H : InA399306 n) :
       push_cast
       have pe : ψ^3*φ= -(ψ+1) := by rw [ht3]; nlinarith [hprod,hφ]
       rw [pe] at low
-      rw [ht3] at high
+      have high' : ψ^3*u < -(2*ψ+1) := calc
+        _ < ψ^3*(-1) := high
+        _ = _ := by rw [ht3]; ring
       constructor <;> linarith [numeric.1,numeric.2]
     refine ⟨t+1,?_,by omega,certify _ _ eh⟩
     by_contra! hh
@@ -330,7 +332,9 @@ theorem suffix_test {n : ℕ} (H : InA399306 n) :
       rw [tm]
       have pe : ψ^5*φ= -(3*ψ+2) := by rw [ht5]; nlinarith [hprod,hφ]
       rw [pe] at low
-      rw [ht5] at high
+      have high' : ψ^5*u < -(5*ψ+3) := calc
+        _ < ψ^5*(-1) := high
+        _ = _ := by rw [ht5]; ring
       rw [ht3] at htrace
       constructor <;> linarith [numeric.1,numeric.2]
     refine ⟨t-1,?_,by omega,certify _ _ eh⟩
