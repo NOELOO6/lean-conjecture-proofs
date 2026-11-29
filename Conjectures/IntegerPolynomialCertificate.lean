@@ -1,3 +1,4 @@
+import Conjectures.IntegerCoefficientLists
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Data.Rat.Cast.Defs
 import Mathlib.Tactic.Ring
@@ -12,24 +13,12 @@ zero check reduces inside Lean's kernel.
 
 namespace Conjectures.IntegerPolynomial
 open scoped Polynomial
-abbrev Coeffs := List ℤ
 abbrev Poly := Polynomial ℚ
 private noncomputable abbrev T : Poly := Polynomial.X
 
 noncomputable def value : Coeffs → Poly
   | [] => 0
   | c::cs => (c:Poly)+T*value cs
-
-def add : Coeffs → Coeffs → Coeffs
-  | [],b => b
-  | a,[] => a
-  | a::as,b::bs => (a+b)::add as bs
-
-def scale (c : ℤ) (a : Coeffs) : Coeffs := a.map (c*·)
-
-def mul : Coeffs → Coeffs → Coeffs
-  | [],_ => []
-  | a::as,b => add (scale a b) (0::mul as b)
 
 def pow (a : Coeffs) : ℕ → Coeffs
   | 0 => [1]
@@ -89,11 +78,6 @@ theorem value_zero {a : Coeffs} (h : a.all (· == 0) = true) : value a = 0 := by
   | cons c cs ih =>
     simp only [List.all_cons,Bool.and_eq_true,beq_iff_eq] at h
     simp [value,h.1,ih h.2]
-
-def equal : Coeffs → Coeffs → Bool
-  | [],bs => bs.all (· == 0)
-  | as,[] => as.all (· == 0)
-  | a::as,b::bs => (a==b) && equal as bs
 
 theorem value_eq {as bs : Coeffs} (h : equal as bs = true) : value as = value bs := by
   induction as generalizing bs with

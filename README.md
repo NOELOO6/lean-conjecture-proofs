@@ -442,7 +442,7 @@ contributions over the board. It also verifies that the largest possible
 number of lozenges is n(n−1)/2. Santos’s Cayley-trick result concerns
 this rightmost column. [Matching argument](Conjectures/MatchingDeletion.lean) · [Boundary computation](Conjectures/LozengeOrthant.lean) · [Santos’s theorem](https://arxiv.org/abs/math/0312069)
 
-[A273464 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/45443)
+[A273464 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/45443) · [Full proof PR](https://github.com/lefttosolve2/open-math-agents/pull/50676)
 
 ## OEIS A352654 · Two diagonals for a Legendre coefficient
 
@@ -459,7 +459,7 @@ multiplication in three independent formal variables and recovers
 Rodrigues’ formula for the ordinary Legendre polynomial from Mathlib’s
 shifted normalization. [Rational function](Conjectures/LegendreRational.lean) · [Rodrigues’ formula](Conjectures/LegendreRodrigues.lean)
 
-[A352654 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/45516)
+[A352654 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/45516) · [Full proof PR](https://github.com/lefttosolve2/open-math-agents/pull/50680)
 
 ## OEIS A217876 · Adjacent transpositions in a random involution
 
@@ -477,7 +477,7 @@ This gives every binomial moment, bounds it above by 1/k!, and yields
 its limit 1/k! as n grows. Binomial inversion and dominated convergence
 give the full mass function. [Completion bijection](Conjectures/InvolutionExtensions.lean) · [Exact moments](Conjectures/InvolutionMarks.lean) · [Moment limits](Conjectures/InvolutionMomentLimits.lean) · [Point probability formula](Conjectures/InvolutionInversion.lean)
 
-[A217876 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/45869)
+[A217876 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/45869) · [Full proof PR](https://github.com/lefttosolve2/open-math-agents/pull/50684)
 
 ## OEIS A170941 · Involutions avoiding adjacent transpositions
 
@@ -496,7 +496,7 @@ yields the defining recurrence. The zero-count probability in the
 Poisson limit for adjacent transpositions gives the stated ratio.
 [Series identity](Conjectures/InvolutionOrdinarySeries.lean) · [Recurrence](Conjectures/InvolutionRecurrence.lean)
 
-[A170941 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/46114)
+[A170941 submission and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/46114) · [Full proof PR](https://github.com/lefttosolve2/open-math-agents/pull/50687)
 
 ## OEIS A237591 · Consecutive partitions and the divisor staircase
 
@@ -670,7 +670,34 @@ factor of `1/k!` and the shift in the powers of `n−k`.
 
 @ivillar contributed the merged LeftToSolve statement and submitted an
 independent proof while this derivation was in progress.
-[Statement](https://github.com/lefttosolve2/open-math-agents/pull/45729) · [Earlier proof submission](https://github.com/lefttosolve2/open-math-agents/pull/49876)
+[Statement](https://github.com/lefttosolve2/open-math-agents/pull/45729) · [Earlier proof submission](https://github.com/lefttosolve2/open-math-agents/pull/49876) · [Our independently checked proof on LeftToSolve](https://github.com/lefttosolve2/open-math-agents/pull/45729#issuecomment-7248099455)
+
+## The three XXOXX coordination sequences
+
+In 2022, N. J. A. Sloane conjectured a rational generating function for
+each of the red, green and blue tile orbits in the XXOXX tiling. Each tile
+consists of two dominoes separated by a missing square. The coefficient of
+degree n counts the tiles at shortest-path distance n from the base tile.
+All three generating functions have denominator `(1−x²)(1−x⁴)`.
+
+| Base tile | Numerator, in ascending powers of x | Lean |
+| --- | --- | --- |
+| [Red, A350963](https://oeis.org/A350963) | 1 + 9x + 28x² + 33x³ + 33x⁴ + 24x⁵ + 6x⁶ − 2x⁷ | [Red theorem](Conjectures/A350963.lean) |
+| [Green, A351966](https://oeis.org/A351966) | 1 + 8x + 22x² + 38x³ + 32x⁴ + 25x⁵ + 11x⁶ − 4x⁷ − 2x⁸ + x⁹ | [Green theorem](Conjectures/A351966.lean) |
+| [Blue, A351967](https://oeis.org/A351967) | 1 + 8x + 19x² + 30x³ + 37x⁴ + 27x⁵ + 13x⁶ + 5x⁷ − 6x⁸ − 2x⁹ | [Blue theorem](Conjectures/A351967.lean) |
+
+The proof starts with the six tiles and two period vectors in Rémy
+Sigrist’s program. It proves that every unit square lies in exactly one
+tile, then derives every graph edge from contact between squares. Eight
+sectors give twelve lattice representatives. Beyond the exceptional
+layers, translation along a bounding ray increases every distance in
+an edge neighbourhood by the same amount. Lean checks every edge on
+the bounded representatives and proves that every positive label has a
+descending edge. This identifies the labels with shortest-path distance
+throughout the infinite graph. Summing the resulting geometric series
+gives the three numerators. A half-turn and translations carry the
+results to every tile of each colour.
+[Gruslys, Leader and Tan, Figure 2](https://arxiv.org/abs/1505.03697) · [Sigrist’s tile coordinates](https://oeis.org/A350963/a350963.gp.txt) · [Physical tiling](Conjectures/XXOXXTiling.lean) · [Distance proof](Conjectures/XXOXXMetric.lean) · [Generating functions](Conjectures/XXOXXInventory.lean)
 
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
@@ -707,7 +734,7 @@ With elan installed, run the following commands from this directory.
 
 ```sh
 lake exe cache get
-lake build
+LEAN_NUM_THREADS=1 MIMALLOC_PURGE_DELAY=0 lake build
 ```
 
 Import a single proof by its module name, for example `import Conjectures.A001752`.
