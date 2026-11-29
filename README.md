@@ -1063,6 +1063,26 @@ refer to this shared conjecture.
 
 [Original word A376239](https://oeis.org/A376239) · [First deletion A376238](https://oeis.org/A376238) · [All levels](Conjectures/A376239.lean) · [Triangular subsequence](Conjectures/A376238.lean)
 
+## Howroyd’s divisor count for binary operations
+
+Andrew Howroyd conjectured that a set of size n > 1 admits exactly
+as many isomorphism classes of associative anti-commutative operations
+as n has positive divisors. For n = 6, the four possibilities are grids
+of dimensions 1 × 6, 2 × 3, 3 × 2 and 6 × 1.
+
+The proof recovers those coordinates from the multiplication table.
+Associativity and anti-commutativity imply xx = x and (xy)z = xz.
+For a chosen element o, the map x ↦ (xo, ox) identifies the table with
+a rectangle whose product retains the first coordinate on the left and
+the second coordinate on the right. The proof constructs a bijection
+from the actual quotient of operation tables by relabeling to the
+positive divisors. At sizes zero and one, the noncommutativity condition
+excludes every table.
+
+The rectangular-band characterization is classical. Theorem 1.1.3 in Howie’s *Fundamentals of Semigroup Theory* gives its equivalent product description.
+
+[Howie, Theorem 1.1.3](https://ndl.ethernet.edu.et/bitstream/123456789/53763/1/John%20M.%20Howie.pdf) · [OEIS A079243](https://oeis.org/A079243) · [Lean theorem](Conjectures/A079243.lean) · [Rectangular-band classification](Conjectures/RectangularClassification.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
