@@ -140,7 +140,7 @@ theorem rows_of_even_lucas {s i : ℕ} (hs : Even s) (hs₄ : 4 ≤ s) (hi : 0 <
           have hb := bound (show 3 ≤ i by obtain ⟨v,hv⟩ := oi; omega)
           norm_num at hsmall ha hb; linarith
       rw [near (luc_pos _) e (by linarith) hu]
-      exact iff_of_false (fun h => (not_le_of_gt hl) h.1) (fun h => oi.not_even h.1)
+      exact iff_of_false (fun h => (not_le_of_gt hl) h.1) (by rintro ⟨⟨v,hv⟩,_⟩; obtain ⟨u,hu⟩ := oi; omega)
   · have hej : (lucas s:ℝ)*q^i=q^(i-s)+q^(s+i) := by
       rw [even_binet hs,add_mul,pow_add q]
       congr 1
@@ -154,6 +154,42 @@ theorem rows_of_even_lucas {s i : ℕ} (hs : Even s) (hs₄ : 4 ≤ s) (hi : 0 <
     have hc := bound (show 5 ≤ i by omega)
     have hk' : (1:ℝ) ≤ k := by exact_mod_cast hk
     norm_num at ha hb hc; linarith
+
+/-- The two exceptional even-indexed Lucas numbers are 2 and 3. -/
+theorem small_even_lucas (i : ℕ) (hi : 0 < i) :
+    (inRow (lucas 0) i ↔ i = 2) ∧ (inRow (lucas 2) i ↔ i = 1) := by
+  change (inRow 2 i ↔ i=2) ∧ (inRow 3 i ↔ i=1)
+  have hs : q^2+q=1 := by unfold q; nlinarith [Real.goldenConj_sq]
+  have hlo : 3/5 < q := by
+    by_contra! h
+    nlinarith [mul_nonneg (show 0 ≤ 3/5-q by linarith) (show 0 ≤ q+8/5 by linarith [hq])]
+  have hhi := smallq
+  by_cases h₁ : i=1
+  · subst i
+    simp only [hit,pow_one,Nat.cast_ofNat,one_ne_ofNat,iff_false,iff_true]
+    constructor
+    · rintro ⟨k,_,hk,h₊⟩
+      have hk' : 1 < k := by exact_mod_cast (show (1:ℝ) < k by linarith)
+      have hk'' : k < 2 := by exact_mod_cast (show (k:ℝ) < 2 by linarith)
+      omega
+    · exact ⟨2,by decide,by norm_num; linarith,by norm_num; linarith⟩
+  by_cases h₂ : i=2
+  · subst i
+    simp only [hit,Nat.cast_ofNat,OfNat.ofNat_ne_one,iff_true,iff_false]
+    constructor
+    · exact ⟨1,by decide,by norm_num; linarith,by norm_num; linarith⟩
+    · rintro ⟨k,_,hk,h₊⟩
+      have hk' : 1 < k := by exact_mod_cast (show (1:ℝ) < k by linarith)
+      have hk'' : k < 2 := by exact_mod_cast (show (k:ℝ) < 2 by linarith)
+      omega
+  have ht := bound (show 3 ≤ i by omega)
+  have hn (n : ℕ) (hn : n ≤ 3) : ¬ inRow n i := by
+    rw [hit]; rintro ⟨k,hk,_,hu⟩
+    have hn' : (n:ℝ) ≤ 3 := by exact_mod_cast hn
+    have hk' : (1:ℝ) ≤ k := by exact_mod_cast hk
+    norm_num at ht
+    nlinarith [mul_nonneg (show 0 ≤ 3-(n:ℝ) by linarith) (pow_pos hq i).le]
+  exact ⟨iff_of_false (hn 2 (by decide)) h₂,iff_of_false (hn 3 (by decide)) h₁⟩
 
 end
 end Conjectures.EvenLucasBeatty
