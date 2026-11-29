@@ -1651,6 +1651,12 @@ Mats Granvik asked for the power sums of the roots of the reduced denominator of
 
 [Original conjectures and prior observation](https://oeis.org/A374385) · [All three claims](Conjectures/A374385.lean) · [Reduction proof](Conjectures/CyclotomicReducedDenominators.lean)
 
+## Exponents of the roots of the divisor-weight polynomial
+
+Granvik verified the signed exponential parametrization numerically through 200. Let q be the product of the distinct odd primes dividing n. Every reduced fraction j/q with 1 ≤ j ≤ q gives one root, and each root occurs exactly once. The generator −exp(πi/q) has order q. For even n, negating its primitive powers gives exactly the roots of order 2q. The proof checks the signs, the reduced numerator and denominator, and the original infinite generating series.
+
+[Original conjecture](https://oeis.org/A374412) · [Exponent formula and uniqueness](Conjectures/A374412.lean) · [Original generating series](Conjectures/CyclotomicOriginalSeries.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
