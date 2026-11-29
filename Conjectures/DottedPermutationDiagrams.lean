@@ -84,4 +84,49 @@ theorem cut_last {l r : Points} {v : Bars} {c : ℤ}
       · exact Or.inr <| Or.inr <| Or.inl ⟨z,Or.inr hz,h₁,h₂,h₃⟩
       · exact Or.inr <| Or.inr <| Or.inr ⟨z,Or.inr hz,h₁,h₂,h₃⟩
 
+
+
+/-- Turning the greatest ordinary rank into the last separator preserves every
+old inversion. The extra condition describes exactly when the inverse insertion
+of a new greatest rank forms an admissible diagram. -/
+theorem toggle_last {s : Points} {v : Bars} {m : Pt}
+    (top : ∀ z ∈ s, z.2 < m.2) (lastBar : ∀ i ∈ v, i < m.1) :
+    Good (insert m s) v ∅ ↔ Good s (insert m.1 v) ∅ ∧
+      ∀ y ∈ s, m.1 < y.1 → ∃ z ∈ s, z.1 < m.1 ∧ y.2 < z.2 := by
+  constructor
+  · intro hg
+    constructor
+    · intro a ha b hb hx hy
+      rcases hg a (Or.inr ha) b (Or.inr hb) hx hy with ⟨i,hi,h₁,h₂⟩|⟨_,hi,_,_⟩|⟨z,hz,h₁,h₂,h₃⟩|⟨z,hz,h₁,h₂,h₃⟩
+      · exact Or.inl ⟨i,Or.inr hi,h₁,h₂⟩
+      · exact False.elim hi
+      · rcases hz with rfl|hz
+        · exact False.elim ((top a ha).asymm h₃)
+        · exact Or.inr <| Or.inr <| Or.inl ⟨z,hz,h₁,h₂,h₃⟩
+      · rcases hz with rfl|hz
+        · exact Or.inl ⟨_,Or.inl rfl,h₁,h₂⟩
+        · exact Or.inr <| Or.inr <| Or.inr ⟨z,hz,h₁,h₂,h₃⟩
+    · intro y hy hmy
+      rcases hg m (Or.inl rfl) y (Or.inr hy) hmy (top y hy) with ⟨i,hi,h₁,_⟩|⟨_,hi,_,_⟩|⟨z,hz,h₁,h₂,h₃⟩|⟨z,hz,_,_,h₃⟩
+      · exact False.elim ((lastBar i hi).asymm h₁)
+      · exact False.elim hi
+      · rcases hz with rfl|hz
+        · exact False.elim (lt_irrefl _ h₁)
+        · exact ⟨z,hz,h₁,h₂⟩
+      · rcases hz with rfl|hz
+        · exact False.elim (lt_irrefl _ h₃)
+        · exact False.elim ((top z hz).asymm h₃)
+  · rintro ⟨old,covered⟩ a (rfl|ha) b (rfl|hb) hx hy
+    · exact False.elim (lt_irrefl _ hx)
+    · obtain ⟨z,hz,h₁,h₂⟩ := covered b hb hx
+      exact Or.inr <| Or.inr <| Or.inl ⟨z,Or.inr hz,h₁,h₂,top z hz⟩
+    · exact False.elim ((top a ha).asymm hy)
+    · rcases old a ha b hb hx hy with ⟨i,hi,h₁,h₂⟩|⟨_,hi,_,_⟩|⟨z,hz,h₁,h₂,h₃⟩|⟨z,hz,h₁,h₂,h₃⟩
+      · rcases hi with rfl|hi
+        · exact Or.inr <| Or.inr <| Or.inr ⟨m,Or.inl rfl,h₁,h₂,top a ha⟩
+        · exact Or.inl ⟨i,hi,h₁,h₂⟩
+      · exact False.elim hi
+      · exact Or.inr <| Or.inr <| Or.inl ⟨z,Or.inr hz,h₁,h₂,h₃⟩
+      · exact Or.inr <| Or.inr <| Or.inr ⟨z,Or.inr hz,h₁,h₂,h₃⟩
+
 end Conjectures.DottedPermutation.Diagram

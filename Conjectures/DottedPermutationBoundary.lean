@@ -49,7 +49,7 @@ theorem alternating_boundary (P : ℕ → ℕ → ℤ) (initial : P 0 0=1)
     cases n with
     | zero => simp [diagonal,initial]
     | succ n =>
-      have rec : diagonal P (n+1) = diagonal (shifted P) (n+1) +
+      have hrec : diagonal P (n+1) = diagonal (shifted P) (n+1) +
           ∑ j ∈ range (n+1), diagonal P j * shifted P j n := by
         unfold diagonal
         simp_rw [step _ n, mul_add, Finset.mul_sum]
@@ -59,7 +59,7 @@ theorem alternating_boundary (P : ℕ → ℕ → ℤ) (initial : P 0 0=1)
         intro j hj
         simp_rw [←mul_assoc]
         rw [←Finset.sum_mul,truncate_col P tri j (n+1) (by simpa using (Nat.le_of_lt (mem_range.mp hj)))]
-      rw [rec,shifted_diagonal,ih n (by omega)]
+      rw [hrec,shifted_diagonal,ih n (by omega)]
       have reduce : ∑ j ∈ range (n+1), diagonal P j * shifted P j n = shifted P 0 n := by
         rw [Finset.sum_eq_single 0]
         · rw [ih 0 (by omega),if_pos rfl,one_mul]
