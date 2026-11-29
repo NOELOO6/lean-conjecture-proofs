@@ -24,13 +24,13 @@ jobs:
         id: cache
         with:
           path: ~/.cache/mathlib
-          key: hanna-lean4331-subset-v1
+          key: square-factorial-lean4331-full-v1
       - name: Fetch the mathlib objects
-        run: lake exe cache get Mathlib.Tactic Mathlib.RingTheory.PowerSeries.Log Mathlib.RingTheory.PowerSeries.Inverse Mathlib.RingTheory.PowerSeries.Substitution
+        run: lake exe cache get Mathlib
       - uses: actions/cache/save@v4
         if: steps.cache.outputs.cache-hit != 'true'
         with:
           path: ~/.cache/mathlib
-          key: hanna-lean4331-subset-v1
+          key: square-factorial-lean4331-full-v1
       - name: Check the complete proof
-        run: lake build Conjectures.A295607
+        run: lake build Conjectures.A203278
