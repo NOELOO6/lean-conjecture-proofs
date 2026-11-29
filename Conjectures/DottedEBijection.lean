@@ -54,10 +54,10 @@ theorem glue_inj : Injective (glue (X:=X) (Y:=Y)) := by
   obtain rfl : r=s := by
     ext x
     apply (join s k).injective
-    rw [←eq,join_r,eq,join_r]
+    exact ((congrArg (fun q : Y ↪ X => q (r x)) eq).symm.trans (join_r r l x)).trans (join_r s k x).symm
   obtain rfl : l=k := by
     ext x
-    simpa only [join_l] using congrArg (fun (p : Y ↪ X) => p x.val) eq
+    exact ((join_l r l x).symm.trans (congrArg (fun (p : Y ↪ X) => p x.val) eq)).trans (join_l r k x)
   rfl
 
 theorem exists_last [Fintype X] [Fintype Y] (p : Y ↪ X) (hlt : Fintype.card Y < Fintype.card X) :
@@ -66,11 +66,13 @@ theorem exists_last [Fintype X] [Fintype Y] (p : Y ↪ X) (hlt : Fintype.card Y 
     by_contra! he
     exact (not_le.mpr hlt) (Fintype.card_le_of_surjective _ he)
   let f := univ.filter fun x => x ∉ Set.range p
-  have hf : f.Nonempty := by simpa [f] using nh
+  have hf : f.Nonempty := by
+    obtain ⟨x,hx⟩ := nh
+    exact ⟨x,mem_filter.mpr ⟨mem_univ _,hx⟩⟩
   refine ⟨f.max' hf, (mem_filter.mp (f.max'_mem hf)).2,?_⟩
   intro x hx
   by_contra h
-  exact (not_le.mpr hx) (le_max' f x (by simp [f,h]))
+  exact (not_le.mpr hx) (le_max' f x (mem_filter.mpr ⟨mem_univ _,h⟩))
 
 theorem glue_surj [Fintype X] [Fintype Y] (hlt : Fintype.card Y < Fintype.card X) :
     Surjective (glue (X:=X) (Y:=Y)) := by
