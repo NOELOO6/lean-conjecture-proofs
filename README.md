@@ -16,6 +16,20 @@ collecting these monomials and identifies its generating function with the
 Euler product for parts 2 and all positive odd parts.
 [Log-gamma expansion](https://dlmf.nist.gov/5.7.E3) · [Even zeta values](https://dlmf.nist.gov/25.6.E2)
 
+## OEIS A357518 · Factor frequencies of Dekking’s two-block word
+
+The limiting frequency of every finite binary word is rational. Restricting
+to any arithmetic progression whose step is coprime to three gives the same
+limit. A three-phase recursion gives every mass, proves reversal invariance,
+and evaluates all eight of Dekking’s proposed four-letter frequencies.
+For example, 0010 has frequency 1/30 and 0110 has frequency 2/15.
+Every occurring word recurs at bounded gaps and its reversal also occurs.
+
+Cassaigne, Espinoza, Rigo and Stipulanti established frequency existence and
+uniform recurrence for the complementary difference word. The Lean proof
+works directly with Dekking’s substitution and counts all overlapping
+occurrences. [OEIS entry](https://oeis.org/A357518) · [Lean proof](Conjectures/A357518.lean) · [Prior work, Proposition 11](https://arxiv.org/abs/2602.21895)
+
 ## OEIS A297440 · Total variation of ternary digits
 
 For each nonnegative row number `n`, list the positive integers whose ternary
