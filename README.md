@@ -1039,6 +1039,30 @@ submission. The source file preserves its attribution and license.
 
 [Micic’s OEIS conjecture](https://oeis.org/A396760) · [Original computation](https://github.com/nmicic/four-square-balance) · [Lean theorem](Conjectures/A396760.lean) · [ATLAS source](https://github.com/deicyde/atlas-lean/blob/bbef716f89863df0205ca6a4cbb8512e5c894d09/MathlibExt/NumberTheory/QuadraticForms/LegendreThreeSquare.lean) · [Lean port](https://github.com/lefttosolve2/open-math-agents/pull/9992)
 
+## Repeated deletion in a triangular array of queues
+
+Ali Sada and M. F. Hasler distribute consecutive integers into columns
+of lengths 1, 2, 3, and so on. When the next integer comes off the
+bottom of column k, the top of every later column shifts one place
+left. Record the column of every removal. They conjectured that at
+every deletion level r, each prescribed run of k−1 copies of k starts
+at (k−1)r + T(k−2) + 1 and has r smaller entries immediately before it.
+
+The Lean proof follows the original board. A cell below the top stays
+in its column until its own removal. The tops form an ordered list.
+Choosing a column takes that rank from the list, so the triangular
+subsequence is obtained by repeatedly filling the indicated vacant
+slot of a new sequence. A run of k−1 selections of rank k fills
+consecutive positions. Removing these positions commutes with the
+placement of all other letters. This proves the run and its preceding
+entries by induction for arbitrarily many deletions.
+
+A376239 is the original word. A376238 is its first deletion and reads
+the original word at the triangular indices. Both catalogue entries
+refer to this shared conjecture.
+
+[Original word A376239](https://oeis.org/A376239) · [First deletion A376238](https://oeis.org/A376238) · [All levels](Conjectures/A376239.lean) · [Triangular subsequence](Conjectures/A376238.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
