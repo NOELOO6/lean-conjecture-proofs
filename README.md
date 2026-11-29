@@ -1716,6 +1716,10 @@ For a set of integers of natural density one, the exponent of the largest power 
 
 For every k ≥ 0, the integer 23·3^(4k+3)−20 cannot be the quotient of two positive integers with only 0 and 2 in their ternary expansions. Timofei Iuzhakov proved this using a finite table of allowed carries. This Lean formalization checks every table transition for all k and connects the table to the original integers by induction on their remaining ternary digits. [Lean proof](Conjectures/A339636.lean) · [Iuzhakov’s proof and certificate](https://github.com/ppadfoot/ternary-cantor-quotients/blob/main/paper/ternary_cantor_quotients.tex) · [OEIS conjecture](https://oeis.org/A339636)
 
+## OEIS A357314 · Decimal palindromes and the Tribonacci word
+
+Starting at 1, append the second-smallest larger integer that makes the entire decimal string a palindrome. The length of the nth appended number is the (n+2)nd Tribonacci number. The infinite concatenation is the Tribonacci word with letters 1, 2, 3 coded as 1, 2, 1. The proof identifies the second eligible continuation at every stage and shows that the matching digit prefixes have unbounded lengths. [Lean proof](Conjectures/A357314.lean) · [Original conjectures](https://oeis.org/A357314) · [Digit word A305393](https://oeis.org/A305393)
+
 ## Replay
 
 With elan installed, run the following commands from this directory.
