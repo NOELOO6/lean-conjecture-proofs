@@ -44,6 +44,10 @@ jobs:
           export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
           tools/check.sh statements/oeis-a185726.lean
           tools/check.sh proofs/oeis-a185726.lean
+      - name: Check the 96-term rectangle reconstruction
+        if: always() && !cancelled()
+        working-directory: formal-conjectures
+        run: lake env lean "$GITHUB_WORKSPACE/Verification/RectangularPrefix.lean"
       - name: Check the Stern-vector construction
         if: always() && !cancelled()
         working-directory: formal-conjectures
