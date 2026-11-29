@@ -35,51 +35,11 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib
-      - name: DetModel theorem
+      - name: DetAll theorem
         if: always() && !cancelled()
         working-directory: formal-conjectures
         run: |
           export LEAN_PATH="$GITHUB_WORKSPACE/LeanAudit:$(lake env printenv LEAN_PATH)"
           export PATH="$(dirname "$(lake env which lean)"):$PATH"
           cd "$GITHUB_WORKSPACE/LeanAudit"
-          lean -o DetModel.olean DetModel.lean
-      - name: DetGeometry theorem
-        if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: |
-          export LEAN_PATH="$GITHUB_WORKSPACE/LeanAudit:$(lake env printenv LEAN_PATH)"
-          export PATH="$(dirname "$(lake env which lean)"):$PATH"
-          cd "$GITHUB_WORKSPACE/LeanAudit"
-          lean -o DetGeometry.olean DetGeometry.lean
-      - name: DetRows theorem
-        if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: |
-          export LEAN_PATH="$GITHUB_WORKSPACE/LeanAudit:$(lake env printenv LEAN_PATH)"
-          export PATH="$(dirname "$(lake env which lean)"):$PATH"
-          cd "$GITHUB_WORKSPACE/LeanAudit"
-          lean -o DetRows.olean DetRows.lean
-      - name: DetSigns theorem
-        if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: |
-          export LEAN_PATH="$GITHUB_WORKSPACE/LeanAudit:$(lake env printenv LEAN_PATH)"
-          export PATH="$(dirname "$(lake env which lean)"):$PATH"
-          cd "$GITHUB_WORKSPACE/LeanAudit"
-          lean -o DetSigns.olean DetSigns.lean
-      - name: DetProducts theorem
-        if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: |
-          export LEAN_PATH="$GITHUB_WORKSPACE/LeanAudit:$(lake env printenv LEAN_PATH)"
-          export PATH="$(dirname "$(lake env which lean)"):$PATH"
-          cd "$GITHUB_WORKSPACE/LeanAudit"
-          lean -o DetProducts.olean DetProducts.lean
-      - name: DetAnswer theorem
-        if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: |
-          export LEAN_PATH="$GITHUB_WORKSPACE/LeanAudit:$(lake env printenv LEAN_PATH)"
-          export PATH="$(dirname "$(lake env which lean)"):$PATH"
-          cd "$GITHUB_WORKSPACE/LeanAudit"
-          lean -o DetAnswer.olean DetAnswer.lean
+          lean -o DetAll.olean DetAll.lean
