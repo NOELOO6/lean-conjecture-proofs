@@ -1813,3 +1813,7 @@ For ternary polynomials of positive degree d, the maximum Mahler measure is at m
 ## OEIS A025012 · Central heptanomial coefficients
 
 The largest coefficient of (1+x+⋯+x⁶)ⁿ is the coefficient of x³ⁿ. We prove this by symmetry and unimodality, then prove Mathar’s eight-term recurrence for every n ≥ 7 by an explicit degree-36 polynomial certificate. Zeilberger described creative telescoping for this problem in 2011. A separate Lean proof was already in the registry. [Lean proof](Conjectures/A025012.lean) · [OEIS A025012](https://oeis.org/A025012) · [Earlier registry proof](https://github.com/lefttosolve2/open-math-agents/commit/07a0bae1dead721e8531fe38ef0bf591ed704d42)
+
+## OEIS A345005 · An equivalent form of the odd perfect number problem
+
+The odd-only conjecture in A345005 holds exactly when there are no odd perfect numbers. Using the original divisor sums, Lean factors the difference of A344998 and A344999. Equality occurs when the number is perfect or its arithmetic derivative equals Dedekind’s psi. For a hypothetical odd perfect number the derivative is odd and psi is even, so it would be an extra member of the equality set. The related all-integer classification A345003 already has a registry proof. [Lean reduction](Conjectures/A345005.lean) · [OEIS conjecture](https://oeis.org/A345005) · [Related classification](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/oeis-a345003.lean)
