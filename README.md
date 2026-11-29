@@ -1427,6 +1427,18 @@ repository records the verification method and scope for each order.
 
 [Canonical repository](https://github.com/NOELOO6/wild-number) · [Orders 53 and 54](https://github.com/NOELOO6/wild-number/blob/0a8bc070d2d116610aeae1ef60beafc009558b3f/cases/absorption/mean-cuts/Exact53.lean) · [Orders 59 and 60](https://github.com/NOELOO6/wild-number/blob/47ecea82c8c593c1c98b9bffd9034fc103b29a49/cases/absorption/two-leaves/Exact59.lean) · [Orders 61 and 62](https://github.com/NOELOO6/wild-number/blob/fa2ec9b3bf7a3ed44a3b7354635ec0641883b89d/cases/absorption/mean-cuts/Exact61.lean)
 
+## OEIS A107267 · Colored Motzkin paths
+
+For all lengths and all numbers of colors, the defining binomial sum counts Motzkin paths with each up or horizontal step colored independently. Removing the horizontal steps leaves a Dyck word. Choosing its positions and coloring the remaining eligible steps gives the Catalan sum, including the empty path and zero colors. Paul Barry identified the step colors in 2005. Seiichi Manyama recorded the Catalan expression in 2019. [Lean proof](Conjectures/A107267.lean) · [OEIS entry](https://oeis.org/A107267)
+
+## OEIS A131388 · Kimberling’s Rule 1 with arbitrary starts
+
+Every trajectory starting at 2 or higher misses 1. The strict lower bound on a downward displacement forces its target above 1, and an upward step increases the position. This disproves the permutation conjecture quantified over all starts. The permutation question for the listed sequence starting at 1 remains open here. [Lean disproof](Conjectures/A131388.lean) · [Rule 1](https://oeis.org/A131388)
+
+## OEIS A334184 · Widths of prime-divisor descent
+
+De Vlieger’s published counterexample at 57 has widths 1, 2, 3, 2, 3, 2, 2, 1, 1. The same construction answers the follow-up question about three peaks above 710. Row 1467 has widths 1, 2, 4, 3, 4, 3, 4, 4, 4, 3, 3, 2, 2, 1, 1. Lean computes each finite set of reachable values in the kernel. [Lean proof](Conjectures/A334184.lean) · [Original conjecture](https://oeis.org/A334184) · [Follow-up question](https://oeis.org/A334238)
+
 ## Replay
 
 With elan installed, run the following commands from this directory.
