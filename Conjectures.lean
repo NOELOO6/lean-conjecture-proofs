@@ -19,3 +19,5 @@ import Conjectures.A307804
 import Conjectures.A230823
 import Conjectures.NumberSquareIslands
 import Conjectures.A366105
+import Conjectures.A285766
+import Conjectures.A360753

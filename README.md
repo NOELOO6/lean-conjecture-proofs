@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **162 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **164 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -166,6 +166,8 @@ Lean-verified results for **162 OEIS problems**. Each solution includes the math
 | #160 | A286429 · Highest island in a number square | Discrete geometry | Proof | [Read solution](solutions/A286429.md) |
 | #161 | A286430 · Water around the largest island | Discrete geometry | Proof and disproof | [Read solution](solutions/A286430.md) |
 | #162 | A366105 · The n-th partition of n | Enumerative combinatorics | Proof | [Read solution](solutions/A366105.md) |
+| #163 | A285766 · Maximum spillway height of a once-bent lake | Discrete geometry | Proof | [Read solution](solutions/A285766.md) |
+| #164 | A360753 · Three identities for the inverse 2-Stirling triangle | Enumerative combinatorics | Proof | [Read solution](solutions/A360753.md) |
 
 ## Mathematical fields
 
@@ -173,18 +175,18 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 
 | Mathematical field | Problems |
 | --- | ---: |
-| Enumerative combinatorics | 49 |
+| Enumerative combinatorics | 50 |
 | Number theory | 49 |
 | Graph theory | 11 |
 | Analysis | 10 |
-| Discrete geometry | 10 |
+| Discrete geometry | 11 |
 | Combinatorics on words | 9 |
 | Algebra | 8 |
 | Discrete dynamics | 6 |
 | Linear algebra | 4 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **162** |
+| **Total** | **164** |
 
 ## Related work
 
