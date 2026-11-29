@@ -90,36 +90,41 @@ theorem aut_card_le (G : Type*) [Group G] [Finite G] (r : ℕ)
     _ ≤ Nat.card G ^ r := Nat.pow_le_pow_right (Nat.card_pos (α := G)) sr
 
 
-abbrev LawIso {α : Type*} (A B : Group α) := @MulEquiv α α A.toMul B.toMul
+/-- A permutation of the labels is an isomorphism when it preserves the two products. -/
+def Preserves {α : Type*} (A B : Group α) (e : Equiv.Perm α) : Prop :=
+  ∀ x y, e (A.mul x y) = B.mul (e x) (e y)
 
 def lawSetoid (α : Type*) : Setoid (Group α) where
-  r A B := Nonempty (LawIso A B)
-  iseqv := ⟨fun A => ⟨@MulEquiv.refl _ A.toMul⟩,
-    fun ⟨f⟩ => ⟨f.symm⟩, fun ⟨f⟩ ⟨g⟩ => ⟨f.trans g⟩⟩
+  r A B := ∃ e : Equiv.Perm α, Preserves A B e
+  iseqv := by
+    refine ⟨fun A => ⟨Equiv.refl _,fun _ _ => rfl⟩,?_,?_⟩
+    · rintro A B ⟨e,he⟩
+      refine ⟨e.symm,fun x y => e.injective ?_⟩
+      rw [he]
+      simp
+    · rintro A B C ⟨e,he⟩ ⟨f,hf⟩
+      exact ⟨e.trans f,fun x y => by change f (e _) = _; rw [he,hf]; rfl⟩
 
 abbrev IsoClass (α : Type*) := Quotient (lawSetoid α)
 
 private instance lawFinite (α : Type*) [Finite α] : Finite (Group α) :=
   Finite.of_injective (fun A : Group α => A.mul) (fun _ _ h => Group.ext h)
 
-private instance isoFinite {α : Type*} [Finite α] {A B : Group α} : Finite (LawIso A B) :=
-  Finite.of_injective (fun f : LawIso A B => f.toEquiv) (fun _ _ h => MulEquiv.ext (Equiv.congr_fun h))
-
 private def transport {α : Type*} (A : Group α) (e : Equiv.Perm α) : Group α :=
   @Equiv.group _ _ e.symm A
 
-private def transportIso {α : Type*} (A : Group α) (e : Equiv.Perm α) : LawIso A (transport A e) where
-  toEquiv := e
-  map_mul' x y := by
-    change e (A.mul x y) = e (A.mul (e.symm (e x)) (e.symm (e y)))
-    simp
+private theorem transport_preserves {α : Type*} (A : Group α) (e : Equiv.Perm α) :
+    Preserves A (transport A e) e := by
+  intro x y
+  change e (A.mul x y) = e (A.mul (e.symm (e x)) (e.symm (e y)))
+  simp
 
-private theorem forcedLaw {α : Type*} {A B : Group α} (f : LawIso A B) :
-    transport A f.toEquiv = B := by
+private theorem forcedLaw {α : Type*} {A B : Group α} (e : Equiv.Perm α) (hf : Preserves A B e) :
+    transport A e = B := by
   apply Group.ext
   funext x y
-  change f (A.mul (f.symm x) (f.symm y)) = B.mul x y
-  rw [f.map_mul]
+  change e (A.mul (e.symm x) (e.symm y)) = B.mul x y
+  rw [hf]
   simp
 
 
@@ -128,7 +133,7 @@ private def classOf {α : Type*} (A : Group α) : IsoClass α :=
 
 private theorem class_transport {α : Type*} (A : Group α) (e : Equiv.Perm α) :
     classOf (transport A e) = classOf A :=
-  (Quotient.sound (show Nonempty (LawIso A (transport A e)) from ⟨transportIso A e⟩)).symm
+  (Quotient.sound (show ∃ f, Preserves A (transport A e) f from ⟨e,transport_preserves A e⟩)).symm
 
 private noncomputable def relabel {α : Type*} (p : IsoClass α × Equiv.Perm α) : Group α :=
   transport p.1.out p.2
@@ -141,8 +146,8 @@ private theorem relabel_surjective (α : Type*) : Function.Surjective (@relabel 
   intro B
   let C := classOf B
   have h : classOf C.out = classOf B := Quotient.out_eq C
-  obtain ⟨f⟩ : Nonempty (LawIso C.out B) := Quotient.exact h
-  exact ⟨(C,f.toEquiv),forcedLaw f⟩
+  obtain ⟨e,he⟩ : ∃ e, Preserves C.out B e := Quotient.exact h
+  exact ⟨(C,e),forcedLaw e he⟩
 
 /-- Each isomorphism class accounts for at most one law per labelling. -/
 theorem labelled_upper (α : Type*) [Finite α] :
@@ -187,22 +192,25 @@ theorem labelled_lower (α : Type*) [Finite α] (r : ℕ) (order_le : Nat.card �
     let A := C.out
     let B := relabel (C,e)
     letI : Group α := A
-    let a : LawIso A B := transportIso A e
-    let b : LawIso A B := laws ▸ transportIso A f
-    have be (x : α) : b x = f x := by
-      change (laws ▸ transportIso A f : LawIso A B) x = _
-      generalize h : relabel (C,e) = K at laws ⊢
-      subst K
-      cases laws
-      rfl
-    have bits : a.toMonoidHom = b.toMonoidHom :=
+    have he : Preserves A B e := transport_preserves A e
+    have hf : Preserves A B f := laws ▸ transport_preserves A f
+    let diff : α ≃* α := {
+      toEquiv := e.trans f.symm
+      map_mul' := fun x y => by
+        apply f.injective
+        change f (f.symm (e (A.mul x y))) = f (A.mul (f.symm (e x)) (f.symm (e y)))
+        rw [hf]
+        simp [he x y] }
+    have bits : diff.toMonoidHom = MonoidHom.id α :=
       MonoidHom.eq_of_eqOn_dense (ex C).choose_spec (by
         rintro _ ⟨i,rfl⟩
-        change e _ = b _
-        rw [be]; exact agree i)
+        change f.symm (e (tuple C i)) = tuple C i
+        rw [agree i]; simp)
     have ef : e = f := by
       ext x
-      exact (DFunLike.congr_fun bits x).trans (be x)
+      have eqx := DFunLike.congr_fun bits x
+      change f.symm (e x) = x at eqx
+      exact (f.symm_apply_eq.mp eqx)
     simp [ef]
   have h := Nat.card_le_card_of_injective encode inj
   simpa [Nat.card_prod,Nat.card_fun,Nat.card_eq_fintype_card,Fintype.card_perm] using h
