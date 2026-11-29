@@ -1503,6 +1503,10 @@ Five integer points on the sphere of radius 3990 determine ten planes. The proof
 
 At every stage, Layman’s rule inserts the sum of two neighbors when the left neighbor is at least 0.0833344 times the right. Each position eventually stabilizes, and the limiting sequence starts at 1 and 12 with recurrence a(n+2) = 13a(n+1) − a(n). The proof follows a frozen prefix through the actual finite insertion rows. It also proves pointwise stabilization at every reciprocal ratio 1/m, and characterizes the positive coordinates of the conic x² − 13xy + y² + 11 = 0 by descent. [Lean proof](Conjectures/A085260.lean) · [OEIS entry](https://oeis.org/A085260) · [Layman’s construction](https://oeis.org/A085376/a085376.txt)
 
+## OEIS A193418 · An upper bound for steric tree growth
+
+The cycle-index recurrence for rooted steric trees and the generating function for a spine with two marked ends give A005960(n) ≤ (5/2)(15/4)ⁿ. Together with the floor-sum formula for A193418, this places the logarithmic growth rate strictly below the proposed value. The proof checks coefficient stability for both height recurrences and needs no numerical asymptotic estimate. [Lean proof](Conjectures/A193418.lean) · [OEIS conjecture](https://oeis.org/A193418) · [Marked steric trees](https://oeis.org/A005960)
+
 ## Replay
 
 With elan installed, run the following commands from this directory.
