@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **153 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **154 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -157,6 +157,7 @@ Lean-verified results for **153 OEIS problems**. Each solution includes the math
 | #151 | A373183 · Nine formulas for binary row polynomials | Enumerative combinatorics | Proof and disproof | [Read solution](solutions/A373183.md) |
 | #152 | A358631 · Four formulas for the binary first-kind Stirling triangle | Enumerative combinatorics | Proof | [Read solution](solutions/A358631.md) |
 | #153 | A270668 · Five-row domino tilings with a central hole | Enumerative combinatorics | Proof | [Read solution](solutions/A270668.md) |
+| #154 | A114726 · Fixed points of Quet’s logarithmic greedy permutation | Discrete dynamics | Proof | [Read solution](solutions/A114726.md) |
 
 ## Mathematical fields
 
@@ -170,12 +171,12 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Analysis | 10 |
 | Combinatorics on words | 9 |
 | Algebra | 8 |
+| Discrete dynamics | 6 |
 | Discrete geometry | 6 |
-| Discrete dynamics | 5 |
 | Linear algebra | 4 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **153** |
+| **Total** | **154** |
 
 ## Related work
 
