@@ -1,0 +1,107 @@
+import Conjectures.PathSineVectors
+import Mathlib.LinearAlgebra.Matrix.Kronecker
+import Mathlib.LinearAlgebra.Matrix.ToLin
+
+/-! # The cubic neighbour-sum equation in the discrete sine basis
+
+Adding the central cell turns the three-dimensional neighbour operator
+into three copies of the one-dimensional closed-neighbour matrix. The
+Kronecker product of the three sine bases therefore diagonalizes it.
+-/
+
+namespace Conjectures.NeighborSum
+open Finset Matrix Conjectures.PathCosines
+open scoped Kronecker Matrix
+noncomputable section
+
+def Close {m : ℕ} (i j : Fin m) : Prop := (i:ℕ)≤j+1 ∧ (j:ℕ)≤i+1
+open Classical in
+def N (m : ℕ) : Matrix (Fin m × Fin m × Fin m) (Fin m × Fin m × Fin m) ℚ :=
+  fun p q => if p≠q ∧ Close p.1 q.1 ∧ Close p.2.1 q.2.1 ∧ Close p.2.2 q.2.2 then 1 else 0
+def a (n : ℕ) : ℕ := Module.finrank ℚ (LinearMap.ker (Matrix.toLin' (N (3*n-1)-1)))
+
+abbrev J (m : ℕ) := 1 + (SimpleGraph.pathGraph m).adjMatrix ℝ
+def basisMat (m : ℕ) : Matrix (Fin m) (Fin m) ℝ := fun i j => vec j i
+def value {m : ℕ} (j : Fin m) := 1+eigenval j
+def cube {m : ℕ} (A : Matrix (Fin m) (Fin m) ℝ) := A ⊗ₖ (A ⊗ₖ A)
+
+theorem basis_diagonal (m : ℕ) : J m * basisMat m = basisMat m * diagonal (@value m) := by
+  classical
+  ext i j
+  have h:=congrFun (eigen_eq j) i
+  rw [show J m = 1+(SimpleGraph.pathGraph m).adjMatrix ℝ from rfl,add_mul,one_mul,
+    Matrix.add_apply,Matrix.mul_diagonal]
+  change vec j i + _ = vec j i *(1+eigenval j)
+  change ((SimpleGraph.pathGraph m).adjMatrix ℝ *ᵥ vec j) i = _ at h
+  change vec j i + ((SimpleGraph.pathGraph m).adjMatrix ℝ *ᵥ vec j) i = _
+  rw [h]
+  change vec j i+eigenval j * vec j i = _
+  ring
+
+theorem closed_entry (m : ℕ) (i j : Fin m) : J m i j = if Close i j then 1 else 0 := by
+  classical
+  simp only [J,Matrix.add_apply,Matrix.one_apply,SimpleGraph.adjMatrix_apply,
+    SimpleGraph.pathGraph_adj,Close]
+  split_ifs <;> simp_all <;> omega
+
+theorem original_cube (m : ℕ) :
+    (N m - 1).map (Rat.castHom ℝ) = cube (J m) - diagonal (fun _ => (2:ℝ)) := by
+  classical
+  ext ⟨i,j,k⟩ ⟨u,v,w⟩
+  simp only [Matrix.map_apply,Matrix.sub_apply,map_sub,Matrix.one_apply,N,
+    cube,Matrix.kronecker_apply,closed_entry,Matrix.diagonal_apply,Prod.mk.injEq]
+  split_ifs <;> simp_all [Close]
+
+theorem cube_mul {m : ℕ} (A B : Matrix (Fin m) (Fin m) ℝ) : cube (A*B)=cube A*cube B := by
+  simp only [cube,mul_kronecker_mul]
+
+theorem det_cube_ne {m : ℕ} (A : Matrix (Fin m) (Fin m) ℝ) (h : A.det ≠ 0) :
+    (cube A).det ≠ 0 := by
+  simp [cube,Matrix.det_kronecker,h]
+
+theorem spectrum_of_cube {n : ℕ} (h : a n ≠ 0) :
+    ∃ i j k : Fin (3*n-1), value i*value j*value k=2 := by
+  classical
+  by_contra! hn
+  let m := 3*n-1
+  let V := cube (basisMat m)
+  let f (p : Fin m × Fin m × Fin m) := value p.1 * (value p.2.1 * value p.2.2)
+  let D := diagonal f
+  have dV : V.det ≠ 0 := det_cube_ne _ (isUnit_iff_ne_zero.mp <|
+    (Matrix.isUnit_iff_isUnit_det _).mp (Matrix.linearIndependent_cols_iff_isUnit.mp (eigen_independent m)))
+  have e : cube (J m) * V = V * D := by
+    have hd := congrArg cube (basis_diagonal m)
+    simpa only [cube_mul,cube,Matrix.diagonal_kronecker_diagonal,D,f,V] using hd
+  let H := (N m-1).map (Rat.castHom ℝ)
+  have commute : H*V = V*diagonal (fun p => f p-2) := by
+    have hD : diagonal (fun p => f p-2) = D-diagonal (fun _ => (2:ℝ)) := by
+      ext i j
+      by_cases he : i=j <;> simp [D,he,Matrix.diagonal_apply]
+    rw [hD,Matrix.mul_sub,show H = cube (J m)-diagonal (fun _ => (2:ℝ)) from original_cube m,
+      sub_mul,e]
+    congr 1
+    ext i j
+    simp [Matrix.diagonal_mul,Matrix.mul_diagonal,mul_comm]
+  have hd : (diagonal (fun p => f p-2)).det≠0 := by
+    rw [Matrix.det_diagonal]
+    exact Finset.prod_ne_zero_iff.mpr fun p _ => sub_ne_zero.mpr (by
+      simpa only [f,←mul_assoc] using hn p.1 p.2.1 p.2.2)
+  have hH : H.det≠0 := by
+    have hh := congrArg Matrix.det commute
+    rw [Matrix.det_mul,Matrix.det_mul] at hh
+    intro h0
+    exact (mul_ne_zero dV hd) (by rw [←hh,h0,zero_mul])
+  have hr : (N m-1).det≠0 := by
+    intro he
+    apply hH
+    change ((N m-1).map (Rat.castHom ℝ)).det=0
+    rw [←RingHom.map_det,he,map_zero]
+  have unit := (Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr hr)
+  have inj : Function.Injective (Matrix.toLin' (N m-1)) := Matrix.mulVec_injective_of_isUnit unit
+  apply h
+  change Module.finrank ℚ (LinearMap.ker (Matrix.toLin' (N m-1)))=0
+  rw [LinearMap.ker_eq_bot.mpr inj]
+  simp
+
+end
+end Conjectures.NeighborSum

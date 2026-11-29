@@ -61,8 +61,8 @@ theorem small_house {K : Type*} [Field K] [NumberField K]
     obtain ⟨x,hx,hxl,hxu⟩ := ha σ
     obtain ⟨y,hy,hyl,hyu⟩ := hb σ
     have he : (x:ℂ)*(y:ℂ)=1 := by
-      rw [←hx,←hy,←map_mul]
-      exact congrArg σ (by exact_mod_cast hab)
+      have hk : (a:K)*(b:K)=1 := by exact_mod_cast hab
+      rw [←hx,←hy,←map_mul,hk,map_one]
     have hxy : x*y=1 := by exact_mod_cast he
     have xpos : 0<x := by
       by_contra! h
@@ -80,7 +80,7 @@ theorem small_house {K : Type*} [Field K] [NumberField K]
       · nlinarith [sq_nonneg (t-1/2)]
       · nlinarith [mul_nonneg hlow (sub_nonneg.mpr hhigh)]
     have hval : σ ((w*(w-1):𝓞 K):K) = ((t*(t-1):ℝ):ℂ) := by
-      simp [w,t,hx,hy]
+      simp [w,t,hx,hy] <;> norm_num <;> push_cast <;> ring
     rw [hval,Complex.norm_real,Real.norm_eq_abs] at hσ
     exact hsmall.not_ge hσ
   rcases mul_eq_zero.mp hz with h|h
