@@ -26,8 +26,11 @@ private noncomputable def splitEquiv {t : ℕ} (U : Finset α) (l : Bool) (s : �
   apply Equiv.ofBijective glue
   constructor
   · rintro ⟨⟨z,hz⟩,b,⟨g,hg⟩⟩ ⟨⟨z',hz'⟩,b',⟨g',hg'⟩⟩ he
-    have he' : Fin.cons z g = Fin.cons z' g' := congrArg Subtype.val he
-    obtain ⟨rfl,rfl⟩ := Fin.cons_inj.mp he'
+    have ez : z=z' := by simpa [glue] using congrArg (fun a : Assign U l (Fin.cons s v) => a.val 0) he
+    have eg : g=g' := by
+      funext i
+      simpa [glue] using congrArg (fun a : Assign U l (Fin.cons s v) => a.val i.succ) he
+    subst z'; subst g'
     have hb := (out_iff hg hs hd).symm.trans (out_iff hg' hs hd)
     have hbb : b=b' := by cases b <;> cases b' <;> simp_all
     subst b'

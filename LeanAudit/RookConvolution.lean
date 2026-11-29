@@ -19,15 +19,16 @@ private theorem weight_step (K s : ℕ) (hs : s < K) (f : ℕ→ℕ) :
     weight K (s+1) f=weight K s (fun h => f (h+1)+h*f h) := by
   unfold weight
   conv_lhs => rw [sum_range_succ']
-  simp only [Nat.stirlingSecond_succ_zero,zero_mul,add_zero,Nat.stirlingSecond_succ_succ,add_mul,sum_add_distrib]
-  simp_rw [Nat.mul_add,sum_add_distrib]
+  have atom (h : ℕ) : stirlingSecond (s+1) (h+1)*f (h+1)=
+      stirlingSecond s h*f (h+1)+stirlingSecond s (h+1)*((h+1)*f (h+1)) := by
+    rw [Nat.stirlingSecond_succ_succ]; ring
+  simp only [Nat.stirlingSecond_succ_zero,zero_mul,add_zero,atom,Nat.mul_add,sum_add_distrib]
   have hz := Nat.stirlingSecond_eq_zero_of_lt hs
   have h1 := sum_range_succ (fun h => stirlingSecond s h*f (h+1)) K
   simp [hz] at h1
   have h2 := sum_range_succ' (fun h => stirlingSecond s h*(h*f h)) K
   simp only [Nat.zero_mul,Nat.mul_zero,add_zero] at h2
   rw [h1,h2]
-  simp only [Nat.mul_left_comm,Nat.mul_assoc,Nat.mul_comm,add_comm]
 
 private theorem weight_closed (K s t : ℕ) (hs : s < K) :
     weight K s (fun h => closedCount t h+h*closedCount t (h-1)) = edge K s t := by
