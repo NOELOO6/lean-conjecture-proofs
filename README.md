@@ -224,7 +224,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 
 | Open problem | Mathematical field | Verified result |
 | --- | --- | --- |
-| A380333 · A prime on the negative vertical axis | Number theory | [Computational disproof with reproducible exact counts](solutions/A380333.md) |
+| A380333 · A prime on the negative vertical axis | Number theory | [Independent verification of the previously reported disproof](solutions/A380333.md) |
 | A400888 · Surjectivity of corrected Stern-vector contents | Combinatorics on words | [All values outside one residue class modulo 333330](solutions/A400888.md) |
 
 The odd perfect number problem has a formal reduction in A345005. The wild-number project has exact results for specific graph orders. Both general questions remain open. [A345005 reduction](solutions/A345005.md) · [Wild-number results](solutions/wild-numbers.md)
