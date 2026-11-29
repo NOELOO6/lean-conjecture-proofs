@@ -16,6 +16,18 @@ collecting these monomials and identifies its generating function with the
 Euler product for parts 2 and all positive odd parts.
 [Log-gamma expansion](https://dlmf.nist.gov/5.7.E3) · [Even zeta values](https://dlmf.nist.gov/25.6.E2)
 
+## OEIS A208060 · Weighted floor products
+
+For every positive integer weight b, the nth root of the sum of the
+weighted prefix products tends to b times the Lüroth geometric-mean
+constant. Hanna’s sequence uses b = 2. This agrees with the name,
+the two programs and the displayed example a(5) = 611. The isolated
+formula line prints a different power of two inside the product.
+
+The proof bounds the error in the normalized logarithm of the full product
+by log(n+1)/n and proves summability of the series defining the constant.
+The unweighted A075885 case was previously formalized. [OEIS entry](https://oeis.org/A208060) · [Lean proof](Conjectures/A208060.lean) · [Prior unweighted result](https://www.trureturing.org/research/hanna-a075885/)
+
 ## OEIS A282715 · Nonzero entries in the ternary generalized Pascal triangle
 
 Grouping the distinct scattered subwords of a ternary expansion by their
