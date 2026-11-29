@@ -1712,6 +1712,10 @@ The number of irreducible partitions into smaller triangular numbers tends to in
 
 For a set of integers of natural density one, the exponent of the largest power of four dividing n! exceeds the corresponding exponent of three. Both equality and the reverse inequality have density zero. The proof applies Legendre’s formula and bounds the binary and ternary digit-sum tails separately, with an explicit exponential bound in the number of digit blocks. [Lean proof](Conjectures/A319316.lean) · [A319316](https://oeis.org/A319316) · [A319317](https://oeis.org/A319317)
 
+## OEIS A339636 · An infinite family of nonquotients of Cantor numbers
+
+For every k ≥ 0, the integer 23·3^(4k+3)−20 cannot be the quotient of two positive integers with only 0 and 2 in their ternary expansions. Timofei Iuzhakov proved this using a finite table of allowed carries. This Lean formalization checks every table transition for all k and connects the table to the original integers by induction on their remaining ternary digits. [Lean proof](Conjectures/A339636.lean) · [Iuzhakov’s proof and certificate](https://github.com/ppadfoot/ternary-cantor-quotients/blob/main/paper/ternary_cantor_quotients.tex) · [OEIS conjecture](https://oeis.org/A339636)
+
 ## Replay
 
 With elan installed, run the following commands from this directory.
