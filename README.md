@@ -1673,6 +1673,10 @@ For every K, all sufficiently large integers have at least K irreducible partiti
 
 The number of irreducible partitions into smaller triangular numbers tends to infinity. The original irreducible count also tends to infinity along nontriangular indices and is unbounded. The proof gives the same degree-eight threshold as for squares. Two triangular parts of sizes Q(2Q−1) and Q(2Q+1) can fill every sufficiently large multiple of Q, which makes it possible to construct many distinct irreducible partitions. The surjectivity question in A109037 remains open. [Lean proof](Conjectures/A109037.lean) · [A109037](https://oeis.org/A109037) · [A109038](https://oeis.org/A109038)
 
+## OEIS A319316 and A319317 · Comparing powers of four and three in factorials
+
+For a set of integers of natural density one, the exponent of the largest power of four dividing n! exceeds the corresponding exponent of three. Both equality and the reverse inequality have density zero. The proof applies Legendre’s formula and bounds the binary and ternary digit-sum tails separately, with an explicit exponential bound in the number of digit blocks. [Lean proof](Conjectures/A319316.lean) · [A319316](https://oeis.org/A319316) · [A319317](https://oeis.org/A319317)
+
 ## Replay
 
 With elan installed, run the following commands from this directory.
