@@ -26,8 +26,8 @@ theorem move_valid (u : X ≃o X') (v : Y ≃o Y') (p : Y ↪ X) (h : Valid p) :
   · refine Or.inl ⟨u x,?_,u.strictMono h₁,u.strictMono h₂⟩
     rintro ⟨z,hz⟩
     exact hx ⟨_,u.injective hz⟩
-  · refine Or.inr <| Or.inl ⟨v z,?_,?_,?_⟩ <;> simpa [hfun] using_assumption
-  · refine Or.inr <| Or.inr ⟨v z,?_,?_,?_⟩ <;> simpa [hfun] using_assumption
+  · exact Or.inr <| Or.inl ⟨v z,by simpa using v.strictMono h₁,by simpa using v.strictMono h₂,by simpa [hfun] using h₃⟩
+  · exact Or.inr <| Or.inr ⟨v z,by simpa using v.strictMono h₁,by simpa [hfun] using h₂,by simpa [hfun] using h₃⟩
 
 def moveEquiv (u : X ≃o X') (v : Y ≃o Y') : Draw X Y ≃ Draw X' Y' where
   toFun p := ⟨_,move_valid u v p.1 p.2⟩
@@ -43,6 +43,7 @@ def join {c : X} (r : Right c ↪ Y) (l : Free r ↪ Left c) : Y ↪ X where
   toFun y := if h : ∃ t, r t = y then (Classical.choose h).1 else (l ⟨y,h⟩).1
   inj' := by
     intro a b h
+    dsimp only at h
     split_ifs at h with ha hb hb
     · have e : Classical.choose ha = Classical.choose hb := Subtype.ext h
       exact (Classical.choose_spec ha).symm.trans ((congrArg r e).trans (Classical.choose_spec hb))
@@ -60,12 +61,12 @@ def join {c : X} (r : Right c ↪ Y) (l : Free r ↪ Left c) : Y ↪ X where
   rw [dif_pos (show ∃ z, r z = r t from ⟨t,rfl⟩)]
   apply congrArg Subtype.val
   apply r.injective
-  exact Classical.choose_spec _
+  exact Classical.choose_spec (show ∃ z, r z = r t from ⟨t,rfl⟩)
 
 @[simp] theorem join_l {c : X} (r : Right c ↪ Y) (l : Free r ↪ Left c) (y : Free r) :
     join r l y.val = (l y).val := by
   change dite _ _ _ = _
-  rw [dif_neg y.2]
+  rw [dif_neg (show ¬ ∃ t, r t = y.val from y.2)]
 
 theorem split_rank {c : X} (r : Right c ↪ Y) (y : Y) :
     (∃ a : Free r, a.val=y) ∨ ∃ b, r b=y := by
