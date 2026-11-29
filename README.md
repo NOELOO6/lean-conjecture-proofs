@@ -1689,6 +1689,14 @@ The order in which the binary codes first represent each partition weight is an 
 
 For every K, all sufficiently large integers have at least K irreducible partitions into smaller squares. At nonsquare indices the same bound holds when every subpartition, including the whole partition, is tested for irreducibility. The proof gives an explicit threshold of degree eight in K. It constructs K different largest parts, chooses a second square by modular arithmetic, then merges residual parts until they are irreducible. This resolves the two growth conjectures Adams-Watters recorded in 2005. The question about which exact counts occur remains open. [Lean proof and threshold](Conjectures/A109035.lean) · [A109035](https://oeis.org/A109035) · [A109036](https://oeis.org/A109036)
 
+## OEIS A109037 and A109038 · Growth of irreducible triangular partitions
+
+The number of irreducible partitions into smaller triangular numbers tends to infinity. The original irreducible count also tends to infinity along nontriangular indices and is unbounded. The proof gives the same degree-eight threshold as for squares. Two triangular parts of sizes Q(2Q−1) and Q(2Q+1) can fill every sufficiently large multiple of Q, which makes it possible to construct many distinct irreducible partitions. The surjectivity question in A109037 remains open. [Lean proof](Conjectures/A109037.lean) · [A109037](https://oeis.org/A109037) · [A109038](https://oeis.org/A109038)
+
+## OEIS A319316 and A319317 · Comparing powers of four and three in factorials
+
+For a set of integers of natural density one, the exponent of the largest power of four dividing n! exceeds the corresponding exponent of three. Both equality and the reverse inequality have density zero. The proof applies Legendre’s formula and bounds the binary and ternary digit-sum tails separately, with an explicit exponential bound in the number of digit blocks. [Lean proof](Conjectures/A319316.lean) · [A319316](https://oeis.org/A319316) · [A319317](https://oeis.org/A319317)
+
 ## Replay
 
 With elan installed, run the following commands from this directory.
