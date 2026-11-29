@@ -73,10 +73,8 @@ private theorem halve_term {k : ℕ} (h : P1 (2*k)) : P1 k := by
     rw [Nat.add_mod, parity, parity] at g
     have hc : c = 2*(c/2) := by omega
     refine ⟨b+c/2, c/2, ?_⟩
-    calc
-      (b+c/2)^2+(c/2)^2 = k := by
-        have hs' : (b+2*(c/2))^2+b^2=2*k := by simpa only [← hc] using hs
-        nlinarith [hs']
+    have hs' : (b+2*(c/2))^2+b^2=2*k := by simpa only [← hc] using hs
+    nlinarith [hs']
   rcases le_total y x with hle | hle
   · exact ordered x y hle hxy
   · exact ordered y x hle (by simpa [Nat.add_comm] using hxy)
