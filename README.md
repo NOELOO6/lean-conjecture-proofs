@@ -1598,6 +1598,10 @@ Bondyboy2001 and ivillar previously formalized the bit-width conjecture in the [
 
 All terms of A046642 occur in A269870. Every extra term is a square or twice a square. Consequently the difference in counts up to N is at most 2⌊√N⌋, and the two counting proportions approach each other. Spiro proved that A046642 has a natural density in 1981, so A269870 has that same density. [Lean comparison and finite bound](Conjectures/A269870.lean) · [OEIS conjecture](https://oeis.org/A269870) · [A046642 and Spiro’s reference](https://oeis.org/A046642)
 
+## OEIS A245080 · Density of proper divisibility between prime-factor counts
+
+Let ω(n) count distinct prime factors and Ω(n) count them with multiplicity. The integers for which ω(n) properly divides Ω(n) have natural density zero. The ratio of the index to the corresponding sequence term also tends to zero, resolving Sykora’s proposed positive limit. The proof shows that the proportion of integers with at most k distinct prime factors tends to zero for every fixed k, whereas a large difference Ω(n)−ω(n) forces a large square divisor. [Lean proof](Conjectures/A245080.lean) · [OEIS entry and numerical observations](https://oeis.org/A245080)
+
 ## Replay
 
 With elan installed, run the following commands from this directory.

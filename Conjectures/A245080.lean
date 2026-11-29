@@ -150,8 +150,8 @@ private lemma large_square {n K : Nat} (hn : n≠0) (h : qualifies n)
     (big : 2*K<n.primeFactors.card) : ∃ d : Nat, K<d ∧ d^2 ∣ n := by
   obtain ⟨a,b,pa,pb,eq,sq⟩ := Nat.sq_mul_squarefree_of_pos (Nat.pos_of_ne_zero hn)
   have one : n.primeFactors.card≤n.primeFactorsList.length-n.primeFactors.card := by
-    obtain ⟨⟨m,hm⟩,lt⟩ := h
-    have two : 2≤m := by by_contra! fail; interval_cases m <;> simp_all
+    obtain ⟨⟨multiple,hm⟩,lt⟩ := h
+    have two : 2 ≤ multiple := by by_contra! fail; interval_cases multiple <;> simp_all
     have z := Nat.mul_le_mul_left n.primeFactors.card two
     omega
   have inc := Finset.card_le_card (Nat.primeFactors_mono (show a∣n by rw [← eq]; exact dvd_mul_left _ _) hn)
