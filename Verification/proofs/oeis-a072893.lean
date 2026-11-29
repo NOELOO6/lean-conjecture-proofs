@@ -247,12 +247,12 @@ theorem disprove_third :
     norm_num at g
   · have g := short (5*K+5)
     rw [e,recurring] at g
-    have mem := List.getElem_mem (l:=([3,1,2,-1]:List ℤ)) (i:=(5*K+5)%4) (Nat.mod_lt _ (by decide))
+    have mem := List.getElem_mem (l:=([3,1,2,-1]:List ℤ)) (n:=(5*K+5)%4) (Nat.mod_lt _ (by decide))
     rw [←g] at mem
     norm_num at mem
   · have g := long (5*K+5)
     rw [e,recurring] at g
-    have mem := List.getElem_mem (l:=([0,-1,1,0,1,-1]:List ℤ)) (i:=(5*K+5)%6) (Nat.mod_lt _ (by decide))
+    have mem := List.getElem_mem (l:=([0,-1,1,0,1,-1]:List ℤ)) (n:=(5*K+5)%6) (Nat.mod_lt _ (by decide))
     rw [←g] at mem
     norm_num at mem
 
