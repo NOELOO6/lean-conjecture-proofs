@@ -1,5 +1,18 @@
 # Lean conjecture proofs
 
+## OEIS A113676 · Rows cut from Golomb’s sequence
+
+Floor van Lamoen and Paul D. Hanna conjectured in 2005 that the row lengths
+are first differences of Levine’s sequence and that the row ends recover the
+same sequence with a repeated 2 removed. `both_conjectures` proves both
+claims at every index. [OEIS entry](https://oeis.org/A113676) · [Lean proof](Conjectures/A113676.lean)
+
+Removing one 2 makes the second triangle row start just after the Levine
+prefix `[1,2]`. Each deployment preserves the previous prefix. The new
+suffix has length equal to the sum of the preceding suffix, which is exactly
+the triangle’s rule for cutting the next row. The final label in a deployed
+prefix is the length of the preceding prefix. [Claes and Miyamoto on the prefix construction](https://arxiv.org/abs/2602.10992)
+
 ## OEIS A287548 · Catalan formulas for five arch-triangle columns
 
 Roger Ford's triangle starts with noncrossing matchings and counts how many
