@@ -1372,6 +1372,18 @@ so Möbius inversion and the Basel sum give the density.
 
 [Primitive-row conjectures](https://oeis.org/A332938) · [Complementary conjecture](https://oeis.org/A360374) · [Lean proof of the run bound](Conjectures/WythoffPrimitiveRows.lean) · [Lean proof of the densities](Conjectures/WythoffDensity.lean)
 
+## Kurkov’s determinant of Stirling numbers
+
+Mikhail Kurkov conjectured a multiple-sum formula for the determinant of
+a square block of unsigned Stirling numbers of the first kind. The proof
+covers every block size and both offsets, including zero. Passing to the
+complementary minor replaces first-kind Stirling numbers by second-kind
+ones. The Cauchy–Binet formula then produces a sum over subsets. Ordering
+each subset gives Kurkov’s decreasing chain, and two Vandermonde
+determinants give the squared product of differences in each summand.
+
+[Original conjecture](https://oeis.org/A396563) · [Lean theorem](Conjectures/A396563.lean) · [Complementary minor](Conjectures/StirlingComplement.lean) · [Vandermonde factors](Conjectures/StirlingMinorFactors.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
