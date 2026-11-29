@@ -16,6 +16,15 @@ collecting these monomials and identifies its generating function with the
 Euler product for parts 2 and all positive odd parts.
 [Log-gamma expansion](https://dlmf.nist.gov/5.7.E3) · [Even zeta values](https://dlmf.nist.gov/25.6.E2)
 
+## OEIS A282715 · Nonzero entries in the ternary generalized Pascal triangle
+
+Grouping the distinct scattered subwords of a ternary expansion by their
+last digit gives a three-entry state. Appending a digit replaces its entry
+by the sum of the three entries. This proves all seven equations of
+Conjecture 26, all six leading-digit recurrences and the palindromic block
+identity in Section 7 of Leroy, Rigo and Stipulanti. The authors subsequently
+established the base-b results. [OEIS entry](https://oeis.org/A282715) · [Lean proof](Conjectures/A282715.lean) · [Original conjectures](https://arxiv.org/abs/1705.08343) · [Published solution](https://arxiv.org/abs/1705.10065)
+
 ## OEIS A326411 · Three round-table seating formulas
 
 The three proposed formulas for the diagonals with four, five and six
