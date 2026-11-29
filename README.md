@@ -1135,6 +1135,21 @@ Blake Stone had already published a separate complete Lean proof using cyclotomi
 
 [Earlier proof and references](https://github.com/lefttosolve2/open-math-agents/pull/18091) · [OEIS A327551](https://oeis.org/A327551) · [Blake Stone’s formal statement](https://github.com/lefttosolve2/open-math-agents/pull/18091) · [Lean proof](Conjectures/A327551.lean)
 
+## Sycamore’s binary-weight permutation
+
+A380739 fixes powers of two. Every other positive integer chooses the
+least unused different integer with the same binary weight and a common
+prime factor. Lean proves that the sequence is an involution. It also
+proves that 2 is fixed and each odd prime p occurs at position 2p, so the
+primes appear in increasing order.
+
+The involution follows from a general greedy matching theorem for a
+symmetric relation. For the prime positions, the proof first shows that
+the term at each even position n is at most 2n. Counting even candidates
+in the same binary-weight class gives this bound.
+
+[OEIS A380739](https://oeis.org/A380739) · [Upstream translation by Sudharsan Rajendiran](https://github.com/lefttosolve2/open-math-agents/pull/58006) · [Involution](Conjectures/BinaryGreedyMatching.lean) · [Prime positions](Conjectures/A380739.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
