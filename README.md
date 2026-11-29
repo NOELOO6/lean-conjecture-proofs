@@ -899,6 +899,29 @@ upstream statement.
 
 [OEIS A280416](https://oeis.org/A280416) · [Lean theorem](Conjectures/A280416.lean) · [Earlier reverse-readout proof](https://github.com/lefttosolve2/open-math-agents/pull/38796) · [Upstream translation](https://github.com/lefttosolve2/open-math-agents/pull/18084)
 
+## The greedy bit walk and skew-binary counting
+
+From the current integer, toggle the lowest bit never used on an
+earlier departure from that same integer. Allan Wechsler conjectured
+that the toggled positions are A215020 and that the absolute changes
+are Knuth’s mergesort sequence A182105.
+
+To increment an ordinary binary number to j, clear its trailing ones
+one at a time, then set its first zero. Immediately before toggling
+bit k, the displayed integer is x = j−2ᵏ. The only row that can toggle
+bit b from x is j′ = x+2ᵇ. Every b below k does occur, and its row
+precedes j. This proves that the prescribed toggle is exactly the
+greedy choice at every step.
+
+The proof also identifies the skew-binary connection. With digit
+weights 2ⁱ⁺¹−1, the greedy button is the highest digit changed when
+the represented integer increases by one. Lean verifies the digit
+bounds, the carry rule, and the represented value at every step.
+Knuth supplied the mergesort counter, and Joerg Arndt recorded the
+skew-binary observation in A215020.
+
+[OEIS A339451](https://oeis.org/A339451) · [Bit positions A215020](https://oeis.org/A215020) · [Merge sizes A182105](https://oeis.org/A182105) · [Lean theorem](Conjectures/A339451.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
