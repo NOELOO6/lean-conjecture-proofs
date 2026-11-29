@@ -1459,6 +1459,20 @@ The signed asymptotic follows from the exponential series.
 
 [OEIS A236401](https://oeis.org/A236401) · [Meštrović’s definition](https://arxiv.org/abs/1312.7037) · [Exact determinant](Conjectures/KurepaDeterminant.lean) · [Limit theorem](Conjectures/A236401.lean)
 
+## The primorial arithmetic derivative has density 4/9
+
+Write n in mixed radix with bases 2, 3, 5, 7, … and use each digit as
+the exponent of its prime. Antti Karttunen conjectured that the arithmetic
+derivative of the resulting integer is divisible by three with asymptotic
+frequency 4/9. A digit 2 at prime 3 forces divisibility and a digit 1
+rules it out. For digit 0, the logarithmic derivative modulo three is a
+weighted sum of the other digits. In each complete block, varying a digit
+of large prime radix p visits the three residues with counts differing
+by at most one. Controlling the incomplete final block proves uniformity
+and gives the claimed frequency.
+
+[Original conjecture](https://oeis.org/A369653) · [Block estimate](Conjectures/PrimorialBlocks.lean) · [Lean theorem](Conjectures/A369653.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
