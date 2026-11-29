@@ -15,3 +15,4 @@ import Conjectures.A270668
 import Conjectures.A114726
 import Conjectures.A188288
 import Conjectures.EqualFans
+import Conjectures.A307804

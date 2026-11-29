@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **157 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **158 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -161,6 +161,7 @@ Lean-verified results for **157 OEIS problems**. Each solution includes the math
 | #155 | A188288 · Lunar divisors of a binary number missing its second bit | Enumerative combinatorics | Proof | [Read solution](solutions/A188288.md) |
 | #156 | A338042 · Vertices of two equally spaced fans | Discrete geometry | Proof | [Read solution](solutions/A338042.md) |
 | #157 | A338043 · Edges of two equally spaced fans | Discrete geometry | Proof | [Read solution](solutions/A338043.md) |
+| #158 | A307804 · Column recurrences for labelled digraph components | Enumerative combinatorics | Proof | [Read solution](solutions/A307804.md) |
 
 ## Mathematical fields
 
@@ -169,7 +170,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Mathematical field | Problems |
 | --- | ---: |
 | Number theory | 49 |
-| Enumerative combinatorics | 46 |
+| Enumerative combinatorics | 47 |
 | Graph theory | 11 |
 | Analysis | 10 |
 | Combinatorics on words | 9 |
@@ -179,7 +180,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 4 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **157** |
+| **Total** | **158** |
 
 ## Related work
 
