@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **151 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **152 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -155,6 +155,7 @@ Lean-verified results for **151 OEIS problems**. Each solution includes the math
 | #149 | A357990 · The permutation interpretation of Kurkov’s table | Enumerative combinatorics | Proof | [Read solution](solutions/A357990.md) |
 | #150 | A226729 · A continued fraction for colored compositions and Dyck paths | Enumerative combinatorics | Proof | [Read solution](solutions/A226729.md) |
 | #151 | A373183 · Nine formulas for binary row polynomials | Enumerative combinatorics | Proof and disproof | [Read solution](solutions/A373183.md) |
+| #152 | A358631 · Four formulas for the binary first-kind Stirling triangle | Enumerative combinatorics | Proof | [Read solution](solutions/A358631.md) |
 
 ## Mathematical fields
 
@@ -163,7 +164,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Mathematical field | Problems |
 | --- | ---: |
 | Number theory | 49 |
-| Enumerative combinatorics | 43 |
+| Enumerative combinatorics | 44 |
 | Graph theory | 11 |
 | Analysis | 10 |
 | Combinatorics on words | 9 |
@@ -173,7 +174,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 4 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **151** |
+| **Total** | **152** |
 
 ## Related work
 
