@@ -27,6 +27,7 @@ The following solutions passed the pinned LeftToSolve checker in full. For a tra
 | A339950 · Run lengths in arithmetic sections of the Fibonacci word | Combinatorics on words | [Explanation and proof](solutions/A339950.md) | [Proof PR #107948](https://github.com/lefttosolve2/open-math-agents/pull/107948) |
 | A397059 · Tree polyplets and exponential growth | Enumerative combinatorics | [Explanation and disproof](solutions/A397059.md) | [Signed disproof in #108259](https://github.com/lefttosolve2/open-math-agents/pull/108259#issuecomment-7259218674) |
 | A290615 · Binary sums and maximal triangular rook placements | Enumerative combinatorics | [Explanation and proof](solutions/A290615.md) | [Proof PR #110144](https://github.com/lefttosolve2/open-math-agents/pull/110144) |
+| A399306 · Lucas suffixes and nonsquare binomial maxima | Number theory | [Explanation and proof](solutions/A399306.md) | [Statement and signed proof #89015](https://github.com/lefttosolve2/open-math-agents/pull/89015#issuecomment-7259452738) |
 
 ## Earlier submission snapshot
 

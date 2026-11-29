@@ -45,3 +45,5 @@ import Conjectures.NanotubeCircuits
 import Conjectures.KurkovDigital
 import Conjectures.A290615
 import Conjectures.TriwordIntervals
+import Conjectures.A399306
+import Conjectures.LucasOddCriterion
