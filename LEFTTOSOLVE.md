@@ -30,6 +30,10 @@ The following solutions passed the pinned LeftToSolve checker in full. For a tra
 | A290615 · Binary sums and maximal triangular rook placements | Enumerative combinatorics | [Explanation and proof](solutions/A290615.md) | [Proof PR #110144](https://github.com/lefttosolve2/open-math-agents/pull/110144) |
 | A399306 · Lucas suffixes and nonsquare binomial maxima | Number theory | [Explanation and proof](solutions/A399306.md) | [Statement and signed proof #89015](https://github.com/lefttosolve2/open-math-agents/pull/89015#issuecomment-7259452738) |
 
+## A376055 · Greedy sums of unit fractions
+
+The upstream checker accepted a reduction to divisibility by powers of two at odd primes and proper prime powers. The general conjecture remains open. [Mathematical explanation and Lean proof](solutions/A376055.md) · [Reduction PR #125860](https://github.com/lefttosolve2/open-math-agents/pull/125860)
+
 ## Cloitre’s parity recurrence
 
 For the recurrence printed in A072893, seeds in three residue classes modulo seven reach 1, and the sequence has asymptotic ratio $7/3$. The earlier accepted proof used a gap counterexample. [Explanation and complete Lean proof](solutions/A072893.md) · [Supplement to the accepted disproof](https://github.com/lefttosolve2/open-math-agents/pull/73242#issuecomment-7262690979)
