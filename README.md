@@ -1576,6 +1576,21 @@ That second conjecture remains open here.
 
 [First limit](Conjectures/A131357.lean) · [Second limit](Conjectures/A308669.lean) · [Tail bound](Conjectures/GreedyCoprimeLimit.lean)
 
+## The subleading term of the iterated exponential
+
+Let Pₙ(r) be the coefficient of xⁿ⁺¹ in the r-fold functional iterate
+of exp(x)−1. Its coefficient of rⁿ⁻¹ is exactly −n(Hₙ−1)/(3·2ⁿ),
+where Hₙ is the nth harmonic number. Lean derives the unique row
+polynomial from all nonnegative integer iterates by Newton interpolation.
+
+Thomas Scheuerle conjectured that the absolute numerator equals
+A064169(n−1). Already at n = 2 the two values are 1 and 0. Comparing
+with A064169(n) instead agrees for the initial rows, but fails at n = 20.
+The iterate coefficient is −201578155/12205034569728, whereas the
+harmonic numerator minus denominator is 40315631.
+
+[Original conjecture](https://oeis.org/A381932) · [Harmonic sequence](https://oeis.org/A064169) · [Full theorem](Conjectures/A381932.lean) · [Interpolation](Conjectures/IterateNewtonPolynomial.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
