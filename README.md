@@ -1645,6 +1645,12 @@ and discussed the periods and the third and fourth columns.
 
 [Original questions](https://oeis.org/A249223) · [Lean theorem](Conjectures/A249223.lean) · [Fourth-column bijection](Conjectures/DivisorPartitionColumnFour.lean)
 
+## Roots of a periodic divisor-weight series
+
+Mats Granvik asked for the power sums of the roots of the reduced denominator of a periodic generating function. If r is the product of the different primes dividing n, the roots are precisely the primitive r-th roots. The proof evaluates one full period at each n-th root of unity and determines exactly which factors survive cancellation. This gives every power sum, the root count, the value at 1, and the squarefree case. Andrei Zabolotskii identified the cyclotomic denominator and observed the last two consequences in 2025.
+
+[Original conjectures and prior observation](https://oeis.org/A374385) · [All three claims](Conjectures/A374385.lean) · [Reduction proof](Conjectures/CyclotomicReducedDenominators.lean)
+
 ## OEIS A268601 · Independent proof of Mathar’s recurrence
 
 R. J. Mathar conjectured a fourth-order recurrence for the coefficients of
