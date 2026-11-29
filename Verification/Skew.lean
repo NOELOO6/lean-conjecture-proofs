@@ -80,7 +80,6 @@ private lemma move_count {K L : Mesh} (h : Move K L) :
       Finset.card_insert_of_notMem hz]
     omega
   | flip d e hd he hs ht disj adjacent =>
-    rename_i K
     have out : e ∉ K.edges.erase d := fun h => he (Finset.mem_of_mem_erase h)
     simp only [flipEdge,Finset.card_insert_of_notMem out,Finset.card_erase_of_mem hd]
     have := Finset.card_pos.mpr ⟨d,hd⟩
@@ -149,7 +148,7 @@ private lemma size_identity (n : ℕ) (hn : 4≤n) :
   rw [h,show 4+k-4=k by omega]
   omega
 
-private lemma row_bound (n : ℕ) (hn : 3<n) :
+theorem row_bound (n : ℕ) (hn : 3<n) :
     IsGreatest {len : ℕ | ∃ g ⊆ (Finset.range n).powersetCard 2,
       ∃ k, IsLeast (deletionCounts (Finset.range n) g) k ∧ len=k+1}
       (1+(n-4)*((n-4)+1)/2) := by

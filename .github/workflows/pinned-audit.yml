@@ -14,6 +14,15 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
+          repository: lefttosolve2/open-math-agents
+          ref: 238f560ec77567475a1fbb2d7a78b1e9dfd1fdc5
+          path: oma
+          sparse-checkout: |
+            data
+            tools
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
           repository: google-deepmind/formal-conjectures
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal-conjectures
@@ -25,8 +34,13 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
-        run: lake exe cache get Mathlib.Data.Finset.Powerset Mathlib.Data.Nat.Choose.Basic Mathlib.Tactic.Ring
-      - name: Check Skew
-        if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/Skew.lean"
+        run: lake exe cache get Mathlib
+      - name: Check the graph skewness statement and proof
+        working-directory: oma
+        run: |
+          mkdir -p statements proofs
+          cp ../Verification/statements/oeis-a294224.lean statements/
+          cp ../Verification/proofs/oeis-a294224.lean proofs/
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          tools/check.sh statements/oeis-a294224.lean
+          tools/check.sh proofs/oeis-a294224.lean
