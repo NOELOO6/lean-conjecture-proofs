@@ -1,0 +1,7 @@
+import Conjectures.KimberlingWythoffTails
+#print axioms Conjectures.KimberlingWythoffTails.second_adjacent
+#print axioms Conjectures.KimberlingWythoffTails.second_game
+#print axioms Conjectures.KimberlingWythoffTails.first_adjacent
+#print axioms Conjectures.KimberlingWythoffTails.first_game
+#print axioms Conjectures.KimberlingWythoffTails.first_permanent
+#print axioms Conjectures.KimberlingWythoffTails.second_permanent_iff
