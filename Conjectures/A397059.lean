@@ -21,7 +21,7 @@ theorem animals_nonempty (n : ℕ) : 0 < n → (grown false n).Nonempty := by
       obtain ⟨u,hu,hmax⟩ := s.exists_max_image Prod.fst ⟨_,hroot⟩
       let v : Cell := (u.1+1,u.2)
       have fresh : v ∉ s := fun h => (by have := hmax v h; dsimp [v] at this; omega)
-      have had : Adj u v := by simp [Adj,v,Prod.ext_iff]
+      have had : Adj u v := by simp [Adj,v,Prod.ext_iff] <;> omega
       refine ⟨insert v s,mem_biUnion.mpr ⟨s,hs,mem_child.mpr ⟨v,fresh,⟨u,hu,had⟩,by simp,rfl⟩⟩⟩
 
 theorem no_common_growth :

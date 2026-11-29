@@ -50,7 +50,7 @@ theorem union_grown {n : ℕ} {s : Shape} (hs : s ∈ grown true n)
     have hvs := site_props (hd (mem_insert_self ..))
     obtain ⟨u,hu,w,_,_,huv,_⟩ := hvs.2
     have fresh : v ∉ s ∪ d := fun h => (mem_union.mp h).elim hvs.1 hv
-    have hnext := mem_child.mpr (t:=false) (s:=s∪d)
+    have hnext : insert v (s∪d) ∈ child false (s∪d) := mem_child.mpr
       ⟨v,fresh,⟨u,mem_union_left _ hu,huv⟩,by simp,rfl⟩
     have hp := ih hds
     have neq : n+d.card = (n+d.card-1)+1 := by omega
@@ -58,7 +58,8 @@ theorem union_grown {n : ℕ} {s : Shape} (hs : s ∈ grown true n)
     have hr : insert v (s∪d) ∈ grown false ((n+d.card-1)+2) :=
       mem_biUnion.mpr ⟨s∪d,hp,hnext⟩
     rw [card_insert_of_notMem hv,union_insert]
-    convert hr using 1 <;> omega
+    rw [show n+(d.card+1)=(n+d.card-1)+2 by omega]
+    exact hr
 
 theorem new_marked {s d : Shape} (hd : d ⊆ sites s) : d ⊆ marked (s∪d) := by
   intro v hv
