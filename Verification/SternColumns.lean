@@ -148,8 +148,6 @@ private lemma fold_ones (k : ℕ) (x y : ℕ) :
   | succ k ih => rw [List.replicate_succ,List.foldl_cons]
                  rw [show step (x,y) true=(x+y,y) by rfl,ih];congr 1 <;> ring
 
-private lemma cast_map (l : List ℕ) : ((fun k : ℕ => (k:ℤ)) <$> l)=l.map (fun k => (k:ℤ)) := rfl
-
 private def slice (p q start length : ℕ) : List Bool :=
   (List.range' start length).map (bit p q)
 
@@ -179,8 +177,10 @@ private lemma get_word2 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word2 m := b
   obtain ⟨n,_,hp,hq⟩ := witness_pair 2 m (by decide) hm
   refine ⟨n,?_⟩
   unfold columnWord;rw [hp,hq]
-  simp only [bind_pure_comp, cast_map, List.map_map, Function.comp_def]
-  change (List.range (2*m-1)).map (bit _ _)=_
+  simp only [bind_pure_comp]
+  change @List.map ℤ Bool _ (@List.map ℕ ℤ (fun k : ℕ => (k:ℤ)) (List.range (2*m-1)))=_
+  rw [List.map_map]
+  change @List.map ℕ Bool (bit (3*(2*m-1)-2) (2*m-1)) (List.range (2*m-1))=_
   rw [List.range_eq_range']
   change slice _ _ 0 (2*m-1)=_
   rw [split_at _ _ _ (2*m-1) m (1*m-1) (by omega)]
@@ -199,8 +199,10 @@ private lemma get_word4 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word4 m := b
   obtain ⟨n,_,hp,hq⟩ := witness_pair 4 m (by decide) hm
   refine ⟨n,?_⟩
   unfold columnWord;rw [hp,hq]
-  simp only [bind_pure_comp, cast_map, List.map_map, Function.comp_def]
-  change (List.range (4*m-1)).map (bit _ _)=_
+  simp only [bind_pure_comp]
+  change @List.map ℤ Bool _ (@List.map ℕ ℤ (fun k : ℕ => (k:ℤ)) (List.range (4*m-1)))=_
+  rw [List.map_map]
+  change @List.map ℕ Bool (bit (3*(4*m-1)-4) (4*m-1)) (List.range (4*m-1))=_
   rw [List.range_eq_range']
   change slice _ _ 0 (4*m-1)=_
   rw [split_at _ _ _ (4*m-1) m (3*m-1) (by omega)]
@@ -225,8 +227,10 @@ private lemma get_word6 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word6 m := b
   obtain ⟨n,_,hp,hq⟩ := witness_pair 6 m (by decide) hm
   refine ⟨n,?_⟩
   unfold columnWord;rw [hp,hq]
-  simp only [bind_pure_comp, cast_map, List.map_map, Function.comp_def]
-  change (List.range (6*m-1)).map (bit _ _)=_
+  simp only [bind_pure_comp]
+  change @List.map ℤ Bool _ (@List.map ℕ ℤ (fun k : ℕ => (k:ℤ)) (List.range (6*m-1)))=_
+  rw [List.map_map]
+  change @List.map ℕ Bool (bit (3*(6*m-1)-6) (6*m-1)) (List.range (6*m-1))=_
   rw [List.range_eq_range']
   change slice _ _ 0 (6*m-1)=_
   rw [split_at _ _ _ (6*m-1) m (5*m-1) (by omega)]
@@ -257,8 +261,10 @@ private lemma get_word8 (m : ℕ) (hm : 2≤m) : ∃ n,columnWord n=word8 m := b
   obtain ⟨n,_,hp,hq⟩ := witness_pair 8 m (by decide) hm
   refine ⟨n,?_⟩
   unfold columnWord;rw [hp,hq]
-  simp only [bind_pure_comp, cast_map, List.map_map, Function.comp_def]
-  change (List.range (8*m-1)).map (bit _ _)=_
+  simp only [bind_pure_comp]
+  change @List.map ℤ Bool _ (@List.map ℕ ℤ (fun k : ℕ => (k:ℤ)) (List.range (8*m-1)))=_
+  rw [List.map_map]
+  change @List.map ℕ Bool (bit (3*(8*m-1)-8) (8*m-1)) (List.range (8*m-1))=_
   rw [List.range_eq_range']
   change slice _ _ 0 (8*m-1)=_
   rw [split_at _ _ _ (8*m-1) m (7*m-1) (by omega)]
