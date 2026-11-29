@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **164 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **165 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -168,6 +168,7 @@ Lean-verified results for **164 OEIS problems**. Each solution includes the math
 | #162 | A366105 · The n-th partition of n | Enumerative combinatorics | Proof | [Read solution](solutions/A366105.md) |
 | #163 | A285766 · Maximum spillway height of a once-bent lake | Discrete geometry | Proof | [Read solution](solutions/A285766.md) |
 | #164 | A360753 · Three identities for the inverse 2-Stirling triangle | Enumerative combinatorics | Proof | [Read solution](solutions/A360753.md) |
+| #165 | A294115 · Hanna’s logarithmic-reversion transform | Algebra | Proof | [Read solution](solutions/A294115.md) |
 
 ## Mathematical fields
 
@@ -177,16 +178,16 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | --- | ---: |
 | Enumerative combinatorics | 50 |
 | Number theory | 49 |
+| Discrete geometry | 11 |
 | Graph theory | 11 |
 | Analysis | 10 |
-| Discrete geometry | 11 |
+| Algebra | 9 |
 | Combinatorics on words | 9 |
-| Algebra | 8 |
 | Discrete dynamics | 6 |
 | Linear algebra | 4 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **164** |
+| **Total** | **165** |
 
 ## Related work
 
