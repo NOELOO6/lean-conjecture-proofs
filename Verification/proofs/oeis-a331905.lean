@@ -622,22 +622,42 @@ def takeEdges {n : ℕ} (d : D n) : Finset (E n) :=
 def legal {n : ℕ} (d : D n) : Prop :=
   d 0=0 ∧ ∀ v,Reaches (0:V n) (fun v => step v (d v)) v
 
+private def distanceStep {n : ℕ} (k : Fin 3) : V n := ![1,2,3] k
+
 private lemma endpoints {n : ℕ} (e : E n) :
-    edgeEndpoints (n+1) e=(e.1,e.1+((e.2.val+1:ℕ):V n)) := by
-  apply Prod.ext rfl
-  apply Fin.ext
-  simp [edgeEndpoints,Fin.val_add,Nat.add_mod_mod]
+    edgeEndpoints (n+1) e=(e.1,e.1+distanceStep e.2) := by
+  obtain ⟨v,k⟩:=e
+  fin_cases k <;> apply Prod.ext rfl <;> apply Fin.ext <;>
+    simp [edgeEndpoints,distanceStep,Fin.val_add,Fin.val_ofNat,Nat.add_mod_mod,Nat.add_assoc]
 
 private lemma pair_label {n : ℕ} (v : V n) (d : Fin 6) :
     edgePair (n+1) (label v d)=s(v,step v d) := by
-  rw [edgePair,endpoints]
-  fin_cases d <;> simp [label,sizeOfStep,step,offset,Sym2.eq_swap] <;> abel
+  rw [edgePair,endpoints,Sym2.eq_iff]
+  fin_cases d <;> first
+    | left;constructor <;> simp [label,sizeOfStep,step,offset,distanceStep]
+    | right;constructor <;> simp [label,sizeOfStep,step,offset,distanceStep] <;> abel
 
 private lemma label_injective {n : ℕ} (v : V n) {c d : Fin 6}
     (hc : step v c≠v) (h : label v c=label v d) : c=d := by
   have k := congrArg (fun e : E n => e.2.val) h
+  change c.val/2=d.val/2 at k
   have u := congrArg (fun e : E n => e.1) h
-  fin_cases c <;> fin_cases d <;> simp_all [label,sizeOfStep,step,offset] <;> abel_nf at *
+  have e:=congrArg (edgePair (n+1)) h
+  simp only [pair_label] at e
+  have dest : step v c=step v d := by
+    rcases Sym2.eq_iff.mp e with a | a
+    · exact a.2
+    · exact a.2.trans a.1
+  have parity : c.val%2=d.val%2 := by
+    by_contra ne
+    by_cases h0:c.val%2=0
+    · have h1:d.val%2≠0 := by omega
+      simp only [label,if_pos h0,if_neg h1] at u
+      exact hc (dest.trans u.symm)
+    · have h1:d.val%2=0 := by omega
+      simp only [label,if_neg h0,if_pos h1] at u
+      exact hc u
+  exact Fin.ext (by omega)
 
 private lemma realize {n : ℕ} {v w : V n} {e : E n}
     (h : edgePair (n+1) e=s(v,w)) : ∃ d, label v d=e ∧ step v d=w := by
@@ -646,14 +666,14 @@ private lemma realize {n : ℕ} {v w : V n} {e : E n}
   rcases h with ⟨a,b⟩ | ⟨a,b⟩
   · subst v;subst w
     fin_cases t
-    · exact ⟨0,by rfl,by simp [step,offset]⟩
-    · exact ⟨2,by rfl,by simp [step,offset]⟩
-    · exact ⟨4,by rfl,by simp [step,offset]⟩
+    · exact ⟨0,by rfl,by simp [distanceStep,step,offset]⟩
+    · exact ⟨2,by rfl,by simp [distanceStep,step,offset]⟩
+    · exact ⟨4,by rfl,by simp [distanceStep,step,offset]⟩
   · subst w;subst v
     fin_cases t
-    · refine ⟨1,?_,?_⟩ <;> simp [label,sizeOfStep,step,offset] <;> abel
-    · refine ⟨3,?_,?_⟩ <;> simp [label,sizeOfStep,step,offset] <;> abel
-    · refine ⟨5,?_,?_⟩ <;> simp [label,sizeOfStep,step,offset] <;> abel
+    · refine ⟨1,?_,?_⟩ <;> simp [label,sizeOfStep,step,offset,distanceStep] <;> abel
+    · refine ⟨3,?_,?_⟩ <;> simp [label,sizeOfStep,step,offset,distanceStep] <;> abel
+    · refine ⟨5,?_,?_⟩ <;> simp [label,sizeOfStep,step,offset,distanceStep] <;> abel
 
 private noncomputable def depth {n : ℕ} (d : D n) (good : legal d) (v : V n) : ℕ := by
   classical
@@ -786,7 +806,7 @@ private theorem unique_orientation {n : ℕ} {d e : D n} (hd : legal d) (he : le
   have equiv := congrArg (edgePair (n+1)) h
   simp only [pair_label] at equiv
   rcases Sym2.eq_iff.mp equiv with ⟨rfl,_⟩ | ⟨u_eq,v_eq⟩
-  · exact label_injective v (different hd hz) h
+  · exact label_injective _ (different hd hu0) h
   · have loss := down hd u hu0
     have gain := weak v hz
     change f (step u (d u))<f u at loss
@@ -848,7 +868,7 @@ private theorem counts (n : ℕ) : OMA.S_oeis_a331905.a (n+1)=Original331905.tre
   let dirs:= (Fintype.piFinset (Original331905.allowed (N:=n+1))).filter (fun d =>
     ∀ i,Reaches 0 (Original331905.parent d) i)
   change _=dirs.card
-  have membership (d : D n) : d ∈ dirs ↔ legal d := by
+  have membership (d : ZMod (n+1) → Fin 6) : d ∈ dirs ↔ legal (n:=n) d := by
     simp only [dirs,mem_filter,Fintype.mem_piFinset,legal,Original331905.parent,step]
     constructor
     · rintro ⟨ha,hr⟩;refine ⟨?_,hr⟩;simpa [Original331905.allowed] using ha 0
