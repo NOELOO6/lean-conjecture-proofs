@@ -70,12 +70,13 @@ theorem period_pos {ks} (hs : separated ks = true) : 0 < period ks := by
     exact Nat.mul_pos (pow_pos hs.1.1 _) (ih hs.2)
 
 theorem misses_period (ks : List ℕ) (i : ℕ) : misses ks (i%period ks) = misses ks i := by
-  unfold misses
-  apply List.all_congr rfl
-  intro k hk
-  have hh : good k (i % period ks) = good k i := by
+  rw [Bool.eq_iff_iff]
+  simp only [misses,List.all_eq_true,Bool.not_eq_true']
+  have hh (k : ℕ) (hk : k ∈ ks) : good k (i % period ks) = good k i := by
     rw [← good_mod k (i%period ks), Nat.mod_mod_of_dvd _ (dvd_period hk), good_mod]
-  rw [hh]
+  constructor
+  · intro h k hk; rw [← hh k hk]; exact h k hk
+  · intro h k hk; rw [hh k hk]; exact h k hk
 
 theorem holes_bound (ks : List ℕ) (sep : separated ks = true) : (holes ks).card ≤ bound ks := by
   induction ks with
