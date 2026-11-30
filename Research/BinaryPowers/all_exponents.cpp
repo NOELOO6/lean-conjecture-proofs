@@ -1,10 +1,13 @@
 #include <algorithm>
+#include <bit>
 #include <cassert>
 #include <cstdlib>
 #include <iostream>
 #include <string>
 #include <gmpxx.h>
+#ifndef INTEGER_LOG_ONLY
 #include <mpfr.h>
+#endif
 
 // Prove the binary-language exclusion at every exponent for each base in a finite range.
 // The uniform cutoff K=10^13 comes from Matveev's bound as detailed in the report.
@@ -29,6 +32,10 @@ bool in_shape(mpz_class value, unsigned long k) {
     return value == start;
 }
 
+#ifdef INTEGER_LOG_ONLY
+#include "IntegerLog.hpp"
+using LogBounds = IntegerLogBounds;
+#else
 struct LogBounds {
     mpfr_t x, lo, hi;
     LogBounds() {
@@ -49,6 +56,8 @@ struct LogBounds {
         assert(hiInteger-loInteger <= 2);
     }
 };
+
+#endif
 
 struct Rationals {
     mpz_class p, q;

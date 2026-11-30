@@ -1,6 +1,6 @@
 # An effective test at every exponent for a fixed base
 
-The test verified every base from 1 through 1,000,000 for every exponent $k>1$. There were 20 powers of two and 999,980 other bases. For the latter it computed 47,274,500 exact integer powers. The largest exponent needing a direct test was 65. The conclusion for all larger exponents follows from a rational certificate for each base and Matveev’s theorem. The result is a computation with a proved cutoff. [Complete implementation](all_exponents.cpp) · [Output](all-exponents-million.txt)
+The test verified every base from 1 through 100,000,000 for every exponent $k>1$. There were 27 powers of two and 99,999,973 other bases. For the latter it computed 4,727,351,014 exact integer powers. The largest exponent needing a direct test was 76. The conclusion for all larger exponents follows from a rational certificate for each base and Matveev’s theorem. The first 10,000,000 bases were independently repeated with rational, outward-rounded logarithm bounds using integer arithmetic. [Complete implementation](all_exponents.cpp) · [Results for all 100 batches](all-exponents-hundred-million.txt) · [Independent integer result](all-exponents-ten-million-integer.txt)
 
 ## Uniform initial cutoff
 
@@ -26,5 +26,15 @@ Run with assertions enabled. The C++20 code requires GMP and MPFR.
 
 ```sh
 g++ -O3 -std=c++20 -Wall -Wextra -Werror all_exponents.cpp -o all_exponents -lmpfr -lgmpxx -lgmp
-./all_exponents 1 1000000
+./all_exponents 1 100000000
+```
+
+
+## Independent integer logarithms
+
+For $1\le c/d\le2$, put $z=(c-d)/(c+d)$ and use $\log(c/d)=2\sum_{i\ge0}z^{2i+1}/(2i+1)$. The integer version uses the first 80 terms at scale $2^{192}$, directed integer division at each operation, and one extra upper unit because the remaining tail is bounded by $9\cdot3^{-161}/4<2^{-192}$. Applying this to the normalized mantissa and to $\log 2$ encloses $\log_2 n$. The ten-million-base results, including every aggregate and the largest certificate denominator, agree with those from the separate MPFR logarithm implementation. An assertion checks both endpoints of the individual continued-fraction certificate in either method. The main test uses the same exact power and binary-language routines. [Integer enclosure implementation](IntegerLog.hpp)
+
+```sh
+g++ -O3 -std=c++20 -Wall -Wextra -Werror -DINTEGER_LOG_ONLY all_exponents.cpp -o all_exponents_integer -lgmpxx -lgmp
+./all_exponents_integer 1 10000000
 ```
