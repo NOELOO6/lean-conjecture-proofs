@@ -209,7 +209,7 @@ theorem signed_weight (a : I → F) :
   have e (i:I) : sign (a i)=1-2*(if a i≠0 then 1 else 0) := by
     by_cases z : a i=0 <;> simp [sign,z]
   simp only [e,sum_sub_distrib,←mul_sum,sum_const,nsmul_eq_mul,mul_one,card_univ,weight]
-  simp
+  simp only [sum_boole]
 
 def fiber (l : I → V) (v : V) := univ.filter (fun i => l i=v)
 def ones (l : I → V) (a : I → F) (v : V) := ((fiber l v).filter (fun i => a i≠0)).card
@@ -241,7 +241,7 @@ theorem signed_fiber (l : I → V) (a : I → F) (v : V) :
   have e (i:I) : sign (a i)=1-2*(if a i≠0 then 1 else 0) := by
     by_cases z : a i=0 <;> simp [sign,z]
   simp only [e,sum_sub_distrib,←mul_sum,sum_const,nsmul_eq_mul,mul_one,ones]
-  simp
+  simp only [sum_boole]
 
 theorem translate_weight (l : I → V) (vsign : X → V → F) (x : X) (a : I → F) :
     (Fintype.card I:ℤ)-2*weight (fun i => a i+vsign x (l i)) =
