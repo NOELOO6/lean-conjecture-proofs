@@ -56,7 +56,7 @@ The exact signed tail and mean-bound proof accompanies the proposed statement. [
 
 ## MO477204 · An undefined Dirichlet coefficient at 361
 
-The unrepaired quotient has numerator −19 and divisor zero at 361. The divisor vanishes at every positive power of 19. The existing upstream formalization concerns convergence of the repaired OEIS denominator sequence. [Explanation and Lean proof](solutions/MO477204.md) · [Upstream result discussion](https://github.com/lefttosolve2/open-math-agents/pull/143004#issuecomment-7278453721)
+The unrepaired quotient has numerator −19 and divisor zero at 361. The divisor vanishes at every positive power of 19. A divisor formula valid for every positive index also yields absolute convergence of the repaired denominator series for real part greater than 3. The existing upstream formalization concerns convergence of the repaired OEIS denominator sequence. [Explanation and Lean proof](solutions/MO477204.md) · [Upstream result discussion](https://github.com/lefttosolve2/open-math-agents/pull/143004#issuecomment-7278453721)
 
 ## Earlier submission index, 29 November 2026
 

@@ -1,6 +1,6 @@
+import Conjectures.EtaDefinitions
 import Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries
 import Mathlib.RingTheory.PowerSeries.Expand
-import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 import Mathlib.Data.Nat.PrimeFin
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
@@ -15,14 +15,6 @@ noncomputable section
 def euler : PowerSeries ℤ := ∏' k : ℕ, (1 - X ^ (k+1))
 def numerator (n : ℕ) : ℤ :=
   coeff n (X * (euler^2 * expand 11 (by decide) (euler^2)))
-
-def curve (x y : ℕ) : ℤ := (x:ℤ)^3 - (x:ℤ)^2 - (y:ℤ)^2 - y
-
-def totientInverse (k : ℕ) : ℤ :=
-  ∑ d ∈ k.divisors, ArithmeticFunction.moebius d * (d : ℤ)
-
-def originalSum (n : ℕ) : ℚ :=
-  ((∑ y ∈ Icc 1 n, ∑ x ∈ Icc 1 n, totientInverse (Int.gcd (curve x y) (n:ℤ)) : ℤ) : ℚ) / n
 
 def lookup (n : ℕ) : ℤ :=
   match n with
@@ -137,17 +129,6 @@ theorem coeff_eta {n : ℕ} (hn : n ≤ 360) : numerator (n+1) = evaluate n := b
 
 def residueWeight (x y : ℕ) : ℤ := if (19:ℤ) ∣ curve x y then -18 else 1
 
-theorem periodic_sum (f : ℕ → ℤ) (p : ℕ) (h : ∀ k, f (k+p) = f k) (a : ℕ) :
-    ∑ i ∈ range (a*p), f i = a * ∑ i ∈ range p, f i := by
-  induction a with
-  | zero => simp
-  | succ a ih =>
-    rw [Nat.succ_mul, Nat.add_comm, sum_range_add, add_comm]
-    simp_rw [show ∀ i, f (p+i) = f i by intro i; rw [Nat.add_comm, h]]
-    rw [ih]
-    push_cast
-    ring
-
 theorem modulus_x (x y : ℕ) : residueWeight (x+19) y = residueWeight x y := by
   have he : curve (x+19) y = curve x y + 19 * (3*(x:ℤ)^2+55*x+342) := by
     unfold curve
@@ -188,12 +169,6 @@ theorem literal_weight (z : ℤ) (a : ℕ) :
   cases b with
   | zero => decide +kernel
   | succ b => rw [inverse_prime_power, if_pos (dvd_pow_self 19 (by omega))]
-
-theorem shifted_sum (f : ℕ → ℤ) (n : ℕ) :
-    ∑ i ∈ Icc 1 n, f i = ∑ i ∈ range n, f (1+i) := by
-  have he : Icc 1 n = Ico 1 (n+1) := by ext i; simp
-  rw [he, sum_Ico_eq_sum_range]
-  simp [Nat.add_comm]
 
 theorem literal_power (a : ℕ) : originalSum (19^(a+1)) = 0 := by
   have hw (x y : ℕ) : totientInverse (Int.gcd (curve x y) ((19^(a+1):ℕ):ℤ)) = residueWeight x y :=
