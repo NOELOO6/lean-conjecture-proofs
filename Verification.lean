@@ -46,8 +46,14 @@ theorem slope_five {m : ℕ} (hm : 1 < m) (h5 : ¬ 5 ∣ m) (b : ℕ) :
   have hlte := padicValNat.pow_sub_pow (p := 5) (by decide : Odd 5) h4 (quartic_mod h5) hunit4 hg.ne'
   simp only [one_pow] at hlte
   have hdiv : m ^ gap m b - 1 ∣ (m^4) ^ gap m b - 1 := by
-    have h := nat_sub_dvd_pow_sub_pow (m ^ gap m b) 1 4
-    simpa only [one_pow, ← pow_mul, Nat.mul_comm (gap m b) 4] using h
+    have swap : (m ^ 4) ^ gap m b = (m ^ gap m b) ^ 4 := by
+      rw [← pow_mul, ← pow_mul, Nat.mul_comm 4 (gap m b)]
+    rw [swap]
+    generalize he : m ^ gap m b = x at hp ⊢
+    obtain ⟨a, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show x ≠ 0 by omega)
+    refine ⟨(a+1)^3+(a+1)^2+(a+1)+1, ?_⟩
+    have e : (a+1)^4 = a*((a+1)^3+(a+1)^2+(a+1)+1)+1 := by ring
+    simpa only [Nat.succ_eq_add_one, Nat.add_sub_cancel, e]
   have hle : padicValNat 5 (m^gap m b - 1) ≤ padicValNat 5 ((m^4)^gap m b - 1) :=
     (padicValNat_dvd_iff_le (by omega)).mp (pow_padicValNat_dvd.trans hdiv)
   rw [gap_next hm b, padicValNat.mul (pow_ne_zero _ (by omega)) (by omega),
@@ -78,5 +84,44 @@ theorem slope_le {f g : ℕ → ℕ} {n C B : ℕ} (hfg : ∀ i, f i ≤ g i)
   have hub := G t
   dsimp [t] at *
   omega
+
+theorem prime_power_bound {k : ℕ} (hk : 1 < k) :
+    5 ^ padicValNat 5 (k^4-1) ≤ k^2+1 := by
+  letI : Fact (Nat.Prime 5) := ⟨by decide⟩
+  have hs : 1 < k^2 := Nat.one_lt_pow (by decide) hk
+  have hf : k^4-1 = (k^2-1)*(k^2+1) := by
+    have : k^2-1+1 = k^2 := by omega
+    have e : (k^2-1)*(k^2+1)+1 = (k^2)^2 := by
+      nlinarith [congrArg (fun v : ℕ => v * (k^2+1)) this]
+    have h4 : k^4 = (k^2)^2 := by ring
+    omega
+  rw [hf, padicValNat.mul (by omega) (by omega)]
+  by_cases h : 5 ∣ k^2-1
+  · have h' : ¬ 5 ∣ k^2+1 := by omega
+    rw [padicValNat.eq_zero_of_not_dvd h', add_zero]
+    have := Nat.le_of_dvd (show 0 < k^2-1 by omega) (pow_padicValNat_dvd (p:=5) (n:=k^2-1))
+    omega
+  · rw [padicValNat.eq_zero_of_not_dvd h, zero_add]
+    exact Nat.le_of_dvd (by omega) pow_padicValNat_dvd
+
+theorem lower_bound_unit {k n : ℕ} (hk : 1 < k) (hn : 0 < n) (hfive : ¬ 5 ∣ k)
+    (hsp : ∃ B, ∀ b ≥ B,
+      min (padicValNat 2 (gap (k^n) (b+1))) (padicValNat 5 (gap (k^n) (b+1))) =
+      min (padicValNat 2 (gap (k^n) b)) (padicValNat 5 (gap (k^n) b)) + n) :
+    5 ^ (n - padicValNat 5 n) ≤ k^2+1 := by
+  letI : Fact (Nat.Prime 5) := ⟨by decide⟩
+  obtain ⟨B,hB⟩ := hsp
+  have hkn : 1 < k^n := Nat.one_lt_pow hn.ne' hk
+  have hk5 : ¬ 5 ∣ k^n := fun h => hfive ((by decide : Nat.Prime 5).dvd_of_dvd_pow h)
+  have hb := slope_le (B := B) (fun i => min_le_right
+    (padicValNat 2 (gap (k^n) i)) (padicValNat 5 (gap (k^n) i))) hB (slope_five hkn hk5)
+  have h4 : 1 < k^4 := Nat.one_lt_pow (by decide) hk
+  have hunit4 : ¬ 5 ∣ k^4 := fun h => hfive ((by decide : Nat.Prime 5).dvd_of_dvd_pow h)
+  have h := padicValNat.pow_sub_pow (p := 5) (by decide : Odd 5) h4 (quartic_mod hfive) hunit4 hn.ne'
+  have comm : (k^n)^4 = (k^4)^n := by rw [← pow_mul, ← pow_mul, Nat.mul_comm n 4]
+  simp only [one_pow] at h
+  rw [comm, h] at hb
+  exact (Nat.pow_le_pow_right (by decide : 0 < 5) (show n-padicValNat 5 n ≤ _ by omega)).trans
+    (prime_power_bound hk)
 
 end TetrationSpeed
