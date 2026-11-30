@@ -114,4 +114,60 @@ private theorem upper_five {S : Finset ℕ} (hcard : S.card=5) {a b c : ℕ}
     Finset.sum_ite_eq', Finset.mem_filter] at sum
   split_ifs at sum <;> linarith
 
+theorem five_impossible {n : ℕ} (hcard : n.primeFactors.card=5) (odd : Odd n)
+    (sf : Squarefree n) (assm : ∀ p : ℕ, p.Prime → p ∣ n → ∃ s : ℕ, 2 ≤ s ∧ 2*n=p+p^s) :
+    False := by
+  have aux (p : ℕ) (hp : p ∈ n.primeFactors) :=
+    assm p (Nat.prime_of_mem_primeFactors hp) (Nat.dvd_of_mem_primeFactors hp)
+  have n2 : 2 ≤ n := by
+    by_contra! hn
+    interval_cases n <;> simp at hcard
+  by_cases three : 3 ∣ n
+  · have h3 : 3 ∈ n.primeFactors := Nat.mem_primeFactors.mpr ⟨by decide,three,by omega⟩
+    obtain ⟨s,hs,eq⟩ := aux 3 h3
+    have cd := equation_div (p:=3) (by decide) three hs eq
+    have nd : (2*n)%3=0 := Nat.mod_eq_zero_of_dvd (dvd_mul_of_dvd_right three 2)
+    have power : 3^(s-1)%3=0 := Nat.mod_eq_zero_of_dvd (dvd_pow_self 3 (by omega))
+    have v := congrArg (fun x : ℕ => x%3) cd
+    change (2*(n/3))%3=(1+3^(s-1))%3 at v
+    rw [Nat.add_mod,power] at v
+    let S := n.primeFactors.erase 3
+    have card : S.card=4 := by dsimp [S]; rw [Finset.card_erase_of_mem h3,hcard]
+    have all (p : ℕ) (hp : p ∈ S) : p ≡ 2 [MOD 3] := by
+      have H := Finset.mem_erase.mp hp
+      exact (all_residues odd aux H.2 H.1).2 (by omega)
+    have c := Nat.ModEq.prod all
+    have prod : 3*(∏ p ∈ S,p)=n := by
+      simpa [S,Nat.prod_primeFactors_of_squarefree sf] using
+        Finset.mul_prod_erase n.primeFactors (fun p : ℕ => p) h3
+    have part : n/3=∏ p ∈ S,p := by rw [←prod,Nat.mul_div_cancel_left _ (by decide : 0 < 3)]
+    simp only [Finset.prod_const,card] at c
+    change (∏ p ∈ S,p)%3=2^4%3 at c
+    rw [←part] at c
+    omega
+  · have low := reciprocal_lower sf n2 aux
+    have oddp (p : ℕ) (hp : p ∈ n.primeFactors) : p ≠ 2 := by
+      intro he;subst p
+      exact (Nat.not_even_iff_odd.mpr odd) (even_iff_two_dvd.mpr (Nat.dvd_of_mem_primeFactors hp))
+    have no3 (p : ℕ) (hp : p ∈ n.primeFactors) : p ≠ 3 := by
+      intro eq;subst p;exact three (Nat.dvd_of_mem_primeFactors hp)
+    by_cases one : (2*n)%3=2
+    · have small (p : ℕ) (hp : p ∈ n.primeFactors) : p=7 ∨ p=13 ∨ 13 ≤ p := by
+        have r := (all_residues odd aux hp (no3 p hp)).1 one
+        have prime := Nat.prime_of_mem_primeFactors hp
+        by_contra! z
+        interval_cases p <;> norm_num at *
+      have upper := upper_five hcard (by decide : 0<7) (by decide : 0<13) (by decide : 0<13)
+        small (by norm_num) (by decide) (by decide)
+      linarith
+    · have small (p : ℕ) (hp : p ∈ n.primeFactors) : p=5 ∨ p=11 ∨ 17 ≤ p := by
+        have r := (all_residues odd aux hp (no3 p hp)).2 one
+        have prime := Nat.prime_of_mem_primeFactors hp
+        have h2 := oddp p hp
+        by_contra! z
+        interval_cases p <;> norm_num at *
+      have upper := upper_five hcard (by decide : 0<5) (by decide : 0<11) (by decide : 0<17)
+        small (by norm_num) (by decide) (by decide)
+      linarith
+
 end BinomialFixedPoints
