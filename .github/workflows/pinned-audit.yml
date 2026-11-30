@@ -36,19 +36,26 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib
-      - name: Verify oeis-a279141.R1.H1.R1.H1
+      - name: Verify mo-382934
         if: always() && !cancelled()
         working-directory: oma
         run: |
           mkdir -p statements reductions proofs
-          cp ../Verification/statements/oeis-a279141.lean statements/oeis-a279141.lean
-          cp ../Verification/reductions/oeis-a279141.R1.lean reductions/oeis-a279141.R1.lean
-          cp ../Verification/reductions/oeis-a279141.R1.H1.R1.lean reductions/oeis-a279141.R1.H1.R1.lean
-          cp ../Verification/proofs/oeis-a279141.R1.H1.R1.H1.lean proofs/oeis-a279141.R1.H1.R1.H1.lean
+          cp ../Verification/statements/mo-382934.lean statements/mo-382934.lean
+          cp ../Verification/proofs/mo-382934.lean proofs/mo-382934.lean
           export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
           result=0
-          tools/check.sh proofs/oeis-a279141.R1.H1.R1.H1.lean /tmp/oeis-a279141.R1.H1.R1.H1.json || result=$?
-          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a279141.R1.H1.R1.H1.json | head -110
+          tools/check.sh proofs/mo-382934.lean /tmp/mo-382934.json || result=$?
+          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/mo-382934.json | head -110
+          exit "$result"
+      - name: Verify proposed statement mo-382934
+        if: always() && !cancelled()
+        working-directory: oma
+        run: |
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          result=0
+          tools/check.sh statements/mo-382934.lean /tmp/mo-382934-parent.json || result=$?
+          jq -c '{file,verdict,reason}' /tmp/mo-382934-parent.json
           exit "$result"
       - name: Retain complete checker verdicts
         if: always()
