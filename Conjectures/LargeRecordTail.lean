@@ -11,7 +11,7 @@ theorem tail_rep {n : ℕ} (hn : Record n) (h13 : ¬13 ∣ n) : Values tailSlots
     have hd := Nat.dvd_of_mem_primeFactors hq
     have hq13 : q ≠ 13 := by rintro rfl; exact h13 hd
     have hbound : q ≤ 26 := prime_bound hn (p:=13) (by decide) (by decide) h13 hprime hd
-    interval_cases q <;> first | decide | norm_num at hprime | contradiction
+    interval_cases q <;> first | decide | contradiction | norm_num at hprime
   · intro s hs
     simp only [tailSlots,List.mem_cons,List.not_mem_nil,or_false] at hs
     rcases hs with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl

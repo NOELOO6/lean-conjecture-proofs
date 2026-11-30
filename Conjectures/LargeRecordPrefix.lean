@@ -28,8 +28,14 @@ private theorem missing_small_prime {n : ℕ} (hn : 0<n) (hb : n≤60540480) :
   by_cases h23 : 23∣n
   swap
   · exact ⟨23,by decide,by decide,h23,by decide⟩
-  have hd : 111546435 ∣ n := (Nat.lcm_dvd (Nat.lcm_dvd (Nat.lcm_dvd (Nat.lcm_dvd (Nat.lcm_dvd (Nat.lcm_dvd (Nat.lcm_dvd h3 h5) h7) h11) h13) h17) h19) h23)
-  have := Nat.le_of_dvd hn hd
+  have prod15 : 15 ∣ n := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide : Nat.Coprime 3 5) h3 h5
+  have prod105 : 105 ∣ n := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide : Nat.Coprime 15 7) prod15 h7
+  have prod1155 : 1155 ∣ n := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide : Nat.Coprime 105 11) prod105 h11
+  have prod15015 : 15015 ∣ n := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide : Nat.Coprime 1155 13) prod1155 h13
+  have prod255255 : 255255 ∣ n := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide : Nat.Coprime 15015 17) prod15015 h17
+  have prod4849845 : 4849845 ∣ n := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide : Nat.Coprime 255255 19) prod255255 h19
+  have prod111546435 : 111546435 ∣ n := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide : Nat.Coprime 4849845 23) prod4849845 h23
+  have := Nat.le_of_dvd hn prod111546435
   omega
 
 theorem prefix_rep {n : ℕ} (hn : Record n) (hb : n≤60540480) : Values prefixSlots n (tau n) := by
@@ -48,8 +54,9 @@ theorem prefix_rep {n : ℕ} (hn : Record n) (hb : n≤60540480) : Values prefix
       (by decide : prefixSlots.all (fun a => decide (60540480<a.1^(a.2+1)))=true) s hs)
     by_contra! h
     have ord : s.1^(n.factorization s.1) ≤ n := Nat.ordProj_le s.1 (by have := hn.1; omega)
-    have le := Nat.pow_le_pow_right (primes s hs).pos h
-    omega
+    have le : s.1^(s.2+1) ≤ s.1^(n.factorization s.1) :=
+      Nat.pow_le_pow_right (primes s hs).pos (by omega)
+    exact Nat.not_lt_of_ge (le.trans (ord.trans hb)) hr
 
 private def prefixFront2 : Table :=
   (.node (8192,14) (.node (64,7) (.node (8,4) (.node (2,2) (.node (1,1) .empty .empty) (.node (4,3) .empty .empty)) (.node (32,6) (.node (16,5) .empty .empty) .empty)) (.node (1024,11) (.node (256,9) (.node (128,8) .empty .empty) (.node (512,10) .empty .empty)) (.node (4096,13) (.node (2048,12) .empty .empty) .empty))) (.node (1048576,21) (.node (131072,18) (.node (32768,16) (.node (16384,15) .empty .empty) (.node (65536,17) .empty .empty)) (.node (524288,20) (.node (262144,19) .empty .empty) .empty)) (.node (8388608,24) (.node (4194304,23) (.node (2097152,22) .empty .empty) .empty) (.node (33554432,26) (.node (16777216,25) .empty .empty) .empty))))

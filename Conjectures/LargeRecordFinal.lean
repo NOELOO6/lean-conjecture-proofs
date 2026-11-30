@@ -3,7 +3,7 @@ import Conjectures.LargeRecordTail
 
 namespace Conjectures.LargeRecords
 
-def nthRecord (n : ℕ) : ℕ := Nat.nth Record (n-1)
+noncomputable def nthRecord (n : ℕ) : ℕ := Nat.nth Record (n-1)
 
 private def sample (i : ℕ) := prefixNumbers.getD i 0
 
@@ -26,8 +26,9 @@ theorem prefix_rank (i : ℕ) (hi : i<152) : Nat.nth Record i = sample i := by
     · rintro ⟨hj,lt⟩
       exact ⟨lt,(prefix_iff (by change j≤60540480; change j<sample i at lt; omega)).2 hj⟩
   have hcount : Nat.count Record x = i := by rw [Nat.count_eq_card_filter_range,eqset]; exact hc
-  rw [←hcount]
-  exact Nat.nth_count hpred
+  calc
+    Nat.nth Record i = Nat.nth Record (Nat.count Record x) := congrArg (Nat.nth Record) hcount.symm
+    _ = sample i := Nat.nth_count hpred
 
 private def jump (i : ℕ) : ℕ := if prefixNumbers.contains (sample (i+1)-sample i) then 1 else 2
 
