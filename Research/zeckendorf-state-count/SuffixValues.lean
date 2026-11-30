@@ -49,7 +49,7 @@ theorem weight_append (r : Nat) (u v : List Bool) :
     weight r (u++v) = weight (r+v.length) u + weight r v := by
   simp [weight,lowWeight_append,Nat.add_comm]
 
-private theorem valid_double (a b : Bool) (w : List Bool) :
+theorem valid_double (a b : Bool) (w : List Bool) :
     Valid (a::b::w) ↔ ¬(a=true ∧ b=true) ∧ Valid (b::w) := by
   constructor
   · intro h
@@ -93,7 +93,7 @@ private theorem valid_eq (w : List Bool) : Valid w ↔ compatible false w := by
   | nil => exact iff_of_true valid_nil trivial
   | cons b w => simp [compatible, compatible_iff]
 
-private theorem value_cons (b : Bool) (v : List Bool) :
+theorem value_cons (b : Bool) (v : List Bool) :
     value (b::v) = (if b then Nat.fib (v.length+2) else 0) + value v := by
   change value ([b]++v) = _
   rw [← weight_value,weight_append]
@@ -236,5 +236,14 @@ theorem carry_signature_iff_suffix (n r u v : ℕ) (d : ℤ) (a b : Bool) :
     have hu := compatible_bound a _ ((compatible_iff a _).mpr ha)
     have hv := compatible_bound b _ ((compatible_iff b _).mpr hb)
     simpa [List.length_map,hw,wu,wv] using And.intro hu (And.intro hv hd)
+
+
+theorem valid_false_cons (w : List Bool) : Valid (false::w) ↔ Valid w :=
+  (compatible_iff false w).symm.trans (valid_eq w).symm
+
+theorem bounded_value {a : Bool} {w : List Bool} (h : Valid (a::w)) :
+    value w < Nat.fib (w.length+2) := by
+  have h' := compatible_bound a w ((compatible_iff a w).mpr h)
+  exact lt_of_lt_of_le h' (Nat.fib_mono (Nat.sub_le _ _))
 
 end A372846.SuffixValues

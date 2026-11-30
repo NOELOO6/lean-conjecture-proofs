@@ -12,6 +12,8 @@ d_r=F_kA+F_{k+1}B=(g^kz-h^k z')/\sqrt5=nu-v.
 $$
 The fixed-length representation of each admissible value is unique. [SuffixValues.lean](SuffixValues.lean) proves this for both final bits, constructs the unique joint suffix, and proves equivalence with the numerical carry equation using the registered validity and value definitions. We count nonempty right languages. Their transition on a letter takes the corresponding left quotient, with the empty quotient discarded. The initial right language loops on the pair of zeros because padding preserves validity and value.
 
+[CarryGeometry.lean](CarryGeometry.lean) derives the two embeddings from the two integer discrepancies, proves Binet’s identity for the actual recurrence, and proves the conjugate-window inclusion for every valid prefix pair.
+
 The four core rectangles have $-m_b\le z\le nm_a$ and the indicated conjugate windows. The sum of their areas divided by $\sqrt5$ is $2n^2+2g^3n/\sqrt5+2$. A prefix above the core cannot accept, since Binet gives $\sqrt5(d_r-nF_{k-a})\ge-g^{-2}(2gn+g)>-\sqrt5n$. For each $a$, merge output flags throughout the rectangle $nm_a-m_1\le z\le nm_a$ with the overlapping conjugate windows, of length exactly $nL_a$. Indeed the test for an output beginning with one in §3 gives $\sqrt5(d_r-nF_{k-a}+F_{k-1})\ge-g^{-3}(2gn+2g)>-\sqrt5n$, whereas such an accepted suffix would require this quantity to be at most $-\sqrt5n$.
 
 For each $b$, merge the input flags on $0\le z\le (m_1-\delta)n$, with $\delta=1/500$ and $z'\in I_b-n/g$. The conjugate width is $L_b$. Count the following exceptions. If $k\ge9$ then $|h/g|^k<0.000174$. Binet gives $|d_r/(nF_k)-z/n|<0.0007$ and $|F_{k-1}/F_k-m_1|<0.00053$. For the first bound use $|z/n|+|z'/n|<4$ and divide by $1-|h/g|^k$; for the second use $m_1(1+g^2)|h/g|^k/(1-|h/g|^k)$. These bounds and $1/n<0.00005$ exclude $u\ge F_{k-1}$, using $v<F_k$. Thus no such suffix distinguishes the flags. For $3\le k\le8$, write $z'=-n/g+t$, $t\in I_b$. Since $z\le n/g$, we have
@@ -96,4 +98,16 @@ From this directory run the following three commands. Keep C++ assertions enable
 python3 verify.py 20000
 c++ -std=c++17 -O3 rotation.cpp -o /tmp/zeck-rotation && /tmp/zeck-rotation
 python3 middle.py
+```
+
+
+For a separate Lean check of individual small multipliers, [SmallAutomata.lean](SmallAutomata.lean) proves that a finite quotient table satisfying local transition and acceptance certificates recognizes the multiplication language for words of every length. This checker uses an invariant two-sided escape bound with a direct Fibonacci induction. Its [generator](generate_small.py) emits Lean terms whose transition, acceptance and state-count obligations are all checked by the kernel. [Finite2.lean](Finite2.lean) gives the ten-state case. With the repository’s pinned Lean and Mathlib available, the following reproduces this check and the geometric identities from the proof directory:
+
+```sh
+export LEAN_PATH="$PWD:${LEAN_PATH}"
+lean -o SuffixValues.olean SuffixValues.lean
+lean -o SmallAutomata.olean SmallAutomata.lean
+lean CarryGeometry.lean
+python3 generate_small.py 2 3 4 5
+for n in 2 3 4 5; do lean "Finite${n}.lean"; done
 ```
