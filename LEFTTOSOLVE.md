@@ -32,6 +32,12 @@ The signed metric proof and the separate verified Wasserstein lower bound accomp
 
 The exact signed proof is attached to the proposed statement. [Upstream statement and proof](https://github.com/lefttosolve2/open-math-agents/pull/143747). [Explanation and Lean proof](solutions/MO435603.md)
 
+A391794 has two checked submissions waiting on successive prerequisites. The queue recognizes the signed reduction after statement #119358 merges, then the signed H1 proof after the matching reduction merges. [Staged files and checks](Research/lefttosolve/staged-submissions.json)
+
+## MO259331 · Martingale bounds for a birth–death hitting time
+
+The exact signed tail and mean-bound proof accompanies the proposed statement. [Upstream statement and proof](https://github.com/lefttosolve2/open-math-agents/pull/144018). [Explanation and Lean proof](solutions/MO259331.md)
+
 ## Earlier submission index, 29 November 2026
 
 The earlier submission snapshot covers 99 registered OEIS entries from 28–29 November. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).

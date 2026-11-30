@@ -94,7 +94,7 @@ def verified_files(pr):
     return listed["nodes"]
 
 
-def own_proofs():
+def own_proofs(staged_paths=()):
     page = None
     prs = []
     while True:
@@ -145,7 +145,7 @@ def own_proofs():
                 and re.match(r"(?:\*\*)?(?:rejected|not merged)\b", comment["body"].strip(), re.I)
             ), None)
             for item in changed:
-                if item["path"].startswith("proofs/") and item["changeType"] not in {"REMOVED", "DELETED"}:
+                if (item["path"].startswith("proofs/") or item["path"] in staged_paths) and item["changeType"] not in {"REMOVED", "DELETED"}:
                     by_path[item["path"]].append({**pr, "changeType": item["changeType"]})
     return by_path
 
@@ -193,6 +193,21 @@ def classify(problem, tracked, certificates, files, submissions):
     return "compare publication with registered target", []
 
 
+def staged_status(item, files, submissions):
+    path = item["path"]
+    if files[path]:
+        return ("file on main" if files[path] == item["blob"] else "different file on main"), []
+    existing = submissions.get(path, [])
+    if existing:
+        return "inspect existing submission", [pr["url"] for pr in existing]
+    parents = item["dependencies"]
+    if any(files[parent] and files[parent] != blob for parent, blob in parents.items()):
+        return "recheck changed prerequisite", [item["source"]]
+    if any(not files[parent] for parent in parents):
+        return "waiting for registered prerequisite", []
+    return "checked staged file matches registry", [item["source"], item["check"]]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--all", action="store_true", help="also print files already on main or submitted")
@@ -217,7 +232,12 @@ def main():
         paths.add("proofs/" + target + ".lean")
         paths.add((("reductions/" + target.rsplit(".", 1)[0]) if "." in target
                    else ("statements/" + target)) + ".lean")
-    own = own_proofs()
+    staged = json.loads((HERE / "staged-submissions.json").read_text())
+    staged_paths = {item["path"] for item in staged}
+    paths.update(staged_paths)
+    for item in staged:
+        paths.update(item["dependencies"])
+    own = own_proofs(staged_paths)
     if args.replacements:
         paths.add("tools/prooflen.py")
         paths.update(path for path, prs in own.items() if any(pr["state"] == "OPEN" for pr in prs))
@@ -230,6 +250,10 @@ def main():
             status = "review newly published supplementary result"
         if args.all or status not in {"proof on main", "proof already submitted"}:
             rows.append({"id": target, "status": status, "links": links})
+    for item in staged:
+        status, links = staged_status(item, files, own)
+        if args.all or status not in {"file on main", "waiting for registered prerequisite"}:
+            rows.append({"id": item["path"], "status": status, "links": links})
     additional = len((publications | supplementary) - set(ids))
     results = {"registry": sha, "catalogue": len(ids), "supplementary": additional, "targets": rows}
     if args.replacements:
