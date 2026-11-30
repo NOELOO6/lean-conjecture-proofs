@@ -79,7 +79,7 @@ theorem few_prime_factors (M : ℕ) : ∃ R, ∀ r ≥ R, M * Ω (2^r+1) ≤ r :
   have rpos : 0 < r := (Nat.two_pow_pos _).trans_le hr
   let j := Nat.log 2 r
   have hj : A+P+10 ≤ j := (Nat.le_log_iff_pow_le (by decide) rpos.ne').2 hr
-  have jp : j^2 ≤ r := (sq_le_pow j ((by omega : 5 ≤ A+P+10).trans hj)).trans (Nat.pow_log_le_self _ rpos.ne')
+  have jp : j^2 ≤ r := (sq_le_pow j (((by decide : 5 ≤ 10).trans (Nat.le_add_left 10 (A+P))).trans hj)).trans (Nat.pow_log_le_self _ rpos.ne')
   let n := 2^r+1
   let s := n.primeFactors.filter (fun p => p < P)
   let b := n.primeFactors.filter (fun p => ¬p < P)
