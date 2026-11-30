@@ -705,5 +705,14 @@
     "discussions": [
       "https://lefttosolve.com/api/desk/board?problem=erdos-778"
     ]
+  },
+  {
+    "id": "oeis-a399232",
+    "status": "Published full pronic classification, awaiting a registry statement",
+    "scope": "For every positive index n, the OEIS term is a product of consecutive integers exactly when 2n+1 is squarefree. Rui Ferreira posed the classification. The earlier trureturing result proved the radical identity. LeftToSolve had no problem entry, statement, or proof at the time of publication.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/9e52acd0621a091bda467e0cc81fbb1c390e66e0/solutions/A399232.md",
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/9e52acd0621a091bda467e0cc81fbb1c390e66e0/Conjectures/A399232.lean"
+    ]
   }
 ]
