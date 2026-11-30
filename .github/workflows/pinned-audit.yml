@@ -29,9 +29,9 @@ jobs:
           persist-credentials: false
       - name: Prepare the certified input
         run: |
-          mkdir -p oma/reductions oma/statements
+          mkdir -p oma/proofs oma/statements
           cp Verification/statements/*.lean oma/statements/
-          cp Verification/reductions/*.lean oma/reductions/
+          cp Verification/proofs/*.lean oma/proofs/
           curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
@@ -45,6 +45,6 @@ jobs:
           for statement in statements/*.lean; do
             tools/check.sh "$statement"
           done
-          for proof in reductions/*.lean; do
+          for proof in proofs/*.lean; do
             tools/check.sh "$proof"
           done
