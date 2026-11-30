@@ -252,396 +252,172 @@ private def checkMask (A : ℕ → ℕ → ℕ) (x y : ℕ) : Bool :=
     !m.testBit (A x y) && (List.range (A x y)).all (fun i => m.testBit i)
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert0 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (0+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert0 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (0+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert32 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (32+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert32 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (32+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert64 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (64+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert64 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (64+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert96 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (96+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert96 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (96+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert128 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (128+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert128 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (128+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert160 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (160+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert160 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (160+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert192 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (192+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert192 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (192+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert224 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (224+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert224 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (224+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert256 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (256+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert256 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (256+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert288 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (288+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert288 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (288+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert320 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (320+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert320 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (320+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert352 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (352+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert352 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (352+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert384 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (384+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert384 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (384+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert416 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (416+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert416 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (416+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert448 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (448+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert448 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (448+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert480 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (480+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert480 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (480+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert512 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (512+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert512 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (512+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert544 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (544+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert544 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (544+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert576 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (576+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert576 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (576+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert608 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (608+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert608 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (608+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert640 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (640+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert640 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (640+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert672 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (672+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert672 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (672+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert704 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (704+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert704 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (704+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert736 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (736+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert736 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (736+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert768 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (768+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert768 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (768+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert800 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (800+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert800 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (800+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert832 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (832+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert832 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (832+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert864 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (864+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert864 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (864+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert896 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (896+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert896 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (896+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert928 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (928+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert928 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (928+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert960 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (960+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert960 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (960+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert992 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (992+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert992 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (992+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1024 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1024+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1024 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1024+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1056 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1056+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1056 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1056+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1088 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1088+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1088 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1088+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1120 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1120+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1120 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1120+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1152 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1152+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1152 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1152+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1184 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1184+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1184 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1184+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1216 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1216+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1216 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1216+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1248 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1248+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1248 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1248+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1280 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1280+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1280 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1280+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1312 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1312+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1312 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1312+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1344 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1344+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1344 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1344+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1376 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1376+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1376 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1376+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1408 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1408+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1408 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1408+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1440 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1440+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1440 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1440+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1472 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1472+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1472 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1472+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1504 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1504+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1504 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1504+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1536 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1536+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1536 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1536+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1568 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1568+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1568 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1568+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1600 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1600+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1600 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1600+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1632 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1632+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1632 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1632+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1664 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1664+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1664 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1664+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1696 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1696+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1696 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1696+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1728 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1728+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1728 : (List.range 32).all (fun j => (List.range 62).all (fun y => checkMask grid (1728+j) y))=true := by decide +kernel
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem cert1760 : (List.range 13).all (fun j => (List.range 62).all (fun y => checkMask grid (1760+j) y))=true := by
-  apply List.all_eq_true.mpr
-  intro j hj
-  have hj := List.mem_range.mp hj
-  interval_cases j <;> decide +kernel
+private theorem cert1760 : (List.range 13).all (fun j => (List.range 62).all (fun y => checkMask grid (1760+j) y))=true := by decide +kernel
 
 private theorem table_correct {T : ℕ → ℕ → ℕ} (ht : IsT T) : ∀ x<1773, ∀ y<62, T x y=grid x y := by
   apply agrees_with_table ht
