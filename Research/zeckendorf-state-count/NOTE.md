@@ -1,6 +1,6 @@
 # State complexity of multiplication in Fibonacci representation
 
-**Status.** This is a mathematical argument under independent review. The [sharper quantitative estimate](CUTOFF-IMPROVED.md) gives an explicit cutoff of $10^{11}$. The [finite verifier](FINITE.md) covers every $n\le10000$. The intervening range remains open.
+**Status.** The [full computer-assisted argument](FULL.md) covers every positive multiplier. It uses this manuscript’s asymptotic carry analysis, a sharper uniform estimate, and exact finite certificates. Independent mathematical review and a full Lean proof remain pending.
 
 ## Result
 

@@ -24,4 +24,4 @@ For each $B,k$, there is at most one possible $v$, namely the least nonnegative 
 
 Compile both programs with a C++17 compiler. The direct minimizer computes the exact state count. The geometric program's columns are $n$, its upper bound, the margin below the conjecture's integer upper bound, raw core count, input-flag savings, output-flag savings, and exterior count.
 
-Running `python verify.py 10000` reproduces the finite verification through 10000. The harness compares the rectangular upper bound against full automaton minimization for 4 through 150 and checks the inequality in every case.
+Running `python verify.py 20000` reproduces the finite verification through 20000. The harness compares the rectangular upper bound against full automaton minimization for 4 through 150 and checks the inequality in every case.
