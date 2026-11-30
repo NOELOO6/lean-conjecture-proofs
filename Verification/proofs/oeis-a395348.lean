@@ -642,12 +642,12 @@ private theorem shell_direction (m t : ℕ) (ht : t < 8*m+8) :
   by_cases h : t < 4*m+3
   · have upper : k.sqrt < 2*m+2 := Nat.sqrt_lt'.mpr (by dsimp [k]; rw [cut]; omega)
     have e : k.sqrt = 2*m+1 := by omega
-    rw [e, center1]
+    simp only [e, center1]
     dsimp [k]
     split_ifs <;> first | rfl | omega
   · have lower : 2*m+2 ≤ k.sqrt := Nat.le_sqrt'.mpr (by dsimp [k]; rw [cut]; omega)
     have e : k.sqrt = 2*m+2 := by omega
-    rw [e, center2]
+    simp only [e, center2]
     dsimp [k]
     split_ifs <;> first | rfl | omega
 
@@ -673,7 +673,7 @@ private theorem spiral_step (k : ℕ) : spiral (k+1) = spiral k + Registry.dirSt
   rw [at_k, dir]
   by_cases last : t+1=8*(m+1)
   · have k1 : k+1=start (m+2)+0 := by
-      rw [start_succ, start_succ] at *
+      rw [start_succ] at decomp ⊢
       have eq : (2*(m+1)+1)^2=(2*m+1)^2+8*(m+1) := by ring
       omega
     rw [k1,shell_value (by omega) (by omega)]
@@ -700,13 +700,12 @@ private theorem cells (own opp : List ℕ) :
       = {c | valid c} := by
     ext c
     simp only [valid, legal, Finset.mem_union, List.mem_toFinset, Set.mem_setOf_eq,
-      OMA.S_oeis_a395348.attacks, attacks, position]
-    tauto
+      OMA.S_oeis_a395348.attacks, attacks, position, not_or, and_assoc, or_comm, or_assoc, or_left_comm]
   unfold OMA.S_oeis_a395348.nextCell nextCell
   rw [q]
   by_cases ex : ∃ c, valid c
-  · rw [dif_pos ex, Nat.sInf_def ex]
-    rfl
+  · rw [dif_pos ex]
+    exact Nat.sInf_def (s:={c | valid c}) ex
   · rw [dif_neg ex]
     have empty : {c | valid c} = ∅ := Set.eq_empty_iff_forall_notMem.mpr (fun c hc => ex ⟨c,hc⟩)
     rw [empty, Nat.sInf_empty]
@@ -718,7 +717,7 @@ private theorem rounds (n : ℕ) : board (OMA.S_oeis_a395348.game (2*n)) = state
   | zero => rfl
   | succ n ih =>
     rw [show 2*(n+1)=2*n+1+1 by omega, OMA.S_oeis_a395348.game, if_neg (by omega),
-      OMA.S_oeis_a395348.game (2*n+1), if_pos (by omega)]
+      OMA.S_oeis_a395348.game, if_pos (by omega)]
     rw [state, ← ih]
     simp only [board,afterBlack,afterRed,blackMove,redMove,List.toFinset_cons,cells]
     congr 2 <;> first | rfl | rw [Finset.union_comm]
