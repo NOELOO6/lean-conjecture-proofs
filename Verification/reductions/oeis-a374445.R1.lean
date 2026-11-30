@@ -16,18 +16,18 @@ See LeftToSolve research note 628701 for the argument.
 open Finset Nat OMA.S_oeis_a374445
 namespace PrimorialWalk
 
-def Edge (S T : Finset ℕ) : Prop :=
-  Disjoint S T ∧ ∃ k, S ∪ T = primesLE k
 
-theorem Edge.symm {S T : Finset ℕ} (h : Edge S T) : Edge T S :=
+
+theorem edge_symm {S T : Finset ℕ} (h : (fun (S T : Finset ℕ) => Disjoint S T ∧ ∃ k, S ∪ T = primesLE k) S T) : (fun (S T : Finset ℕ) => Disjoint S T ∧ ∃ k, S ∪ T = primesLE k) T S :=
   ⟨h.1.symm, by simpa only [Finset.union_comm] using h.2⟩
 
 theorem edge_iff {x y : ℕ} (hx : 0 < x) (hy : 0 < y) :
-    Edge x.primeFactors y.primeFactors ↔ x.Coprime y ∧ IsPrimorial (rad (x*y)) := by
+    (fun (S T : Finset ℕ) => Disjoint S T ∧ ∃ k, S ∪ T = primesLE k) x.primeFactors y.primeFactors ↔ x.Coprime y ∧ IsPrimorial (rad (x*y)) := by
   have hf : (rad (x*y)).primeFactors = x.primeFactors ∪ y.primeFactors := by
     rw [rad, Nat.primeFactors_prod (fun p hp => Nat.prime_of_mem_primeFactors hp),
       Nat.primeFactors_mul hx.ne' hy.ne']
-  rw [Edge, Nat.disjoint_primeFactors hx.ne' hy.ne']
+  change (Disjoint _ _ ∧ _) ↔ _
+  rw [Nat.disjoint_primeFactors hx.ne' hy.ne']
   constructor
   · rintro ⟨hc,k,hk⟩
     refine ⟨hc,k,?_⟩
@@ -35,13 +35,13 @@ theorem edge_iff {x y : ℕ} (hx : 0 < x) (hy : 0 < y) :
   · rintro ⟨hc,k,hk⟩
     exact ⟨hc,k,by rw [← hf,← hk,primeFactors_primorial]⟩
 
-def value (S : Finset ℕ) := ∏ p ∈ S, p
 
-theorem value_pos {S : Finset ℕ} (hS : ∀ p ∈ S, p.Prime) : 0 < value S :=
+
+theorem value_pos {S : Finset ℕ} (hS : ∀ p ∈ S, p.Prime) : 0 < (∏ p ∈ S, p) :=
   Finset.prod_pos (fun i hi => (hS i hi).pos)
 
 theorem value_support {S : Finset ℕ} (hS : ∀ p ∈ S, p.Prime) :
-    (value S).primeFactors = S := Nat.primeFactors_prod hS
+    ((∏ p ∈ S, p)).primeFactors = S := Nat.primeFactors_prod hS
 
 theorem extend (x B : ℕ) (hx : 0 < x) :
     ∃ y, B < y ∧ x.Coprime y ∧ IsPrimorial (rad (x*y)) := by
@@ -57,10 +57,10 @@ theorem extend (x B : ℕ) (hx : 0 < x) :
     intro p hp
     exact mem_primesLE.mpr ⟨le_trans (Nat.le_of_dvd hx (Nat.dvd_of_mem_primeFactors hp)) (by omega),
       Nat.prime_of_mem_primeFactors hp⟩
-  have hE : Edge x.primeFactors S := by
+  have hE : (fun (S T : Finset ℕ) => Disjoint S T ∧ ∃ k, S ∪ T = primesLE k) x.primeFactors S := by
     exact ⟨Finset.disjoint_sdiff, q, Finset.union_sdiff_of_subset hsub⟩
-  refine ⟨value S,?_,(edge_iff hx (value_pos hs)).mp (by rwa [value_support hs])⟩
-  have hd : q ∣ value S := Finset.dvd_prod_of_mem (fun j : ℕ => j) hqS
+  refine ⟨(∏ p ∈ S, p),?_,(edge_iff hx (value_pos hs)).mp (by rwa [value_support hs])⟩
+  have hd : q ∣ (∏ p ∈ S, p) := Finset.dvd_prod_of_mem (fun j : ℕ => j) hqS
   have := Nat.le_of_dvd (value_pos hs) hd
   omega
 
@@ -68,34 +68,33 @@ end PrimorialWalk
 open Finset Nat OMA.S_oeis_a374445
 namespace PrimorialWalk
 
-noncomputable def b (n : ℕ) := (terms n).headD 0
 
-theorem b_zero : b 0 = 1 := rfl
-theorem b_succ (n : ℕ) : b (n+1) = next (terms n) := rfl
 
-def cand (l : List ℕ) (x : ℕ) := 0 < x ∧ x ∉ l ∧ x.Coprime (l.headD 0) ∧
-  IsPrimorial (rad (x * l.headD 0))
+theorem b_zero : ((terms 0).headD 0) = 1 := rfl
+theorem b_succ (n : ℕ) : ((terms (n+1)).headD 0) = next (terms n) := rfl
+
+
 
 theorem step_spec {l : List ℕ} (h : 0 < l.headD 0) :
-    IsLeast {x | cand l x} (next l) := by
+    IsLeast {x | (fun (l : List ℕ) (x : ℕ) => 0 < x ∧ x ∉ l ∧ x.Coprime (l.headD 0) ∧ IsPrimorial (rad (x * l.headD 0))) l x} (next l) := by
   obtain ⟨y,hy,hc,he⟩ := extend (l.headD 0) l.sum h
   have hne : y ∉ l := fun hm => by have := List.single_le_sum (fun _ _ => Nat.zero_le _) _ hm; omega
-  have hex : ({x | cand l x} : Set ℕ).Nonempty :=
+  have hex : ({x | (fun (l : List ℕ) (x : ℕ) => 0 < x ∧ x ∉ l ∧ x.Coprime (l.headD 0) ∧ IsPrimorial (rad (x * l.headD 0))) l x} : Set ℕ).Nonempty :=
     ⟨y,by exact ⟨by omega,hne,hc.symm,by simpa only [mul_comm y] using he⟩⟩
   exact ⟨Nat.sInf_mem hex,fun _ hx => Nat.sInf_le hx⟩
 
-theorem b_pos (n : ℕ) : 0 < b n := by
+theorem b_pos (n : ℕ) : 0 < ((terms n).headD 0) := by
   induction n with
   | zero => decide
   | succ n ih => exact (step_spec ih).1.1
 
-theorem b_step (n : ℕ) : IsLeast {x | cand (terms n) x} (b (n+1)) := step_spec (b_pos n)
+theorem b_step (n : ℕ) : IsLeast {x | (fun (l : List ℕ) (x : ℕ) => 0 < x ∧ x ∉ l ∧ x.Coprime (l.headD 0) ∧ IsPrimorial (rad (x * l.headD 0))) (terms n) x} (((terms (n+1)).headD 0)) := step_spec (b_pos n)
 
-theorem mem_terms {x n : ℕ} : x ∈ terms n ↔ ∃ j ≤ n, b j = x := by
+theorem mem_terms {x n : ℕ} : x ∈ terms n ↔ ∃ j ≤ n, ((terms j).headD 0) = x := by
   induction n with
-  | zero => simp [terms,b,eq_comm]
+  | zero => simp [terms,eq_comm]
   | succ n ih =>
-    change x ∈ b (n+1) :: terms n ↔ _
+    change x ∈ ((terms (n+1)).headD 0) :: terms n ↔ _
     rw [List.mem_cons,ih]
     constructor
     · rintro (he | ⟨j,hj,hb⟩)
@@ -106,8 +105,8 @@ theorem mem_terms {x n : ℕ} : x ∈ terms n ↔ ∃ j ≤ n, b j = x := by
       · exact Or.inl hb.symm
       · exact Or.inr ⟨j,by omega,hb⟩
 
-theorem b_inj : Function.Injective b := by
-  have hlt : ∀ i j, i < j → b i ≠ b j := by
+theorem b_inj : Function.Injective (fun n : ℕ => (terms n).headD 0) := by
+  have hlt : ∀ i j, i < j → ((terms i).headD 0) ≠ ((terms j).headD 0) := by
     intro i j hij he
     cases j with
     | zero => omega
@@ -119,21 +118,20 @@ theorem b_inj : Function.Injective b := by
   · exact h
   · exact False.elim (hlt _ _ h he.symm)
 
-theorem b_escape (k : ℕ) : ∃ N, ∀ n ≥ N, k < b n := by
-  have h : Filter.Tendsto b Filter.atTop Filter.atTop := by
+theorem b_escape (k : ℕ) : ∃ N, ∀ n ≥ N, k < ((terms n).headD 0) := by
+  have h : Filter.Tendsto ((terms Filter).headD 0).atTop Filter.atTop := by
     simpa only [Nat.cofinite_eq_atTop] using b_inj.tendsto_cofinite
   obtain ⟨N,hN⟩ := Filter.tendsto_atTop_atTop.mp h (k+1)
   exact ⟨N,fun n hn => hN n hn⟩
 
-def Recurs (S : Finset ℕ) := ∀ N, ∃ n ≥ N, (b n).primeFactors = S
 
-def HitProperty : Prop := ∀ {S : Finset ℕ}, Recurs S → ∀ {x : ℕ}, 0 < x →
-    Edge S x.primeFactors → ∃ n, b n = x
 
-theorem spread (hhit : HitProperty) {S T : Finset ℕ} (h : Recurs S) (he : Edge S T)
-    (hp : ∀ p ∈ T, p.Prime) (ht : T.Nonempty) : Recurs T := by
+
+
+theorem spread (hhit : (∀ {S : Finset ℕ}, (fun S : Finset ℕ => ∀ N, ∃ n ≥ N, (((terms n).headD 0)).primeFactors = S) S → ∀ {x : ℕ}, 0 < x → (fun (S T : Finset ℕ) => Disjoint S T ∧ ∃ k, S ∪ T = primesLE k) S x.primeFactors → ∃ n, ((terms n).headD 0) = x)) {S T : Finset ℕ} (h : (fun S : Finset ℕ => ∀ N, ∃ n ≥ N, (((terms n).headD 0)).primeFactors = S) S) (he : (fun (S T : Finset ℕ) => Disjoint S T ∧ ∃ k, S ∪ T = primesLE k) S T)
+    (hp : ∀ p ∈ T, p.Prime) (ht : T.Nonempty) : (fun S : Finset ℕ => ∀ N, ∃ n ≥ N, (((terms n).headD 0)).primeFactors = S) T := by
   intro N
-  let v := value T
+  let v := (∏ p ∈ T, p)
   obtain ⟨p,hpT⟩ := ht
   have hq := (hp p hpT).two_le
   have hdiv : p ∣ v := Finset.dvd_prod_of_mem (fun i : ℕ => i) hpT
@@ -154,20 +152,21 @@ end PrimorialWalk
 open Finset Nat OMA.S_oeis_a374445
 namespace PrimorialWalk
 
-def Good (S : Finset ℕ) : Prop := (2 ∈ S ∧ 3 ∉ S) ∨ (2 ∉ S ∧ 3 ∈ S)
 
-theorem good_nonempty {S} (h : Good S) : S.Nonempty := by
+
+theorem good_nonempty {S} (h : (fun S : Finset ℕ => (2 ∈ S ∧ 3 ∉ S) ∨ (2 ∉ S ∧ 3 ∈ S)) S) : S.Nonempty := by
   rcases h with h | h
   · exact ⟨_,h.1⟩
   · exact ⟨_,h.2⟩
 
 theorem good_residues (x : ℕ) (hx : 0 < x) :
-    Good x.primeFactors ↔ x%6 = 2 ∨ x%6 = 3 ∨ x%6 = 4 := by
-  simp only [Good,Nat.mem_primeFactors_of_ne_zero hx.ne',Nat.prime_two,Nat.prime_three,true_and]
+    (fun S : Finset ℕ => (2 ∈ S ∧ 3 ∉ S) ∨ (2 ∉ S ∧ 3 ∈ S)) x.primeFactors ↔ x%6 = 2 ∨ x%6 = 3 ∨ x%6 = 4 := by
+  change ((_ ∧ _) ∨ (_ ∧ _)) ↔ _
+  simp only [Nat.mem_primeFactors_of_ne_zero hx.ne',Nat.prime_two,Nat.prime_three,true_and]
   omega
 
-theorem good_other {S T : Finset ℕ} (hs : Good S) (ht : T.Nonempty) (he : Edge S T) :
-    Good T := by
+theorem good_other {S T : Finset ℕ} (hs : (fun S : Finset ℕ => (2 ∈ S ∧ 3 ∉ S) ∨ (2 ∉ S ∧ 3 ∈ S)) S) (ht : T.Nonempty) (he : (fun (S T : Finset ℕ) => Disjoint S T ∧ ∃ k, S ∪ T = primesLE k) S T) :
+    (fun S : Finset ℕ => (2 ∈ S ∧ 3 ∉ S) ∨ (2 ∉ S ∧ 3 ∈ S)) T := by
   obtain ⟨hd,k,hk⟩ := he
   have hk3 : 3 ≤ k := by
     by_contra! h
@@ -190,8 +189,8 @@ theorem good_other {S T : Finset ℕ} (hs : Good S) (ht : T.Nonempty) (he : Edge
   · exact Or.inr ⟨hd2 h.1,h3.resolve_left h.2⟩
   · exact Or.inl ⟨h2.resolve_left h.1,hd3 h.2⟩
 
-theorem every_support (hhit : HitProperty) (hbase : Recurs {2}) (k : ℕ) (S : Finset ℕ)
-    (hsub : S ⊆ primesLE k) (hs : Good S) : Recurs S := by
+theorem every_support (hhit : (∀ {S : Finset ℕ}, (fun S : Finset ℕ => ∀ N, ∃ n ≥ N, (((terms n).headD 0)).primeFactors = S) S → ∀ {x : ℕ}, 0 < x → (fun (S T : Finset ℕ) => Disjoint S T ∧ ∃ k, S ∪ T = primesLE k) S x.primeFactors → ∃ n, ((terms n).headD 0) = x)) (hbase : (fun S : Finset ℕ => ∀ N, ∃ n ≥ N, (((terms n).headD 0)).primeFactors = S) {2}) (k : ℕ) (S : Finset ℕ)
+    (hsub : S ⊆ primesLE k) (hs : (fun S : Finset ℕ => (2 ∈ S ∧ 3 ∉ S) ∨ (2 ∉ S ∧ 3 ∈ S)) S) : (fun S : Finset ℕ => ∀ N, ∃ n ≥ N, (((terms n).headD 0)).primeFactors = S) S := by
   induction k using Nat.strong_induction_on generalizing S with
   | h k ih =>
     have low : k ≤ 2 → S = {2} := by
@@ -209,7 +208,7 @@ theorem every_support (hhit : HitProperty) (hbase : Recurs {2}) (k : ℕ) (S : F
     · simpa only [low hk] using hbase
     by_cases hkS : k ∈ S
     · let T := primesLE k \ S
-      have he : Edge S T := ⟨Finset.disjoint_sdiff,k,Finset.union_sdiff_of_subset hsub⟩
+      have he : (fun (S T : Finset ℕ) => Disjoint S T ∧ ∃ k, S ∪ T = primesLE k) S T := ⟨Finset.disjoint_sdiff,k,Finset.union_sdiff_of_subset hsub⟩
       have ht : T.Nonempty := by
         rcases hs with h | h
         · exact ⟨3,mem_sdiff.mpr ⟨mem_primesLE.mpr ⟨by omega,Nat.prime_three⟩,h.2⟩⟩
@@ -219,7 +218,7 @@ theorem every_support (hhit : HitProperty) (hbase : Recurs {2}) (k : ℕ) (S : F
         obtain ⟨hm,hn⟩ := mem_sdiff.mp hq
         obtain ⟨hl,hp⟩ := mem_primesLE.mp hm
         exact mem_primesLE.mpr ⟨by have : q ≠ k := fun h => hn (h ▸ hkS); omega,hp⟩
-      exact spread hhit (ih (k-1) (by omega) T hsm (good_other hs ht he)) he.symm
+      exact spread hhit (ih (k-1) (by omega) T hsm (good_other hs ht he)) (edge_symm he)
         (fun _ hp => prime_of_mem_primesLE (hsub hp)) (good_nonempty hs)
     · apply ih (k-1) (by omega) S _ hs
       intro p hp
@@ -230,23 +229,23 @@ end PrimorialWalk
 open Finset Nat OMA.S_oeis_a374445
 namespace PrimorialWalk
 
-theorem b_one : b 1 = 2 := by
-  have hcan : cand (terms 0) 2 := by
+theorem b_one : ((terms 1).headD 0) = 2 := by
+  have hcan : (fun (l : List ℕ) (x : ℕ) => 0 < x ∧ x ∉ l ∧ x.Coprime (l.headD 0) ∧ IsPrimorial (rad (x * l.headD 0))) (terms 0) 2 := by
     change 0 < 2 ∧ 2 ∉ [1] ∧ Nat.Coprime 2 1 ∧ ∃ t, primorial t = rad (2*1)
     refine ⟨by decide,by decide,by decide,2,?_⟩
     simp [rad,Nat.prime_two.primeFactors]
   have hu := (b_step 0).2 hcan
-  change b 1 ≤ 2 at hu
+  change ((terms 1).headD 0) ≤ 2 at hu
   have hp := b_pos 1
-  have hm : b 1 ≠ 1 := fun h => (by
-    have hc := b_inj (show b 1 = b 0 by rwa [b_zero])
+  have hm : ((terms 1).headD 0) ≠ 1 := fun h => (by
+    have hc := b_inj (show ((terms 1).headD 0) = ((terms 0).headD 0) by rwa [b_zero])
     omega : False)
   omega
 
-theorem b_large {n : ℕ} (hn : 0 < n) : 1 < b n := by
+theorem b_large {n : ℕ} (hn : 0 < n) : 1 < ((terms n).headD 0) := by
   have hp := b_pos n
-  have hne : b n ≠ 1 := fun h => by
-    have hc := b_inj (show b n = b 0 by rwa [b_zero])
+  have hne : ((terms n).headD 0) ≠ 1 := fun h => by
+    have hc := b_inj (show ((terms n).headD 0) = ((terms 0).headD 0) by rwa [b_zero])
     omega
   omega
 
@@ -254,7 +253,7 @@ theorem support_nonempty {x : ℕ} (h : 1 < x) : x.primeFactors.Nonempty := by
   obtain ⟨p,hp,hpd⟩ := Nat.exists_prime_and_dvd (n:=x) (by omega)
   exact ⟨p,(Nat.mem_primeFactors_of_ne_zero (by omega : x ≠ 0)).mpr ⟨hp,hpd⟩⟩
 
-theorem b_good {n : ℕ} (hn : 0 < n) : Good (b n).primeFactors := by
+theorem b_good {n : ℕ} (hn : 0 < n) : (fun S : Finset ℕ => (2 ∈ S ∧ 3 ∉ S) ∨ (2 ∉ S ∧ 3 ∈ S)) (((terms n).headD 0)).primeFactors := by
   induction n with
   | zero => omega
   | succ n ih =>
@@ -263,20 +262,20 @@ theorem b_good {n : ℕ} (hn : 0 < n) : Good (b n).primeFactors := by
       exact Or.inl ⟨by decide,by decide⟩
     have hs := (b_step n).1
     have hedge := (edge_iff (b_pos (n+1)) (b_pos n)).mpr ⟨hs.2.2.1,hs.2.2.2⟩
-    exact good_other (ih hp) (support_nonempty (b_large (by omega : 0 < n+1))) hedge.symm
+    exact good_other (ih hp) (support_nonempty (b_large (by omega : 0 < n+1))) (edge_symm hedge)
 
-theorem b_eq (n : ℕ) : a (n+1) = b n := by simp [a,b]
+theorem b_eq (n : ℕ) : a (n+1) = ((terms n).headD 0) := by simp [a]
 
-def VisitsTwo := ∀ N : ℕ, ∃ n ≥ N, ∃ e : ℕ, 0 < e ∧ a n = 2^e
 
-theorem base_of_visits (h : VisitsTwo) : Recurs {2} := by
+
+theorem base_of_visits (h : (∀ N : ℕ, ∃ n ≥ N, ∃ e : ℕ, 0 < e ∧ a n = 2^e)) : (fun S : Finset ℕ => ∀ N, ∃ n ≥ N, (((terms n).headD 0)).primeFactors = S) {2} := by
   intro N
   obtain ⟨n,hn,e,he,ha⟩ := h (N+1)
   obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
   rw [b_eq] at ha
   exact ⟨j,by omega,by rw [ha,Nat.primeFactors_prime_pow he.ne' Nat.prime_two]⟩
 
-theorem coverage (hhit : HitProperty) (hb : Recurs {2}) :
+theorem coverage (hhit : (∀ {S : Finset ℕ}, (fun S : Finset ℕ => ∀ N, ∃ n ≥ N, (((terms n).headD 0)).primeFactors = S) S → ∀ {x : ℕ}, 0 < x → (fun (S T : Finset ℕ) => Disjoint S T ∧ ∃ k, S ∪ T = primesLE k) S x.primeFactors → ∃ n, ((terms n).headD 0) = x)) (hb : (fun S : Finset ℕ => ∀ N, ∃ n ≥ N, (((terms n).headD 0)).primeFactors = S) {2}) :
     Set.BijOn a {n : ℕ | 2 ≤ n} {x : ℕ | x%6 = 2 ∨ x%6 = 3 ∨ x%6 = 4} := by
   constructor
   · rintro n hn
@@ -301,16 +300,16 @@ theorem coverage (hhit : HitProperty) (hb : Recurs {2}) :
     have yg := good_other hxg (support_nonempty (by omega : 1 < y)) he
     have ys : y.primeFactors ⊆ primesLE y := fun p hp => mem_primesLE.mpr
       ⟨Nat.le_of_dvd (by omega) (Nat.dvd_of_mem_primeFactors hp),Nat.prime_of_mem_primeFactors hp⟩
-    obtain ⟨j,hj⟩ := hhit (every_support hhit hb y _ ys yg) (by omega : 0 < x) he.symm
+    obtain ⟨j,hj⟩ := hhit (every_support hhit hb y _ ys yg) (by omega : 0 < x) (edge_symm he)
     have hpos : j ≠ 0 := by rintro rfl; rw [b_zero] at hj; omega
     exact ⟨j+1,by change 2 ≤ j+1;omega,by rwa [b_eq]⟩
 
 theorem visits_of_coverage (ha : Set.SurjOn a {n : ℕ | 2 ≤ n}
-    {x : ℕ | x%6 = 2 ∨ x%6 = 3 ∨ x%6 = 4}) : VisitsTwo := by
+    {x : ℕ | x%6 = 2 ∨ x%6 = 3 ∨ x%6 = 4}) : (∀ N : ℕ, ∃ n ≥ N, ∃ e : ℕ, 0 < e ∧ a n = 2^e) := by
   intro N
   let e := (terms N).sum + 1
   have he : 0 < e := by dsimp [e];omega
-  have hgood : Good (2^e).primeFactors := by
+  have hgood : (fun S : Finset ℕ => (2 ∈ S ∧ 3 ∉ S) ∨ (2 ∉ S ∧ 3 ∈ S)) (2^e).primeFactors := by
     rw [Nat.primeFactors_prime_pow he.ne' Nat.prime_two]
     exact Or.inl ⟨by decide,by decide⟩
   obtain ⟨m,hm,hv⟩ := ha ((good_residues _ (by positivity : 0 < 2^e)).mp hgood)
@@ -331,10 +330,15 @@ namespace OMA.R_oeis_a374445_R1
 open PrimorialWalk
 
 /-- The orbit visits pure powers of two arbitrarily late. -/
-def H1 : Prop := VisitsTwo
+def H1 : Prop := (∀ N : ℕ, ∃ n ≥ N, ∃ e : ℕ, 0 < e ∧ a n = 2^e)
 
 /-- Every positive value adjacent to an infinitely recurring prime support is selected. -/
-def H2 : Prop := HitProperty
+def H2 : Prop :=
+  ∀ {S : Finset ℕ},
+    (∀ N : ℕ, ∃ n ≥ N, ((terms n).headD 0).primeFactors = S) →
+    ∀ {x : ℕ}, 0 < x →
+      (Disjoint S x.primeFactors ∧ ∃ k, S ∪ x.primeFactors = primesLE k) →
+      ∃ n, (terms n).headD 0 = x
 
 theorem main : H1 → H2 → type_of% @OMA.S_oeis_a374445.main := by
   intro h1 h2
