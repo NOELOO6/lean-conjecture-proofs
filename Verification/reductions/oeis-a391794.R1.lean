@@ -1,37 +1,25 @@
 import OMAStatements.S_oeis_a391794
 
-/-! Reduction for both of Alejandro Radišić’s A391794 conjectures. The first component is an integer coefficient estimate from a largest-part injection and cutoff parity. The second consists entirely of known estimates on ordinary and cubic partitions; these follow from the asymptotic expansion in Mauth, Exact formula for cubic partitions (2024, corrected 2025). Their combination proves the logarithmic formula and equivalent with the exact proposed leading constant. -/
-
-namespace A391794
-noncomputable section
-
-def geom (m : ℕ) : PowerSeries ℤ := PowerSeries.mk fun n => if m ∣ n then 1 else 0
-
-def ordPart (n : ℕ) : ℤ := PowerSeries.coeff n (∏ k ∈ Finset.range n, geom (k+1))
-
-def FitsA (a : ℕ → ℤ) : Prop := ∀ n : ℕ, ∃ M₀ : ℕ, ∀ M : ℕ, M₀ ≤ M →
-  PowerSeries.coeff n (∑ k ∈ Finset.range (2*M+1),
-    (-1 : PowerSeries ℤ)^k * ∏ j ∈ Finset.range k,(geom (j+2)*geom (2*j+2))) = a n
-
-def FitsB (b : ℕ → ℤ) : Prop := ∀ n : ℕ,
-  b n = PowerSeries.coeff n (∏ k ∈ Finset.range n,(geom (k+1)*geom (2*k+2)))
-
-/-- The integer bound from a largest-part injection and a signed parity count. -/
-def PairBound : Prop := ∀ a b : ℕ → ℤ, FitsA a → FitsB b → ∀ n : ℕ, 2 ≤ n →
-  |2*a n-(b n-b (n-1))| ≤ 2*|b n-2*b (n-1)+b (n-2)| + 16*(ordPart n+1)
-
-end
-end A391794
-
-
-namespace A391794
+/-! Reduction for Alejandro Radišić's cubic partition cutoff. H1 is a finite integer coefficient bound, obtained from parity and a largest-part injection. H2 contains only estimates on the ordinary and cubic partition functions, independently known from the classical expansions of Hardy–Ramanujan and Mauth. -/
+namespace OMA.R_oeis_a391794_R1
 open Filter Asymptotics Real
 open scoped Topology
 noncomputable section
 
-/-- The first two finite differences in the cubic-partition asymptotic expansion,
-together with the ordinary-partition error. All four estimates concern b alone. -/
-def CubicEstimates : Prop := ∀ b : ℕ → ℤ, FitsB b → ∃ K : ℝ, 0 < K ∧ ∀ᶠ n : ℕ in atTop,
+def H1 : Prop :=
+  let geom : ℕ → PowerSeries ℤ := fun m => PowerSeries.mk fun n => if m ∣ n then 1 else 0
+  let ordPart : ℕ → ℤ := fun n => PowerSeries.coeff n (∏ k ∈ Finset.range n, geom (k+1))
+  ∀ a b : ℕ → ℤ, (∀ n : ℕ, ∃ M₀ : ℕ, ∀ M : ℕ, M₀ ≤ M →
+  PowerSeries.coeff n (∑ k ∈ Finset.range (2*M+1),
+    (-1 : PowerSeries ℤ)^k * ∏ j ∈ Finset.range k,(geom (j+2)*geom (2*j+2))) = a n) → (∀ n : ℕ,
+  b n = PowerSeries.coeff n (∏ k ∈ Finset.range n,(geom (k+1)*geom (2*k+2)))) → ∀ n : ℕ, 2 ≤ n →
+  |2*a n-(b n-b (n-1))| ≤ 2*|b n-2*b (n-1)+b (n-2)| + 16*(ordPart n+1)
+
+def H2 : Prop :=
+  let geom : ℕ → PowerSeries ℤ := fun m => PowerSeries.mk fun n => if m ∣ n then 1 else 0
+  let ordPart : ℕ → ℤ := fun n => PowerSeries.coeff n (∏ k ∈ Finset.range n, geom (k+1))
+  ∀ b : ℕ → ℤ, (∀ n : ℕ,
+  b n = PowerSeries.coeff n (∏ k ∈ Finset.range n,(geom (k+1)*geom (2*k+2)))) → ∃ K : ℝ, 0 < K ∧ ∀ᶠ n : ℕ in atTop,
   0 < (b n : ℝ) ∧
   |Real.log (b n) - (π * √(n:ℝ) - 5/4*Real.log n - Real.log 8)| ≤ K / √(n:ℝ) ∧
   |((b n:ℝ) - b (n-1))/(b n:ℝ) - π/(2*√(n:ℝ))| ≤ K / n ∧
@@ -76,11 +64,10 @@ private theorem log_close {v : ℝ} (h : |v-1| ≤ 1/2) : |Real.log v| ≤ 2*|v-
   apply (div_le_iff₀ (show 0<1-|v-1| by linarith)).mpr
   nlinarith [mul_nonneg (abs_nonneg (v-1)) (show 0≤1-2*|v-1| by linarith)]
 
-theorem extracted (comb : PairBound) (analytic : CubicEstimates) (a b : ℕ → ℤ)
-    (ha : FitsA a) (hb : FitsB b) :
-    (∃ C : ℝ, (fun n : ℕ => Real.log (a n) - (π * √(n : ℝ) - 7/4*Real.log n + C))
-       =O[atTop] fun n : ℕ => (n : ℝ) ^ (-(1/2 : ℝ))) ∧
-    (fun n : ℕ => (a n : ℝ)) ~[atTop] fun n : ℕ => π/4*(b n : ℝ)/√(n : ℝ) := by
+theorem main : H1 → H2 → type_of% @OMA.S_oeis_a391794.main := by
+  intro comb analytic a b ha hb
+  let geom : ℕ → PowerSeries ℤ := fun m => PowerSeries.mk fun n => if m ∣ n then 1 else 0
+  let ordPart : ℕ → ℤ := fun n => PowerSeries.coeff n (∏ k ∈ Finset.range n, geom (k+1))
   obtain ⟨K,hK,hB⟩ := analytic b hb
   let M : ℝ := 38*K/π
   let v := fun n : ℕ => (a n:ℝ)/(π/4*(b n:ℝ)/√(n:ℝ))
@@ -129,15 +116,4 @@ theorem extracted (comb : PairBound) (analytic : CubicEstimates) (a b : ℕ → 
       _ = _ := by ring
   · exact Asymptotics.isEquivalent_of_tendsto_one V
 end
-end A391794
-
-namespace OMA.R_oeis_a391794_R1
-/-- Largest-part parity and the repeated-largest-part injection. -/
-def H1 : Prop := A391794.PairBound
-/-- Standard cubic-partition asymptotics and the ordinary partition comparison. -/
-def H2 : Prop := A391794.CubicEstimates
-
-theorem main : H1 → H2 → type_of% @OMA.S_oeis_a391794.main := by
-  intro h₁ h₂ a b ha hb
-  exact A391794.extracted h₁ h₂ a b ha hb
 end OMA.R_oeis_a391794_R1
