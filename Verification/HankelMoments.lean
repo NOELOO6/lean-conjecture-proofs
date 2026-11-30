@@ -32,7 +32,8 @@ theorem ct_two (v u w : E) (m n : ℕ) :
     ct (mon v*(mon u+1)^m*(mon w+1)^n) =
     ∑ i ∈ range (m+1), ∑ j ∈ range (n+1),
       if v+i • u+j • w=0 then (m.choose i : ℤ)*(n.choose j : ℤ) else 0 := by
-  rw [binomial,binomial,mul_sum,sum_mul,map_sum]
+  rw [binomial,binomial]
+  rw [mul_sum (mon v) _ _,sum_mul,map_sum]
   apply sum_congr rfl
   intro i _
   rw [mul_sum,map_sum]
@@ -113,7 +114,13 @@ theorem ct_walker (n : ℕ) :
     omega
   simp_rw [eqzero]
   by_cases h : n%2=0
-  · simp [h, sq,show n/2<n+1 by omega]
+  · rw [if_pos h]
+    simp only [h,true_and]
+    rw [sum_eq_single (n/2)]
+    · simp [sq,show n/2<n+1 by omega]
+    · intro i _ hi
+      simp [hi]
+    · simp [show n/2<n+1 by omega]
   · simp [h]
 
 def moment : ℤ[X] →ₗ[ℤ] ℤ := ct.comp (aeval (2*walker)).toLinearMap

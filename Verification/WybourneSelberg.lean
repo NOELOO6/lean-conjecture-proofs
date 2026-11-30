@@ -196,17 +196,21 @@ def oddAvg (m : ℕ) : ℚ :=
 theorem odd_even (k : ℕ) :
     2*oddAvg (k+1) = (6*((k:ℚ)+1)+1)*twiceEven (k+1) := by
   let m := k+1
+  rw [← Nat.cast_add_one k]
   change 2*oddAvg m=(6*(m:ℚ)+1)*twiceEven m
   have a := shift_large m (by dsimp [m]; omega)
   have b := shift_small k
   change 4^m * (sel m 3 1 2 / sel m 1 1 2) = 2 at b
+  have ha : sel m 9 5 6=(6*(m:ℚ)+1)*sel m 3 5 6/4^(3*m) := by
+    field_simp [(sel_pos ..).ne'] at a ⊢
+    linear_combination (norm := ring) a
+  have hb : sel m 3 1 2=2*sel m 1 1 2/4^m := by
+    field_simp [(sel_pos ..).ne'] at b ⊢
+    linear_combination (norm := ring) b
   have hq : (4:ℚ)^(3*m)=4^m*4^(2*m) := by rw [←pow_add]; congr 1; omega
-  rw [hq] at a
-  field_simp [(sel_pos ..).ne'] at a b
   unfold twiceEven oddAvg
-  field_simp [(sel_pos ..).ne']
-  linear_combination (norm := ring)
-    4^(2*m*m+m)*sel m 1 1 2*a - 4^(2*m*m+m)*(6*(m:ℚ)+1)*sel m 3 5 6*b
+  rw [ha,hb,hq]
+  field_simp [(sel_pos ..).ne'] <;> ring
 
 theorem even_next (m : ℕ) :
     twiceEven (m+1) = 2*(3*(m:ℚ)+2)*oddAvg m := by
@@ -214,18 +218,16 @@ theorem even_next (m : ℕ) :
   have b := dim_small m
   have ex : 2*(m+1)*(m+1)+(m+1)=(2*m*m+m)+(2*m)+(2*m+3) := by ring
   have hq : (4:ℚ)^(3*m+2)=4^m*4^(2*m+2) := by rw [←pow_add]; congr 1; omega
-  rw [hq] at a
-  field_simp [(sel_pos ..).ne'] at a b
-  unfold twiceEven oddAvg
-  rw [ex,pow_add,pow_add]
+  have ha : sel (m+1) 3 5 6 = (3*(m:ℚ)+3)*(3*(m:ℚ)+2)*sel m 9 5 6 /
+      (6*4^(3*m+2)) := by
+    field_simp [(sel_pos ..).ne'] at a ⊢
+    linear_combination (norm := ring) a
   have hb : sel (m+1) 1 1 2 = (((m:ℚ)+1)*sel m 3 1 2) / 4^m := by
-    apply (eq_div_iff (by positivity)).mpr
+    field_simp [(sel_pos ..).ne'] at b ⊢
     linear_combination (norm := ring) b
-  rw [hb]
-  field_simp [(sel_pos ..).ne',show (m:ℚ)+1≠0 by positivity]
-  rw [show (2*m+3)=(2*m+2)+1 by omega,pow_succ]
-  linear_combination (norm := ring)
-    (2/3:ℚ)*4^(2*m*m+m)*4^(2*m)*sel m 3 1 2*a
+  unfold twiceEven oddAvg
+  rw [ha,hb,ex,pow_add,pow_add,hq,show (2*m+3)=(2*m+2)+1 by omega,pow_succ _ (2*m+2)]
+  field_simp [(sel_pos ..).ne',show (m:ℚ)+1≠0 by positivity] <;> ring
 
 def oddProduct (m : ℕ) : ℚ := ∏ j ∈ range m, (3*(j:ℚ)+2)*(6*((j:ℚ)+1)+1)
 
