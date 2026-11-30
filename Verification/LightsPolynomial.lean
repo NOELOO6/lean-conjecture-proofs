@@ -23,7 +23,10 @@ theorem fib_map {R S : Type*} [Semiring R] [Semiring S] (g : R →+* S) (x : R) 
 
 theorem fib_add {R : Type*} [CommSemiring R] (x : R) (m : ℕ) : ∀ n,
     fibEval x (m+n+1) = fibEval x (m+1)*fibEval x (n+1)+fibEval x m*fibEval x n :=
-  Nat.twoStepInduction (by simp) (by simp [fib_next,add_comm,mul_comm])
+  Nat.twoStepInduction (by simp) (by
+      change fibEval x (m+2) = fibEval x (m+1)*fibEval x 2+fibEval x m*fibEval x 1
+      rw [fib_next x m,fib_next x 0]
+      simp [mul_comm])
     (fun n a b => by
       change fibEval x ((m+n+1)+2) = _
       rw [fib_next]

@@ -21,7 +21,9 @@ theorem mul_nullity {K : Type*} [Field K] [DecidableEq K] (f g : K[X]) (hf : f.M
   let S : Ideal A := J.map (Ideal.Quotient.mk I)
   letI : Module.Finite K A := hf.finite_adjoinRoot
   have spanS : S = Ideal.span {AdjoinRoot.mk f g} := by
-    simp [S,J,I,Ideal.map_span,AdjoinRoot.mk]
+    change Ideal.map (Ideal.Quotient.mk I) (Ideal.span {g}) =
+      Ideal.span {(Ideal.Quotient.mk I) g}
+    rw [Ideal.map_span,Set.image_singleton]
   have ran : LinearMap.range h = S.restrictScalars K := by
     ext x
     change (∃ y, AdjoinRoot.mk f g * y = x) ↔ x ∈ S
@@ -31,7 +33,7 @@ theorem mul_nullity {K : Type*} [Field K] [DecidableEq K] (f g : K[X]) (hf : f.M
     rw [_root_.span_gcd]
     exact (Ideal.span_union ({f} : Set K[X]) {g}).symm
   have quot_dim : Module.finrank K (A ⧸ S) = (GCDMonoid.gcd f g).natDegree := by
-    let e := Ideal.DoubleQuot.quotQuotEquivQuotSupₐ K I J
+    let e := DoubleQuot.quotQuotEquivQuotSupₐ K I J
     let e' := Ideal.quotientEquivAlgOfEq K supid
     exact (e.trans e').toLinearEquiv.finrank_eq.trans finrank_quotient_span_eq_natDegree
   have ranks := h.finrank_range_add_finrank_ker
