@@ -7,10 +7,10 @@ open Polynomial OMA.S_oeis_a228143
 variable {K : Type*} [Field K]
 
 /-- Self-adjoint differential equation at a (translated) root of the cubic. -/
-def op (b c a : K) (f : Polynomial K) :=
+noncomputable def op (b c a : K) (f : Polynomial K) :=
   derivative ((X^3 + C b * X^2 + C c * X) * derivative f) + (X + C a) * f
 
-private def theta (f : Polynomial K) := X * derivative f
+private noncomputable def theta (f : Polynomial K) := X * derivative f
 
 private theorem theta_coeff (f : Polynomial K) (n : ℕ) :
     (theta f).coeff n = (n : K) * f.coeff n := by
@@ -23,7 +23,7 @@ private theorem euler_form (b c a : K) (f : Polynomial K) :
     X * op b c a f =
       X*(X*(theta (theta f) + 2*theta f + f)) +
       X*(C b*(theta (theta f)+theta f) + C a*f) + C c*theta (theta f) := by
-  simp [op, theta, derivative_mul, derivative_add, derivative_pow]
+  simp [op, theta, derivative_mul, derivative_add, derivative_pow, Polynomial.C_ofNat]
   ring
 
 theorem op_zero (b c a : K) (f : Polynomial K) :
@@ -38,7 +38,7 @@ theorem op_succ (b c a : K) (f : Polynomial K) (k : ℕ) :
       c*((k:K)+2)^2*f.coeff (k+2) := by
   have eq := congrArg (fun h : Polynomial K => h.coeff (k+1+1)) (euler_form b c a f)
   simp only [coeff_X_mul, coeff_add, coeff_C_mul, theta_coeff,
-    show (2 : Polynomial K)=C (2 : K) by simp, Nat.cast_add, Nat.cast_one] at eq
+    two_mul, Nat.cast_add, Nat.cast_one] at eq
   rw [eq]
   ring
 
@@ -79,7 +79,6 @@ theorem trunc_solves {p : ℕ} [CharP K p] (hp : 5 < p) : op (-11:K) (-1) (-3) (
   | zero =>
     rw [op_zero]
     simp [trunc_coeff, show 0<p by omega, show 1<p by omega, z0, z1]
-    ring
   | succ k =>
     rw [op_succ]
     by_cases small : k+2 < p
