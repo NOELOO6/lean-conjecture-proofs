@@ -530,8 +530,14 @@ theorem bounded_vanish (z : ℂ) (a b : ℤ → ℂ) (hz : ‖z‖ = 1) (h : Rec
       intro ε hε
       obtain ⟨N,hN⟩ := exists_nat_gt (3*M/ε)
       have cutoff : 3*M < (N:ℝ)*ε := (div_lt_iff₀ hε).mp hN
-      filter_upwards [(Finset.Icc (-(N:ℤ)) (N:ℤ)).eventually_cofinite_nmem] with j hj
-      have hj' : N < j.natAbs := by simp only [Finset.mem_Icc] at hj; omega
+      have far : ∀ᶠ j : ℤ in cofinite, N < j.natAbs := by
+        apply Filter.eventually_cofinite.mpr
+        apply (Set.finite_Icc (-(N:ℤ)) (N:ℤ)).subset
+        intro j hj
+        change ¬ N < j.natAbs at hj
+        change -(N:ℤ) ≤ j ∧ j ≤ (N:ℤ)
+        omega
+      filter_upwards [far] with j hj'
       have realj : (N:ℝ) < (j.natAbs:ℝ) := by exact_mod_cast hj'
       have upper := tail z a b hz h M ha hb j
       rw [dist_zero_right]
