@@ -2,7 +2,7 @@ import Conjectures.CubePathInterval
 
 namespace Conjectures.CubePath
 
-structure Triple (α : Type) where
+@[ext] structure Triple (α : Type) where
   x : α
   y : α
   z : α

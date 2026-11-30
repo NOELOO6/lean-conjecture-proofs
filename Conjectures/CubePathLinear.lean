@@ -33,7 +33,8 @@ lemma first_ge_one {r : Rows} (w : properRows r) : 1≤ length3 r axis := by
   rw [sqLength_gram] at h
   simp [axis,linear] at h
   have v : (1:ℝ)≤ (gram r).x.x := by exact_mod_cast w.1
-  nlinarith [length3_nonneg r axis]
+  change length3 r axis ^ 2 = (↑(gram r).x.x : ℝ) at h
+  nlinarith [length3_nonneg r axis,sq_nonneg (length3 r axis - 1)]
 lemma second_ge_one {r : Rows} (w : properRows r) {s : ℝ} (hs : 0≤ s) :
     1≤ length3 r ⟨s,1,0⟩ := by
   have h := length3_sq r ⟨s,1,0⟩
@@ -76,7 +77,7 @@ lemma linear_upper (v : Triple ℝ) (a : Triple ℚ) {N : ℝ} (h : v.All (fun x
     linear a v ≤ (rowSize a:ℝ)*N := by
   unfold linear rowSize
   push_cast
-  have each (q x : ℝ) (hx : |x|≤ N) : q*x≤|q|*N :=
+  have each (q x : ℝ) (hx : |x|≤ N) : q*x≤|q| * N :=
     (le_abs_self (q*x)).trans (by rw [abs_mul]; exact mul_le_mul_of_nonneg_left hx (abs_nonneg _))
   linarith only [each a.x v.x h.1,each a.y v.y h.2.1,each a.z v.z h.2.2]
 
