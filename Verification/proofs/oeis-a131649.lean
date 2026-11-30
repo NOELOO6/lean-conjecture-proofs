@@ -21,7 +21,7 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a131649.main := by
       if_pos (show 1 ≤ n by omega), if_neg (show n ≠ 4 by omega),
       if_neg (show n ≠ 3 by omega), if_neg (show n ≠ 2 by omega),
       if_neg (show n ≠ 1 by omega), if_neg (show n ≠ 0 by omega)]
-    simp [a, show n - 3 + 3 = n by omega, show n - 2 + 3 = n+1 by omega,
+    simp [a, show n ≠ 0 by omega, show n - 3 + 3 = n by omega, show n - 2 + 3 = n+1 by omega,
       show n - 1 + 3 = n+2 by omega, show n ≠ 3 by omega, show n ≠ 4 by omega,
       show n+1 ≠ 3 by omega, show n+1 ≠ 4 by omega, show n+2 ≠ 3 by omega,
       show n+2 ≠ 4 by omega, show n+3 ≠ 3 by omega, show n+3 ≠ 4 by omega] <;> ring
