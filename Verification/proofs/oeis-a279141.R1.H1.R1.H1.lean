@@ -146,7 +146,7 @@ theorem bounded_dark : OMA.R_oeis_a279141_R1_H1_R1.H1 := by
   rw [show x=(t:ℤ)-u by omega,edge_live t u 1 (by omega)]
   by_cases small : t<130
   · apply dark_table ⟨t,small⟩ u
-    change decide (_ ∧ _ ∧ _ ∧ _) = true
+    change decide (24≤t ∧ u.val+3≤t ∧ 15≤u.val ∧ ((t:ℤ)-u.val+8*t+1)%24=0) = true
     apply decide_eq_true
     omega
   let q : Fin 130 := ⟨34+(t-34)%96,by omega⟩
