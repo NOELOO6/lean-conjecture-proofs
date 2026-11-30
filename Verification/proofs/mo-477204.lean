@@ -2,13 +2,8 @@ import OMAStatements.S_mo_477204
 import Mathlib
 
 namespace Conjectures.EtaRatio
-open Finset PowerSeries
-open scoped PowerSeries.WithPiTopology
+open Finset
 noncomputable section
-
-def euler : PowerSeries ℤ := ∏' k : ℕ, (1 - X ^ (k+1))
-def numerator (n : ℕ) : ℤ :=
-  coeff n (X * (euler^2 * expand 11 (by decide) (euler^2)))
 
 def curve (x y : ℕ) : ℤ := (x:ℤ)^3 - (x:ℤ)^2 - (y:ℤ)^2 - y
 
@@ -17,119 +12,6 @@ def totientInverse (k : ℕ) : ℤ :=
 
 def originalSum (n : ℕ) : ℚ :=
   ((∑ y ∈ Icc 1 n, ∑ x ∈ Icc 1 n, totientInverse (Int.gcd (curve x y) (n:ℤ)) : ℤ) : ℚ) / n
-
-def lookup (n : ℕ) : ℤ :=
-  match n with
-  | 0 => 1
-  | 1 => -1
-  | 2 => -1
-  | 5 => 1
-  | 7 => 1
-  | 12 => -1
-  | 15 => -1
-  | 22 => 1
-  | 26 => 1
-  | 35 => -1
-  | 40 => -1
-  | 51 => 1
-  | 57 => 1
-  | 70 => -1
-  | 77 => -1
-  | 92 => 1
-  | 100 => 1
-  | 117 => -1
-  | 126 => -1
-  | 145 => 1
-  | 155 => 1
-  | 176 => -1
-  | 187 => -1
-  | 210 => 1
-  | 222 => 1
-  | 247 => -1
-  | 260 => -1
-  | 287 => 1
-  | 301 => 1
-  | 330 => -1
-  | 345 => -1
-  | _ => 0
-
-theorem euler_coeff {j : ℕ} (hj : j ≤ 360) : coeff j euler = lookup j := by
-  rw [euler, WithPiTopology.tprod_one_sub_X_pow]
-  by_cases h : j ∈ Set.range pentagonal
-  · obtain ⟨k,rfl⟩ := h
-    rw [coeff_pentagonalSeries_pentagonal]
-    have hh := two_mul_natCast_pentagonal k
-    have hj' : (pentagonal k : ℤ) ≤ 360 := by exact_mod_cast hj
-    have lo : -15 ≤ k := by
-      by_contra! h
-      nlinarith [mul_nonneg (show 0 ≤ -16-k by omega) (show 0 ≤ -k by omega)]
-    have hi : k ≤ 15 := by
-      by_contra! h
-      nlinarith [mul_nonneg (show 0 ≤ k-16 by omega) (show 0 ≤ k by omega)]
-    interval_cases k <;> decide +kernel
-  · rw [coeff_pentagonalSeries_eq_zero ℤ h]
-    have hz : ∀ k : ℤ, pentagonal k ≠ j := fun k hk => h ⟨k,hk⟩
-    have h345 : j ≠ 345 := fun hjv => hz (-15:ℤ) (hjv ▸ (by decide))
-    have h301 : j ≠ 301 := fun hjv => hz (-14:ℤ) (hjv ▸ (by decide))
-    have h260 : j ≠ 260 := fun hjv => hz (-13:ℤ) (hjv ▸ (by decide))
-    have h222 : j ≠ 222 := fun hjv => hz (-12:ℤ) (hjv ▸ (by decide))
-    have h187 : j ≠ 187 := fun hjv => hz (-11:ℤ) (hjv ▸ (by decide))
-    have h155 : j ≠ 155 := fun hjv => hz (-10:ℤ) (hjv ▸ (by decide))
-    have h126 : j ≠ 126 := fun hjv => hz (-9:ℤ) (hjv ▸ (by decide))
-    have h100 : j ≠ 100 := fun hjv => hz (-8:ℤ) (hjv ▸ (by decide))
-    have h77 : j ≠ 77 := fun hjv => hz (-7:ℤ) (hjv ▸ (by decide))
-    have h57 : j ≠ 57 := fun hjv => hz (-6:ℤ) (hjv ▸ (by decide))
-    have h40 : j ≠ 40 := fun hjv => hz (-5:ℤ) (hjv ▸ (by decide))
-    have h26 : j ≠ 26 := fun hjv => hz (-4:ℤ) (hjv ▸ (by decide))
-    have h15 : j ≠ 15 := fun hjv => hz (-3:ℤ) (hjv ▸ (by decide))
-    have h7 : j ≠ 7 := fun hjv => hz (-2:ℤ) (hjv ▸ (by decide))
-    have h2 : j ≠ 2 := fun hjv => hz (-1:ℤ) (hjv ▸ (by decide))
-    have h0 : j ≠ 0 := fun hjv => hz (0:ℤ) (hjv ▸ (by decide))
-    have h1 : j ≠ 1 := fun hjv => hz (1:ℤ) (hjv ▸ (by decide))
-    have h5 : j ≠ 5 := fun hjv => hz (2:ℤ) (hjv ▸ (by decide))
-    have h12 : j ≠ 12 := fun hjv => hz (3:ℤ) (hjv ▸ (by decide))
-    have h22 : j ≠ 22 := fun hjv => hz (4:ℤ) (hjv ▸ (by decide))
-    have h35 : j ≠ 35 := fun hjv => hz (5:ℤ) (hjv ▸ (by decide))
-    have h51 : j ≠ 51 := fun hjv => hz (6:ℤ) (hjv ▸ (by decide))
-    have h70 : j ≠ 70 := fun hjv => hz (7:ℤ) (hjv ▸ (by decide))
-    have h92 : j ≠ 92 := fun hjv => hz (8:ℤ) (hjv ▸ (by decide))
-    have h117 : j ≠ 117 := fun hjv => hz (9:ℤ) (hjv ▸ (by decide))
-    have h145 : j ≠ 145 := fun hjv => hz (10:ℤ) (hjv ▸ (by decide))
-    have h176 : j ≠ 176 := fun hjv => hz (11:ℤ) (hjv ▸ (by decide))
-    have h210 : j ≠ 210 := fun hjv => hz (12:ℤ) (hjv ▸ (by decide))
-    have h247 : j ≠ 247 := fun hjv => hz (13:ℤ) (hjv ▸ (by decide))
-    have h287 : j ≠ 287 := fun hjv => hz (14:ℤ) (hjv ▸ (by decide))
-    have h330 : j ≠ 330 := fun hjv => hz (15:ℤ) (hjv ▸ (by decide))
-    simp [lookup, *]
-
-def convolution (a b : ℕ → ℤ) (n : ℕ) : ℤ :=
-  ∑ k ∈ range (n+1), a k * b (n-k)
-
-def squared := convolution lookup lookup
-
-theorem coeff_square {j : ℕ} (hj : j ≤ 360) : coeff j (euler^2) = squared j := by
-  rw [pow_two, coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
-  unfold squared convolution
-  apply sum_congr rfl
-  intro k hk
-  have hk' := mem_range.mp hk
-  rw [euler_coeff (by omega), euler_coeff (by omega)]
-
-def evaluate (n : ℕ) : ℤ :=
-  ∑ k ∈ range (n+1), if 11 ∣ k then squared (k/11) * squared (n-k) else 0
-
-theorem coeff_eta {n : ℕ} (hn : n ≤ 360) : numerator (n+1) = evaluate n := by
-  rw [numerator, coeff_succ_X_mul, mul_comm, coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
-  unfold evaluate
-  apply sum_congr rfl
-  intro k hk
-  have hk' := mem_range.mp hk
-  rw [coeff_expand]
-  split_ifs with h
-  · rw [coeff_square (by omega), coeff_square (by omega)]
-  · simp
-
-def residueWeight (x y : ℕ) : ℤ := if (19:ℤ) ∣ curve x y then -18 else 1
 
 theorem periodic_sum (f : ℕ → ℤ) (p : ℕ) (h : ∀ k, f (k+p) = f k) (a : ℕ) :
     ∑ i ∈ range (a*p), f i = a * ∑ i ∈ range p, f i := by
@@ -142,149 +24,184 @@ theorem periodic_sum (f : ℕ → ℤ) (p : ℕ) (h : ∀ k, f (k+p) = f k) (a :
     push_cast
     ring
 
-theorem modulus_x (x y : ℕ) : residueWeight (x+19) y = residueWeight x y := by
-  have he : curve (x+19) y = curve x y + 19 * (3*(x:ℤ)^2+55*x+342) := by
-    unfold curve
-    push_cast
-    ring
-  simp [residueWeight, he, dvd_add_left]
-
-theorem modulus_y (x y : ℕ) : residueWeight x (y+19) = residueWeight x y := by
-  have he : curve x (y+19) = curve x y + 19 * (-2*(y:ℤ)-20) := by
-    unfold curve
-    push_cast
-    ring
-  simp [residueWeight, he, dvd_add_left]
-
-theorem inverse_prime_power (k : ℕ) : totientInverse (19^(k+1)) = -18 := by
-  have pp : Nat.Prime 19 := by decide
-  induction k with
-  | zero => decide +kernel
-  | succ k ih =>
-    unfold totientInverse at ih ⊢
-    rw [Nat.sum_divisors_prime_pow pp] at ih ⊢
-    rw [sum_range_succ, ih, ArithmeticFunction.moebius_apply_prime_pow pp (by omega)]
-    simp
-
-theorem literal_weight (z : ℤ) (a : ℕ) :
-    totientInverse (Int.gcd z ((19^(a+1):ℕ):ℤ)) = if (19:ℤ) ∣ z then -18 else 1 := by
-  let k := Nat.gcd z.natAbs (19^(a+1))
-  have pp : Nat.Prime 19 := by decide
-  have hd : k ∣ 19^(a+1) := Nat.gcd_dvd_right .. 
-  obtain ⟨b, _, h⟩ := (Nat.dvd_prime_pow pp).mp hd
-  have hz : (19:ℤ) ∣ z ↔ 19 ∣ k := by
-    change (19:ℤ) ∣ z ↔ 19 ∣ Nat.gcd z.natAbs (19^(a+1))
-    rw [Nat.dvd_gcd_iff]
-    have h19 : (19:ℕ) ∣ 19^(a+1) := dvd_pow_self 19 (by omega)
-    simpa [h19] using (@Int.natAbs_dvd_natAbs 19 z).symm
-  change totientInverse k = _
-  simp only [hz, h]
-  cases b with
-  | zero => decide +kernel
-  | succ b => rw [inverse_prime_power, if_pos (dvd_pow_self 19 (by omega))]
-
 theorem shifted_sum (f : ℕ → ℤ) (n : ℕ) :
     ∑ i ∈ Icc 1 n, f i = ∑ i ∈ range n, f (1+i) := by
   have he : Icc 1 n = Ico 1 (n+1) := by ext i; simp
   rw [he, sum_Ico_eq_sum_range]
   simp [Nat.add_comm]
 
-theorem literal_power (a : ℕ) : originalSum (19^(a+1)) = 0 := by
-  have hw (x y : ℕ) : totientInverse (Int.gcd (curve x y) ((19^(a+1):ℕ):ℤ)) = residueWeight x y :=
-    literal_weight (curve x y) a
-  have hy (y : ℕ) :
-      ∑ x ∈ range (19^a*19), residueWeight (1+x) (1+y) =
-      ((19^a:ℕ):ℤ) * ∑ x ∈ range 19, residueWeight (1+x) (1+y) := by
-    apply periodic_sum (fun x => residueWeight (1+x) (1+y)) 19 _ (19^a)
-    intro k
-    simpa only [← Nat.add_assoc] using modulus_x (1+k) (1+y)
-  have hp (y : ℕ) : ∑ x ∈ range 19, residueWeight (1+x) (1+(y+19)) =
-      ∑ x ∈ range 19, residueWeight (1+x) (1+y) := by
-    simp_rw [← Nat.add_assoc, modulus_y]
-  have hsmall : ∑ y ∈ range 19, ∑ x ∈ range 19, residueWeight (1+x) (1+y) = 0 := by decide +kernel
+/-- Counts the solutions of the curve congruence on a complete residue square. -/
+def hit (d x y : ℕ) : ℤ := if (d:ℤ) ∣ curve (1+x) (1+y) then 1 else 0
+
+def affineCount (d : ℕ) : ℤ := ∑ y ∈ range d, ∑ x ∈ range d, hit d x y
+
+theorem hit_x (d x y : ℕ) : hit d (x+d) y = hit d x y := by
+  let u : ℤ := 1+x
+  have he : curve (1+(x+d)) (1+y) = curve (1+x) (1+y) +
+      d*(3*u^2+3*u*d+d^2-2*u-d) := by
+    unfold curve u
+    push_cast
+    ring
+  simp [hit, he, dvd_add_left]
+
+theorem hit_y (d x y : ℕ) : hit d x (y+d) = hit d x y := by
+  have he : curve (1+x) (1+(y+d)) = curve (1+x) (1+y) +
+      d*(-2*((1:ℤ)+y)-d-1) := by
+    unfold curve
+    push_cast
+    ring
+  simp [hit, he, dvd_add_left]
+
+theorem lift_count (d k : ℕ) :
+    (∑ y ∈ range (k*d), ∑ x ∈ range (k*d), hit d x y) = (k:ℤ)^2 * affineCount d := by
+  have hx (y : ℕ) : ∑ x ∈ range (k*d), hit d x y = k * ∑ x ∈ range d, hit d x y :=
+    periodic_sum (fun x => hit d x y) d (fun x => hit_x d x y) k
+  have hy (y : ℕ) : (∑ x ∈ range d, hit d x (y+d)) = ∑ x ∈ range d, hit d x y := by
+    simp_rw [hit_y]
+  simp_rw [hx]
+  rw [← mul_sum, periodic_sum (fun y => ∑ x ∈ range d, hit d x y) d hy k]
+  unfold affineCount
+  ring
+
+theorem weight_divisor_sum (n : ℕ) (hn : n ≠ 0) (x y : ℕ) :
+    totientInverse (Int.gcd (curve (1+x) (1+y)) (n:ℤ)) =
+      ∑ d ∈ n.divisors, (ArithmeticFunction.moebius d * (d:ℤ)) * hit d x y := by
+  let z := curve (1+x) (1+y)
+  have hsets : (Int.gcd z (n:ℤ)).divisors = n.divisors.filter (fun d : ℕ => (d:ℤ) ∣ z) := by
+    ext d
+    have hcast : d ∣ z.natAbs ↔ (d:ℤ) ∣ z := by simpa using (@Int.natAbs_dvd_natAbs (d:ℤ) z)
+    simp [Nat.mem_divisors, hn, Int.gcd_eq_natAbs_gcd_natAbs, Nat.dvd_gcd_iff, hcast, and_comm]
+  change (∑ d ∈ (Int.gcd z (n:ℤ)).divisors, _) = _
+  rw [hsets, sum_filter]
+  apply sum_congr rfl
+  intro d _
+  by_cases hd : (d:ℤ) ∣ z <;> simp [hit, z, hd] at *
+
+theorem divisor_formula (n : ℕ) (hn : n ≠ 0) :
+    originalSum n = ((∑ d ∈ n.divisors, ArithmeticFunction.moebius d * ((n/d:ℕ):ℤ) * affineCount d : ℤ):ℚ) := by
+  let c (d : ℕ) : ℤ := ArithmeticFunction.moebius d * d
+  have cells (d : ℕ) (hd : d ∈ n.divisors) :
+      ∑ y ∈ range n, ∑ x ∈ range n, c d * hit d x y =
+      n * (ArithmeticFunction.moebius d * ((n/d:ℕ):ℤ) * affineCount d) := by
+    simp_rw [← mul_sum]
+    have hdiv := (Nat.mem_divisors.mp hd).1
+    have h := lift_count d (n/d)
+    rw [Nat.div_mul_cancel hdiv] at h
+    rw [h]
+    have he : (((n/d:ℕ):ℤ)*(d:ℤ)) = n := by exact_mod_cast Nat.div_mul_cancel hdiv
+    unfold c
+    linear_combination (ArithmeticFunction.moebius d * (n/d:ℕ) * affineCount d)*he
+  have total :
+      (∑ y ∈ range n, ∑ x ∈ range n, totientInverse (Int.gcd (curve (1+x) (1+y)) (n:ℤ))) =
+      n * ∑ d ∈ n.divisors, ArithmeticFunction.moebius d * ((n/d:ℕ):ℤ) * affineCount d := by
+    simp_rw [weight_divisor_sum n hn]
+    change (∑ y ∈ range n, ∑ x ∈ range n, ∑ d ∈ n.divisors, c d * hit d x y) = _
+    simp_rw [show ∀ y, (∑ x ∈ range n, ∑ d ∈ n.divisors, c d * hit d x y) =
+        ∑ d ∈ n.divisors, ∑ x ∈ range n, c d * hit d x y from fun y => sum_comm]
+    rw [sum_comm]
+    rw [mul_sum]
+    exact sum_congr rfl cells
   unfold originalSum
-  simp only [hw, shifted_sum]
-  simp only [pow_succ]
-  simp_rw [hy]
-  rw [← mul_sum, periodic_sum (fun y => ∑ x ∈ range 19, residueWeight (1+x) (1+y)) 19 hp (19^a), hsmall]
-  norm_num
+  simp only [shifted_sum, total, Int.cast_mul, Int.cast_natCast]
+  field_simp
 
-theorem literal_zero : originalSum 361 = 0 := literal_power 1
+theorem prime_power_value {p : ℕ} (hp : p.Prime) (a : ℕ) :
+    originalSum (p^(a+1)) = (p:ℚ)^a * (p-(affineCount p:ℚ)) := by
+  rw [divisor_formula _ (pow_ne_zero _ hp.ne_zero), Nat.sum_divisors_prime_pow hp]
+  let F (i : ℕ) : ℤ := ArithmeticFunction.moebius (p^i) * ((p^(a+1)/p^i : ℕ):ℤ) * affineCount (p^i)
+  have cut (k : ℕ) : ∑ i ∈ range (k+2), F i = F 0 + F 1 := by
+    induction k with
+    | zero => simp [sum_range_succ]
+    | succ k ih =>
+      rw [sum_range_succ, ih]
+      suffices F (k+2) = 0 by simp [this]
+      simp [F, ArithmeticFunction.moebius_apply_prime_pow hp (by omega : k+2 ≠ 0)]
+  change ((∑ i ∈ range (a+2), F i : ℤ):ℚ) = _
+  rw [cut]
+  have hc : affineCount 1 = 1 := by decide +kernel
+  have hd : p^(a+1)/p = p^a := by rw [pow_succ, Nat.mul_div_cancel _ hp.pos]
+  simp only [F, pow_zero, pow_one, Nat.div_one, hc, hd, ArithmeticFunction.moebius_apply_prime hp]
+  push_cast
+  simp [pow_succ]
+  ring
 
-def accum (f : ℕ → ℤ) : ℕ → ℤ
-  | 0 => 0
-  | n+1 => accum f n + f n
+def integralValue (n : ℕ) : ℤ :=
+  ∑ d ∈ n.divisors, ArithmeticFunction.moebius d * ((n/d:ℕ):ℤ) * affineCount d
 
-theorem sum_accum (f : ℕ → ℤ) (n : ℕ) : ∑ k ∈ range n, f k = accum f n := by
-  induction n with
-  | zero => simp [accum]
-  | succ n ih => rw [sum_range_succ, ih, accum]
+def majorant (n : ℕ) : ℕ := ∑ d ∈ n.divisors, n*d
 
-def supportList : List ℕ := [0, 1, 2, 5, 7, 12, 15, 22, 26, 35, 40, 51, 57, 70, 77, 92, 100, 117, 126, 145, 155, 176, 187, 210, 222, 247, 260, 287, 301, 330, 345]
+def repairedDen (A : ℕ → ℤ) (n : ℕ) : ℕ :=
+  if originalSum n = 0 then 1 else ((A n:ℚ) / originalSum n).den
 
-def fastLookup (n : ℕ) : ℤ :=
-  if (4074320614287177065857975809575001077504141770032539769583798757716633524498310489826132129:ℕ).testBit n then 1 else if (71674019000414517749762527333316918742608769052458355758539834115802174981207597838545663498499024523270:ℕ).testBit n then -1 else 0
+theorem count_bounds (d : ℕ) : 0 ≤ affineCount d ∧ affineCount d ≤ (d:ℤ)^2 := by
+  have lower (x y : ℕ) : 0 ≤ hit d x y := by unfold hit; split_ifs <;> norm_num
+  have upper (x y : ℕ) : hit d x y ≤ 1 := by unfold hit; split_ifs <;> norm_num
+  constructor
+  · exact sum_nonneg fun y _ => sum_nonneg fun x _ => lower x y
+  · unfold affineCount
+    calc
+      _ ≤ ∑ y ∈ range d, ∑ x ∈ range d, (1:ℤ) := sum_le_sum fun y _ => sum_le_sum fun x _ => upper x y
+      _ = _ := by simp [sq]
 
-theorem fastLookup_table : ∀ n : Fin 361, lookup n = fastLookup n := by decide +kernel
+theorem integral_bound (n : ℕ) : |integralValue n| ≤ (majorant n : ℤ) := by
+  unfold integralValue majorant
+  simp only [Nat.cast_sum, Nat.cast_mul]
+  apply (abs_sum_le_sum_abs ..).trans
+  apply sum_le_sum
+  intro d hd
+  have he : ((n/d:ℕ):ℤ) * (d:ℤ) = n := by exact_mod_cast Nat.div_mul_cancel (Nat.mem_divisors.mp hd).1
+  rw [abs_mul, abs_mul, abs_of_nonneg (count_bounds d).1, abs_of_nonneg (by positivity : 0 ≤ ((n/d:ℕ):ℤ))]
+  calc
+    _ ≤ 1 * ((n/d:ℕ):ℤ) * (d:ℤ)^2 :=
+      mul_le_mul (mul_le_mul_of_nonneg_right ArithmeticFunction.abs_moebius_le_one (by positivity))
+        (count_bounds d).2 (count_bounds d).1 (by positivity)
+    _ = _ := by rw [one_mul, sq, ← mul_assoc, he]
 
-theorem lookup_mem (n : ℕ) (h : n ∉ supportList) : lookup n = 0 := by
-  unfold lookup
-  split <;> simp_all [supportList]
+theorem denom_le (A : ℕ → ℤ) {n : ℕ} (hn : n ≠ 0) : repairedDen A n ≤ majorant n := by
+  unfold repairedDen
+  split_ifs with hz
+  · have h := single_le_sum (f := fun d => n*d) (fun _ _ => Nat.zero_le _) (Nat.one_mem_divisors.mpr hn)
+    simpa [majorant] using (show 1 ≤ n*1 from by omega).trans h
+  have hv : originalSum n = (integralValue n : ℚ) := divisor_formula n hn
+  have hnz : integralValue n ≠ 0 := by intro h; exact hz (by simp [hv,h])
+  rw [hv, Rat.intCast_div_eq_divInt]
+  have h := Int.natAbs_dvd_natAbs.mpr (Rat.den_dvd (A n) (integralValue n))
+  apply (Nat.le_of_dvd (Int.natAbs_pos.mpr hnz) h).trans
+  exact_mod_cast (show (((integralValue n).natAbs:ℕ):ℤ) ≤ (majorant n:ℤ) by simpa using integral_bound n)
 
-def sparseSquare (n : ℕ) : ℤ :=
-  (supportList.map fun i => if i ≤ n then fastLookup i * fastLookup (n-i) else 0).sum
-
-theorem sparse_eq (n : ℕ) (hn : n ≤ 360) : squared n = sparseSquare n := by
-  classical
-  have nd : supportList.Nodup := by decide +kernel
-  let f : ℕ → ℤ := fun i => lookup i * lookup (n-i)
-  have hsub : ∑ i ∈ range (n+1) ∩ supportList.toFinset, f i = ∑ i ∈ range (n+1), f i := by
-    apply sum_subset (inter_subset_left ..)
-    intro i hi hnot
-    have h : i ∉ supportList := by simpa [hi] using hnot
-    simp [f, lookup_mem i h]
-  change (∑ i ∈ range (n+1), f i) = _
-  rw [← hsub]
-  unfold sparseSquare
-  rw [← List.sum_toFinset _ nd]
-  rw [← Finset.sum_filter]
-  have sets : (range (n+1)) ∩ supportList.toFinset = supportList.toFinset.filter (· ≤ n) := by
-    ext i
-    simp [and_comm]
-  rw [sets]
+theorem majorant_convolution (n : ℕ) :
+    LSeries.convolution (fun i : ℕ => (i:ℂ)^2) (fun j : ℕ => (j:ℂ)) n = (majorant n : ℂ) := by
+  rw [LSeries.convolution_def]
+  change (∑ i ∈ n.divisorsAntidiagonal, (i.1:ℂ)^2 * (i.2:ℂ)) = _
+  rw [Nat.sum_divisorsAntidiagonal (f := fun a b : ℕ => (a:ℂ)^2*(b:ℂ))]
+  unfold majorant
+  simp only [Nat.cast_sum, Nat.cast_mul]
   apply sum_congr rfl
-  intro i hi
-  have h := (mem_filter.mp hi).2
-  exact congrArg₂ (· * ·) (fastLookup_table ⟨i, by omega⟩) (fastLookup_table ⟨n-i, by omega⟩)
+  intro d hd
+  have he : ((n/d:ℕ):ℂ) * (d:ℂ) = n := by exact_mod_cast Nat.div_mul_cancel (Nat.mem_divisors.mp hd).1
+  linear_combination (d:ℂ)*he
 
-def fast (n : ℕ) : ℤ :=
-  accum (fun k => if 11 ∣ k then sparseSquare (k/11) * sparseSquare (n-k) else 0) (n+1)
+theorem subseries_convergence (A : ℕ → ℤ) {s : ℂ} (hs : 3 < s.re) :
+    LSeriesSummable (fun n : ℕ => (repairedDen A n : ℂ)) s := by
+  have h1 : LSeriesSummable (fun n : ℕ => (n:ℂ)) s := by
+    refine LSeriesSummable_of_le_const_mul_rpow (show (2:ℝ)<s.re by linarith) ⟨1, fun n _ => ?_⟩
+    norm_num
+  have h2 : LSeriesSummable (fun n : ℕ => (n:ℂ)^2) s := by
+    refine LSeriesSummable_of_le_const_mul_rpow hs ⟨1, fun n _ => ?_⟩
+    norm_num
+  have hmaj := h2.convolution h1
+  apply hmaj.norm.of_norm_bounded
+  intro n
+  by_cases hn : n = 0
+  · subst n
+    simp
+  · apply LSeries.norm_term_le
+    simpa [majorant_convolution] using (show (repairedDen A n:ℝ) ≤ (majorant n:ℝ) by exact_mod_cast denom_le A hn)
 
-theorem fast_eq (n : ℕ) (hn : n ≤ 360) : evaluate n = fast n := by
-  unfold evaluate fast
-  rw [← sum_accum]
-  apply sum_congr rfl
-  intro k hk
-  have hk' := mem_range.mp hk
-  rw [sparse_eq _ (by omega), sparse_eq _ (by omega)]
-
-set_option maxRecDepth 6000 in
-theorem values : numerator 361 = -19 ∧ numerator 4 = 2 ∧ numerator 9 = -2 ∧ numerator 36 = -4 := by
-  change numerator (360+1) = _ ∧ numerator (3+1) = _ ∧ numerator (8+1) = _ ∧ numerator (35+1) = _
-  simp only [coeff_eta (by decide : 360 ≤ 360), coeff_eta (by decide : 3 ≤ 360),
-    coeff_eta (by decide : 8 ≤ 360), coeff_eta (by decide : 35 ≤ 360),
-    fast_eq _ (by decide : 360 ≤ 360), fast_eq _ (by decide : 3 ≤ 360),
-    fast_eq _ (by decide : 8 ≤ 360), fast_eq _ (by decide : 35 ≤ 360)]
-  decide +kernel
-
-theorem main : numerator 361 = -19 ∧ originalSum 361 = 0 ∧
-    ¬ ∃ r : ℚ, r * originalSum 361 = numerator 361 := by
-  refine ⟨values.1, literal_zero, ?_⟩
-  rw [literal_zero, values.1]
-  norm_num
 
 end
 end Conjectures.EtaRatio
 
+open Conjectures.EtaRatio in
 theorem OMA.solution : type_of% @OMA.S_mo_477204.main :=
-  ⟨Conjectures.EtaRatio.main, Conjectures.EtaRatio.literal_power⟩
+  ⟨divisor_formula, fun _ hp => prime_power_value hp, fun A _ hn => denom_le A hn, fun A _ hs => subseries_convergence A hs⟩
