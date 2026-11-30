@@ -1,0 +1,124 @@
+import Mathlib.Combinatorics.Enumerative.Partition.Glaisher
+import Mathlib.Data.Fintype.Sigma
+import Mathlib.Tactic
+
+/-! Splitting the even and odd parts in an ordinary partition, followed by
+Euler's odd-parts/distinct-parts theorem, gives the convolution for A330996. -/
+namespace PartitionRatio
+
+def ordinary (n : ℕ) := Fintype.card (Nat.Partition n)
+def distinct (n : ℕ) := (Nat.Partition.distincts n).card
+
+private def evens (s : Multiset ℕ) := (s.filter Even).map (· / 2)
+private def odds (s : Multiset ℕ) := s.filter (fun x => ¬Even x)
+private def double (s : Multiset ℕ) := s.map (2*·)
+
+private theorem split_parts (s : Multiset ℕ) : odds s + double (evens s) = s := by
+  induction s using Multiset.induction_on with
+  | empty => simp [odds,evens,double]
+  | cons a s ih =>
+    by_cases h : Even a
+    · have ha : 2*(a/2)=a := by obtain ⟨j,hj⟩ := h; omega
+      simpa [odds,evens,double,h,ha] using congrArg (a ::ₘ ·) ih
+    · simpa [odds,evens,double,h] using congrArg (a ::ₘ ·) ih
+
+private theorem sum_double (s : Multiset ℕ) : (double s).sum = 2*s.sum := by
+  induction s using Multiset.induction_on with
+  | empty => simp [double]
+  | cons a s ih =>
+    simp only [double,Multiset.map_cons,Multiset.sum_cons] at ih ⊢
+    omega
+
+private theorem decode (o e : Multiset ℕ) (ho : ∀ x∈o, ¬Even x) :
+    odds (o+double e)=o ∧ evens (o+double e)=e := by
+  have odd_o : odds o=o := Multiset.filter_eq_self.mpr ho
+  have even_o : o.filter Even=0 := Multiset.filter_eq_nil.mpr ho
+  have even_e : (double e).filter Even=double e := by
+    apply Multiset.filter_eq_self.mpr
+    rintro x hx
+    obtain ⟨y,_,rfl⟩ := Multiset.mem_map.mp hx
+    exact even_two_mul y
+  have odd_e : odds (double e)=0 := by
+    apply Multiset.filter_eq_nil.mpr
+    rintro x hx hn
+    obtain ⟨y,_,rfl⟩ := Multiset.mem_map.mp hx
+    exact hn (even_two_mul y)
+  constructor
+  · simpa only [odds,Multiset.filter_add,show o.filter (fun x => ¬Even x)=o from odd_o,
+      show (double e).filter (fun x => ¬Even x)=0 from odd_e,add_zero]
+  · simp only [evens,Multiset.filter_add,even_o,even_e,zero_add,double,Multiset.map_map]
+    simpa [Function.comp_def] using Multiset.map_id e
+
+private abbrev Choices (n : ℕ) :=
+  Σ j : Fin (n/2+1), (↥(Nat.Partition.odds (n-2*j.val)) × Nat.Partition j.val)
+
+private def join {n : ℕ} (z : Choices n) : Nat.Partition n where
+  parts := z.2.1.val.parts + double z.2.2.parts
+  parts_pos := by
+    intro x hx
+    obtain h | h := Multiset.mem_add.mp hx
+    · exact z.2.1.val.parts_pos h
+    · obtain ⟨y,hy,rfl⟩ := Multiset.mem_map.mp h
+      have := z.2.2.parts_pos hy
+      omega
+  parts_sum := by
+    rw [Multiset.sum_add,sum_double,z.2.1.val.parts_sum,z.2.2.parts_sum]
+    have := z.1.isLt
+    omega
+
+private theorem restored {n : ℕ} (z : Choices n) :
+    odds (join z).parts=z.2.1.val.parts ∧ evens (join z).parts=z.2.2.parts :=
+  decode _ _ (Finset.mem_filter.mp z.2.1.property).2
+
+private theorem join_inj (n : ℕ) : Function.Injective (@join n) := by
+  rintro ⟨j,⟨o,e⟩⟩ ⟨k,⟨b,c⟩⟩ eq
+  have same_even : e.parts=c.parts :=
+    (restored ⟨j,o,e⟩).2.symm.trans ((congrArg (fun p => evens p.parts) eq).trans (restored ⟨k,b,c⟩).2)
+  have tag : j=k := Fin.ext (e.parts_sum.symm.trans ((congrArg Multiset.sum same_even).trans c.parts_sum))
+  subst k
+  have same_odd : o.val.parts=b.val.parts :=
+    (restored ⟨j,o,e⟩).1.symm.trans ((congrArg (fun p => odds p.parts) eq).trans (restored ⟨j,b,c⟩).1)
+  have h₁ : o=b := Subtype.ext (Nat.Partition.ext same_odd)
+  have h₂ : e=c := Nat.Partition.ext same_even
+  cases h₁; cases h₂; rfl
+
+private theorem join_surj (n : ℕ) : Function.Surjective (@join n) := by
+  intro s
+  let e := evens s.parts
+  let o := odds s.parts
+  have size : o.sum + 2*e.sum = n := by
+    have h := congrArg Multiset.sum (split_parts s.parts)
+    simpa only [Multiset.sum_add,sum_double,s.parts_sum,e,o] using h
+  let tag : Fin (n/2+1) := ⟨e.sum,by omega⟩
+  let p : Nat.Partition tag.val := {
+    parts := e
+    parts_sum := rfl
+    parts_pos := by
+      rintro z hz
+      obtain ⟨y,hy,rfl⟩ := Multiset.mem_map.mp hz
+      obtain ⟨hy,even⟩ := Multiset.mem_filter.mp hy
+      obtain ⟨t,ht⟩ := even
+      have := s.parts_pos hy
+      omega }
+  let q : Nat.Partition (n-2*tag.val) := {
+    parts := o
+    parts_sum := by change o.sum=n-2*e.sum; omega
+    parts_pos := fun hx => s.parts_pos (Multiset.mem_filter.mp hx).1 }
+  have member : q ∈ Nat.Partition.odds _ := Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+    fun _ hx => (Multiset.mem_filter.mp hx).2⟩
+  exact ⟨⟨tag,⟨q,member⟩,p⟩,Nat.Partition.ext (split_parts _)⟩
+
+/-- Euler's odd-partition theorem turns parity splitting into the
+ordinary/distinct convolution used in the ratio argument. -/
+theorem ordinary_convolution (n : ℕ) :
+    ordinary n = ∑ j ∈ Finset.range (n/2+1), ordinary j*distinct (n-2*j) := by
+  classical
+  have eq := Fintype.card_congr (Equiv.ofBijective (@join n) ⟨join_inj n,join_surj n⟩)
+  change Fintype.card (Sigma _) = _ at eq
+  rw [Fintype.card_sigma] at eq
+  rw [←Fin.sum_univ_eq_sum_range]
+  simpa only [ordinary,distinct,Fintype.card_prod,Fintype.card_coe,
+    Nat.Partition.card_odds_eq_card_distincts,Nat.mul_comm] using eq.symm
+
+#print axioms ordinary_convolution
+end PartitionRatio
