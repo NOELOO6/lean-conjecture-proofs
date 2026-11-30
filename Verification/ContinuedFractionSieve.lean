@@ -843,9 +843,9 @@ private theorem primorial_len_4127_2 : cfLen (primorialExample^2) (4127^2) = 18 
   apply count_step (r := 0) (l := 0) (by decide) (by decide +kernel)
   rw [cfLen]
 
-/-- This 1,756-digit numerator has least witness denominator 4127. -/
 set_option maxRecDepth 24000 in
 set_option maxHeartbeats 2000000 in
+/-- This 1,756-digit numerator has least witness denominator 4127. -/
 theorem least_witness_primorial_example :
     IsLeast {k : ℕ | 1 ≤ k ∧ k ≤ primorialExample ∧ Nat.gcd primorialExample k=1 ∧
         cfLen (primorialExample^2) (k^2) = 2*cfLen primorialExample k} 4127 := by
