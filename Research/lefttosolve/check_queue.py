@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import time
 
 HERE = Path(__file__).resolve().parent
 REPO = "lefttosolve2/open-math-agents"
@@ -17,15 +18,26 @@ OWNER = "NOELOO6"
 
 
 def github(query, **variables):
-    result = subprocess.run(
-        ["gh", "api", "graphql", "--input", "-"],
-        input=json.dumps({"query": query, "variables": variables}),
-        text=True, capture_output=True, check=True, timeout=60,
-    )
-    data = json.loads(result.stdout)
-    if data.get("errors"):
-        raise RuntimeError(str(data["errors"]))
-    return data["data"]
+    for delay in (0, 2, 5):
+        if delay:
+            time.sleep(delay)
+        try:
+            result = subprocess.run(
+                ["gh", "api", "graphql", "--input", "-"],
+                input=json.dumps({"query": query, "variables": variables}),
+                text=True, capture_output=True, timeout=45,
+            )
+        except subprocess.TimeoutExpired:
+            reason = "GitHub query timed out"
+            continue
+        if result.returncode:
+            reason = result.stderr.strip() or "GitHub query failed"
+            continue
+        data = json.loads(result.stdout)
+        if not data.get("errors"):
+            return data["data"]
+        reason = str(data["errors"])
+    raise RuntimeError(reason)
 
 
 def catalogue_ids(readme):
@@ -44,38 +56,88 @@ def catalogue_ids(readme):
     return ids
 
 
+def verified_files(pr):
+    listed = pr["files"]
+    if listed and listed["totalCount"] == 1:
+        return listed["nodes"]
+    live = github('''query($n:Int!){repository(owner:"lefttosolve2",name:"open-math-agents"){
+        pullRequest(number:$n){baseRef{target{oid}} headRefOid potentialMergeCommit{
+        oid parents(first:2){nodes{oid}}}}}}''', n=pr["number"])["repository"]["pullRequest"]
+    merge = live["potentialMergeCommit"]
+    comparison = None
+    if merge:
+        parents = merge["parents"]["nodes"]
+        if len(parents) == 2 and parents[1]["oid"] == live["headRefOid"]:
+            comparison = (parents[0]["oid"], merge["oid"])
+    if comparison is None and live.get("baseRef") and live.get("headRefOid"):
+        comparison = (live["baseRef"]["target"]["oid"], live["headRefOid"])
+    if comparison:
+        base, head = comparison
+        raw = subprocess.check_output(
+            ["gh", "api", f"repos/{REPO}/compare/{base}...{head}", "--jq",
+             "[.files[] | {path:.filename,changeType:(.status|ascii_upcase)}]"],
+            text=True, timeout=60,
+        )
+        return json.loads(raw)
+    if not listed or listed["totalCount"] > len(listed["nodes"]):
+        raise RuntimeError(f"Could not verify all changed files for PR {pr['number']}")
+    return listed["nodes"]
+
+
 def own_proofs():
     page = None
-    by_path = defaultdict(list)
+    prs = []
     while True:
         result = github("""query($owner:String!,$after:String) {
-          user(login:$owner) { pullRequests(first:50,after:$after) {
+          user(login:$owner) { pullRequests(first:80,after:$after) {
             pageInfo { hasNextPage endCursor }
-            nodes { repository { nameWithOwner } baseRefName state number url
-                    files(first:10) { totalCount nodes {path changeType} }
-                    commits(last:1) {nodes {commit {committedDate}}}
-                    comments(last:6) {nodes {author {login} body createdAt url}} }
+            nodes { repository { nameWithOwner } baseRefName state number url headRefOid }
           } }
         }""", owner=OWNER, after=page)["user"]["pullRequests"]
-        for pr in result["nodes"]:
-            if pr["repository"]["nameWithOwner"].lower() != REPO or pr["baseRefName"] != "main":
-                continue
-            if pr["files"]["totalCount"] > len(pr["files"]["nodes"]):
-                raise RuntimeError(f"Inspect all changed files for PR {pr['number']}")
-            commit = pr["commits"]["nodes"]
-            pushed = commit[0]["commit"]["committedDate"] if commit else ""
+        prs.extend(pr for pr in result["nodes"] if
+                   pr["repository"]["nameWithOwner"].lower() == REPO and pr["baseRefName"] == "main")
+        if not result["pageInfo"]["hasNextPage"]:
+            break
+        page = result["pageInfo"]["endCursor"]
+
+    archive = HERE / "shorter-proofs.json"
+    replacements = json.loads(archive.read_text()) if archive.exists() else []
+    known = {(r["pr"], r["head"]): r["path"] for r in replacements if r.get("head")}
+    by_path = defaultdict(list)
+    for start in range(0, len(prs), 12):
+        batch = prs[start:start + 12]
+        fields = []
+        for pr in batch:
+            selected = ["headRefOid"]
+            if (pr["number"], pr["headRefOid"]) not in known:
+                selected.append("files(first:2){totalCount nodes{path changeType}}")
+            if pr["state"] == "OPEN":
+                selected.extend(["commits(last:1){nodes{commit{committedDate}}}",
+                                 "comments(last:6){nodes{author{login} body createdAt url}}"])
+            fields.append(f'p{pr["number"]}:pullRequest(number:{pr["number"]}){{' + " ".join(selected) + "}")
+        details = github('query{repository(owner:"lefttosolve2",name:"open-math-agents"){' +
+                         " ".join(fields) + "}}")["repository"]
+        for pr in batch:
+            detail = details[f'p{pr["number"]}']
+            pr.update(detail)
+            cached = known.get((pr["number"], pr["headRefOid"]))
+            if cached:
+                changed = [{"path": cached, "changeType": "MODIFIED"}]
+            else:
+                pr.setdefault("files", None)
+                changed = verified_files(pr)
+            commits = pr.get("commits", {}).get("nodes", [])
+            pushed = commits[0]["commit"]["committedDate"] if commits else ""
             pr["rejection"] = next((
-                comment["url"] for comment in reversed(pr["comments"]["nodes"])
+                comment["url"] for comment in reversed(pr.get("comments", {}).get("nodes", []))
                 if (comment["author"] or {}).get("login") == "lefttosolve-merger"
                 and comment["createdAt"] >= pushed
                 and re.match(r"(?:\*\*)?(?:rejected|not merged)\b", comment["body"].strip(), re.I)
             ), None)
-            for item in pr["files"]["nodes"]:
-                if item["path"].startswith("proofs/") and item["changeType"] != "DELETED":
-                    by_path[item["path"]].append(pr)
-        if not result["pageInfo"]["hasNextPage"]:
-            return by_path
-        page = result["pageInfo"]["endCursor"]
+            for item in changed:
+                if item["path"].startswith("proofs/") and item["changeType"] not in {"REMOVED", "DELETED"}:
+                    by_path[item["path"]].append({**pr, "changeType": item["changeType"]})
+    return by_path
 
 
 def registry_files(paths):
@@ -112,7 +174,8 @@ def classify(problem, tracked, certificates, files, submissions):
     parent = files[parent_path]
     if not parent:
         return "waiting for registered parent", []
-    matches = [c for c in certificates if c["parentBlob"] == parent]
+    matches = [c for c in certificates if c["parentBlob"] == parent and
+               all(files[path] == sha for path, sha in c.get("dependencies", {}).items())]
     if matches:
         return "checked proof matches registry", [c["proof"] for c in matches]
     if certificates:
@@ -124,6 +187,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--all", action="store_true", help="also print files already on main or submitted")
     parser.add_argument("--json", action="store_true", help="print machine-readable results")
+    parser.add_argument("--replacements", action="store_true",
+                        help="also check all open proof PRs against the shortest-proof rule")
     args = parser.parse_args()
     ids = catalogue_ids((HERE.parents[1] / "README.md").read_text())
     audit = (HERE / "recognition.txt").read_text()
@@ -134,23 +199,35 @@ def main():
         by_problem[cert["id"]].append(cert)
     targets = list(dict.fromkeys([*ids, *by_problem]))
     paths = set()
+    for cert in queue:
+        paths.update(cert.get("dependencies", {}))
     for target in targets:
         paths.add("proofs/" + target + ".lean")
         paths.add((("reductions/" + target.rsplit(".", 1)[0]) if "." in target
                    else ("statements/" + target)) + ".lean")
-    sha, files = registry_files(sorted(paths))
     own = own_proofs()
+    if args.replacements:
+        paths.add("tools/prooflen.py")
+        paths.update(path for path, prs in own.items() if any(pr["state"] == "OPEN" for pr in prs))
+    sha, files = registry_files(sorted(paths))
     rows = []
     for target in targets:
         status, links = classify(target, tracked | set(by_problem), by_problem.get(target, []), files, own)
         if args.all or status not in {"proof on main", "proof already submitted"}:
             rows.append({"id": target, "status": status, "links": links})
+    results = {"registry": sha, "catalogue": len(ids), "targets": rows}
+    if args.replacements:
+        from shorter_proofs import comparisons
+        results["replacements"] = comparisons(github, sha, files, own)
     if args.json:
-        print(json.dumps({"registry": sha, "catalogue": len(ids), "targets": rows}, indent=2))
+        print(json.dumps(results, indent=2))
     else:
         print(f"{len(ids)} catalogue entries, registry main {sha}")
         for row in rows:
             print("  ".join([row["id"], row["status"], *row["links"]]))
+        for replacement in results.get("replacements", []):
+            print(f"#{replacement['pr']}  {replacement['path']}  {replacement['status']}  "
+                  f"{replacement['registryLength']} → {replacement['submittedLength']}")
 
 
 if __name__ == "__main__":
