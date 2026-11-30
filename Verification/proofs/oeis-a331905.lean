@@ -613,7 +613,7 @@ open Original331905 OMA.S_oeis_a331905 Finset Function
 abbrev V (n : ℕ) := Fin (n+1)
 abbrev E (n : ℕ) := V n × Fin 3
 abbrev D (n : ℕ) := V n → Fin 6
-abbrev step {n : ℕ} (v : V n) (d : Fin 6) : V n := v+(show V n from Original331905.offset (N:=n+1) d)
+abbrev step {n : ℕ} (v : V n) (d : Fin 6) : V n := v+(ZMod.finEquiv (n+1)).symm (Original331905.offset (N:=n+1) d)
 def sizeOfStep (d : Fin 6) : Fin 3 := ⟨d.val/2,by have := d.isLt;omega⟩
 def label {n : ℕ} (v : V n) (d : Fin 6) : E n :=
   (if d.val%2=0 then v else step v d,sizeOfStep d)
@@ -627,15 +627,21 @@ private def distanceStep {n : ℕ} (k : Fin 3) : V n := ![1,2,3] k
 private lemma endpoints {n : ℕ} (e : E n) :
     edgeEndpoints (n+1) e=(e.1,e.1+distanceStep e.2) := by
   obtain ⟨v,k⟩:=e
-  fin_cases k <;> apply Prod.ext rfl <;> apply Fin.ext <;>
-    simp [edgeEndpoints,distanceStep,Fin.val_add,Fin.val_ofNat,Nat.add_mod_mod,Nat.add_assoc]
+  refine Prod.ext rfl ?_
+  apply Fin.ext
+  fin_cases k <;> simp [edgeEndpoints,distanceStep,Fin.val_add,Fin.val_ofNat,Fin.val_one,
+    Nat.add_mod_mod,Nat.add_assoc]
 
 private lemma pair_label {n : ℕ} (v : V n) (d : Fin 6) :
     edgePair (n+1) (label v d)=s(v,step v d) := by
   rw [edgePair,endpoints,Sym2.eq_iff]
-  fin_cases d <;> first
-    | left;constructor <;> simp [label,sizeOfStep,step,offset,distanceStep]
-    | right;constructor <;> simp [label,sizeOfStep,step,offset,distanceStep] <;> abel
+  fin_cases d
+  · left;constructor <;> simp [label,sizeOfStep,step,offset,distanceStep]
+  · right;constructor <;> simp [label,sizeOfStep,step,offset,distanceStep]
+  · left;constructor <;> simp [label,sizeOfStep,step,offset,distanceStep]
+  · right;constructor <;> simp [label,sizeOfStep,step,offset,distanceStep]
+  · left;constructor <;> simp [label,sizeOfStep,step,offset,distanceStep]
+  · right;constructor <;> simp [label,sizeOfStep,step,offset,distanceStep]
 
 private lemma label_injective {n : ℕ} (v : V n) {c d : Fin 6}
     (hc : step v c≠v) (h : label v c=label v d) : c=d := by
@@ -868,12 +874,15 @@ private theorem counts (n : ℕ) : OMA.S_oeis_a331905.a (n+1)=Original331905.tre
   let dirs:= (Fintype.piFinset (Original331905.allowed (N:=n+1))).filter (fun d =>
     ∀ i,Reaches 0 (Original331905.parent d) i)
   change _=dirs.card
+  have zero_ident : (show ZMod (n+1) from (0:V n))=(0:ZMod (n+1)) := (ZMod.finEquiv (n+1)).map_zero
   have membership (d : ZMod (n+1) → Fin 6) : d ∈ dirs ↔ legal (n:=n) d := by
     simp only [dirs,mem_filter,Fintype.mem_piFinset,legal,Original331905.parent,step]
     constructor
-    · rintro ⟨ha,hr⟩;refine ⟨?_,hr⟩;simpa [Original331905.allowed] using ha 0
+    · rintro ⟨ha,hr⟩;refine ⟨?_,hr⟩;exact (congrArg d zero_ident).trans (by simpa [Original331905.allowed] using ha (0:ZMod (n+1)))
     · rintro ⟨hz,hr⟩;refine ⟨?_,hr⟩;intro i
-      by_cases hi : i=0 <;> simp [Original331905.allowed,hi,hz]
+      by_cases hi : i=0
+      · subst i;simp only [Original331905.allowed,if_pos rfl,mem_singleton];exact (congrArg d zero_ident).symm.trans hz
+      · simp [Original331905.allowed,hi]
   symm
   apply card_bij (fun d _ => takeEdges d)
   · intro d hd;exact mem_filter.mpr ⟨mem_univ _,valid_tree ((membership _).mp hd)⟩
