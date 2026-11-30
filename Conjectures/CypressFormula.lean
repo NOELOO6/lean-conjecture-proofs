@@ -41,6 +41,7 @@ theorem row_value (d : ℕ) (w : List Bool) (hw : w.length ≤ d) (x : ℕ) :
         have hfill : fill v = List.replicate g false ++ fillRun u := fill_prefix g u hu
         have hh := ih v hv
         rw [hc, value_zeros] at hh
+        simp only [List.count_cons_self, row]
         change backwards (v.count true+1+1) (C ((v.count true+2)*((v.takeWhile (!·)).length+1)) *
           X * row d v + row d (fill v)) (x:ℚ) = ((v.count true+1+1).factorial:ℚ) * _
         rw [hc, hcp, backwards_add, backwards_cxp, hh, value_step]
