@@ -37,7 +37,6 @@ theorem eval6 (rep : H2) (base : worstCost 5=15) (n k : ℕ)
   have sq : k ≤ k^2 := by nlinarith [Nat.mul_le_mul_left k pos]
   have big : 12*k ≤ 26*k^2 := by omega
   have squares := congrArg (fun m : ℕ => m^2) size
-  dsimp only at squares
   zify [big] at formula squares ⊢
   push_cast at *
   nlinarith
@@ -51,7 +50,6 @@ theorem eval5 (rep : H2) (base : worstCost 4=7) (n k : ℕ)
   have sq : k ≤ k^2 := by nlinarith [Nat.mul_le_mul_left k pos]
   have big : 10*k ≤ 17*k^2 := by omega
   have squares := congrArg (fun m : ℕ => m^2) size
-  dsimp only at squares
   zify [big] at formula squares ⊢
   push_cast at *
   nlinarith
@@ -65,7 +63,6 @@ theorem eval12 (rep : H2) (base : worstCost 11=65) (n k : ℕ)
   have sq : k ≤ k^2 := by nlinarith [Nat.mul_le_mul_left k pos]
   have big : 24*k ≤ 88*k^2 := by omega
   have squares := congrArg (fun m : ℕ => m^2) size
-  dsimp only at squares
   zify [big] at formula squares ⊢
   push_cast at *
   nlinarith
@@ -79,7 +76,6 @@ theorem eval10 (rep : H2) (base : worstCost 9=37) (n k : ℕ)
   have sq : k ≤ k^2 := by nlinarith [Nat.mul_le_mul_left k pos]
   have big : 20*k ≤ 60*k^2 := by omega
   have squares := congrArg (fun m : ℕ => m^2) size
-  dsimp only at squares
   have tail : 3 ≤ 60*k^2-20*k := by omega
   zify [big,tail] at formula squares ⊢
   push_cast at *
@@ -94,7 +90,6 @@ theorem eval17 (rep : H2) (base : worstCost 16=124) (n k : ℕ)
   have sq : k ≤ k^2 := by nlinarith [Nat.mul_le_mul_left k pos]
   have big : 34*k ≤ 161*k^2 := by omega
   have squares := congrArg (fun m : ℕ => m^2) size
-  dsimp only at squares
   have tail : 3 ≤ 161*k^2-34*k := by omega
   zify [big,tail] at formula squares ⊢
   push_cast at *
@@ -109,7 +104,6 @@ theorem eval30 (rep : H2) (base : worstCost 29=443) (n k : ℕ)
   have sq : k ≤ k^2 := by nlinarith [Nat.mul_le_mul_left k pos]
   have big : 60*k ≤ 506*k^2 := by omega
   have squares := congrArg (fun m : ℕ => m^2) size
-  dsimp only at squares
   have tail : 3 ≤ 506*k^2-60*k := by omega
   zify [big,tail] at formula squares ⊢
   push_cast at *
