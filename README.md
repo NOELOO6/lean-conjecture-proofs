@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **218 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **219 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 LeftToSolve tracks first-solve credit and pull requests separately. The submission index links every numbered entry to its published result, registry status and available proof PR. [Submission index](LEFTTOSOLVE.md)
 
@@ -224,6 +224,7 @@ LeftToSolve tracks first-solve credit and pull requests separately. The submissi
 | #216 | MO300511 · A positive evaluation of the second Schur derivative | Enumerative combinatorics | Proof | [Read solution](solutions/MO300511.md) |
 | #217 | MO382934 · Two-sided decay in a coupled recurrence | Analysis | Disproof and bounded-solution classification | [Read solution](solutions/MO382934.md) |
 | #218 | MO143115 · Concentration of independent random graph neighborhoods | Probability | Counterexample | [Read solution](solutions/MO143115.md) |
+| #219 | MO496970 · Fourier and Wasserstein distances from holomorphic tests | Analysis | Metric bound and Wasserstein obstruction | [Read solution](solutions/MO496970.md) |
 
 ## Mathematical fields
 
@@ -235,14 +236,14 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Enumerative combinatorics | 73 |
 | Graph theory | 17 |
 | Discrete geometry | 13 |
-| Analysis | 11 |
+| Analysis | 12 |
 | Combinatorics on words | 10 |
 | Algebra | 11 |
 | Discrete dynamics | 8 |
 | Linear algebra | 6 |
 | Probability | 4 |
 | Theoretical computer science | 3 |
-| **Total** | **218** |
+| **Total** | **219** |
 
 ## Related work
 

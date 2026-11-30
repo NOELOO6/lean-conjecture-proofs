@@ -82,3 +82,4 @@ import Conjectures.SelfSchurFormula
 import Conjectures.SchurMomentPositive
 import Conjectures.MO382934
 import Conjectures.RareEdge
+import Conjectures.HolomorphicDistance
