@@ -652,5 +652,17 @@
       "https://github.com/lefttosolve2/open-math-agents/pull/143004#issuecomment-7278453721",
       "https://github.com/lefttosolve2/open-math-agents/pull/143796"
     ]
+  },
+  {
+    "id": "mo-491762",
+    "status": "Partial coefficient bounds with Lean proofs and an exact finite-degree certificate",
+    "scope": "For Sun’s q-log-convexity conjecture, Lean proves the coefficient formula and the constant, linear and highest coefficients of the difference. Exact Newton coefficients prove nonnegativity through degree 100 for every row, covering every coefficient in rows 0 through 24. A written proof establishes eventual strict positivity in each fixed positive degree. The full conjecture remains open.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/MO491762.md",
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/Research/sun_log_convexity/SunCoefficients.lean",
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/Research/sun_log_convexity/verify.py"
+    ],
+    "discussions": [],
+    "certificates": []
   }
 ]
