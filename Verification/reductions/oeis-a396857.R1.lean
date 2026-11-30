@@ -76,13 +76,13 @@ theorem gap_self {x y : ℕ} (hx : 8 ≤ x) (h : x < y) : x^x+16777212 < y^y := 
   have h0 := self_mono (by decide : 1 ≤ 8) hx
   have hpos : (16777212:ℕ) < 8*(8^8) := by decide
   have hp := Nat.mul_le_mul hx h0
-  have h1 := Nat.pow_le_pow_left (Nat.le_succ x) x
-  have h2 := self_mono (show 1 ≤ x+1 by omega) (show x+1 ≤ y by omega)
-  rw [pow_succ] at h2
-  have h3 := Nat.mul_le_mul_right (x+1) h1
-  rw [Nat.mul_add, Nat.mul_one] at h3
+  have h1 : x^x ≤ (x+1)^x := Nat.pow_le_pow_left (Nat.le_succ x) x
   rw [Nat.mul_comm x (x^x)] at hp
-  omega
+  calc
+    x^x+16777212 < x^x*(x+1) := by rw [Nat.mul_add,Nat.mul_one]; omega
+    _ ≤ (x+1)^x*(x+1) := Nat.mul_le_mul_right _ h1
+    _ = (x+1)^(x+1) := (pow_succ _ _).symm
+    _ ≤ y^y := self_mono (show 1≤x+1 by omega) (show x+1≤y by omega)
 
 theorem small_real (x : ℕ) (hx : x ∈ smallTowers) :
     ∃ a h : ℕ, 2 ≤ a ∧ 2 ≤ h ∧ tower a h=x := by
@@ -109,7 +109,7 @@ theorem classify (rows : List (ℕ × ℕ × ℕ))
     ∃ r ∈ rows, tower a (h+1)=r.1^r.2.1 := by
   by_cases ht : h=1
   · subst h
-    change a^a ∈ smallTowers ∨ (∃ x : ℕ, 9 ≤ x ∧ a^a=x^x) ∨ ∃ r ∈ rows, a^a=r.1^r.2.1
+    simp only [tower,pow_one]
     by_cases hs : a ≤ 8
     · exact Or.inl (small_self ha hs)
     · exact Or.inr (Or.inl ⟨a,by omega,rfl⟩)
