@@ -2,6 +2,14 @@
 
 The earlier submission snapshot covers 99 registered OEIS entries from 28–29 November. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).
 
+## MO437509 · A closed form for A347205
+
+The signed proof covers the binary formula for every positive index and every nonnegative parameter. It passed the pinned checker and is attached to the proposed statement, pending its review. [Explanation and Lean proof](solutions/MO437509.md) · [Submission on PR #118468](https://github.com/lefttosolve2/open-math-agents/pull/118468#issuecomment-7266536353)
+
+## A167154 · Parity changes among omitted integers
+
+Consecutive omissions differ by two or three, so their parities change exactly at gaps of three. The signed proof includes existence and lexicographic minimality of the sequence and passed the pinned checker. It is attached to the proposed statement. [Explanation and Lean proof](solutions/A167154.md) · [Submission on PR #121180](https://github.com/lefttosolve2/open-math-agents/pull/121180#issuecomment-7266089035)
+
 ## A272901 · The first zero among differences of divisor records
 
 The first zero occurs at index 151. The proof certifies the first 150 witnesses and excludes every positive separation by the 151st record, 56,548,800. The standalone theorem passed the pinned checker. [Explanation and Lean proof](solutions/A272901.md) · [Proof PR #128154](https://github.com/lefttosolve2/open-math-agents/pull/128154)

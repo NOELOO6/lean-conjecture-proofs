@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **199 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **200 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -203,6 +203,7 @@ Lean-verified results for **199 OEIS problems**. Each solution includes the math
 | #197 | A034383 · Labelled groups at adjacent orders | Algebra | Complete Lean proof | [Read solution](solutions/A034383.md) |
 | #198 | A272901 · The first zero among differences of divisor records | Number theory | Proof | [Read solution](solutions/A272901.md) |
 | #199 | A167154 · Parity changes among omitted integers | Discrete dynamics | Proof | [Read solution](solutions/A167154.md) |
+| #200 | MO437509 · A closed form for A347205 at binary-reversed arguments | Enumerative combinatorics | Proof | [Read solution](solutions/MO437509.md) |
 
 ## Mathematical fields
 
@@ -211,7 +212,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Mathematical field | Problems |
 | --- | ---: |
 | Number theory | 62 |
-| Enumerative combinatorics | 59 |
+| Enumerative combinatorics | 60 |
 | Graph theory | 17 |
 | Discrete geometry | 11 |
 | Analysis | 10 |
@@ -221,7 +222,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 6 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **198** |
+| **Total** | **200** |
 
 ## Related work
 
