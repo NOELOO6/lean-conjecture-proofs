@@ -25,7 +25,7 @@ theorem growing : ∀ j : ℕ, 58 ≤ j →
     rw [pow_succ]
     have hd : 24 + 10^10 * (2*(j+1)+2) * (2*(j+1)+3) ≤
          2*(24+10^10*(2*j+2)*(2*j+3)) := by nlinarith
-    omega
+    exact hd.trans_lt ((Nat.mul_lt_mul_of_pos_left ih (by decide : 0 < 2)).trans_eq (Nat.mul_comm _ _))
 
 theorem low_linear : ∀ j : ℕ, 2 ≤ j → j+2 ≤ 2^j := by
   intro j hj
