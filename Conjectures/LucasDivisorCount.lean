@@ -35,7 +35,7 @@ namespace LucasDivisorCount
 open OMA.S_oeis_a330777
 open scoped goldenRatio
 
-private theorem positive (n : ℕ) : 0 < lucas n := by
+theorem positive (n : ℕ) : 0 < lucas n := by
   induction n using Nat.twoStepInduction with
   | zero => decide
   | one => decide
@@ -47,7 +47,7 @@ private theorem rising : StrictMono (fun n => lucas (n+1)) := by
   change lucas (n+1) < lucas (n+1)+lucas n
   exact Nat.lt_add_of_pos_right (positive n)
 
-private theorem rise {a b : ℕ} (a1 : 1 ≤ a) (ab : a < b) : lucas a < lucas b := by
+theorem rise {a b : ℕ} (a1 : 1 ≤ a) (ab : a < b) : lucas a < lucas b := by
   obtain ⟨x,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show a ≠ 0 by omega)
   obtain ⟨y,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show b ≠ 0 by omega)
   exact rising (by omega : x < y)
@@ -60,7 +60,7 @@ private theorem gap {a b : ℕ} (ab : a+2 ≤ b) : lucas a < lucas b := by
     · exact (by decide : lucas 0 < lucas 2).trans (rise (by decide) e)
   · exact rise (by omega) (by omega)
 
-private theorem binet (n : ℕ) : (lucas n : ℝ) = φ^n+ψ^n := by
+theorem binet (n : ℕ) : (lucas n : ℝ) = φ^n+ψ^n := by
   induction n using Nat.twoStepInduction with
   | zero => norm_num [lucas]
   | one => simpa [lucas] using Real.goldenRatio_add_goldenConj.symm
