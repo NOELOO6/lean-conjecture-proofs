@@ -225,6 +225,17 @@
     "discussion": "https://github.com/lefttosolve2/open-math-agents/pull/10230#issuecomment-7268965769"
   },
   {
+    "id": "oeis-a185095",
+    "parentPR": 139883,
+    "parentBlob": "14af3361d8b9b1b8ff93db4806dccb37e3e2ebae",
+    "proof": "https://github.com/NOELOO6/open-math-agents/blob/598523740e7b5de56d5a7437ae757df920978200/proofs/oeis-a185095.lean",
+    "proofBlob": "98e588e255e867bc2177a3f3825b387b7238e308",
+    "dependencies": {
+      "statements/oeis-a185095.lean": "14af3361d8b9b1b8ff93db4806dccb37e3e2ebae"
+    },
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46364240899"
+  },
+  {
     "id": "oeis-a185726",
     "parentPR": 117837,
     "parentBlob": "7fe43b3ebfc15d1204d1c5144d1a553394244286",
@@ -462,6 +473,14 @@
     "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46351751428"
   },
   {
+    "id": "oeis-a331905",
+    "parentPR": 103949,
+    "parentBlob": "034a1632fafa6fddb34483c488f4adc223fc159d",
+    "proof": "https://github.com/NOELOO6/open-math-agents/blob/7294c76b8e0ff0f9f2f97338400c57545de63855/proofs/oeis-a331905.lean",
+    "proofBlob": "9ee44849da7e867c84bee2eb16890df007207d31",
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46363780003"
+  },
+  {
     "id": "oeis-a333086",
     "parentPR": 119713,
     "parentBlob": "54858b51d9bc67b656b579cd41a8d0bdfd9452e7",
@@ -523,6 +542,14 @@
     "proofBlob": "4304ef4b8712fb9f823e1a1ba87d382d9efe0f9f",
     "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46356677161",
     "discussion": "https://github.com/lefttosolve2/open-math-agents/pull/100787#issuecomment-7269402815"
+  },
+  {
+    "id": "oeis-a360753",
+    "parentPR": 100787,
+    "parentBlob": "9f8fa22bf700a334a8d9a1df3159e1f39d83e7f9",
+    "proof": "https://github.com/NOELOO6/open-math-agents/blob/e82c8d709642cf15f167581fb28ce6c7a5f71b60/proofs/oeis-a360753.lean",
+    "proofBlob": "40f68191854f17f147464db2e7e4d07f205428d6",
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46366432161"
   },
   {
     "id": "oeis-a376842",
