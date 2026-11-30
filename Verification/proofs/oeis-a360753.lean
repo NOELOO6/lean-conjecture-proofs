@@ -499,11 +499,11 @@ private lemma B_coeff (n c : ℕ) : (B n c:ℚ)=(fallingPoly n).coeff c := by
       by_cases hj:c≤j.val
       · simp [hj,ih j j.isLt c]
       · simp [hj,fall_high j c (by omega)]
-    push_cast
+    rw [Int.cast_neg,Int.cast_sum]
     rw [← Fin.sum_univ_eq_sum_range] at expansion
     change (∑ j : Fin n,(A n j:ℚ)*(fallingPoly j).coeff c)+(1:ℚ)*(fallingPoly n).coeff c =
       (if c=n then 1 else 0) at expansion
-    simp [Ne.symm diag] at expansion
+    simp only [one_mul,if_neg (Ne.symm diag)] at expansion
     simp_rw [jterm];linarith
 
 private noncomputable def entry (s d r : ℕ) : ℚ := coord falling (X^s * falling d) r
@@ -701,6 +701,83 @@ private lemma D_zero_recur (n : ℕ) :
   have van : atCoeff (rise (n+1)) 0 0=0 := by
     simp only [atCoeff,taylor_coeff_zero,rise_at_zero]
   simp [van];ring
+
+private lemma D_diag (r : ℕ) : Dtab r r=1 := by
+  have eq:=(inverse_blocks r r).2.2.1
+  rw [product,sum_range_succ,show Ctab r r=1 from shifted_diag 0 r,one_mul] at eq
+  rw [sum_eq_zero fun j hj => mul_eq_zero_of_right _ (coord_high _ _ (mem_range.mp hj))] at eq
+  simpa using eq
+
+private lemma signed_diag (r : ℕ) : A354795 (r+1) (r+1)=1 := by
+  rw [A354795,t];simp
+
+private lemma signed_high (r k : ℕ) (hr:r<k) : A354795 (r+1) (k+1)=0 := by simp [A354795,hr]
+
+private lemma signed_recur (n k : ℕ) (hk:k≤n) :
+    A354795 (n+3) (k+2)=((n:ℤ)-k)*A354795 (n+2) (k+2)+A354795 (n+2) (k+1)-
+      (n+2:ℤ)*A354795 (n+1) (k+1) := by
+  have h3 : ¬n+3<k+2 := by omega
+  have h2 : ¬n+2<k+2 := by omega
+  have h21 : ¬n+2<k+1 := by omega
+  have h1 : ¬n+1<k+1 := by omega
+  simp only [A354795,if_neg h3,if_neg h2,if_neg h21,if_neg h1]
+  rw [t (n+3) (k+2)]
+  simp only [if_neg h3,if_neg (show n+3≠k+2 by omega),if_neg (show k+2≠0 by omega),
+    show n+3-2=n+1 by omega,show n+3-1=n+2 by omega,show k+2-1=k+1 by omega,
+    show n+3-(k+2)=(n-k)+1 by omega,show n+2-(k+2)=n-k by omega,
+    show n+2-(k+1)=(n-k)+1 by omega,show n+1-(k+1)=n-k by omega,pow_succ]
+  push_cast;ring
+
+private lemma signed_zero (n : ℕ) :
+    A354795 (n+3) 1=(n+1:ℤ)*A354795 (n+2) 1 := by
+  have z (m : ℕ) : t (m+1) 0=0 := by rw [t];simp
+  simp only [A354795,if_neg (show ¬n+3<1 by omega),if_neg (show ¬n+2<1 by omega),
+    show n+3-1=n+2 by omega,show n+2-1=n+1 by omega]
+  rw [t (n+3) 1]
+  simp only [if_neg (show ¬n+3<1 by omega),if_neg (show n+3≠1 by omega),if_neg (by decide : (1:ℕ)≠0),
+    show n+3-2=n+1 by omega,show n+3-1=n+2 by omega,show 1-1=0 by decide,z,mul_zero,zero_sub,add_zero]
+  rw [pow_succ _ (n+1)]
+  push_cast;ring
+
+private lemma signed_D (r k : ℕ) : (A354795 (r+1) (k+1):ℚ)=Dtab r k := by
+  induction r using Nat.strong_induction_on generalizing k with
+  | h r ih =>
+    by_cases high:r<k
+    · rw [signed_high r k high,show Dtab r k=0 from coord_high _ _ high];rfl
+    by_cases diag:r=k
+    · subst k;rw [signed_diag,D_diag];rfl
+    cases r with
+    | zero => omega
+    | succ r =>
+      cases r with
+      | zero =>
+        obtain rfl : k=0 := by omega
+        rw [D_coeff]
+        norm_num [A354795,t,rise,atCoeff]
+      | succ n =>
+        cases k with
+        | zero =>
+          rw [signed_zero n,D_zero_recur]
+          push_cast
+          rw [ih (n+1) (by omega) 0]
+        | succ k =>
+          rw [signed_recur n k (by omega),D_recur n k]
+          push_cast
+          rw [ih (n+1) (by omega) (k+1),ih (n+1) (by omega) k,ih n (by omega) k]
+
+theorem registered_formula : ∀ n k : ℕ, 1≤k → k≤n →
+    T_inv n k=A354795 n k-((n:ℤ)-1)*A354795 (n-1) k := by
+  intro n k positive order
+  obtain ⟨j,rfl⟩ : ∃ j,k=j+1 := ⟨k-1,by omega⟩
+  obtain ⟨r,rfl⟩ : ∃ r,n=r+1 := ⟨n-1,by omega⟩
+  cases r with
+  | zero =>
+    obtain rfl : j=0 := by omega
+    norm_num [T_inv,signed_diag]
+  | succ r =>
+    apply Int.cast_injective (α:=ℚ)
+    push_cast
+    rw [inv_block,signed_D,signed_D,S_from_D];ring
 
 end Original360753
 
