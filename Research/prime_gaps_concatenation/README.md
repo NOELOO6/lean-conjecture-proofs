@@ -1,0 +1,39 @@
+# A counterexample to Firoozbakht’s prime concatenation conjecture
+
+Let $p_n$ denote the $n$th prime, starting at $p_1=2$. Write $F(n,k)$ for the decimal concatenation of the first $n$ primes, with the same nonnegative integer $k$ inserted in every gap. The separator $0$ has one digit. There is an index
+
+$$279238341033927\le n\le279238341052781$$
+
+with $n\not\equiv1\pmod3$ such that **every** $F(n,k)$ is divisible by 11. All these numbers exceed 11. Hence there is no prime concatenation at this index, even with an arbitrarily large separator. This refutes the 2003 conjecture in both its positive and exceptional-set formulations. [Firoozbakht’s A083677](https://oeis.org/A083677) · [Companion A083684](https://oeis.org/A083684)
+
+## The two gap coefficients
+
+For a fixed digit length $d$ of $k$, write $F(n,k)\equiv A_d(n)+B_d(n)k\pmod{11}$. At $n=1$ the coefficients are $2,0$. Appending the separator and an $e$-digit prime $p$ gives
+
+$$A'_d=(-1)^{d+e}A_d+p,\qquad B'_d=(-1)^{d+e}B_d+(-1)^e\pmod{11}.$$
+
+This follows directly from $10\equiv-1\pmod{11}$ and decimal place value. In particular there are just two coefficient pairs, one for odd widths and one for even widths. The earlier reduction by **jgx0** established the fixed-width affine formula and studied modular obstructions at small indices. [Earlier LeftToSolve reduction](https://github.com/lefttosolve2/open-math-agents/pull/119725)
+
+Set $N=\pi(10^{16})=279238341033925$. The gap coefficients after the first $N$ primes are
+
+$$ (B_{\rm odd}(N),B_{\rm even}(N))=(2,0) \pmod{11}.$$
+
+To check this, start at $n=1$ and apply the displayed recurrence in blocks of equal prime digit length. The first block has three further primes after 2. At length $e>1$ the block has $\pi(10^e)-\pi(10^{e-1})$ primes. A map $x\mapsto x+b$ iterated $h$ times gives $x+hb$, and $x\mapsto -x+b$ is an involution. The script below includes the 16 published counts it uses. [Prime counts at powers of ten](https://oeis.org/A006880/b006880.txt)
+
+## Eliminating both unknown constants
+
+Let $q_i=p_{N+i}$, and for $t$ even define
+
+$$ S_t=\sum_{i=1}^{t}q_i,\qquad H_t=\sum_{i=1}^{t}(-1)^i q_i.$$
+
+The primes used below have 17 digits. An odd separator width therefore updates its constant by $A\mapsto A+q_i$ and its coefficient by $B\mapsto B-1$. An even width updates the two residues by $A\mapsto -A+q_i$ and $B\mapsto -B-1$. At every $t\equiv2\pmod{22}$, both gap coefficients vanish, and the two constants become
+
+$$ A_{\rm odd}(N)+S_t,\qquad A_{\rm even}(N)+H_t.$$
+
+Enumerate the primes in $(10^{16},10^{16}+692419]$, keeping the offsets $t$ with $t\equiv2\pmod{22}$ and $N+t\not\equiv1\pmod3$. The pairs $(S_t,H_t)\bmod11$ attain all 121 possible values. In particular one retained offset cancels both unknown constants simultaneously. Its index satisfies the conjecture’s eligibility conditions, and $11\mid F(N+t,k)$ for every $k$. This proves the claimed counterexample. The certificate identifies a list of 121 candidate indices, which suffices for the existential assertion.
+
+## Reproducing the finite check
+
+Run `python3 verify.py`. It checks the gap coefficients, sieves the interval by all primes up to the exact square root of the upper endpoint, counts 18,856 primes, and prints one offset for each of the 121 residue pairs. The rows are indexed by $S_t$ and the columns by $H_t$, starting at zero. The largest offset in the table is 18,856. The prime counts through $10^{16}$ are tabulated inputs. [Verifier](verify.py)
+
+The complete disproof uses the published prime counts and the finite certificate. Formal verification of the full statement is still in progress.
