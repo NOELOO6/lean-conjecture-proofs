@@ -56,23 +56,8 @@ private theorem local_weight {n : ℕ} (i j x y : Fin n) (a : F) :
       (if x.val+1=i.val+2 ∧ y=j then a else 0) +
       (if x=i ∧ y.val+1=j.val then a else 0) +
       (if x=i ∧ y.val+1=j.val+2 then a else 0) := by
-  simp only [←Fin.val_inj,Nat.dist]
-  by_cases h : i.val-x.val+(x.val-i.val)+(j.val-y.val+(y.val-j.val))≤1
-  · rw [if_pos h,one_mul]
-    by_cases e : x.val=i.val ∧ y.val=j.val
-    · simp [e.1,e.2]
-    by_cases l : x.val+1=i.val ∧ y.val=j.val
-    · simp [if_pos l,if_neg e,show ¬x.val+1=i.val+2 by omega,
-        show ¬x.val=i.val by omega]
-    by_cases r : x.val+1=i.val+2 ∧ y.val=j.val
-    · simp [if_pos r,if_neg l,if_neg e,show ¬x.val=i.val by omega]
-    by_cases u : x.val=i.val ∧ y.val+1=j.val
-    · simp [if_pos u,if_neg r,if_neg l,if_neg e,show ¬y.val+1=j.val+2 by omega]
-    have d : x.val=i.val ∧ y.val+1=j.val+2 := by omega
-    simp [if_pos d,if_neg u,if_neg r,if_neg l,if_neg e]
-  · rw [if_neg h,zero_mul]
-    repeat rw [if_neg (by omega)]
-    simp
+  split_ifs <;> simp only [one_mul,zero_mul,add_zero,zero_add]
+    <;> (exfalso; simp only [←Fin.val_inj,Nat.dist] at *; omega)
 
 private theorem sum_xy {n : ℕ} (a : Board n) (p q : Fin n → Prop)
     [DecidablePred p] [DecidablePred q] :
@@ -96,6 +81,8 @@ theorem toggle_eq {n : ℕ} (a : Board n) (i j : Fin n) :
     sum_xy a (fun x => x.val+1=i.val+2) (·=j),sum_xy a (·=i) (fun y => y.val+1=j.val),
     sum_xy a (·=i) (fun y => y.val+1=j.val+2)]
   simp only [sum_ite_eq',mem_univ,if_true,row,sample_in]
+  have erow : row a (j.val+1) = fun x => a (x,j) := by funext x; exact sample_in _ j
+  rw [erow]
   change _ = a (i,j) + (sample (fun x => a (x,j)) i.val +
     sample (fun x => a (x,j)) (i.val+2)) + sample (fun y => a (i,y)) j.val +
     sample (fun y => a (i,y)) (j.val+2)
@@ -123,6 +110,58 @@ theorem row_recurrence {n : ℕ} (a : Board n) (silent : (toggleMatrix n).mulVec
     _ = (t+t)+row a (j.val+2) i := by rw [two_zero]
     _ = t := by rw [add_assoc,eqn,add_zero]
 
+theorem chase_silent {n : ℕ} (a : Board n) (h : (toggleMatrix n).mulVec a=0)
+    (k : ℕ) (hk : k≤n+1) : row a k = chase (row a 1) k := by
+  induction k using Nat.strong_induction_on with
+  | h k ih =>
+    match k with
+    | 0 => ext i; simp [row,chase]
+    | 1 => rfl
+    | j+2 =>
+      have hj : j<n := by omega
+      rw [row_recurrence a h ⟨j,hj⟩,ih (j+1) (by omega) (by omega),ih j (by omega) (by omega)]
+      rfl
+
+def fromFirst {n : ℕ} (v : Row n) : Board n := fun xy => chase v (xy.2.val+1) xy.1
+
+theorem row_fromFirst {n : ℕ} (v : Row n) (terminal : chase v (n+1)=0)
+    (k : ℕ) (hk : k≤n+1) : row (fromFirst v) k=chase v k := by
+  by_cases hz : k=0
+  · subst k; ext i; simp [row,chase]
+  by_cases he : k=n+1
+  · subst k; rw [terminal]; ext i; simp [row]
+  obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hz
+  have hj : j<n := by omega
+  ext i
+  exact sample_in _ (⟨j,hj⟩ : Fin n)
+
+theorem fromFirst_silent {n : ℕ} (v : Row n) (terminal : chase v (n+1)=0) :
+    (toggleMatrix n).mulVec (fromFirst v)=0 := by
+  funext xy
+  obtain ⟨i,j⟩ := xy
+  rw [toggle_eq,row_fromFirst v terminal _ (by have := j.isLt; omega),
+    row_fromFirst v terminal _ (by have := j.isLt; omega),row_fromFirst v terminal _ (by have := j.isLt; omega)]
+  change (chase v (j.val+1) i + path n (chase v (j.val+1)) i + chase v j.val i) +
+    (chase v (j.val+1) i + path n (chase v (j.val+1)) i + chase v j.val i)=0
+  exact two_zero _
+
+/-- First-row chasing bijects silent toggle patterns with rows satisfying the far boundary. -/
+def kernelEquiv (n : ℕ) :
+    {a : Board n // (toggleMatrix n).mulVec a=0} ≃ {v : Row n // chase v (n+1)=0} where
+  toFun a := ⟨row a.1 1, by rw [←chase_silent a.1 a.2 _ (by omega)]; ext i; simp [row]⟩
+  invFun v := ⟨fromFirst v.1,fromFirst_silent v.1 v.2⟩
+  left_inv a := by
+    apply Subtype.ext
+    funext xy
+    obtain ⟨i,j⟩ := xy
+    change chase (row a.1 1) (j.val+1) i = a.1 (i,j)
+    rw [←chase_silent a.1 a.2 _ (by have := j.isLt; omega)]
+    exact sample_in _ j
+  right_inv v := by
+    apply Subtype.ext
+    exact row_fromFirst v.1 v.2 1 (by omega)
+
+#print axioms kernelEquiv
 #print axioms toggle_eq
 #print axioms row_recurrence
 end LightsGrid
