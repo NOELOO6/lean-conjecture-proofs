@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: lefttosolve2/open-math-agents
-          ref: 65e063b1636c122154af9a418835b749e46c8673
+          ref: 1fbe7c236e54f1537243c5bc5ea0ee3d57dd1d2e
           path: oma
           sparse-checkout: |
             data
@@ -36,27 +36,42 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib
-      - name: Check archival statements in Lean and record their official catalogue eligibility
-        working-directory: oma
-        run: |
-          mkdir -p statements
-          for draft in ../Drafts/oeis-a*.lean; do
-            problem=$(basename "$draft")
-            cp "$draft" "statements/$problem"
-            python3 -I tools/lint.py "statements/$problem" data/catalog.json > /tmp/lint.json || true
-            python3 -c 'import json; v=json.load(open("/tmp/lint.json")); print(v.get("problem"), v.get("errors"), flush=True)'
-            (cd ../formal-conjectures && lake env lean "$GITHUB_WORKSPACE/Drafts/$problem")
-          done
-      - name: Verify oeis-a319317
+      - name: Verify oeis-a295089
         if: always() && !cancelled()
         working-directory: oma
         run: |
           mkdir -p statements reductions proofs
-          cp ../Verification/statements/oeis-a319317.lean statements/oeis-a319317.lean
-          cp ../Verification/proofs/oeis-a319317.lean proofs/oeis-a319317.lean
+          cp ../Verification/statements/oeis-a295089.lean statements/oeis-a295089.lean
+          cp ../Verification/proofs/oeis-a295089.lean proofs/oeis-a295089.lean
           export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
-          tools/check.sh proofs/oeis-a319317.lean /tmp/verdict.json || { jq -c '{file,verdict,reason,diagnostic:(.log[-1800:])}' /tmp/verdict.json; exit 1; }
-          cat /tmp/verdict.json | jq -c '{file,verdict,reason}'
+          result=0
+          tools/check.sh proofs/oeis-a295089.lean /tmp/oeis-a295089.json || result=$?
+          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a295089.json | head -110
+          exit "$result"
+      - name: Verify oeis-a185095
+        if: always() && !cancelled()
+        working-directory: oma
+        run: |
+          mkdir -p statements reductions proofs
+          cp ../Verification/statements/oeis-a185095.lean statements/oeis-a185095.lean
+          cp ../Verification/proofs/oeis-a185095.lean proofs/oeis-a185095.lean
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          result=0
+          tools/check.sh proofs/oeis-a185095.lean /tmp/oeis-a185095.json || result=$?
+          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a185095.json | head -110
+          exit "$result"
+      - name: Verify oeis-a081278
+        if: always() && !cancelled()
+        working-directory: oma
+        run: |
+          mkdir -p statements reductions proofs
+          cp ../Verification/statements/oeis-a081278.lean statements/oeis-a081278.lean
+          cp ../Verification/proofs/oeis-a081278.lean proofs/oeis-a081278.lean
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          result=0
+          tools/check.sh proofs/oeis-a081278.lean /tmp/oeis-a081278.json || result=$?
+          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a081278.json | head -110
+          exit "$result"
       - name: Verify oeis-a130012.R1.H1
         if: always() && !cancelled()
         working-directory: oma
@@ -66,5 +81,13 @@ jobs:
           cp ../Verification/reductions/oeis-a130012.R1.lean reductions/oeis-a130012.R1.lean
           cp ../Verification/proofs/oeis-a130012.R1.H1.lean proofs/oeis-a130012.R1.H1.lean
           export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
-          tools/check.sh proofs/oeis-a130012.R1.H1.lean /tmp/verdict.json || { jq -c '{file,verdict,reason,diagnostic:(.log[-1800:])}' /tmp/verdict.json; exit 1; }
-          cat /tmp/verdict.json | jq -c '{file,verdict,reason}'
+          result=0
+          tools/check.sh proofs/oeis-a130012.R1.H1.lean /tmp/oeis-a130012.R1.H1.json || result=$?
+          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a130012.R1.H1.json | head -110
+          exit "$result"
+      - name: Retain complete checker verdicts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recognition-transfer-verdicts
+          path: /tmp/oeis-*.json
