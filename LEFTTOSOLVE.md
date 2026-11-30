@@ -40,7 +40,7 @@ The signed H2 proof is queued for submission when the registered reduction match
 
 ## A336344 · Continued fractions after squaring
 
-In each remaining even progression, fewer than $2.9\times10^{-22}$ of the terms can be counterexamples in upper natural density. [Proof and two independent enumerations](solutions/A336344.md)
+The signed affine proof covers 112 residue classes modulo 2,048. In each remaining even progression, fewer than $2.9\times10^{-22}$ of the terms can be counterexamples in upper natural density. [Proof and two independent enumerations](solutions/A336344.md) · [Proposed reduction](https://github.com/lefttosolve2/open-math-agents/pull/151474)
 
 ## A343419 · Directed difference sets
 

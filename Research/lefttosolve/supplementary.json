@@ -604,12 +604,21 @@
   },
   {
     "id": "oeis-a336344",
-    "status": "Partial result on a registered root",
-    "scope": "In each remaining even progression the upper density of possible counterexamples is below 2.9 × 10⁻²². The complete-block bound is proved in Lean. Two exhaustive implementations agree on all 563 local counts.",
+    "status": "Verified reduction and signed proof of the affine step",
+    "scope": "49 infinite affine families cover 112 residues modulo 2048 among the open even progressions. In each progression the upper density of possible counterexamples is below 2.9 × 10⁻²². The sparse even case remains open.",
     "publications": [
       "https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A336344.md"
     ],
-    "discussions": [],
-    "certificates": []
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/151474"
+    ],
+    "certificates": [
+      {
+        "target": "oeis-a336344.R1.H2.R2.H2",
+        "parent": 151474,
+        "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46409881825",
+        "proof": "https://github.com/NOELOO6/open-math-agents/blob/f9cf678d7d584c883bfaa6aa6f5e74df061e342e/proofs/oeis-a336344.R1.H2.R2.H2.lean"
+      }
+    ]
   }
 ]
