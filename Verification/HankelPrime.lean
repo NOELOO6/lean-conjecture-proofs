@@ -234,6 +234,7 @@ theorem centered_clf {p : ℕ} (hp : p.Prime) (odd : p≠2) :
   have idx : p.choose 2=p*((p-1)/2) := by
     rw [Nat.choose_two_right,show p-1=2*((p-1)/2) by omega]
     rw [←Nat.mul_assoc,Nat.mul_comm p 2,Nat.mul_assoc,Nat.mul_div_cancel_left _ (by decide : 0<2)]
+    simp
   rw [idx,pow_mul,show (-1:ZMod (p^2))^p= -1 by
     exact (Odd.neg_one_pow ((Nat.odd_iff.mpr po)))] at hdet
   have res := (ZMod.intCast_eq_intCast_iff M.det ((-1)^((p-1)/2)) (p^2)).mp (by simpa [f] using hdet)

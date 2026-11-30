@@ -33,7 +33,7 @@ theorem ct_two (v u w : E) (m n : ℕ) :
     ∑ i ∈ range (m+1), ∑ j ∈ range (n+1),
       if v+i • u+j • w=0 then (m.choose i : ℤ)*(n.choose j : ℤ) else 0 := by
   rw [binomial,binomial]
-  rw [mul_sum (mon v) _ _,sum_mul,map_sum]
+  rw [mul_sum (range (m+1)) _ (mon v),sum_mul,map_sum]
   apply sum_congr rfl
   intro i _
   rw [mul_sum,map_sum]
@@ -62,14 +62,14 @@ theorem ct_blocks (k l : ℕ) :
       rw [if_neg]; intro eq; apply hj
       have h := congrArg Prod.snd eq
       simp [posX,posY] at h; omega
-    · simp
+    · simp [show l<2*l+1 by omega]
   · intro i _ hi
     apply sum_eq_zero
     intro j _
     rw [if_neg]; intro eq; apply hi
     have h := congrArg Prod.fst eq
     simp [posX,posY] at h; omega
-  · simp
+  · simp [show k<2*k+1 by omega]
 
 def cardinal (n : ℕ) : ℤ :=
   2^n * ∑ k ∈ range (n+1), (n.choose k : ℤ)*((2*k).choose k : ℤ)*((2*(n-k)).choose (n-k) : ℤ)
