@@ -900,7 +900,9 @@ lemma pf_eq (fuel n j : ℕ) (hn : n<fuel) : Pf fuel n j=FirstKind.P n j := by
     conv_rhs => rw [FirstKind.P]
     by_cases hz : n=0
     · subst n
-      by_cases hj : j<3 <;> simp [hj,show (j≤2) = (j<3) by omega]
+      by_cases hj : j<3
+      · simp [hj,show j≤2 by omega]
+      · simp [hj,show ¬j≤2 by omega]
     by_cases hj : j=1
     · simp [hz,hj,Nat.pos_of_ne_zero hz]
     simp only [hz,hj,false_or,if_false,dif_neg]
