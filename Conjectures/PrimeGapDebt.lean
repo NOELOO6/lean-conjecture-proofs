@@ -84,8 +84,8 @@ theorem unbounded_waiting_time : ¬ (∃ C : ℕ, ∀ p : ℕ, p.Prime →
     | zero => simp
     | succ N ih =>
       rw [Finset.sum_range_succ]
-      have hm := monoE (Nat.lt_succ_self N)
-      unfold gap
+      have hm : evenSopfr N ≤ evenSopfr (N+1) := monoE.monotone (Nat.le_succ N)
+      change (∑ j ∈ Finset.range N, gap j) + (evenSopfr (N+1) - evenSopfr N) + evenSopfr 0 = evenSopfr (N+1)
       omega
   let K := 40*(C+1)
   let L := 2*K*C+1
