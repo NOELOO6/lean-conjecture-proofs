@@ -33,9 +33,9 @@ theorem gamma_dup (n : ℕ) :
   induction n with
   | zero => norm_num [halfGamma]
   | succ n ih =>
-    rw [show 2*(n+1)+1=(2*n+1)+2 by omega, gamma_step _ (by omega),
-      show 2*(n+1)+2=(2*n+2)+2 by omega,gamma_step _ (by omega),
-      show 4*(n+1)+2=((4*n+2)+2)+2 by omega,gamma_step _ (by omega),
+    rw [show 2*(n+1)+1=(2*n+1)+2 by omega, gamma_step (2*n+1) (by omega),
+      show 2*(n+1)+2=(2*n+2)+2 by omega,gamma_step (2*n+2) (by omega),
+      show 4*(n+1)+2=((4*n+2)+2)+2 by omega,gamma_step ((4*n+2)+2) (by omega),
       gamma_step (4*n+2) (by omega),pow_succ,←ih]
     push_cast
     ring
@@ -86,9 +86,31 @@ theorem shift_a (m a b g : ℕ) (hm : 0<m) :
   have cz := shift z
   field_simp [(chain_pos ..).ne',(gamma_pos _).ne']
   linear_combination (norm := ring_nf)
-    chain b g m * chain (2+g) g m * chain z g m * halfGamma (z+g*m) * ca
-      - chain b g m * chain (2+g) g m * chain a g m * halfGamma (a+g*m) * cz
+    chain z g m * halfGamma (z+g*m) * ca
+      - chain a g m * halfGamma (a+g*m) * cz
 
+/-- Changing the dimension by one and shifting a removes one endpoint
+from each of the four gamma progressions. -/
+theorem raise_dim (m a b g : ℕ) :
+    sel (m+1) a b g * halfGamma (2+g) * halfGamma (a+b+2*(g*m)) =
+    sel m (a+g) b g * halfGamma a * halfGamma (b+g*m) * halfGamma (2+g+g*m) := by
+  cases m with
+  | zero =>
+    simp [sel,chain]
+    field_simp [(gamma_pos _).ne']
+  | succ k =>
+    let m := k+1
+    change sel (m+1) a b g * _ * _ = sel m (a+g) b g * _ * _ * _
+    have h : a+g+b+g*(m-1)=a+b+g*m := by dsimp [m]; simp [Nat.mul_succ]; omega
+    have hz : a+b+g*m+g*m=a+b+2*(g*m) := by omega
+    unfold sel
+    rw [h]
+    simp only [Nat.add_sub_cancel,chain_first a g m,chain_last b g m,
+      chain_last (2+g) g m, chain_last (a+b+g*m) g m, hz,pow_succ]
+    field_simp [(gamma_pos _).ne',(chain_pos ..).ne']
+    <;> ring
+
+#print axioms raise_dim
 #print axioms gamma_dup
 #print axioms shift_a
 end Wybourne

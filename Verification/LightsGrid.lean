@@ -1,5 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.CharP.Two
 import Mathlib.Data.Nat.Dist
 import Mathlib.Tactic
 
@@ -56,7 +57,22 @@ private theorem local_weight {n : ℕ} (i j x y : Fin n) (a : F) :
       (if x=i ∧ y.val+1=j.val then a else 0) +
       (if x=i ∧ y.val+1=j.val+2 then a else 0) := by
   simp only [←Fin.val_inj,Nat.dist]
-  split_ifs <;> try omega <;> simp_all
+  by_cases h : i.val-x.val+(x.val-i.val)+(j.val-y.val+(y.val-j.val))≤1
+  · rw [if_pos h,one_mul]
+    by_cases e : x.val=i.val ∧ y.val=j.val
+    · simp [e.1,e.2]
+    by_cases l : x.val+1=i.val ∧ y.val=j.val
+    · simp [if_pos l,if_neg e,show ¬x.val+1=i.val+2 by omega,
+        show ¬x.val=i.val by omega]
+    by_cases r : x.val+1=i.val+2 ∧ y.val=j.val
+    · simp [if_pos r,if_neg l,if_neg e,show ¬x.val=i.val by omega]
+    by_cases u : x.val=i.val ∧ y.val+1=j.val
+    · simp [if_pos u,if_neg r,if_neg l,if_neg e,show ¬y.val+1=j.val+2 by omega]
+    have d : x.val=i.val ∧ y.val+1=j.val+2 := by omega
+    simp [if_pos d,if_neg u,if_neg r,if_neg l,if_neg e]
+  · rw [if_neg h,zero_mul]
+    repeat rw [if_neg (by omega)]
+    simp
 
 private theorem sum_xy {n : ℕ} (a : Board n) (p q : Fin n → Prop)
     [DecidablePred p] [DecidablePred q] :
@@ -76,7 +92,9 @@ theorem toggle_eq {n : ℕ} (a : Board n) (i j : Fin n) :
     then (1:F) else 0)*a xy) = _
   simp_rw [local_weight]
   simp only [sum_add_distrib]
-  simp_rw [sum_xy]
+  rw [sum_xy a (·=i) (·=j), sum_xy a (fun x => x.val+1=i.val) (·=j),
+    sum_xy a (fun x => x.val+1=i.val+2) (·=j),sum_xy a (·=i) (fun y => y.val+1=j.val),
+    sum_xy a (·=i) (fun y => y.val+1=j.val+2)]
   simp only [sum_ite_eq',mem_univ,if_true,row,sample_in]
   change _ = a (i,j) + (sample (fun x => a (x,j)) i.val +
     sample (fun x => a (x,j)) (i.val+2)) + sample (fun y => a (i,y)) j.val +
@@ -90,7 +108,7 @@ def chase {n : ℕ} (first : Row n) : ℕ → Row n
   | 1 => first
   | k+2 => (1+path n) (chase first (k+1))+chase first k
 
-theorem two_zero (x : F) : x+x=0 := by exact add_self_eq_zero x
+theorem two_zero (x : F) : x+x=0 := by exact CharTwo.add_self_eq_zero x
 
 theorem row_recurrence {n : ℕ} (a : Board n) (silent : (toggleMatrix n).mulVec a=0)
     (j : Fin n) : row a (j.val+2) = (1+path n) (row a (j.val+1)) + row a j.val := by
