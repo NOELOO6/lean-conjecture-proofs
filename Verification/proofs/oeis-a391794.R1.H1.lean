@@ -3,6 +3,27 @@ import OMAReductions.R_oeis_a391794_R1
 /-! Proof of the coefficientwise parity and repeated-largest-part bound for the cubic-partition cutoff. The proof works over integer power series, derives the signed q-binomial identity to the required degree, and bounds the exception by the second difference of the cubic partition numbers. -/
 
 namespace A391794
+noncomputable section
+
+def geom (m : ℕ) : PowerSeries ℤ := PowerSeries.mk fun n => if m ∣ n then 1 else 0
+
+def ordPart (n : ℕ) : ℤ := PowerSeries.coeff n (∏ k ∈ Finset.range n, geom (k+1))
+
+def FitsA (a : ℕ → ℤ) : Prop := ∀ n : ℕ, ∃ M₀ : ℕ, ∀ M : ℕ, M₀ ≤ M →
+  PowerSeries.coeff n (∑ k ∈ Finset.range (2*M+1),
+    (-1 : PowerSeries ℤ)^k * ∏ j ∈ Finset.range k,(geom (j+2)*geom (2*j+2))) = a n
+
+def FitsB (b : ℕ → ℤ) : Prop := ∀ n : ℕ,
+  b n = PowerSeries.coeff n (∏ k ∈ Finset.range n,(geom (k+1)*geom (2*k+2)))
+
+/-- The integer bound from a largest-part injection and a signed parity count. -/
+def PairBound : Prop := ∀ a b : ℕ → ℤ, FitsA a → FitsB b → ∀ n : ℕ, 2 ≤ n →
+  |2*a n-(b n-b (n-1))| ≤ 2*|b n-2*b (n-1)+b (n-2)| + 16*(ordPart n+1)
+
+end
+end A391794
+
+namespace A391794
 open PowerSeries Finset
 noncomputable section
 
