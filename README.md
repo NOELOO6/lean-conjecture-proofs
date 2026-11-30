@@ -253,4 +253,4 @@ lake exe cache get
 LEAN_NUM_THREADS=1 MIMALLOC_PURGE_DELAY=0 lake build
 ```
 
-The full catalogue built successfully at commit `c27a4cc`, covering entries #1–#192. Later entries link to their own verification runs. [Full Lean build log](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46307669937) · [LeftToSolve submission history](LEFTTOSOLVE.md)
+Lean checked [catalogue entries #1–#203](https://github.com/NOELOO6/lean-conjecture-proofs/tree/fcb85abe926bb96b9b838051ce18695621b52659) together. Each solution also links to its own verification record. [Full Lean build log](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46341433955) · [LeftToSolve submission history](LEFTTOSOLVE.md)
