@@ -2,6 +2,10 @@
 
 The earlier submission snapshot covers 99 registered OEIS entries from 28–29 November. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).
 
+## MO474166 · A binomial-free algorithm for A329369
+
+The vector algorithm computes every term of the original recurrence. The signed proof passed the pinned checker and is attached to the proposed statement. [Explanation and Lean proof](solutions/MO474166.md) · [Submission on PR #122533](https://github.com/lefttosolve2/open-math-agents/pull/122533#issuecomment-7266894906)
+
 ## MO403711 · The triangle for an alternating binary subsequence
 
 The signed proof verifies the proposed triangle and gives its generalization to all real parameters. It passed the pinned checker and is attached to the proposed statement. [Explanation and Lean proof](solutions/MO403711.md) · [Submission on PR #118525](https://github.com/lefttosolve2/open-math-agents/pull/118525#issuecomment-7266294608)

@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **201 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **202 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -205,6 +205,7 @@ Lean-verified results for **201 problems** from the OEIS and MathOverflow. Each 
 | #199 | A167154 · Parity changes among omitted integers | Discrete dynamics | Proof | [Read solution](solutions/A167154.md) |
 | #200 | MO437509 · A closed form for A347205 at binary-reversed arguments | Enumerative combinatorics | Proof | [Read solution](solutions/MO437509.md) |
 | #201 | MO403711 · The DELTA triangle for an alternating binary subsequence | Enumerative combinatorics | Proof | [Read solution](solutions/MO403711.md) |
+| #202 | MO474166 · A binomial-free algorithm for A329369 | Enumerative combinatorics | Proof | [Read solution](solutions/MO474166.md) |
 
 ## Mathematical fields
 
@@ -213,7 +214,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Mathematical field | Problems |
 | --- | ---: |
 | Number theory | 62 |
-| Enumerative combinatorics | 61 |
+| Enumerative combinatorics | 62 |
 | Graph theory | 17 |
 | Discrete geometry | 11 |
 | Analysis | 10 |
@@ -223,7 +224,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 6 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **201** |
+| **Total** | **202** |
 
 ## Related work
 
