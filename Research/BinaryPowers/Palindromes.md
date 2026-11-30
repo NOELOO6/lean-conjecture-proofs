@@ -1,6 +1,6 @@
 # Palindromic bases, without a size bound
 
-For every positive binary palindrome $x$, every $j\ge0$, and every $2\le k\le10{,}000{,}001$, the registered A163511 conclusion holds at $2^jx$. This combines a Lean theorem and a finite integer interval certificate. It imposes no bound on the binary length of $x$. [Kernel-checked matching outer gaps](FreeEdges.lean) · [C++ verifier](palindrome_scan.cpp) · [Primary output](palindromes-ten-million.txt) · [Refined output](palindromes-ten-million-refined.txt)
+For every positive binary palindrome $x$, every $j\ge0$, and every $2\le k\le100{,}000{,}001$, the registered A163511 conclusion holds at $2^jx$. This combines a Lean theorem and a finite integer interval certificate. It imposes no bound on the binary length of $x$. [Kernel-checked matching outer gaps](FreeEdges.lean) · [C++ verifier](palindrome_scan.cpp) · [Refined interval census](palindromes-hundred-million-refined.txt)
 
 The case $x=1$ and all even exponents are already covered. For odd $k\ge5$, a palindrome beginning with 10 has equal outer set-bit gaps of length at least two and is covered for every exponent. Cubes are known for all bases. It remains to check palindromes beginning and ending with at least two ones at odd $k\ge5$.
 
@@ -20,12 +20,18 @@ The possible powers after scaling out $2^{k(L-r)}$ belong to $[z^k,(z+1)^k)$. Fo
 
 The C++20 verifier uses $r=\min(t+k-1,48)$. It bounds the powers by repeated squaring with directed integer rounding to 60 leading mantissa bits, retaining the full exponent. It widens the language window when $k-1>30$. Both changes enlarge the candidate sets, so an empty result is conclusive. It prints any overlap for separate checking. The unsigned 64-bit wraparound in the modular exponentiation preserves all the required low bits. Mantissa products use 128-bit unsigned integers, and the stated range fits each shift and exponent.
 
-For the 4,999,999 odd exponents from 5 through 10,000,001, the 111,611,414 tested pairs $(k,t)$ leave two candidate intervals. They occur at $(1475875,7)$ and $(7296651,12)$. Both are excluded by repeating the test with a 132-bit suffix, 160-bit outward-rounded mantissas and a 95-bit leading window. This also rechecks the possible short palindromic base at each refined residue. [Refinement script](refine_palindromes.py) Two Python programs provide independent checks. The program using complete integers and full suffixes verifies every odd exponent through 1,001. An independent directed-rounding implementation using 45-bit suffixes and a wider language window verifies all odd exponents through 100,001. These finite interval enumerations are outside the Lean kernel. [Full-integer verifier](palindrome_check.py) · [Full-integer output](palindromes-1001.txt) · [Python bounded verifier](palindrome_fast.py) · [Independent output](palindromes-100001.txt)
+For the 49,999,999 odd exponents from 5 through 100,000,001, the 1,282,891,161 tested pairs $(k,t)$ leave 364 initial candidate intervals. Every one is excluded by repeating the test with a 132-bit suffix, 160-bit outward-rounded mantissas, and a 95-bit leading window. This also rechecks the possible short palindromic base at each refined residue. The independent Python program using complete integers and full suffixes verifies every odd exponent through 1,001. A second Python implementation with 45-bit suffixes and a wider window independently checks every odd exponent through 100,001. [Refinement script](refine_palindromes.py) · [Initial batch](palindromes-ten-million.txt) · [Second batch](palindromes-100m-a.txt) · [Third batch](palindromes-100m-b.txt) · [Fourth batch](palindromes-100m-c.txt) · [Fifth batch](palindromes-100m-d.txt)
+
+These finite interval enumerations are outside the Lean kernel. [Full-integer verifier](palindrome_check.py) · [Full-integer output](palindromes-1001.txt) · [Python bounded verifier](palindrome_fast.py) · [Independent output](palindromes-100001.txt)
 
 ```sh
 g++ -O3 -std=c++20 -Wall -Wextra -Werror palindrome_scan.cpp -o palindrome_scan
 ./palindrome_scan 5 10000001 > palindromes-ten-million.txt
-python3 refine_palindromes.py palindromes-ten-million.txt
+./palindrome_scan 10000003 32500001 > palindromes-100m-a.txt
+./palindrome_scan 32500003 55000001 > palindromes-100m-b.txt
+./palindrome_scan 55000003 77500001 > palindromes-100m-c.txt
+./palindrome_scan 77500003 100000001 > palindromes-100m-d.txt
+python3 refine_palindromes.py palindromes-ten-million.txt palindromes-100m-{a,b,c,d}.txt
 python3 palindrome_check.py 5 1001
 python3 palindrome_fast.py 5 100001
 ```
