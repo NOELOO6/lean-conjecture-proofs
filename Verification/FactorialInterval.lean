@@ -32,8 +32,6 @@ noncomputable def e4 (k : ℕ) : ℕ := multiplicity 4 (Nat.factorial k)
 /-- A054861(k): the greatest `e` such that `3^e` divides `k!`. -/
 noncomputable def e3 (k : ℕ) : ℕ := multiplicity 3 (Nat.factorial k)
 
-/-- The proportion of `k ≤ N` with `e4 k > e3 k` tends to 1, and the proportions of `k ≤ N`
-with `e4 k < e3 k` and with `e4 k = e3 k` both tend to 0. -/
 end OMA.S_oeis_a319317
 
 namespace OMA.S_oeis_a319317.Proof
@@ -235,7 +233,7 @@ private theorem interval_density (P : ℕ → Prop) [DecidablePred P] {L : ℝ}
     (h : Tendsto (proportion P) atTop (𝓝 L)) :
     Tendsto (fun N : ℕ => (((Icc 1 N).filter P).card : ℝ)/N) atTop (𝓝 L) := by
   have lim : Tendsto (fun N : ℕ => 1/(N:ℝ)) atTop (𝓝 0) := by
-    simpa [one_div] using (tendsto_inv_atTop_zero.comp (tendsto_natCast_atTop_atTop (R:=ℝ)))
+    exact tendsto_one_div_atTop_nhds_zero_nat
   have low:=h.sub lim
   have high:=h.add lim
   rw [sub_zero] at low

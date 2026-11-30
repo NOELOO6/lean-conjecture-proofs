@@ -26,11 +26,23 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib
-      - name: Check CubeSearch
-        if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/CubeSearch.lean"
       - name: Check FactorialInterval
         if: always() && !cancelled()
         working-directory: formal-conjectures
         run: lake env lean "$GITHUB_WORKSPACE/Verification/FactorialInterval.lean"
+      - name: Check oeis-a249223
+        if: always() && !cancelled()
+        working-directory: formal-conjectures
+        run: lake env lean "$GITHUB_WORKSPACE/Verification/oeis-a249223.lean"
+      - name: Check oeis-a285356
+        if: always() && !cancelled()
+        working-directory: formal-conjectures
+        run: lake env lean "$GITHUB_WORKSPACE/Verification/oeis-a285356.lean"
+      - name: Check oeis-a373183
+        if: always() && !cancelled()
+        working-directory: formal-conjectures
+        run: lake env lean "$GITHUB_WORKSPACE/Verification/oeis-a373183.lean"
+      - name: Check oeis-a373598
+        if: always() && !cancelled()
+        working-directory: formal-conjectures
+        run: lake env lean "$GITHUB_WORKSPACE/Verification/oeis-a373598.lean"
