@@ -1,6 +1,6 @@
 # State complexity of multiplication in Fibonacci representation
 
-**Status.** This is a mathematical argument under independent review. The explicit cutoff and the finite interval below it remain open.
+**Status.** This is a mathematical argument under independent review. The [quantitative estimate](CUTOFF.md) gives the explicit cutoff $10^{40}$. The remaining finite interval is open.
 
 ## Result
 
@@ -14,7 +14,7 @@ $$
 +\left(\frac{q}{1-q}\right)^2\right)<2.56 .
 $$
 
-In particular, Jeffrey Shallit’s conjectured upper bound $2n^2+g^2 n+1$ holds for every sufficiently large $n$. The argument leaves the finite exceptional range ineffective. Its conclusion for the full sequence is $s(n)=2n^2+O(n)$.
+In particular, Jeffrey Shallit’s conjectured upper bound $2n^2+g^2 n+1$ holds for every sufficiently large $n$. The [quantitative estimate](CUTOFF.md) gives $n\ge 10^{40}$ as a sufficient range. Its conclusion for the full sequence is $s(n)=2n^2+O(n)$.
 
 Moradi, Rampersad and Shallit constructed an automaton with at most $36n^2$ states, proved safe discrepancy cutoffs and described minimization. Their Remark 12 reports the empirical leading coefficient. We use their language and count live right languages via algebraic carries. [Moradi, Rampersad and Shallit, §3.2](https://arxiv.org/html/2603.21645v1#S3.SS2) · [OEIS A372846](https://oeis.org/A372846) · [Registered statement](https://github.com/lefttosolve2/open-math-agents/pull/78721)
 
@@ -108,4 +108,4 @@ Each remaining state admits accepted extensions for all sufficiently large lengt
 
 ## Computational check
 
-The accompanying Python program enumerates reachable carry states with the published cutoff $-n\le D(z)<2n$, refines their accepting/nonaccepting partition to stability, and removes the dead class. The first 48 state counts agree with the current OEIS entry. This provides an independent finite check of the convention used in the paper.
+The accompanying Python program enumerates reachable carry states with the published cutoff $-n\le D(z)<2n$, refines their accepting/nonaccepting partition to stability, and removes the dead class. The first 48 state counts agree with the current OEIS entry. The independent integer-state radix implementation in `scan.cpp` verifies the proposed inequality for every multiplier through 400. This provides an independent finite check of the convention used in the paper.
