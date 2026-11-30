@@ -449,7 +449,7 @@ theorem closed_formula {n : ℕ} (x : Fin n → K) :
     Matrix.of fun r j => C (hEntry (List.ofFn x) r j)
   have hk : kernel x = A*B := by
     ext i j : 1
-    simp [kernel,A,B,Matrix.mul_apply,map_mul,mul_assoc]
+    simp only [kernel,A,B,Matrix.mul_apply,Matrix.of_apply,map_mul,mul_assoc]
   rw [hk,cauchy_binet,MvPolynomial.coeff_sum]
   apply Finset.sum_congr rfl
   intro s _
