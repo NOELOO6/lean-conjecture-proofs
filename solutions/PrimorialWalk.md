@@ -1,0 +1,11 @@
+# Prime supports in A374445
+
+The conjecture that A374445 permutes the positive integers congruent to 2, 3, or 4 modulo 6 is equivalent to the occurrence of pure powers of two arbitrarily late in the sequence. The Lean development proves both directions, together with positivity and injectivity. Whether those powers continue to occur is open. [Lean proof](../Research/PrimorialWalk.lean) · [Registered statement](https://github.com/lefttosolve2/open-math-agents/pull/67888)
+
+Write supp(v) for the finite set of prime divisors. Two positive values are compatible precisely when their supports are disjoint and their union is the set of all primes at most some bound. There is always a fresh candidate: for a current x and arbitrarily large prime q>x, take the product of primes at most q not dividing x. Thus the greedy sequence is defined, repeats no values, and tends to infinity. Its first two values are 1,2. After 2 it alternates between even numbers not divisible by 3 and odd multiples of 3: an edge from such a support covering both 2 and 3 must swap the two flags. The only exceptional support-union that could omit 3, {2}, would force the next value to have empty support and hence equal the already used 1.
+
+If a support S is visited infinitely often, every integer y compatible with S eventually appears. Otherwise y remains eligible at each such visit, forcing infinitely many distinct next terms at most y. Each nonempty neighboring support T then recurs infinitely often, since the powers of its prime product all have support T.
+
+The allowable supports contain exactly one of 2,3. They all lie in the same component: for S with largest prime q at least 3, take T={primes <= q} minus S. It contains the opposite one of 2,3, has smaller largest prime, and is adjacent to S. Iterating reaches {2}. This is also the unique smaller neighbor of S, so the support graph is a rooted tree. Recurrence of {2} propagates to every allowable support, proving surjectivity. Conversely surjectivity yields every power of 2. 
+
+Each support is visited in increasing numerical order. More generally every smaller label with the support of the term two positions back must already have appeared. It follows that the even-valued subsequence grows by at most a factor of 2 per step and the odd-valued subsequence by at most a factor of 3 per step after the initial 1.
