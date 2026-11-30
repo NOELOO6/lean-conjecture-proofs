@@ -34,8 +34,10 @@ private theorem unbounded (B : ℕ) : ∃ n, B < a n := by
 private theorem three_windows (u v : ℕ) (order : u ≤ v) :
     MaxIsSumOfTwoMin v v u (u+v) ∧ MaxIsSumOfTwoMin v u (u+v) (u+v) ∧
     MaxIsSumOfTwoMin u (u+v) (u+v) v := by
-  by_cases eq : u=v <;> by_cases z : u=0 <;>
-    simp (disch := omega) [MaxIsSumOfTwoMin, List.insertionSort, List.orderedInsert] <;> omega
+  have lo : u ≤ u+v := by omega
+  have hi : v ≤ u+v := by omega
+  by_cases h₁ : v ≤ u <;> by_cases h₂ : u+v ≤ v <;> by_cases h₃ : u+v ≤ u <;>
+    simp [MaxIsSumOfTwoMin, List.insertionSort, List.orderedInsert, order, lo, hi, h₁, h₂, h₃] <;> omega
 
 private theorem sorted (n : ℕ) : MaxIsSumOfTwoMin (a n) (a (n+1)) (a (n+2)) (a (n+3)) := by
   obtain ⟨k,r,rfl,hr⟩ : ∃ k r, n = 3*k+r ∧ r<3 := ⟨n/3,n%3,by omega,by omega⟩
