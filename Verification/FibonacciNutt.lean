@@ -619,20 +619,24 @@ theorem seed_transport (m : ℕ) [NeZero m] (left right : Bool)
     (a b : (ZMod (5*m))ˣ) (k : ℕ)
     (h : (fibPerm (ZMod (5*m))^k) (seed left (a:ZMod (5*m))) = seed right (b:ZMod (5*m))) :
     right=left ∧ (b:ZMod (5*m))^2 = (-1:ZMod (5*m))^k*(a:ZMod (5*m))^2 := by
+  letI : Fact (Nat.Prime 5) := ⟨by decide⟩
   have energy := norm_on_orbit (seed left (a:ZMod (5*m))) k
   rw [h] at energy
   let f : ZMod (5*m) →+* ZMod 5 := ZMod.castHom (dvd_mul_right 5 m) _
   have an : f a ≠ 0 := (a.isUnit.map f).ne_zero
   have bn : f b ≠ 0 := (b.isUnit.map f).ne_zero
   have zero : (5:ZMod 5)=0 := by decide
+  have f5 : f 5=0 := by
+    change f ((5:ℕ):ZMod (5*m))=0
+    rw [map_natCast]; exact zero
   cases left <;> cases right
   · exact ⟨rfl,by simpa using energy⟩
   · simp only [seed_norm_false,seed_norm_true] at energy
     have eq := congrArg f energy
-    simp [map_mul,map_pow,zero,an] at eq
+    simp [map_mul,map_pow,f5,zero,an] at eq
   · simp only [seed_norm_false,seed_norm_true] at energy
     have eq := congrArg f energy
-    simp [map_mul,map_pow,zero,bn] at eq
+    simp [map_mul,map_pow,f5,zero,bn] at eq
   · refine ⟨rfl,?_⟩
     have h' := tangent_transport m (a:ZMod (5*m)).val (b:ZMod (5*m)).val k (by
       simpa [seed] using h)
@@ -725,11 +729,11 @@ theorem ramified_cycle_bound (e c : ℕ) [NeZero c] (hc : ¬5 ∣ c) :
       · have sa : (-1:ZMod c)^k=1 := by simpa using congrArg (fun z : ℤ => (z:ZMod c)) sign
         have sb : (-1:ZMod b)^k=1 := by simpa using congrArg (fun z : ℤ => (z:ZMod b)) sign
         left
-        exact Prod.ext lane (Prod.ext (by simpa [sa] using ac) (by simpa [sb] using bb))
+        exact Prod.ext lane (Prod.ext (by simpa [label,sa] using ac) (by simpa [label,sb] using bb))
       · have sa : (-1:ZMod c)^k= -1 := by simpa using congrArg (fun z : ℤ => (z:ZMod c)) sign
         have sb : (-1:ZMod b)^k= -1 := by simpa using congrArg (fun z : ℤ => (z:ZMod b)) sign
         right
-        exact Prod.ext lane (Prod.ext (by simpa [sa] using ac) (by simpa [sb] using bb)))
+        exact Prod.ext lane (Prod.ext (by simpa [label,sa] using ac) (by simpa [label,sb] using bb)))
   have squares : b.totient≤2*Nat.card (SquareUnits b) := by rw [bp]; exact units_le_twice_squares e
   have cu : Nat.card (ZMod c)ˣ=c.totient := by rw [Nat.card_eq_fintype_card,ZMod.card_units_eq_totient]
   change (c*b).totient ≤ _

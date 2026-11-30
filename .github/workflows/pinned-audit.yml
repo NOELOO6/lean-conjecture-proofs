@@ -30,7 +30,7 @@ jobs:
         if: always() && !cancelled()
         working-directory: formal-conjectures
         run: lake env lean "$GITHUB_WORKSPACE/Verification/FibonacciNutt.lean"
-      - name: Check PartitionConvolution
+      - name: Check PartitionTable
         if: always() && !cancelled()
         working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/PartitionConvolution.lean"
+        run: lake env lean "$GITHUB_WORKSPACE/Verification/PartitionTable.lean"
