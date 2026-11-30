@@ -556,6 +556,152 @@ private lemma entry_shift (s d k : ℕ) (hd : 0<d) :
       rw [hi,ih d (k+1) hd,coord_shift_succ]
       push_cast;ring
 
+private lemma entry_sum (r d : ℕ) :
+    entry r d r=∑ j∈range (d+1),(B d j:ℚ)*(A (r+j) r:ℚ) := by
+  have deg := natDegree_eq_of_degree_eq_some (fall_degree d)
+  have ex := (fallingPoly d).as_sum_range
+  rw [deg] at ex
+  have apply_read := congrArg (fun p:P => read falling r (X^r*p)) ex
+  change entry r d r = _
+  apply apply_read.trans
+  simp only [mul_sum,map_sum]
+  apply sum_congr rfl
+  intro j _
+  rw [←C_mul_X_pow_eq_monomial,←mul_assoc,mul_comm (X^r) (C _),mul_assoc,←pow_add,
+    ←smul_eq_C_mul,map_smul,read_apply,←A_coord,B_coeff]
+  rfl
+
+private lemma T_shifted (r k : ℕ) : (T (r+1) (k+1):ℚ)=Ttab r k := by
+  by_cases hi : r<k
+  · rw [show Ttab r k=0 from coord_high _ _ hi]
+    simp [T,hi]
+  by_cases eq:r=k
+  · subst k
+    have b : B 0 0=1 := by rw [B];simp
+    simp [T,b,A_diag,Ttab,shifted_diag]
+  have hk : k<r := by omega
+  obtain ⟨d,hh⟩ : ∃ d : ℕ,r=d+k ∧ 0<d := ⟨r-k,by omega,by omega⟩
+  obtain ⟨rfl,hd⟩:=hh
+  have s:=entry_sum (d+k) d
+  rw [entry_shift (d+k) d k hd] at s
+  rw [T]
+  simp only [Nat.add_one_ne_zero,false_and,ite_false,false_or,Nat.add_lt_add_iff_right,
+    show ¬d+k<k by omega,show d+k+1-(k+1)=d by omega,Nat.add_sub_cancel,Int.cast_sum,Int.cast_mul]
+  exact s.symm
+
+private lemma inv_block (r k : ℕ) : (T_inv (r+1) (k+1):ℚ)=Stab r k := by
+  induction r using Nat.strong_induction_on generalizing k with
+  | h r ih =>
+    rw [T_inv]
+    by_cases high:r<k
+    · simp [high,show Stab r k=0 from coord_high _ _ high]
+    have orig:=(inverse_blocks r k).1
+    rw [product,sum_range_succ,show Ttab r r=1 from shifted_diag 1 r,one_mul] at orig
+    by_cases diag:r=k
+    · subst k
+      have small (j : ℕ) (h:j<r) : Ttab r j*Stab j r=0 := by rw [show Stab j r=0 from coord_high _ _ h,mul_zero]
+      rw [sum_eq_zero fun j hj => small j (mem_range.mp hj)] at orig
+      simpa using orig.symm
+    have cond : ¬ r+1<k+1 := by omega
+    simp only [if_neg cond,if_neg (show r+1≠k+1 by omega),Int.cast_neg,Int.cast_sum]
+    rw [Fin.sum_univ_succ]
+    have one (j:Fin r) : ((if k+1≤j.succ.val then T (r+1) j.succ.val * T_inv j.succ.val (k+1) else 0:ℤ):ℚ)=
+        Ttab r j*Stab j k := by
+      change ((if k+1≤j.val+1 then T (r+1) (j.val+1) * T_inv (j.val+1) (k+1) else 0:ℤ):ℚ)=_
+      by_cases hj:k≤j.val
+      · simp [hj,T_shifted,ih j j.isLt]
+      · have z : Stab j k=0:=coord_high _ _ (by omega)
+        simp [hj,z]
+    simp only [Fin.val_zero,Nat.not_succ_le_zero,ite_false,Int.cast_zero,zero_add]
+    simp_rw [one]
+    rw [Fin.sum_univ_eq_sum_range]
+    rw [if_neg diag] at orig;linarith
+
+private noncomputable def atCoeff (p : P) (x : ℚ) (i : ℕ) := (taylor x p).coeff i
+
+private lemma deriv_eval (p : P) (k : ℕ) (x : ℚ) :
+    (derivative^[k] p).eval x=(k.factorial:ℚ)*atCoeff p x k := by
+  rw [atCoeff,taylor_coeff,←factorial_smul_hasseDeriv]
+  simp [nsmul_eq_mul]
+
+private lemma D_coeff (n k : ℕ) :
+    Dtab n k=atCoeff (rise n) (-(k:ℚ)) k-(k+1:ℚ)*atCoeff (rise n) (-(k:ℚ)) (k+1) := by
+  rw [Dtab,read_trans]
+  simp only [readPow,LinearMap.smul_apply,LinearMap.sub_apply,LinearMap.comp_apply,
+    Module.End.pow_apply,leval_apply,smul_eq_mul,sub_zero]
+  change _*((derivative^[k] (rise n)).eval _-(derivative^[k+1] (rise n)).eval _)=_
+  rw [deriv_eval,deriv_eval,Nat.factorial_succ]
+  push_cast
+  field_simp
+
+private lemma atCoeff_mul (p : P) (x b : ℚ) (k : ℕ) :
+    atCoeff ((X+C b)*p) x (k+1)=atCoeff p x k+(x+b)*atCoeff p x (k+1) := by
+  simp only [atCoeff,taylor_mul,map_add,taylor_X,taylor_C,add_assoc,←C_add,add_mul,coeff_add,
+    coeff_X_mul,coeff_C_mul]
+
+private lemma atCoeff_mul_zero (p : P) (x b : ℚ) :
+    atCoeff ((X+C b)*p) x 0=(x+b)*atCoeff p x 0 := by
+  simp [atCoeff]
+
+private lemma first_rise (n : ℕ) : rise (n+1)=X*taylor 1 (rise n) := by
+  induction n with
+  | zero => simp [rise]
+  | succ n ih =>
+    conv_lhs => rw [rise,ih]
+    conv_rhs => rw [rise,taylor_mul,map_add,taylor_X,taylor_C]
+    simp only [Nat.cast_succ,map_add,map_one];ring
+
+private lemma position (p : P) (x : ℚ) (k : ℕ) : atCoeff (taylor 1 p) x k=atCoeff p (x+1) k := by
+  simp only [atCoeff,taylor_taylor,add_comm]
+
+private lemma move_one (p : P) (x : ℚ) (k : ℕ) :
+    atCoeff p x k=atCoeff (taylor (-1) p) (x+1) k := by
+  simp only [atCoeff,taylor_taylor];congr 2 <;> ring
+
+private lemma coeff_prev (n k : ℕ) :
+    atCoeff (rise (n+1)) (-(k+1:ℚ)) (k+1)=Dtab n k := by
+  rw [first_rise,D_coeff]
+  have co:=atCoeff_mul (taylor 1 (rise n)) (-(k+1:ℚ)) 0 k
+  simp only [map_zero,add_zero,position,show -(k+1:ℚ)+1=-(k:ℚ) by ring] at co
+  rw [co];ring
+
+private lemma translated (n : ℕ) :
+    taylor (-1) (rise (n+1))=rise (n+1)-(n+1:ℚ) • rise n := by
+  simpa [taylor_apply,sub_eq_add_neg] using shift_rise_two n
+
+private lemma D_recur (n k : ℕ) :
+    Dtab (n+2) (k+1)=((n:ℚ)-k)*Dtab (n+1) (k+1)+Dtab (n+1) k-(n+2:ℚ)*Dtab n k := by
+  let x : ℚ := -(k+1:ℚ)
+  let y : ℚ := -(k:ℚ)
+  have shift : x+1=y := by dsimp [x,y];ring
+  have aux (i : ℕ) : atCoeff (rise (n+1)) x i=
+      atCoeff (rise (n+1)) y i-(n+1:ℚ)*atCoeff (rise n) y i := by
+    rw [move_one,shift,translated]
+    simp [atCoeff,coeff_smul]
+  have isolate :
+      atCoeff (rise (n+1)) x k-(k+1:ℚ)*atCoeff (rise (n+1)) x (k+1)=
+      Dtab (n+1) k-(n+1:ℚ)*Dtab n k := by
+    rw [aux,aux,D_coeff,D_coeff]
+    dsimp [y];ring
+  have p : rise (n+2)=(X+C ((n:ℚ)+1))*rise (n+1) := by
+    rw [rise,mul_comm,Nat.cast_succ]
+  rw [D_coeff (n+2),D_coeff (n+1) (k+1),p]
+  simp only [Nat.cast_succ,atCoeff_mul]
+  change atCoeff (rise (n+1)) x k+(x+((n:ℚ)+1))*atCoeff (rise (n+1)) x (k+1) -
+    ((k:ℚ)+1+1)*(atCoeff (rise (n+1)) x (k+1)+(x+((n:ℚ)+1))*atCoeff (rise (n+1)) x (k+2))=_
+  have h:=coeff_prev n k
+  change atCoeff (rise (n+1)) x (k+1)=Dtab n k at h
+  dsimp only [x] at *
+  linear_combination isolate-h
+
+private lemma D_zero_recur (n : ℕ) :
+    Dtab (n+2) 0=(n+1:ℚ)*Dtab (n+1) 0 := by
+  have p : rise (n+2)=(X+C ((n:ℚ)+1))*rise (n+1) := by rw [rise,mul_comm,Nat.cast_succ]
+  rw [D_coeff,D_coeff,p,atCoeff_mul,atCoeff_mul_zero]
+  have van : atCoeff (rise (n+1)) 0 0=0 := by
+    simp only [atCoeff,taylor_coeff_zero,rise_at_zero]
+  simp [van];ring
+
 end Original360753
 
 theorem OMA.solution : type_of% @OMA.S_oeis_a360753.main := by
