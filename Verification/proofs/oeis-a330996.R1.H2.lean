@@ -169,7 +169,7 @@ private theorem lower_exists {n : ℕ} (a : Nat.Partition (n+1)) :
     · intro x hx
       obtain h | h := Multiset.mem_cons.mp hx
       · omega
-      · exact (by omega : k≤m).trans (least _ (Multiset.mem_of_mem_erase h))
+      · exact (by omega : k ≤ m).trans (least _ (Multiset.mem_of_mem_erase h))
 
 private theorem lower_unique {n : ℕ} {a c : Nat.Partition (n+1)} {b : Nat.Partition n}
     {t : Bool} (ha : Lowers a b t) (hc : Lowers c b t) : a=c := by
