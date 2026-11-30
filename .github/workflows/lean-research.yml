@@ -33,4 +33,4 @@ jobs:
           path: ~/.cache/mathlib
           key: square-factorial-lean4331-full-v1
       - name: Check the complete proof
-        run: lake build Conjectures.PartialMatchingFinal Conjectures.SchroderColors
+        run: lake build Conjectures.CubePathInterval
