@@ -8929,8 +8929,12 @@ lemma ok_all : ∀ n, 1 ≤ n → n < 3792 → IdsQ n ∧ hok n (G n) = true := 
 
 def s0 : S3 := iter3 12 3488 c218.1
 
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
 lemma st_s0 : st 3500 = s0 := by
-  simpa only [t218, s0] using st_add 12 3488
+  have h := st_add 12 3488
+  rw [t218] at h
+  exact h
 
 /-- Unpack the sorted binary positions of a finite part of a mask. Each
 list entry counts the zero bits since the previous one. -/
