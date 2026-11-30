@@ -18,7 +18,8 @@ private theorem small_rad_pos : 0 < 53 - 3 * Real.sqrt 201 := by
 
 theorem rate_pos : 0 < rate := by
   unfold rate
-  positivity [small_rad_pos]
+  have hs := small_rad_pos
+  positivity
 
 private theorem cube_root {a : ℝ} (ha : 0 ≤ a) : (a ^ ((1:ℝ)/3)) ^ (3:ℕ) = a := by
   rw [← Real.rpow_natCast, ← Real.rpow_mul ha]
@@ -33,7 +34,7 @@ theorem rate_eq : rate^3 - 2*rate^2 - 2*rate - 2 = 0 := by
     rw [mul_pow,u3,v3]
     nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 201)]
   have uv : u*v = 10 := by
-    have h := odd_three.strictMono_pow.injective p3
+    have h := (show Odd (3:ℕ) by decide).strictMono_pow.injective p3
     exact h
   change ((2+u+v)/3)^3 - 2*((2+u+v)/3)^2 - 2*((2+u+v)/3) - 2 = 0
   linear_combination (u3 + v3 + 3*(u+v)*uv)/27
@@ -101,9 +102,17 @@ private def cert : ℕ → Pt → ℚ → Bool
       (cert n (a.1-h/2,a.2-h/2) (h/2) && cert n (a.1-h/2,a.2+h/2) (h/2) &&
        cert n (a.1+h/2,a.2-h/2) (h/2) && cert n (a.1+h/2,a.2+h/2) (h/2))
 
+private theorem cert_four (n : ℕ) (a : Pt) (h : ℚ)
+    (hsw : cert n (a.1-h/2,a.2-h/2) (h/2) = true)
+    (hnw : cert n (a.1-h/2,a.2+h/2) (h/2) = true)
+    (hse : cert n (a.1+h/2,a.2-h/2) (h/2) = true)
+    (hne : cert n (a.1+h/2,a.2+h/2) (h/2) = true) :
+    cert (n+1) a h = true := by simp [cert,hsw,hnw,hse,hne]
+
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
-private theorem certified : cert 8 (0,0) (3/8) = true := by decide +kernel
+private theorem certified : cert 8 (0,0) (3/8) = true := by
+  apply cert_four <;> apply cert_four <;> decide +kernel
 
 private def goal (x : ℂ) : Prop :=
   ‖x‖ ≤ (r0 : ℝ) → (w0 : ℝ) ≤ ‖1-2*(x+x^2+x^3)‖ →
@@ -565,7 +574,8 @@ private theorem source_step {R : Type*} [CommRing R] (k : ℕ) :
   congr 1
   rw [← Finset.Ico_add_one_right_eq_Icc, Finset.sum_Ico_eq_sum_range]
   simp [Nat.add_comm, pow_add]
-  congr 2 <;> omega
+  congr 2
+  omega
 
 private theorem source_zero {R : Type*} [CommRing R] (k : ℕ) :
     constantCoeff (PowerSeries.map (Int.castRingHom R) (OMA.S_oeis_a393879.F k))=0 := by
@@ -1257,8 +1267,9 @@ theorem par_hasDeriv {r : ℝ} {u : ℂ} (eq : 2*r+2*r^2+2*r^3=1) (hd : (r:ℂ)*
   obtain ⟨h1,hf⟩ := mul_ne_zero_iff.mp hw
   have A : HasDerivAt (fac r) (facSlope r u) u := by
     unfold fac facSlope
-    convert ((((hasDerivAt_id u).const_mul (2*(r:ℂ)^2+2*(r:ℂ)^3)).const_add 1).add
-      (((hasDerivAt_id u).pow 2).const_mul (2*(r:ℂ)^3))) using 1 <;> simp <;> ring
+    apply ((((hasDerivAt_id u).const_mul (2*(r:ℂ)^2+2*(r:ℂ)^3)).const_add 1).fun_add
+      (((hasDerivAt_id u).pow 2).const_mul (2*(r:ℂ)^3))).congr_deriv
+    simp
   have B : HasDerivAt (fun y:ℂ=>1-y) (-1) u := by simpa using (hasDerivAt_id u).const_sub 1
   have D := ((hasDerivAt_const u (C0:ℂ)).div (B.mul A) hw)
   have hs := hd.2
@@ -1816,7 +1827,7 @@ private theorem boundary {z q : ℂ} (hz : ‖z‖≤49/100) (hc : ‖z+z^4‖�
 theorem agree {x : ℂ} (hf : x∈farDomain) (hn : x∈nearDomain) :
     farBranch x=nearBranch x := by
   let z:=x+x^2+x^3
-  have W0 : W x=1-2*z := by dsimp [W,z];ring
+  have W0 : W x=1-2*z := rfl
   have hLo : 78/100 < ‖1-2*z‖ := hf.2
   have hHi : ‖1-2*z‖ < 84/100 := W0 ▸ hn.1
   obtain ⟨Z,C⟩ := far_bounds x hf.1.le hLo.le
@@ -1947,7 +1958,7 @@ private theorem slit_w {u:ℂ} (h:u∈Hanna.slit) : (C0:ℂ)/W (scale u)∈slitP
 
 private theorem cw : Continuous (fun u=>W (scale u)) := by unfold W scale;fun_prop
 private theorem cs : Continuous scale := by unfold scale;fun_prop
-private theorem ID (x:ℂ) : 1-2*(x+x^2+x^3)=W x := by unfold W;ring
+private theorem ID (x:ℂ) : 1-2*(x+x^2+x^3)=W x := rfl
 
 /-- One analytic function on the normalized slit disk with both local germs. -/
 theorem global_chart :
