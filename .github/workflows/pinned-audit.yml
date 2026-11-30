@@ -25,12 +25,8 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
-        run: lake exe cache get Mathlib.Algebra.MonoidAlgebra.Module Mathlib.Algebra.Polynomial.AlgebraMap Mathlib.Algebra.Polynomial.Degree.Support Mathlib.Algebra.Polynomial.Monic Mathlib.Data.Nat.Choose.Dvd Mathlib.Data.ZMod.Basic Mathlib.FieldTheory.Finite.Basic Mathlib.LinearAlgebra.Matrix.Block Mathlib.Tactic
-      - name: Check HankelPrime
+        run: lake exe cache get Mathlib.Algebra.CharP.Two Mathlib.Data.ZMod.Basic Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.LinearAlgebra.Matrix.Block Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.RingTheory.AdjoinRoot Mathlib.Tactic
+      - name: Check LightsCyclic
         if: always() && !cancelled()
         working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/HankelPrime.lean"
-      - name: Check HankelMoments
-        if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/HankelMoments.lean"
+        run: lake env lean "$GITHUB_WORKSPACE/Verification/LightsCyclic.lean"
