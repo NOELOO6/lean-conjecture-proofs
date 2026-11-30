@@ -66,3 +66,4 @@ import Conjectures.A167154
 import Conjectures.CypressComplete
 import Conjectures.DeltaSequence
 import Conjectures.BinomialVectorFinal
+import Conjectures.ShiftedExcedanceRecursion

@@ -2,6 +2,10 @@
 
 The earlier submission snapshot covers 99 registered OEIS entries from 28–29 November. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).
 
+## MO471139 · Shifted excedance counts
+
+The bounded-suffix formula holds for every index. An unrestricted shift can give 17 where the correct value is 7. Both results are in the signed certificate, linked from the new statement PR. [Explanation and Lean proof](solutions/MO471139.md) · [Statement and proof submission](https://github.com/lefttosolve2/open-math-agents/pull/131889)
+
 ## MO474166 · A binomial-free algorithm for A329369
 
 The vector algorithm computes every term of the original recurrence. The signed proof passed the pinned checker and is attached to the proposed statement. [Explanation and Lean proof](solutions/MO474166.md) · [Submission on PR #122533](https://github.com/lefttosolve2/open-math-agents/pull/122533#issuecomment-7266894906)
