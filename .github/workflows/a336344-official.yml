@@ -1,0 +1,57 @@
+name: Check even-numerator reduction and affine witnesses
+on:
+  push:
+    branches: [research/a336344-even-families]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 182f34cab457f5215f48516ea155619c571176b0
+          path: oma
+          sparse-checkout: |
+            data
+            tools
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal-conjectures
+          persist-credentials: false
+      - name: Prepare the certified input
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the pinned Mathlib objects
+        working-directory: formal-conjectures
+        run: lake exe cache get Mathlib
+      - name: Prepare exact statements and reductions
+        working-directory: oma
+        run: |
+          mkdir -p statements proofs reductions
+          cp ../Verification/statements/oeis-a336344.lean statements/oeis-a336344.lean
+          cp ../Verification/reductions/oeis-a336344.R1.lean reductions/oeis-a336344.R1.lean
+          cp ../Verification/reductions/oeis-a336344.R1.H2.R2.lean reductions/oeis-a336344.R1.H2.R2.lean
+          cp ../Verification/proofs/oeis-a336344.R1.H2.R2.H2.lean proofs/oeis-a336344.R1.H2.R2.H2.lean
+      - name: Verify reductions/oeis-a336344.R1.H2.R2.lean
+        working-directory: oma
+        run: |
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          tools/check.sh reductions/oeis-a336344.R1.H2.R2.lean /tmp/verdict.json || { jq -c '{file,verdict,reason,log}' /tmp/verdict.json; exit 1; }
+          jq -c '{file,verdict,reason}' /tmp/verdict.json
+      - name: Verify proofs/oeis-a336344.R1.H2.R2.H2.lean
+        working-directory: oma
+        run: |
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          tools/check.sh proofs/oeis-a336344.R1.H2.R2.H2.lean /tmp/verdict.json || { jq -c '{file,verdict,reason,log}' /tmp/verdict.json; exit 1; }
+          jq -c '{file,verdict,reason}' /tmp/verdict.json
