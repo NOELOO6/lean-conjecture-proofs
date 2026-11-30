@@ -962,4 +962,90 @@ theorem each_odd_prime_is_least (p e r T : ℕ) (hp : p.Prime) (hp3 : 3≤p)
     have hkd : k ∣ d := Finset.dvd_prod_of_mem (fun i : ℕ => i) mem
     rw [Nat.gcd_eq_right (dvd_trans hkd hdiv)] at hg; omega
 
+
+/-- Odd prime squares likewise occur as exact least denominators in each even
+class modulo a positive power of two. -/
+theorem each_odd_prime_square_is_least (p e r T : ℕ) (hp : p.Prime) (hp3 : 3≤p)
+    (hr : r < 2^(e+1)) (he : Even r) :
+    ∃ n : ℕ, T ≤ n ∧ n%(2^(e+1))=r ∧
+      IsLeast {k : ℕ | 1≤k ∧ k≤n ∧ Nat.gcd n k=1 ∧ cfLen (n^2) (k^2)=2*cfLen n k} (p^2) := by
+  let m : ℕ := 2^(e+1)
+  let S := (Finset.range (p^2)).filter fun k => Odd k ∧ ¬p∣k
+  let d := ∏ k ∈ S, k
+  have hm : 0<m := pow_pos (by decide) _
+  have hd : 0<d := by
+    apply Finset.prod_pos
+    intro i hi
+    obtain ⟨v,hv⟩ := (Finset.mem_filter.mp hi).2.1
+    omega
+  have hcop2 : (2 : ℕ).Coprime d := by
+    apply Nat.coprime_prod_right_iff.mpr
+    intro i hi
+    exact Nat.coprime_two_left.mpr (Finset.mem_filter.mp hi).2.1
+  have hpd : p.Coprime d := by
+    apply Nat.coprime_prod_right_iff.mpr
+    intro i hi
+    exact hp.coprime_iff_not_dvd.mpr (Finset.mem_filter.mp hi).2.2
+  have hpm : p.Coprime m := (Nat.coprime_of_lt_prime (by decide : 2 ≠ 0) (by omega) hp).pow_right _
+  obtain ⟨v,_,hvr,hvd⟩ := crt_above hm hd (hcop2.pow_left _) r 0 0
+  have hpo := hp.odd_of_ne_two (by omega)
+  obtain ⟨t,ht⟩ := hpo.pow 2
+  obtain ⟨n,hn,hnp,hnv⟩ := crt_above (pow_pos (pow_pos hp.pos 2) 2) (Nat.mul_pos hm hd)
+    (((hpm.mul_right hpd).pow_left 2).pow_left 2) (1+p^2*t) v (T+p^2+71)
+  have hc : n ≡ r [MOD m] := (hnv.of_dvd (dvd_mul_right m d)).trans hvr
+  have hnmod : n%m=r := Eq.trans (show n%m=r%m from hc) (Nat.mod_eq_of_lt hr)
+  have hdn : d ∣ n := Nat.modEq_zero_iff_dvd.mp ((hnv.of_dvd (dvd_mul_left d m)).trans hvd)
+  have h2m : 2 ∣ m := by dsimp [m]; rw [pow_succ]; exact dvd_mul_left _ _
+  have hn2 : 2 ∣ n := Nat.modEq_zero_iff_dvd.mp
+    ((hc.of_dvd h2m).trans (Nat.modEq_zero_iff_dvd.mpr (even_iff_two_dvd.mp he)))
+  refine ⟨n,by omega,hnmod,odd_denominator_family (by omega : p^2=2*t+1) (by nlinarith)
+    (by omega) hnp,?_⟩
+  intro k hk
+  by_contra! small
+  rcases hk with ⟨hk1,_,hg,hl⟩
+  have lone (a : ℕ) : cfLen a 1=1 := by rw [step a 1 (by decide),Nat.mod_one,cfLen]
+  have hk2 : 2≤k := by
+    by_contra! h
+    have h1 : k=1 := by omega
+    subst k; simp [lone] at hl
+  have hko : Odd k := by
+    by_contra h
+    have hke : 2 ∣ k := by
+      by_contra h'
+      exact h ⟨k/2,by omega⟩
+    have hz := Nat.dvd_gcd hn2 hke
+    rw [hg] at hz; omega
+  have exclude (a : ℕ) (ha : 2≤a) (hs : a<p^2) (ho : Odd a) (hpa : ¬p∣a) (hak : a∣k) : False := by
+    have mem : a∈S := Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hs,ho,hpa⟩
+    have hdd : a ∣ d := Finset.dvd_prod_of_mem (fun i : ℕ => i) mem
+    have hz := Nat.dvd_gcd (dvd_trans hdd hdn) hak
+    rw [hg] at hz
+    have := Nat.le_of_dvd (by decide : 0<1) hz
+    omega
+  by_cases hpk : p∣k
+  · obtain ⟨a,ha⟩ := hpk
+    have ha0 : 0<a := by by_contra! hz; have : a=0 := by omega; simp_all
+    have hat : a<p := Nat.lt_of_mul_lt_mul_left (by simpa [pow_two,ha] using small)
+    by_cases ha1 : a=1
+    · have hkp : k=p := by simpa [ha1] using ha
+      subst k
+      have hmod : n ≡ 1 [MOD p^2] := by
+        have h := hnp.of_dvd (by simp [pow_two] : p^2 ∣ (p^2)^2)
+        simpa [Nat.add_mul_mod_self_left,Nat.ModEq] using h
+      have hsq : n^2%(p^2)=1 := Eq.trans (show n^2%(p^2)=1^2%(p^2) from hmod.pow 2)
+        (by rw [one_pow,Nat.mod_eq_of_lt (by nlinarith)])
+      have hlow : n%p=1 := Eq.trans (show n%p=1%p from hmod.of_dvd (by simp [pow_two]))
+        (Nat.mod_eq_of_lt (by omega))
+      rw [step (n^2) (p^2) (by positivity),step n p hp.pos,hlow,hsq,lone,lone] at hl
+      omega
+    · have hoa : Odd a := by
+        by_contra h
+        have h2a : 2 ∣ a := by by_contra h'; exact h ⟨a/2,by omega⟩
+        have h2k : 2 ∣ k := dvd_trans h2a (ha ▸ dvd_mul_left a p)
+        obtain ⟨v,hv⟩ := hko
+        omega
+      exact exclude a (by omega) (by nlinarith) hoa (fun hh => (Nat.not_le_of_lt hat) (Nat.le_of_dvd ha0 hh))
+        (ha ▸ dvd_mul_left a p)
+  · exact exclude k hk2 small hko hpk (dvd_refl k)
+
 end ContinuedFractionSieve
