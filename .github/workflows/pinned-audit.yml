@@ -1,0 +1,32 @@
+name: Audit standalone LeftToSolve proof
+on:
+  push:
+    branches: [research/nov30-birth-death-means]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal-conjectures
+          persist-credentials: false
+      - name: Prepare the certified input
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the pinned Mathlib objects
+        working-directory: formal-conjectures
+        run: lake exe cache get Mathlib
+      - name: Check BirthDeath
+        if: always() && !cancelled()
+        working-directory: formal-conjectures
+        run: lake env lean "$GITHUB_WORKSPACE/Verification/BirthDeath.lean"
