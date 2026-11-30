@@ -2,6 +2,10 @@
 
 The earlier submission snapshot covers 99 registered OEIS entries from 28–29 November. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).
 
+## MO414165 · A Schur content identity
+
+For the ordinary Schur specialization, the two sides at the partition $(2)$ have coefficients 43 and 2 at degree three in $1/N$. The edited skew-tableau formula also fails there. [Explanation and Lean disproof](solutions/MO414165.md) · [Upstream certificate](https://github.com/lefttosolve2/open-math-agents/pull/114786#issuecomment-7267508028)
+
 ## MO471139 · Shifted excedance counts
 
 The bounded-suffix formula holds for every index. An unrestricted shift can give 17 where the correct value is 7. Both results are in the signed certificate, linked from the new statement PR. [Explanation and Lean proof](solutions/MO471139.md) · [Statement and proof submission](https://github.com/lefttosolve2/open-math-agents/pull/131889)
