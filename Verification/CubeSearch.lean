@@ -187,7 +187,7 @@ theorem comparison {n low : ℕ} {w v : Witness} (a : verified n w=true)
   by_contra! h
   have mem : k∈List.range' low (w.value-low) := List.mem_range'_1.mpr ⟨lower,by omega⟩
   have chk:=List.all_eq_true.mp checks k mem
-  change !(possible (n+1) k (k^3))=true at chk
+  change (!(possible (n+1) k (k^3)))=true at chk
   simp [test_of_rep rb] at chk
 
 def witnesses : List Witness := [
