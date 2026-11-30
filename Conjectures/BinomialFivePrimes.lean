@@ -105,13 +105,17 @@ private theorem upper_five {S : Finset ℕ} (hcard : S.card=5) {a b c : ℕ}
       (if p=a then (1/(a:ℚ)-1/(c:ℚ)) else 0) +
       (if p=b then (1/(b:ℚ)-1/(c:ℚ)) else 0) := by
     rcases small p hp with rfl|rfl|ge
-    · split_ifs <;> linarith
-    · split_ifs <;> linarith
+    · simp only [if_pos rfl]
+      split_ifs <;> linarith
+    · simp only [if_pos rfl]
+      split_ifs <;> linarith
     · have := one_div_le_one_div_of_le cpos (show (c:ℚ) ≤ p by exact_mod_cast ge)
       split_ifs <;> linarith
   have sum := Finset.sum_le_sum each
   simp only [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, hcard,
     Finset.sum_ite_eq', Finset.mem_filter] at sum
+  norm_num only [Nat.cast_ofNat] at sum
+  simp only [div_eq_mul_inv,one_mul] at sum bound ea eb ⊢
   split_ifs at sum <;> linarith
 
 theorem five_impossible {n : ℕ} (hcard : n.primeFactors.card=5) (odd : Odd n)
@@ -156,6 +160,7 @@ theorem five_impossible {n : ℕ} (hcard : n.primeFactors.card=5) (odd : Odd n)
         have r := (all_residues odd aux hp (no3 p hp)).1 one
         have prime := Nat.prime_of_mem_primeFactors hp
         by_contra! z
+        obtain ⟨za,zb,zu⟩ := z
         interval_cases p <;> norm_num at *
       have upper := upper_five hcard (by decide : 0<7) (by decide : 0<13) (by decide : 0<13)
         small (by norm_num) (by decide) (by decide)
@@ -165,6 +170,7 @@ theorem five_impossible {n : ℕ} (hcard : n.primeFactors.card=5) (odd : Odd n)
         have prime := Nat.prime_of_mem_primeFactors hp
         have h2 := oddp p hp
         by_contra! z
+        obtain ⟨za,zb,zu⟩ := z
         interval_cases p <;> norm_num at *
       have upper := upper_five hcard (by decide : 0<5) (by decide : 0<11) (by decide : 0<17)
         small (by norm_num) (by decide) (by decide)
