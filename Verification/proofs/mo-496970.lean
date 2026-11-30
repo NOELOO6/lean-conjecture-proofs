@@ -9,10 +9,9 @@ private lemma bound (μ ν : ProbabilityMeasure ℝ) : BddAbove (Set.range (gap 
   refine ⟨2,?_⟩;rintro _ ⟨t,rfl⟩
   apply (div_le_iff₀ (Real.exp_pos _)).2
   have h : 1≤Real.exp (2*|t|) := Real.one_le_exp (by positivity)
-  have N : ‖charFun (μ : Measure ℝ) t - charFun (ν : Measure ℝ) t‖ ≤ 2 :=
-    (norm_sub_le _ _).trans (by linarith [norm_charFun_le_one (μ:=(μ:Measure ℝ)) t,
-      norm_charFun_le_one (μ:=(ν:Measure ℝ)) t])
-  linarith
+  have A : ‖charFun (μ : Measure ℝ) t‖ ≤ 1 := norm_charFun_le_one t
+  have B : ‖charFun (ν : Measure ℝ) t‖ ≤ 1 := norm_charFun_le_one t
+  linarith [norm_sub_le (charFun (μ : Measure ℝ) t) (charFun (ν : Measure ℝ) t)]
 private lemma below (μ ν : ProbabilityMeasure ℝ) (t : ℝ) : gap μ ν t ≤ fourierDist μ ν :=
   le_ciSup (bound μ ν) t
 
@@ -50,7 +49,7 @@ theorem metric_test : (type_of% @OMA.S_mo_496970.main) := by
       simp only [mul_I_re,mul_im,ofReal_re,ofReal_im,zero_mul,add_zero]
       calc
         -(t*z.im) ≤ |t*z.im| := neg_le_abs _
-        _ = |t|*|z.im| := abs_mul _ _
+        _ = |t| * |z.im| := abs_mul _ _
         _ ≤ _ := by rw [mul_comm 2];gcongr;exact (Complex.abs_im_le_norm _).trans small.le
     have A:=h f _ entire.differentiableOn B
     apply (div_le_iff₀ (Real.exp_pos _)).mpr
