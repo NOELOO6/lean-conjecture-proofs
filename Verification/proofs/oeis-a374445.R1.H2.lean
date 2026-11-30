@@ -1,0 +1,26 @@
+import OMAReductions.R_oeis_a374445_R1
+
+/-! A bounded set of candidates cannot contain infinitely many distinct greedy choices.
+This proves the support-propagation step of the A374445 reduction. -/
+open Finset Nat OMA.S_oeis_a374445
+namespace PrimorialWalk
+
+theorem hit {S : Finset ℕ} (h : Recurs S) {x : ℕ} (hx : 0 < x)
+    (he : Edge S x.primeFactors) : ∃ n, b n = x := by
+  by_contra! hmiss
+  obtain ⟨N,hN⟩ := b_escape x
+  obtain ⟨n,hn,hs⟩ := h N
+  rw [←hs] at he
+  obtain ⟨hc,hr⟩ := (edge_iff hx (b_pos n)).mp he.symm
+  have hcan : cand (terms n) x := ⟨hx,fun hmem => by
+    obtain ⟨j,_,hj⟩ := mem_terms.mp hmem
+    exact hmiss j hj,hc,hr⟩
+  have hu := (b_step n).2 hcan
+  have hl := hN (n+1) (by omega)
+  omega
+
+end PrimorialWalk
+
+theorem OMA.proof : OMA.R_oeis_a374445_R1.H2 := by
+  intro S hS x hx he
+  exact PrimorialWalk.hit hS hx he
