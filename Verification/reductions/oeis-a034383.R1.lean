@@ -100,6 +100,7 @@ theorem labelling_bounds (α : Type*) [Finite α] :
       · rintro A B C ⟨e,he⟩ ⟨f,hf⟩
         exact ⟨e.trans f,fun x y => by change f (e _) = _; rw [he,hf]; rfl⟩ }
   let C := Quotient S
+  have classes_eq : C = Quot (fun A B : Group α => ∃ e : Equiv.Perm α, ∀ x y, e (A.mul x y) = B.mul (e x) (e y)) := rfl
   let transport (A : Group α) (e : Equiv.Perm α) : Group α := @Equiv.group _ _ e.symm A
   have transport_preserves (A : Group α) (e : Equiv.Perm α) :
       Preserves A (transport A e) e := by
@@ -131,7 +132,9 @@ theorem labelling_bounds (α : Type*) [Finite α] :
     exact ⟨(C,e),forcedLaw e he⟩
   constructor
   · have h := Nat.card_le_card_of_surjective relabel relabel_surjective
-    simpa only [C,S,Preserves,Quotient,Nat.card_prod,Nat.card_perm] using h
+    simp only [Nat.card_prod,Nat.card_perm] at h
+    rw [classes_eq] at h
+    exact h
   · intro r order_le
     have ex (D : C) :=
       @tuple_generates α D.out inferInstance r order_le
@@ -170,7 +173,9 @@ theorem labelling_bounds (α : Type*) [Finite α] :
         exact (f.symm_apply_eq.mp eqx)
       simp [ef]
     have h := Nat.card_le_card_of_injective encode inj
-    simpa only [C,S,Preserves,Quotient,Nat.card_prod,Nat.card_fun,Nat.card_perm,Nat.card_fin] using h
+    simp only [Nat.card_prod,Nat.card_fun,Nat.card_perm,Nat.card_fin] at h
+    rw [classes_eq] at h
+    exact h
 
 private theorem prime_height_bound (r : ℕ) (hr : 0 < r) :
     3 * (2^r+1).primeFactors.sup (2^r+1).factorization ≤ 2 * (r+1) := by
@@ -283,7 +288,7 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a034383.main := by
     simpa only [g,OMA.S_oeis_a034383.a,Nat.card_fin] using
       (labelling_bounds (Fin n)).1
   · intro r
-    rw [Nat.mul_comm (2^r).factorial]
+    rw [Nat.mul_comm ((2^r : ℕ).factorial) (g (2^r))]
     simpa only [g,OMA.S_oeis_a034383.a,Nat.card_fin] using
       (labelling_bounds (Fin (2^r))).2 r (by simp)
 
