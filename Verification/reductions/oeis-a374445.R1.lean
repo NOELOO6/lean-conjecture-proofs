@@ -119,7 +119,7 @@ theorem b_inj : Function.Injective (fun n : ℕ => (terms n).headD 0) := by
   · exact False.elim (hlt _ _ h he.symm)
 
 theorem b_escape (k : ℕ) : ∃ N, ∀ n ≥ N, k < ((terms n).headD 0) := by
-  have h : Filter.Tendsto ((terms Filter).headD 0).atTop Filter.atTop := by
+  have h : Filter.Tendsto (fun n : ℕ => (terms n).headD 0) Filter.atTop Filter.atTop := by
     simpa only [Nat.cofinite_eq_atTop] using b_inj.tendsto_cofinite
   obtain ⟨N,hN⟩ := Filter.tendsto_atTop_atTop.mp h (k+1)
   exact ⟨N,fun n hn => hN n hn⟩
