@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: lefttosolve2/open-math-agents
-          ref: 6e9f936f1dbfff0097d86260813345d5b853df09
+          ref: 579ddbbd837e0dd5b1a5999e3038ea7c6097d0ca
           path: oma
           sparse-checkout: |
             data

@@ -1172,9 +1172,17 @@ private lemma below_eq (n : ℕ) : below n=Original437447.f n := by simp [below,
 
 private abbrev table (n j : ℕ) : ℤ := FirstKind.P n j
 private lemma table_valid : valid table := by
-  refine ⟨by norm_num [table,FirstKind.P],by norm_num [table,FirstKind.P],?_,?_,?_⟩
-  · intro k hk;simp [table,FirstKind.P,show ¬k≤2 by omega]
-  · intro n hn;simp [table,FirstKind.P,hn.ne']
+  refine ⟨?_,?_,?_,?_,?_⟩
+  · change (FirstKind.P 0 1:ℤ)=1
+    rw [FirstKind.P,dif_pos rfl,if_pos (by decide)] <;> norm_num
+  · change (FirstKind.P 0 2:ℤ)=1
+    rw [FirstKind.P,dif_pos rfl,if_pos (by decide)] <;> norm_num
+  · intro k hk
+    change (FirstKind.P 0 k:ℤ)=0
+    rw [FirstKind.P,dif_pos rfl,if_neg (by omega)] <;> norm_num
+  · intro n hn
+    change (FirstKind.P n 1:ℤ)=1
+    rw [FirstKind.P,dif_neg hn.ne',if_pos rfl] <;> norm_num
   · intro n k hn hk
     rw [weight_eq,gap_eq,fill_eq,below_eq,Original437447.exact_tail,Original437447.exact_fill,
       Original437447.exact_weight,Original437447.exact_gap]
