@@ -1172,7 +1172,7 @@ private lemma below_eq (n : ℕ) : below n=Original437447.f n := by simp [below,
 
 private abbrev table (n j : ℕ) : ℤ := FirstKind.P n j
 private lemma table_valid : valid table := by
-  refine ⟨by decide,by decide,?_,?_,?_⟩
+  refine ⟨by norm_num [table,FirstKind.P],by norm_num [table,FirstKind.P],?_,?_,?_⟩
   · intro k hk;simp [table,FirstKind.P,show ¬k≤2 by omega]
   · intro n hn;simp [table,FirstKind.P,hn.ne']
   · intro n k hn hk
