@@ -298,6 +298,109 @@ theorem short_ne {g r : Bits} (gdeg : ℕ) (hd : (poly g).natDegree=gdeg)
     rw [coeff,digit_out _ _ (by omega)]; rfl
   exact (leadingCoeff_ne_zero.mpr hn) (coeff_natDegree.symm.trans cz)
 
+def degreeCode : Bits → Option ℕ
+  | [] => none
+  | b::s => match degreeCode s with
+    | some k => some (k+1)
+    | none => if b then some 0 else none
+
+theorem degree_spec (s : Bits) :
+    match degreeCode s with
+    | none => ∀ i, digit s i=false
+    | some k => digit s k=true ∧ ∀ i, k<i → digit s i=false := by
+  induction s with
+  | nil => intro _; rfl
+  | cons b s ih =>
+    cases h : degreeCode s with
+    | none =>
+      rw [h] at ih
+      cases b with
+      | false =>
+        simp only [degreeCode,h,Bool.false_eq_true,if_false]
+        intro i; cases i with | zero => rfl | succ k => exact ih k
+      | true =>
+        simp only [degreeCode,h,if_true]
+        refine ⟨rfl,?_⟩
+        intro i hi
+        cases i with | zero => omega | succ k => exact ih k
+    | some k =>
+      rw [h] at ih
+      simp only [degreeCode,h]
+      refine ⟨ih.1,?_⟩
+      intro i hi
+      cases i with | zero => omega | succ t => exact ih.2 t (by omega)
+
+theorem poly_eq_zero_of_none {s : Bits} (h : degreeCode s=none) : poly s=0 := by
+  have sp := degree_spec s
+  rw [h] at sp
+  ext i
+  simp [coeff,sp,bit]
+
+theorem natDegree_of_some {s : Bits} {k : ℕ} (h : degreeCode s=some k) :
+    (poly s).natDegree=k := by
+  have sp := degree_spec s
+  rw [h] at sp
+  have c : (poly s).coeff k ≠ 0 := by simp [coeff,sp.1,bit]
+  apply Nat.le_antisymm _ (le_natDegree_of_ne_zero c)
+  apply natDegree_le_iff_coeff_eq_zero.mpr
+  intro i hi
+  simp [coeff,sp.2 i hi,bit]
+
+def subst (s x : Bits) : Bits := s.foldr (fun b rest =>
+  plus (if b then [true] else []) (times x rest)) []
+
+theorem poly_subst (s x : Bits) : poly (subst s x)=(poly s).comp (poly x) := by
+  induction s with
+  | nil => simp [subst,poly]
+  | cons b s ih =>
+    change poly (plus (if b then [true] else []) (times x (subst s x)))=_
+    cases b <;> simp [poly_plus,poly_times,poly,bit,ih,add_comp,mul_comp]
+
+def asNat : Bits → ℕ
+  | [] => 0
+  | a::s => a.toNat+2*asNat s
+
+def decode : ℕ → ℕ → Bits
+  | 0,_ => []
+  | n+1,k => decide (k%2=1)::decode n (k/2)
+
+theorem decode_asNat (s : Bits) : decode s.length (asNat s)=s := by
+  induction s with
+  | nil => rfl
+  | cons b s ih =>
+    cases b <;> simp [asNat,decode,ih,Nat.add_mul_div_left]
+
+theorem asNat_lt (s : Bits) : asNat s < 2^s.length := by
+  induction s with
+  | nil => decide
+  | cons b s ih =>
+    cases b <;> simp only [asNat,List.length_cons,pow_succ,Bool.toNat_false,Bool.toNat_true] <;> omega
+
+theorem digit_get (s : Bits) (i : ℕ) : digit s i = (s[i]?).getD false := by
+  induction s generalizing i with
+  | nil => simp [digit]
+  | cons b s ih => cases i <;> simp [digit,ih]
+
+theorem represent (p : K[X]) (h : p.natDegree<11) :
+    ∃ u : Fin 2048, poly (decode 11 u.val)=p := by
+  let v (i : Fin 11) := decide (p.coeff i.val=1)
+  let s := List.ofFn v
+  have len : s.length=11 := List.length_ofFn
+  have small := asNat_lt s
+  rw [len] at small
+  refine ⟨⟨asNat s,small⟩,?_⟩
+  rw [←len,decode_asNat]
+  ext k
+  rw [coeff]
+  by_cases hk : k<11
+  · have digitV : digit s k=v ⟨k,hk⟩ := by simp [digit_get,s,List.getElem?_ofFn,hk]
+    rw [digitV]
+    have eq : ∀ a : K, a=0 ∨ a=1 := by decide
+    rcases eq (p.coeff k) with h0 | h1 <;> simp [v,bit,h0,h1]
+  · rw [digit_out _ _ (by omega), coeff_eq_zero_of_natDegree_lt (by omega : p.natDegree<k)]
+    rfl
+
+#print axioms represent
 #print axioms mk_reduce
 #print axioms short_ne
 end LightsBits
@@ -383,7 +486,63 @@ theorem translate_fibP (n : ℕ) : translate (fibP n)=fibEval (X+1) n := by
 theorem mk_shifted (g : Bits) (n : ℕ) :
     AdjoinRoot.mk (poly g) (translate (fibP n)) = fibEval (atRoot g varShift) n := by
   rw [translate_fibP]
-  simpa [atRoot] using fib_map (AdjoinRoot.mk (poly g)) (X+1) n
+  rw [fib_map (AdjoinRoot.mk (poly g)) (X+1)]
+  change _=fibEval (AdjoinRoot.mk _ (poly varShift)) n
+  rw [poly_varShift]
 
 #print axioms remFib_ok
 end LightsModFib
+
+namespace LightsObstruction
+open LightsBits LightsModFib LightsRank LightsOut Polynomial
+open scoped Polynomial
+
+abbrev ZeroCheck (g x : Bits) (i : ℕ) : Prop := i<4096 ∧ same (remFib g x i) []=true
+
+theorem zero_sound {g x : Bits} {i : ℕ} (check : ZeroCheck g x i) :
+    fibEval (atRoot g x) i=0 := by
+  rw [←remFib_ok _ _ _ check.1]
+  unfold atRoot
+  rw [(same_iff ..).mp check.2]
+  exact map_zero _
+
+abbrev PeriodCheck (g : Bits) (d m : ℕ) : Prop :=
+  0<m ∧ ZeroCheck g var m ∧ ∀ p : Fin (m+1), p.val.Prime → p.val ∣ m →
+    let s := remFib g var (m/p.val)
+    s.length≤d ∧ same s []=false
+
+theorem period_sound {g : Bits} {d m : ℕ} (hd : (poly g).natDegree=d)
+    (check : PeriodCheck g d m) (N : ℕ) :
+    poly g ∣ fibP N ↔ m ∣ N := by
+  rw [←AdjoinRoot.mk_eq_zero,mk_fibP]
+  apply certify_period _ m check.1 (zero_sound check.2.1) _ N
+  intro p hp pm
+  have le := Nat.le_of_dvd check.1 pm
+  obtain ⟨small,nz⟩ := check.2.2 ⟨p,by omega⟩ hp pm
+  rw [←remFib_ok _ _ _ (lt_of_le_of_lt (Nat.div_le_self ..) check.2.1.1)]
+  exact short_ne d hd small nz
+
+abbrev ObstructionCheck (w : Bits) (d m : ℕ) : Prop :=
+  d<(degreeCode w).getD 0 ∧ ZeroCheck w var m ∧ ZeroCheck w varShift m
+
+theorem obstruction_sound {w : Bits} {d m N : ℕ} (hn : common N≠0)
+    (hd : (common N).natDegree=d) (check : ObstructionCheck w d m) : ¬m ∣ N := by
+  intro dvd
+  have a : poly w ∣ fibP N := by
+    rw [←AdjoinRoot.mk_eq_zero,mk_fibP]
+    exact multiple_zero _ (zero_sound check.2.1) dvd
+  have b : poly w ∣ translate (fibP N) := by
+    rw [←AdjoinRoot.mk_eq_zero,mk_shifted]
+    exact multiple_zero _ (zero_sound check.2.2) dvd
+  have le := natDegree_le_of_dvd (show poly w ∣ common N from dvd_gcd a b) hn
+  have lt := check.1
+  cases h : degreeCode w with
+  | none => simp [h] at lt
+  | some k =>
+    have he := natDegree_of_some h
+    simp [h] at lt
+    omega
+
+#print axioms period_sound
+#print axioms obstruction_sound
+end LightsObstruction
