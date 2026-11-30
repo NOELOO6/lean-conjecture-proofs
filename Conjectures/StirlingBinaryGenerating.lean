@@ -72,9 +72,6 @@ theorem geometric_identity : geometric*(1-X)=1 := by
   | zero => simp [coeff_zero_eq_constantCoeff_apply,geometric]
   | succ n => rw [mul_sub,mul_one,map_sub,coeff_succ_mul_X]; simp [geometric,coeff_one]
 
-lemma subst_one {g : PS} (hg : HasSubst g) : (1:PS).subst g=1 := by
-  exact (substAlgHom (R:=ℚ) hg).map_one
-
 lemma subst_const {g : PS} (hg : constantCoeff g=0) (A : PS) :
     constantCoeff (A.subst g) = constantCoeff A := by
   rw [←coeff_zero_eq_constantCoeff_apply,coeff_subst' (HasSubst.of_constantCoeff_zero' hg)]

@@ -75,10 +75,10 @@ theorem slot_balance (p : Path) (h : ℕ) :
     have hu' := hu (h+1)
     have ht' := ht h
     cases hU : u.vertical <;> cases hT : t.vertical
+    all_goals try obtain ⟨e₁,e₂,e₃⟩ := u.flat_only (show u.vertical=false from hU) (h+1)
     all_goals simp only [Path.peaks,Path.valleys,Path.upSteps,Path.vertical,hU,hT,
       Bool.false_eq_true,if_false,if_true,slots_add,slots_single,slots_zero,
       add_zero,Multiset.range_succ] at *
-    all_goals try obtain ⟨e₁,e₂,e₃⟩ := u.flat_only hU (h+1)
     all_goals simp_all [Multiset.cons_add,add_assoc,add_comm,add_left_comm]
 
 theorem free_slots (p : Path) : slots (p.peaks 0)-slots (p.valleys 0)=p.upSteps 0 := by
