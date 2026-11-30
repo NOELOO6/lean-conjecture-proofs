@@ -145,7 +145,7 @@ theorem dim_small (m : ℕ) :
     gamma_step (2*m+2) (by omega),show 1+1+2*(2*m)=4*m+2 by omega]
   field_simp [(gamma_pos _).ne']
   push_cast
-  linear_combination (norm := ring) ((m:ℚ)+1)*gamma_dup m
+  linear_combination (norm := ring) (2*(m:ℚ)+2)*gamma_dup m
 
 theorem dim_large (m : ℕ) :
     6*4^(3*m+2) * (sel (m+1) 3 5 6 / sel m 9 5 6) =
@@ -163,11 +163,30 @@ theorem dim_large (m : ℕ) :
   field_simp [(gamma_pos _).ne']
   push_cast at *
   dsimp [n] at hd
-  first | linear_combination (norm := ring) (3*(m:ℚ)+3)*hd |
-    linear_combination (norm := ring) (6*(m:ℚ)+6)*hd |
-    linear_combination (norm := ring) (18*(m:ℚ)+18)*hd |
-    linear_combination (norm := ring) (36*(m:ℚ)+36)*hd
+  linear_combination (norm := ring) (6*(m:ℚ)+6)*hd
 
+theorem shift_large (m : ℕ) (hm : 0<m) :
+    4^(3*m) * (sel m 9 5 6 / sel m 3 5 6) = 6*(m:ℚ)+1 := by
+  rw [shift_quot m 3 5 6 hm,show halfGamma 3=1/2 by norm_num [halfGamma]]
+  have h1 : 3+6*m=2*(3*m)+3 := by omega
+  have h2 : 3+5+6*(m-1)=2*(3*m)+2 := by omega
+  have h3 : 3+5+6*(2*m-1)=4*(3*m)+2 := by omega
+  rw [h1,h2,h3]
+  field_simp [(gamma_pos _).ne']
+  have h := odd_pair (3*m)
+  push_cast at h
+  linear_combination (norm := ring) h
+
+theorem shift_small (k : ℕ) :
+    4^(k+1) * (sel (k+1) 3 1 2 / sel (k+1) 1 1 2) = 2 := by
+  rw [shift_quot (k+1) 1 1 2 (by omega),show halfGamma 1=1 by rfl]
+  rw [show 1+2*(k+1)=2*k+3 by omega, show 1+1+2*(k+1-1)=2*k+2 by omega,
+    show 1+1+2*(2*(k+1)-1)=4*k+4 by omega]
+  field_simp [(gamma_pos _).ne']
+  linear_combination (norm := ring) even_pair k
+
+#print axioms shift_large
+#print axioms shift_small
 #print axioms dim_small
 #print axioms dim_large
 #print axioms raise_dim
