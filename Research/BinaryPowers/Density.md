@@ -1,6 +1,6 @@
 # Almost every base satisfies Karttunen’s conjecture at every exponent
 
-Let $a$ be A163511, and call $n$ exceptional if $a(n^k)$ is a $k$th power for at least one integer $k>1$. Put $\beta=\log(7)/\log(8)<1$. Then
+Let $a$ be A163511, and call $n$ exceptional if $a(n^k)$ is a $k$th power for at least one integer $k>1$. Let $\rho=1.324717957\ldots$ be the real root of $\rho^3=\rho+1$ and put $\beta=\log(\rho)/\log(2)=0.40568\ldots$. Then
 $$
 \#\{1\le n<N:n\text{ is exceptional}\}\ll N^\beta\log(2N)\log\log(3N).
 $$
@@ -16,7 +16,17 @@ Now count *all* positive bases whose powers avoid $101$, and denote their number
 $$
 \#\{1\le n<8^r:a(n^k)\text{ is a }k\text{th power}\}\le4\cdot7^r.
 $$
-Choosing $8^{r-1}\le N\le8^r$ gives $O(N^\beta)$ with an absolute constant independent of $k$. The Lean module proves the finite bound for the original registered arithmetic function. [Lean proof](Density.lean)
+Choosing $8^{r-1}\le N\le8^r$ gives $O(N^{\log_8 7})$ with an absolute constant independent of $k$. The Lean module proves the finite bound for the original registered arithmetic function. [Lean proof](Density.lean)
+
+## A sharper bound from the exact suffix language
+
+For $k\ge5$, let $D_k(L)$ count the distinct low $L$ bits of elements of $L_k$, padding on the left as needed. At length $L+5$ the initial word contributes at most one residue. A word obtained by appending a one needs only $L+4$ bits of its parent. A word obtained by appending $k$ zeros needs at most $L$ bits of its parent. Hence
+$$D_k(L+5)\le1+D_k(L+4)+D_k(L).$$
+Adding one to each count removes the constant in this recurrence. For any $R\ge1$ satisfying $R^5\ge R^4+1$, strong induction from the five lengths below 5 gives $D_k(L)+1\le17R^L$. We may use $R=\rho$, since $X^5-X^4-1=(X^2-X+1)(X^3-X-1)$.
+
+The odd bases below $2^L$ whose powers belong to $L_k$ inject into these suffixes by odd powering. For an even base $2u$, the last $k$ bits of $(2u)^k$ are zeros. As the initial word has only $k-1$ zeros, stripping those $k$ bits gives a word still in $L_k$, namely $u^k$. Thus the total count at length $L+1$ is at most $D_k(L+1)$ plus the total count at length $L$. This gives a uniform bound $100R^L$ when $R\ge1.3$. All even exponents and exponent three are already excluded. The Lean theorem covers every exponent $k>1$ and every $R\ge1.3$ satisfying the displayed polynomial inequality. It also proves the natural-density limit for each exponent. [Checked exact suffix count and density limit](SuffixCount.lean)
+
+For general $N$, choose $2^{L-1}\le N\le2^L$. The preceding bound is $O(N^\beta)$ uniformly in $k$. The elementary octal argument above gives the weaker exponent $\log_8 7$ without the suffix recurrence.
 
 ## Bounding the exponent
 
@@ -32,4 +42,4 @@ $$
 $$
 Both bases are positive rationals and the logarithmic heights are $\log n$ and $\log 2$. Comparing the bounds gives $k\ll \log n\,[1+\log k+\log\log(3n)]$. To isolate $k$, put $A=\log(3n)$. Using $\log k\le\sqrt{k}$ first gives $k\ll A^2$, and substituting this into the logarithm gives $k\ll A\log(2A)$. [Matveev’s theorem](https://www.mathnet.ru/eng/im314) · [Product-form statement, theorem 2.1](https://doi.org/10.1016/j.jnt.2020.05.005)
 
-For all bases below $N$, this leaves only $O(\log(2N)\log\log(3N))$ possible exponents. Summing the uniform finite estimate over them proves the stated result. The all-exponent argument uses Matveev’s theorem as a literature result. The accompanying Lean source verifies the finite estimate independently of that theorem.
+For all bases below $N$, this leaves only $O(\log(2N)\log\log(3N))$ possible exponents. Summing the uniform finite estimate over them proves the stated result. The all-exponent argument uses Matveev’s theorem as a literature result. The accompanying Lean source verifies the finite estimate independently of that theorem. The same exponent cutoff gives an effective all-exponent test for each individual base. [Finite verification](AllExponents.md)
