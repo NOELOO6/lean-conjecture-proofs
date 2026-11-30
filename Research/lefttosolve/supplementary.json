@@ -639,5 +639,18 @@
         "proof": "https://github.com/NOELOO6/open-math-agents/blob/335be735ec31d46a7ab4832b914c8e78144fe77f/proofs/oeis-a279141.R1.H1.R1.H1.lean"
       }
     ]
+  },
+  {
+    "id": "mo-477204",
+    "status": "Checked divisor formula and sufficient half-plane of convergence",
+    "scope": "The global divisor formula gives absolute convergence for the repaired denominator series of every integer numerator when the real part exceeds 3. The raw quotient is undefined at 361. Aryamthecodebreaker proposed the separate convergence statement in #143004 and timlantin supplied its proof in #143796.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/d26fa6b4568b355a15c2a63fac3543b6230dedde/solutions/MO477204.md",
+      "https://github.com/NOELOO6/open-math-agents/blob/f2218afbdb185adc820f4934555aef279d5d60b1/proofs/mo-477204.lean"
+    ],
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/143004#issuecomment-7278453721",
+      "https://github.com/lefttosolve2/open-math-agents/pull/143796"
+    ]
   }
 ]

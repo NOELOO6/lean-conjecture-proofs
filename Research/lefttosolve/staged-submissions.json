@@ -122,5 +122,14 @@
     },
     "source": "https://github.com/NOELOO6/open-math-agents/blob/718a37444adf05117540ffe2882908abecc7411b/proofs/oeis-a163511.R2.H1.R2.H2.lean",
     "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46420042332"
+  },
+  {
+    "path": "proofs/mo-477204.lean",
+    "blob": "c9985bbc7d20d89624ba813e86e87e0394f566d8",
+    "dependencies": {
+      "statements/mo-477204.lean": "918140d5055afa60ee8502772458a8fe1c622c28"
+    },
+    "source": "https://github.com/NOELOO6/open-math-agents/blob/f2218afbdb185adc820f4934555aef279d5d60b1/proofs/mo-477204.lean",
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46420467626"
   }
 ]
