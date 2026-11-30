@@ -14,15 +14,6 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          repository: lefttosolve2/open-math-agents
-          ref: 238f560ec77567475a1fbb2d7a78b1e9dfd1fdc5
-          path: oma
-          sparse-checkout: |
-            data
-            tools
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
           repository: google-deepmind/formal-conjectures
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal-conjectures
@@ -34,14 +25,8 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
-        run: lake exe cache get Mathlib
-      - name: Check the Fibonacci conjecture split and Nutt proof
-        working-directory: oma
-        run: |
-          mkdir -p statements reductions proofs
-          cp ../Verification/statements/oeis-a015134.lean statements/
-          cp ../Verification/reductions/oeis-a015134.R1.lean reductions/
-          cp ../Verification/proofs/oeis-a015134.R1.H3.lean proofs/
-          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
-          tools/check.sh reductions/oeis-a015134.R1.lean
-          tools/check.sh proofs/oeis-a015134.R1.H3.lean
+        run: lake exe cache get Mathlib.Combinatorics.Enumerative.Partition.Glaisher Mathlib.Data.Fintype.Sigma Mathlib.Tactic
+      - name: Check PartitionDP
+        if: always() && !cancelled()
+        working-directory: formal-conjectures
+        run: lake env lean "$GITHUB_WORKSPACE/Verification/PartitionDP.lean"
