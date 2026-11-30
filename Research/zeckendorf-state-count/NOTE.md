@@ -1,6 +1,6 @@
 # State complexity of multiplication in Fibonacci representation
 
-**Status.** This is a mathematical argument under independent review. The [quantitative estimate](CUTOFF.md) gives the explicit cutoff $10^{40}$. The remaining finite interval is open.
+**Status.** This is a mathematical argument under independent review. The [sharper quantitative estimate](CUTOFF-IMPROVED.md) gives an explicit cutoff of $10^{11}$. The [finite verifier](FINITE.md) covers every $n\le10000$. The intervening range remains open.
 
 ## Result
 
@@ -14,7 +14,7 @@ $$
 +\left(\frac{q}{1-q}\right)^2\right)<2.56 .
 $$
 
-In particular, Jeffrey Shallit’s conjectured upper bound $2n^2+g^2 n+1$ holds for every sufficiently large $n$. The [quantitative estimate](CUTOFF.md) gives $n\ge 10^{40}$ as a sufficient range. Its conclusion for the full sequence is $s(n)=2n^2+O(n)$.
+In particular, Jeffrey Shallit’s conjectured upper bound $2n^2+g^2 n+1$ holds for every sufficiently large $n$. The [first explicit cutoff](CUTOFF.md) gives $n\ge10^{40}$; counting the exterior trapezoids directly [improves this to $n\ge10^{11}$](CUTOFF-IMPROVED.md). Its conclusion for the full sequence is $s(n)=2n^2+O(n)$.
 
 Moradi, Rampersad and Shallit constructed an automaton with at most $36n^2$ states, proved safe discrepancy cutoffs and described minimization. Their Remark 12 reports the empirical leading coefficient. We use their language and count live right languages via algebraic carries. [Moradi, Rampersad and Shallit, §3.2](https://arxiv.org/html/2603.21645v1#S3.SS2) · [OEIS A372846](https://oeis.org/A372846) · [Registered statement](https://github.com/lefttosolve2/open-math-agents/pull/78721)
 
