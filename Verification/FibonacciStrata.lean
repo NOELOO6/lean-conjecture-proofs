@@ -323,7 +323,7 @@ theorem scale_exists {d n : ℕ} (hn : 0 < n) (hd : d ∣ n) :
   have vanish : F d = 0 := by
     change ((d:ℤ):ZMod (d*k))*(k:ZMod (d*k))=0
     rw [Int.cast_natCast,←Nat.cast_mul,ZMod.natCast_self]
-  refine ⟨ZMod.lift d ⟨F,vanish⟩,ZMod.lift_injective.mpr ?_⟩
+  refine ⟨ZMod.lift d ⟨F,vanish⟩,(ZMod.lift_injective d).mpr ?_⟩
   intro z hz
   apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr
   change (z:ZMod (d*k))*(k:ZMod (d*k))=0 at hz
@@ -339,6 +339,7 @@ def fibAdd (R : Type*) [AddCommGroup R] : (R × R) ≃+ (R × R) where
 theorem same_order {R : Type*} [AddCommGroup R] [Finite R] {v w : R × R}
     (h : (fibPerm R).SameCycle v w) : addOrderOf v = addOrderOf w := by
   obtain ⟨k,rfl⟩ := h.exists_nat_pow_eq
+  clear h
   induction k with
   | zero => simp
   | succ k ih =>
