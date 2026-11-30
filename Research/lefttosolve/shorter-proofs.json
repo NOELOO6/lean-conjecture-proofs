@@ -503,6 +503,23 @@
     "recognition": "https://github.com/lefttosolve2/open-math-agents/pull/93533"
   },
   {
+    "pr": 95353,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/95353",
+    "path": "proofs/oeis-a385355.lean",
+    "registryBlob": "ca0b0fc8083b050c358c644a663a5e2f193a3abc",
+    "submittedBlob": "65143eba15411ee89913f909bc44aea378f00f47",
+    "registryLength": 38081,
+    "submittedLength": 17368,
+    "eligible": true,
+    "status": "shorter proof submitted for review",
+    "proof": "https://github.com/NOELOO6/open-math-agents/blob/0e0a5783a635a270634c9fec15feb10b9fe060c0/proofs/oeis-a385355.lean",
+    "statementBlob": "34c5e3335c322d47553db38d7e68de1872d0999b",
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46376560426",
+    "head": "e326198a6844428c4816caca20b760d5a7b74f0e",
+    "officialCheck": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46377282181",
+    "upstreamVerdict": "accepted"
+  },
+  {
     "pr": 116709,
     "url": "https://github.com/lefttosolve2/open-math-agents/pull/116709",
     "path": "proofs/oeis-a397443.lean",
@@ -528,6 +545,23 @@
     "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46357007264",
     "head": "391cceae66bd78a4f7c07b65756161ca5419044b",
     "officialCheck": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46358218377",
+    "upstreamVerdict": "accepted"
+  },
+  {
+    "pr": 135583,
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/135583",
+    "path": "proofs/oeis-a319316.lean",
+    "registryBlob": "230d7b8e6e11ba1e0ab1efee8b4acd89b92fd635",
+    "submittedBlob": "1b5088e642b6a5d4ee8bec37d1f3ec8fac3fad1a",
+    "registryLength": 11650,
+    "submittedLength": 6531,
+    "eligible": true,
+    "status": "shorter proof submitted for review",
+    "proof": "https://github.com/NOELOO6/open-math-agents/blob/5d9267f0feb2ad91197a563a2f826a8f5ef2dc7d/proofs/oeis-a319316.lean",
+    "statementBlob": "41f4ff5e17c6ac4734c5f9697f25e654f039adff",
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46376560426",
+    "head": "6c6923d80fedb38dd9d38cc0df021b46bf399454",
+    "officialCheck": "https://github.com/lefttosolve2/open-math-agents/actions/runs/46377344683",
     "upstreamVerdict": "accepted"
   },
   {
