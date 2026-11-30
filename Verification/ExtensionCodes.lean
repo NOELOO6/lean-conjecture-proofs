@@ -453,6 +453,7 @@ theorem class_model (H : Type*) [Group H] [Finite H] :
   let B : IsoClass (Fin (Nat.card H)) := Quotient.mk _ A
   obtain ⟨f,hf⟩ : ∃ f, Preserves B.out A f :=
     Quotient.exact (s := lawSetoid _) (Quotient.out_eq B)
+  letI : Mul (Fin (Nat.card H)) := B.out.toMulOneClass.toMul
   refine ⟨B,⟨{ toEquiv := f.trans e, map_mul' := ?_ }⟩⟩
   intro x y
   change e (f (B.out.mul x y)) = e (f x) * e (f y)
@@ -490,7 +491,8 @@ theorem exists_description {n : ℕ} (hn : 1 < n) (C : IsoClass (Fin n))
       IsAction B f ∧ Realizes p B f u C := by
   classical
   letI : Group (Fin n) := C.out
-  letI : Nontrivial (Fin n) := (Nat.one_lt_card_iff_nontrivial _).mp (by simpa using hn)
+  letI : Mul (Fin n) := C.out.toMulOneClass.toMul
+  letI : Nontrivial (Fin n) := Fintype.one_lt_card_iff_nontrivial.mp (by simpa using hn)
   letI : Group.IsSolvable (Fin n) := sol
   obtain ⟨H,normal,t,ht,hgen⟩ := quotient_generator (Fin n)
   letI := normal
@@ -499,10 +501,13 @@ theorem exists_description {n : ℕ} (hn : 1 < n) (C : IsoClass (Fin n))
   let q := QuotientGroup.mk' H
   have qne : q t ≠ 1 := fun h => ht ((QuotientGroup.eq_one_iff _).mp h)
   letI : Nontrivial ((Fin n) ⧸ H) := ⟨⟨q t,1,qne⟩⟩
-  refine ⟨m,p,Nat.one_lt_card,?_,?_⟩
+  letI := Fintype.ofFinite ((Fin n) ⧸ H)
+  have p2 : 1 < p := by simpa only [p,Nat.card_eq_fintype_card] using (Fintype.one_lt_card (α:=(Fin n) ⧸ H))
+  refine ⟨m,p,p2,?_,?_⟩
   · simpa [p,m] using (Subgroup.card_eq_card_quotient_mul_card_subgroup H).symm
   obtain ⟨B,⟨e⟩⟩ := class_model H
   letI : Group (Fin m) := B.out
+  letI : Mul (Fin m) := B.out.toMulOneClass.toMul
   let a : @MulEquiv (Fin m) (Fin m) B.out.toMulOneClass.toMul B.out.toMulOneClass.toMul := (e.trans (MulAut.conjNormal t).symm).trans e.symm
   let ι : Fin m →* Fin n := H.subtype.comp e.toMonoidHom
   have action (x : Fin m) : ι x * t = t * ι (a x) := by
@@ -568,16 +573,21 @@ private theorem records_cover {n r k} (hn : 1 < n) (hN : n ≤ 2^r) (ho : Odd n)
     (hk : ArithmeticFunction.cardFactors n ≤ k+1) (C : IsoClass (Fin n))
     (sol : @Group.IsSolvable (Fin n) C.out) : ∃ code : Records r k, Compatible n code C := by
   obtain ⟨m,p,p2,size,B,f,u,hf,real⟩ := exists_description hn C sol
-  have mpos : 0 < m := by by_contra! hz; have : m=0 := by omega; simp [this] at size; omega
+  have mpos : 0 < m := by
+    by_contra! hz
+    have meq : m = 0 := by omega
+    have : n = 0 := by simpa [meq] using size.symm
+    omega
   have mn : m < n := by nlinarith [Nat.mul_le_mul_right m p2]
   have om : Odd m := ho.of_dvd_nat ⟨p,by rw [←size,Nat.mul_comm]⟩
   have many : ArithmeticFunction.cardFactors p + ArithmeticFunction.cardFactors m =
       ArithmeticFunction.cardFactors n := by rw [←size,ArithmeticFunction.cardFactors_mul (by omega) mpos.ne']
   have pFactors := ArithmeticFunction.cardFactors_pos_iff_one_lt.mpr p2
-  let tag : Size r k := ⟨⟨m,mn.trans_le hN⟩,om,by omega⟩
+  let tag : Size r k := ⟨⟨m,mn.trans_le hN⟩,om,by change ArithmeticFunction.cardFactors m ≤ k; omega⟩
   refine ⟨⟨tag,B,u,fun i => f (tuple tag B i)⟩,f,hf,fun _ => rfl,?_⟩
   change Realizes (n/m) B f u C
-  rwa [←size,Nat.mul_div_cancel _ mpos]
+  have div : n/m = p := by rw [←size,Nat.mul_div_cancel _ mpos]
+  rwa [div]
 
 private theorem card_records (r k : ℕ)
     (bound : ∀ m : Size r k, unlabelledCount m.val.val ≤ (2^r)^(k*(r+2))) :
@@ -610,7 +620,10 @@ theorem odd_count (odd_solvable : ∀ (m : ℕ) (B : Group (Fin m)), Odd m →
   classical
   have at_one : unlabelledCount 1 ≤ 1 := by
     letI : Subsingleton (Group (Fin 1)) := ⟨fun A B => Group.ext (Subsingleton.elim _ _)⟩
-    exact (Nat.card_le_one_iff_subsingleton _).mpr inferInstance
+    letI := Fintype.ofFinite (IsoClass (Fin 1))
+    change Nat.card (IsoClass (Fin 1)) ≤ 1
+    rw [Nat.card_eq_fintype_card]
+    exact Fintype.card_le_one_iff_subsingleton.mpr inferInstance
   induction k with
   | zero =>
     intro n ho hn hk
