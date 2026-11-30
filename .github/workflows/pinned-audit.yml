@@ -26,7 +26,7 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib.Data.Nat.Factorization.Induction Mathlib.Data.Nat.Totient Mathlib.Data.ZMod.Basic Mathlib.FieldTheory.Finite.Basic Mathlib.GroupTheory.Perm.Cycle.Basic Mathlib.NumberTheory.LegendreSymbol.Basic Mathlib.Tactic
-      - name: Check FibonacciOrbits
+      - name: Check FibonacciStrata
         if: always() && !cancelled()
         working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/FibonacciOrbits.lean"
+        run: lake env lean "$GITHUB_WORKSPACE/Verification/FibonacciStrata.lean"
