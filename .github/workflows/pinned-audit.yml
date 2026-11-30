@@ -36,22 +36,22 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib
-      - name: Verify mo-435603
+      - name: Verify mo-259331
         if: always() && !cancelled()
         working-directory: oma
         run: |
           mkdir -p statements reductions proofs
-          cp ../Verification/statements/mo-435603.lean statements/mo-435603.lean
-          cp ../Verification/proofs/mo-435603.lean proofs/mo-435603.lean
+          cp ../Verification/statements/mo-259331.lean statements/mo-259331.lean
+          cp ../Verification/proofs/mo-259331.lean proofs/mo-259331.lean
           export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
           cat > /tmp/math-log-init <<'MATHLOG'
           trap 'if [[ -n "${SUB:-}" ]]; then printf "%s\n" "${LOG:-}" > /tmp/lean-compiler.txt; fi' EXIT
           MATHLOG
           result=0
-          BASH_ENV=/tmp/math-log-init tools/check.sh proofs/mo-435603.lean /tmp/mo-435603.json || result=$?
-          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/mo-435603.json | head -110
+          BASH_ENV=/tmp/math-log-init tools/check.sh proofs/mo-259331.lean /tmp/mo-259331.json || result=$?
+          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/mo-259331.json | head -110
           exit "$result"
-      - name: Verify proposed statement mo-435603
+      - name: Verify proposed statement mo-259331
         if: always() && !cancelled()
         working-directory: oma
         run: |
@@ -60,8 +60,8 @@ jobs:
           trap 'if [[ -n "${SUB:-}" ]]; then printf "%s\n" "${LOG:-}" > /tmp/lean-compiler.txt; fi' EXIT
           MATHLOG
           result=0
-          tools/check.sh statements/mo-435603.lean /tmp/mo-435603-parent.json || result=$?
-          jq -c '{file,verdict,reason}' /tmp/mo-435603-parent.json
+          tools/check.sh statements/mo-259331.lean /tmp/mo-259331-parent.json || result=$?
+          jq -c '{file,verdict,reason}' /tmp/mo-259331-parent.json
           exit "$result"
       - name: Retain complete checker verdicts
         if: always()
