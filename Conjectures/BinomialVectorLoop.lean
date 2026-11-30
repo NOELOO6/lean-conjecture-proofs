@@ -55,7 +55,9 @@ theorem loop_correct (a : ℕ → ℕ) (ha : ∀ m k, a (2^m*(2*k+1)) =
       intro j hj
       rw [step_rows v i e st (head_slot _ _ _ _ hd)]
       simp only [input, Nat.succ_ne_zero,if_false,hnext,if_true,head_slot _ _ _ _ htail]
-      rw [show j+1+e-f=(j+(e-f))+1 by omega,rows_correct a ha _ _ e b hx _ (by omega)]
+      rw [show j+1+e-f=(j+(e-f))+1 by omega]
+      change (rows (input i st) st.2.2 e).2.1 ((j+(e-f))+1) = _
+      rw [rows_correct a ha (input i st) st.2.2 e b hx (j+(e-f)) (by omega)]
       simp only [c,pow_add,Nat.mul_assoc]
     have hh := ih (i+1) f c (iStep v st i) htail hsort (fun z hz => hp z (by simp [hz])) hv
     rw [hc] at hh
