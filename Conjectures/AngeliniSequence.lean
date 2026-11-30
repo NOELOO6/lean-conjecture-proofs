@@ -256,6 +256,7 @@ private lemma seq_fresh (n : ℕ) : ¬ Earlier seq n (seq n) := by
 private lemma seq_valid : Valid seq := by
   refine ⟨?_, ?_, ?_⟩
   · intro n hn
+    change seq n = digitSum (seq (seq n))
     by_cases h : n ≤ 9
     · simpa only [seq_small h] using hn
     · have := seq_strict (n := n) (by omega)
@@ -266,6 +267,7 @@ private lemma seq_valid : Valid seq := by
     · exact h
     · exact (seq_fresh i ⟨j, hj, h, he.symm⟩).elim
   · intro n hn
+    change seq n = digitSum (seq (seq n))
     by_cases h : n ≤ 9
     · simpa only [seq_small h] using (digitSum_small (m := n) (by omega)).symm
     have hlt := seq_strict (n := n) (by omega)
@@ -278,6 +280,7 @@ lemma seq_lex : IsLexEarliest seq := by
   refine ⟨seq_valid, ?_⟩
   intro b hb n hn agree
   obtain ⟨bpos, binj, beq⟩ := hb
+  change ∀ n, 0 < n → b n = digitSum (b (b n)) at beq
   have hnew : ¬ Earlier seq n (b n) := by
     rintro ⟨j, hj, hjn, he⟩
     have hbjn : b j = b n := (agree j hj hjn).trans he
