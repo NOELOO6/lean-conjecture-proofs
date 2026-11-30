@@ -421,7 +421,9 @@ theorem divisor_strata (n : ℕ) [NeZero n] :
     exact congrArg (Sigma.mk d) (cycleMap_injective _ (inj d) eq)
   have bound := Nat.card_le_card_of_injective embed one
   rw [Nat.card_sigma] at bound
-  simpa only [Finset.sum_coe_sort] using bound
+  calc
+    _ = ∑ d : ↥n.divisors, Nat.card (PrimCycle d.val) := (Finset.sum_coe_sort n.divisors (fun d => Nat.card (PrimCycle d))).symm
+    _ ≤ _ := bound
 
 /-- The same bounded natural-number orbit encoding as in the A015134
 registry statement, credited there to jsnider3. -/
@@ -475,6 +477,7 @@ theorem nutt_of_primitive (primitive : ∀ d : ℕ, 1<d → d.totient ≤ 2*Nat.
   letI : NeZero n := ⟨by omega⟩
   have first : 1 ≤ Nat.card (PrimCycle 1) := by
     letI : Nonempty (PrimVec (ZMod 1)) := ⟨⟨(0,0),0,0,Subsingleton.elim _ _⟩⟩
+    letI : Nonempty (PrimCycle 1) := ⟨Quotient.mk _ (Classical.choice (inferInstance : Nonempty (PrimVec (ZMod 1))))⟩
     exact Nat.card_pos
   have hsum : (∑ d ∈ n.divisors, (d.totient+(if d=1 then 1 else 0))) ≤
       ∑ d ∈ n.divisors,2*Nat.card (PrimCycle d) := by
