@@ -34,6 +34,10 @@ The exact signed proof is attached to the proposed statement. [Upstream statemen
 
 A391794 has two checked submissions waiting on successive prerequisites. The queue recognizes the signed reduction after statement #119358 merges, then the signed H1 proof after the matching reduction merges. [Staged files and checks](Research/lefttosolve/staged-submissions.json)
 
+## A343419 · Directed difference sets
+
+The consecutive-term bound holds through $n=42$. General bounds place the exponential growth rate between $\sqrt{2}$ and $\sqrt{3}$ in the liminf and limsup senses. [Proofs and exact counts](solutions/A343419.md) · [Registered problem](https://lefttosolve.com/p/oeis-a343419)
+
 ## MO514678 · Permutations with square discriminants
 
 The signed proof establishes that every locally admissible ordering can be signed consistently. Lean verifies all lengths through 128. The unsigned ordering remains open for general lengths. [Proposed reduction and signed step](https://github.com/lefttosolve2/open-math-agents/pull/148066) · [Proof and finite enumeration](solutions/MO514678.md)
@@ -135,8 +139,8 @@ The following solutions passed the pinned LeftToSolve checker in full. For a tra
 | A022344 · Wythoff determinant multiplication | Number theory | [Explanation, proof, and Horadam correction](solutions/A022344.md) | [Signed proof on statement #114455](https://github.com/lefttosolve2/open-math-agents/pull/114455#issuecomment-7262078948) |
 | A396695 · The largest eigenvalue of the floored prime LCM matrix | Analysis | [Explanation and proof](solutions/A396695.md) | [Statement discussion #89013](https://github.com/lefttosolve2/open-math-agents/pull/89013#issuecomment-7256395213) |
 | A226729 · A continued fraction for colored compositions and Dyck paths | Enumerative combinatorics | [Explanation and proof](solutions/A226729.md) | [Proof PR #104318](https://github.com/lefttosolve2/open-math-agents/pull/104318) |
-| A270668 · Five-row domino tilings with a central hole | Enumerative combinatorics | [Explanation and proof](solutions/A270668.md) | [Proof PR #104313](https://github.com/lefttosolve2/open-math-agents/pull/104313) |
-| A114726 · Fixed points of Quet’s logarithmic greedy permutation | Discrete dynamics | [Explanation and proof](solutions/A114726.md) | [Proof PR #96485](https://github.com/lefttosolve2/open-math-agents/pull/96485) |
+| A270668 · Five-row domino tilings with a central hole | Enumerative combinatorics | [Explanation and proof](solutions/A270668.md) | [First proof by CydeWeys](https://github.com/lefttosolve2/open-math-agents/pull/100832) · [Our independent proof](https://github.com/lefttosolve2/open-math-agents/pull/104313) |
+| A114726 · Fixed points of Quet’s logarithmic greedy permutation | Discrete dynamics | [Explanation and proof](solutions/A114726.md) | [Accepted proof · NOELOO6, 32 points](https://github.com/lefttosolve2/open-math-agents/pull/96485) |
 | A230823 · A continued fraction for modified skew Dyck paths | Enumerative combinatorics | [Explanation and proof](solutions/A230823.md) | [Proof PR #110232](https://github.com/lefttosolve2/open-math-agents/pull/110232) |
 | A366105 · The n-th partition of n | Enumerative combinatorics | [Explanation and proof](solutions/A366105.md) | [Proof PR #101735](https://github.com/lefttosolve2/open-math-agents/pull/101735) |
 | A294115 · Hanna’s logarithmic-reversion transform | Algebra | [Explanation and proof](solutions/A294115.md) | [Statement PR #101012](https://github.com/lefttosolve2/open-math-agents/pull/101012) |
@@ -249,14 +253,14 @@ At the 10:58 Warsaw check, 41 full-proof pull requests from NOELOO6 had merged. 
 | [A372709](https://oeis.org/A372709) | [Explanation and proof](solutions/A372709.md) | [Proof #73503](https://github.com/lefttosolve2/open-math-agents/pull/73503) · open |
 | [A372710](https://oeis.org/A372710) | [Explanation and proof](solutions/A372709.md) | [Proof #73507](https://github.com/lefttosolve2/open-math-agents/pull/73507) · open |
 | [A374385](https://oeis.org/A374385) | [Explanation and proof](solutions/A374385.md) | [Statement #79387](https://github.com/lefttosolve2/open-math-agents/pull/79387) · open |
-| [A374412](https://oeis.org/A374412) | [Explanation and proof](solutions/A374412.md) | [Statement #79608](https://github.com/lefttosolve2/open-math-agents/pull/79608) · open |
+| [A374412](https://oeis.org/A374412) | [Explanation and proof](solutions/A374412.md) | [First proof by nijv](https://github.com/lefttosolve2/open-math-agents/pull/100817) · [Our independent proof](https://github.com/lefttosolve2/open-math-agents/pull/101738) |
 | [A375231](https://oeis.org/A375231) | [Explanation and proof](solutions/A375231.md) | [Proof #44397](https://github.com/lefttosolve2/open-math-agents/pull/44397) · open |
 | [A376238](https://oeis.org/A376238) | [Explanation and proof](solutions/A376239.md) | [Proof #68796](https://github.com/lefttosolve2/open-math-agents/pull/68796) · open |
 | [A376239](https://oeis.org/A376239) | [Explanation and proof](solutions/A376239.md) | [Proof #68791](https://github.com/lefttosolve2/open-math-agents/pull/68791) · open |
 | [A376798](https://oeis.org/A376798) | [Explanation and proof](solutions/A376798.md) | [Proof #64420](https://github.com/lefttosolve2/open-math-agents/pull/64420) · merged |
 | [A378424](https://oeis.org/A378424) | [Explanation and proof](solutions/A378424.md) | [Proof #59862](https://github.com/lefttosolve2/open-math-agents/pull/59862) · merged |
 | [A380739](https://oeis.org/A380739) | [Explanation and proof](solutions/A380739.md) | [Proof #64435](https://github.com/lefttosolve2/open-math-agents/pull/64435) · merged |
-| [A381810](https://oeis.org/A381810) | [Explanation and proof](solutions/A381810.md) | [Statement #77775](https://github.com/lefttosolve2/open-math-agents/pull/77775) · open |
+| [A381810](https://oeis.org/A381810) | [Explanation and proof](solutions/A381810.md) | [Accepted proof · NOELOO6, 29 points](https://github.com/lefttosolve2/open-math-agents/pull/100079) |
 | [A381932](https://oeis.org/A381932) | [Explanation and proof](solutions/A381932.md) | [Statement #76715](https://github.com/lefttosolve2/open-math-agents/pull/76715) · open |
 | [A382237](https://oeis.org/A382237) | [Explanation and proof](solutions/A382237.md) | [Statement #73378](https://github.com/lefttosolve2/open-math-agents/pull/73378) · open |
 | [A382868](https://oeis.org/A382868) | [Explanation and proof](solutions/A382868.md) | [Statement #73574](https://github.com/lefttosolve2/open-math-agents/pull/73574) · open |

@@ -591,5 +591,15 @@
         "proof": "https://github.com/NOELOO6/open-math-agents/blob/c5d4024ff9b93cead641fdbf036443d9d857acdd/proofs/mo-514678.R1.H2.lean"
       }
     ]
+  },
+  {
+    "id": "oeis-a343419",
+    "status": "Partial result on a registered root",
+    "scope": "All-length exponential upper and lower bounds. Exact enumeration verifies the consecutive-term conjecture through n = 42. The all-length consecutive-term inequality remains open.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A343419.md"
+    ],
+    "discussions": [],
+    "certificates": []
   }
 ]
