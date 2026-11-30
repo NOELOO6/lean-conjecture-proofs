@@ -1,34 +1,17 @@
-import OMAStatements.S_mo_437447
+import OMAStatements.S_oeis_a358631
 import Mathlib
 
-/-! # The binary coefficient total counts partial permutations
-Source: MathOverflow 437447, Mikhail Kurkov. Statement by @max-otc.
-Proof by @NOELOO6. The partial-sum operators, first-kind table, and
-matching identities used below are selected from the catalogue proofs of
-A358612, A357990, A373183, and A358631 (commit fcb85ab). The new lemmas
-identify the source digit operations, prove fuel adequacy and row reversal,
-and identify the block count with (n+1) times the number of partial permutations.
+/-! # The four identities for A358631
+Original conjectures by Mikhail Kurkov. Statement by Sudharsan Rajendiran.
+Proof by @NOELOO6. The binary word and polynomial arguments below are drawn
+from the public catalogue proofs of A358612, A357990, A373183 and A358631.
+The final section connects the registered fuel and both sequence recurrences.
 -/
 
 namespace Conjectures.BinaryStirling
 open Polynomial Finset 
 noncomputable section
 def wt (n : ℕ) : ℕ := (Nat.digits 2 n).count 1
-
-def T : ℕ → ℕ → ℚ
-  | _, 0 => 0
-  | n, k + 1 =>
-    if h : n = 0 ∨ k = 0 then
-      (if n = 0 ∧ k + 1 < 3 then 1 else 0) + (if k = 0 ∧ 0 < n then 1 else 0)
-    else
-      (k + 1) * T (n / 2) (k + 1) + T (n / 2) k -
-        (if n % 2 = 0 then (T n k + T (n / 2) k) / k else 0)
-termination_by n k => (n, k)
-decreasing_by
-  all_goals simp_wf
-  all_goals first
-    | exact Prod.Lex.left _ _ (by omega)
-    | exact Prod.Lex.right _ (by omega)
 
 def word : ℕ → List Bool
   | 0 => []
@@ -203,10 +186,6 @@ lemma encode_append (w v : List Bool) :
     rw [←List.append_assoc, encode_snoc, ih, encode_snoc]
     simp [pow_succ];ring
 
-private noncomputable def block (a : ℕ) (B : ℚ[X]) : ℕ → ℚ[X]
-  | 0 => 0
-  | r+1 => X*block a B r + (if r ≤ a then C (B.coeff (a+1-r))*X else 0)
-
 noncomputable def e (k : ℕ) : ℕ → ℕ → ℚ
   | 0, _ => 0
   | r+1, 0 => 0
@@ -274,6 +253,54 @@ lemma V_odd (n x : ℕ) : V (2*n+1) x = partialSum (V n) x := by
   have hw := wordNatBit true n (by simp [Nat.bit_val])
   simpa [Nat.bit_val, V, process_append, process] using congrArg (fun w => process w (fun _=>1) x) hw
 
+private lemma V_diff (n : ℕ) (hn : 0 < n) (x : ℕ) :
+    V n (x+1) = V n x+V (n-2^padicValNat 2 n) x := by
+  induction n using Nat.strong_induction_on generalizing x with
+  | h n ih =>
+    let a := n/2
+    by_cases he : n%2 = 0
+    · have ha : 0 < a := by dsimp [a];omega
+      have har : a < n := by dsimp [a];omega
+      have hn' : n = 2*a := by dsimp [a];omega
+      have hv : padicValNat 2 n = 1+padicValNat 2 a := by
+        rw [hn', padicValNat.mul (by decide) ha.ne', padicValNat.self (by decide)]
+      rw [hv, pow_add, pow_one, hn', show 2*a-2*2^padicValNat 2 a = 2*(a-2^padicValNat 2 a) by omega,
+        V_even, V_even, V_even, ih a har ha]
+    · have hn' : n = 2*a+1 := by dsimp [a];omega
+      have hv : padicValNat 2 n = 0 := padicValNat.eq_zero_of_not_dvd (by omega)
+      rw [hv, pow_zero, hn', show 2*a+1-1 = 2*a by omega, V_odd, V_odd, V_even]
+      simp [partialSum, Finset.sum_range_succ (n:=x+1)]
+
+def cypress (n : ℕ) : ℕ :=
+  if hn : n = 0 then 1 else if n%2 = 1 then cypress (n/2)
+  else cypress (n/2)+cypress (n/2-2^padicValNat 2 (n/2))
+termination_by n
+decreasing_by all_goals first | omega | exact lt_of_le_of_lt (Nat.sub_le ..) (Nat.div_lt_self (by omega) (by decide))
+
+theorem V_at_zero (n : ℕ) : V n 0 = (cypress n:ℚ) := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    by_cases hn : n = 0
+    · subst n;rw [cypress];simp [V, word, process]
+    let a := n/2
+    have har : a < n := by dsimp [a];omega
+    by_cases ho : n%2 = 1
+    · conv_rhs => rw [cypress, dif_neg hn, if_pos ho]
+      change V n 0 = ↑(cypress a)
+      conv_lhs => rw [show n = 2*a+1 by dsimp [a];omega, V_odd]
+      simpa [partialSum] using ih a har
+    · have ha : 0 < a := by dsimp [a];omega
+      conv_rhs => rw [cypress, dif_neg hn, if_neg ho]
+      change V n 0 = ↑(cypress a+cypress (a-2^(padicValNat 2 a)))
+      rw [show n = 2*a by dsimp [a];omega, V_even, V_diff a ha 0, ih _ har, ih _ (lt_of_le_of_lt (Nat.sub_le ..) har), Nat.cast_add]
+
+lemma V_scaled (n g : ℕ) (hn : 0 < n) (x : ℕ) : V (2^g*n) x = V n (x+g) := by
+  induction g generalizing x with
+  | zero => simp
+  | succ g ih =>
+    rw [show 2^(g+1)*n = 2*(2^g*n) by rw [pow_succ];ring, V_even, ih]
+    congr 1;omega
+
 def fill : List Bool → List Bool
   | [] => []
   | true::v => true::fill v
@@ -291,7 +318,7 @@ private lemma encode_lt (w : List Bool) : encode w < 2^w.length := by
   | nil => decide
   | append_singleton w b ih => rw [encode_snoc, List.length_append];cases b <;> simp [pow_succ] <;> omega
 
-private lemma raised_tail_lt (n : ℕ) (hn : 0 < n) : raised (tail n) < n := by
+lemma raised_tail_lt (n : ℕ) (hn : 0 < n) : raised (tail n) < n := by
   have h := encode_lt (fill (word (tail n)))
   rw [fill_length, word_length] at h
   have hu := Nat.lt_log2_self (n:=n)
@@ -514,6 +541,42 @@ theorem eval_entry (n : ℕ) (x : ℚ) :
   · intro i hi;refine ⟨i+1, ?_, by omega⟩;simp at hi ⊢;omega
   · intro j hj;simp only [Finset.mem_Icc] at hj
     rw [entry_coeff _ _ (by omega) hj.2, mul_comm]
+
+theorem weighted_row (m n : ℕ) :
+    ∑ j∈Icc 1 (wt n+2), (m:ℚ)^(j-1)*(entry n j:ℚ) =
+      (wt n+1).factorial*cypress (2^m*(2*n+1)) := by
+  rw [eval_entry, R_eval, ←V_at_zero, V_scaled _ _ (by omega), Nat.zero_add]
+
+theorem first_entry (n : ℕ) : entry n 1 = (wt n+1).factorial*cypress n := by
+  have h := R_eval n 0
+  have he := entry_coeff n 1 (by decide) (by omega)
+  simp only [Nat.cast_zero, ←coeff_zero_eq_eval_zero, Nat.sub_self] at h he
+  rw [V_odd] at h
+  simp [partialSum, V_at_zero] at h
+  exact_mod_cast he.trans h
+
+private lemma root_neg (n : ℕ) : (R n).eval (-1) = 0 := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    by_cases hz : n = 0
+    · subst n;rw [R];simp
+    · have hp := Nat.pos_of_ne_zero hz
+      have ht := ih (tail n) (Nat.sub_lt hp (Nat.two_pow_pos n.log2))
+      have hr := ih _ (raised_tail_lt n hp)
+      rw [R, dif_neg hz];split_ifs <;> simp [ht, hr]
+
+theorem alternating_row (n : ℕ) :
+    ∑ j∈Icc 1 (wt n+2), (-1:ℚ)^j*(entry n j:ℚ) = 0 := by
+  have h := eval_entry n (-1)
+  rw [root_neg] at h
+  calc
+    _ = -∑ j∈Icc 1 (wt n+2), (-1:ℚ)^(j-1)*(entry n j:ℚ) := by
+      rw [←Finset.sum_neg_distrib];apply Finset.sum_congr rfl
+      intro j hj
+      have hpos := (Finset.mem_Icc.mp hj).1
+      conv_lhs => rw [show j = (j-1)+1 by omega, pow_succ]
+      simp [show j-1+1 = j by omega]
+    _ = 0 := by rw [h, neg_zero]
 
 def bin (n : ℕ) : ℤ → ℚ
   | .ofNat k => n.choose k
@@ -783,233 +846,108 @@ theorem wt_digits (n : ℕ) : (Nat.digits 2 n).sum = wt n := by
       have ht := ih (fun t ht => h t (by simp [ht]))
       interval_cases d <;> simp [ht] <;> omega
   exact aux _ (fun _ hd => Nat.digits_lt_base (by decide) hd)
+
+def sourceSize (n : ℕ) :=
+  if 0 < n ∧ 0 < n-2^Nat.log 2 n then Nat.log 2 (n-2^Nat.log 2 n)+1 else 0
+
+theorem sourceSize_eq (n : ℕ) : sourceSize n = (tail n).size := by
+  unfold sourceSize
+  simp only [←Nat.log2_eq_log_two]
+  change (if 0 < n ∧ 0 < tail n then (tail n).log2+1 else 0) = (tail n).size
+  by_cases h : tail n = 0
+  · simp [h]
+  · have hn : 0 < n := by cases n <;> simp_all [tail]
+    rw [if_pos ⟨hn, Nat.pos_of_ne_zero h⟩, size_of_pos _ (Nat.pos_of_ne_zero h)]
+
+def sourceRaise (n : ℕ) :=
+  if 0 < n then n+(if 0 < sourceSize (3*2^Nat.log 2 n-n-1) then
+    2^(sourceSize (3*2^Nat.log 2 n-n-1)-1) else 0) else 0
+
+theorem sourceRaise_eq (n : ℕ) : sourceRaise n = raised n := by
+  by_cases hz : n = 0
+  · simp [hz, sourceRaise, raised_arithmetic]
+  have hn := Nat.pos_of_ne_zero hz
+  let c := 2^n.size-1-n
+  have hl := (Nat.le_log2 hz).mp (le_refl n.log2)
+  have hu := Nat.lt_log2_self (n:=n)
+  rw [pow_succ] at hu
+  have cs : c = 2^n.log2*2-1-n := by simp [c, size_of_pos n hn, pow_succ]
+  have cb : c < 2^n.log2 := by omega
+  have sum : 3*2^n.log2-n-1 = 2^n.log2+c := by omega
+  have ht : tail (2^n.log2+c) = c := by unfold tail;rw [log_block _ _ cb];omega
+  rw [sourceRaise, if_pos hn, ←Nat.log2_eq_log_two, sum, sourceSize_eq, ht, raised_arithmetic, if_neg hz]
+  change _ = n+(if c = 0 then 0 else 2^c.log2)
+  by_cases h : c = 0
+  · simp [h]
+  · simp [h, size_of_pos _ (Nat.pos_of_ne_zero h)]
 end
 end Conjectures.FirstKind
 
+namespace OMA.S_oeis_a358631
+open Conjectures ExcedanceTable Finset
 
-open Conjectures
+lemma weight_eq (n : ℕ) : wt n = BinaryStirling.wt n := FirstKind.wt_digits n
+lemma b1_eq (n : ℕ) : b1 n = (tail n).size := FirstKind.sourceSize_eq n
+lemma b2_eq (n : ℕ) : b2 n = FirstKind.raised n := FirstKind.sourceRaise_eq n
+lemma drop_eq (n : ℕ) : n - 2 ^ Nat.log 2 n = tail n := by
+  simp [tail, Nat.log2_eq_log_two]
 
-namespace OMA.S_mo_437447
-open ExcedanceTable FirstKind
-
-lemma size_half (n : ℕ) (hn : n≠0) : n.size=(n/2).size+1 := by
-  induction n using Nat.binaryRec with
-  | zero => contradiction
-  | bit b n ih =>
-    have he : (Nat.bit b n)/2=n := by cases b <;> simp [Nat.bit_val] <;> omega
-    rw [Nat.size_bit hn,he]
-
-lemma log_half (n : ℕ) (hn : 2≤n) : n.log2=(n/2).log2+1 := by
-  have h := size_half n (by omega)
-  rw [ExcedanceTable.size_of_pos _ (by omega),ExcedanceTable.size_of_pos _ (by omega)] at h
-  omega
-
-lemma tail_half (n : ℕ) (hn : 2≤n) : tail (n/2)=tail n/2 := by
-  have hb := (Nat.le_log2 (by omega : n/2≠0)).mp (le_refl (n/2).log2)
-  simp only [tail,log_half n hn,pow_succ]
-  omega
-
-lemma exact_gap (n : ℕ) : g n=gap n := by
-  induction n using Nat.strong_induction_on with
-  | h n ih =>
-    rw [g]
-    by_cases hz : n=0
-    · subst n; decide
-    rw [dif_neg hz,←Nat.log2_eq_log_two]
-    by_cases hp : n=2^n.log2
-    · rw [if_pos hp,gap,tail,show n-2^n.log2=0 by omega]; simp
-    rw [if_neg hp,ih (n/2) (by omega)]
-    have hn : 2≤n := by
-      by_contra h
-      have he : n=1 := by omega
-      exact hp (by subst n; decide)
-    have le := (Nat.le_log2 hz).mp (le_refl n.log2)
-    have ht : tail n≠0 := by unfold tail;omega
-    rw [gap,gap,tail_half n hn,size_half _ ht,log_half n hn]
-    omega
-
-def missing (n : ℕ) := 2^n.size-1-n
-
-lemma missing_half (n : ℕ) (hn : n≠0) : missing (n/2)=missing n/2 := by
-  have hb := Nat.lt_size_self (n/2)
-  simp only [missing,size_half n hn,pow_succ]
-  omega
-
-lemma exact_height (n : ℕ) : h n=(missing n).size := by
-  induction n using Nat.strong_induction_on with
-  | h n ih =>
-    rw [OMA.S_mo_437447.h]
-    by_cases hz : n=0
-    · subst n; decide
-    rw [dif_neg hz]
-    by_cases hp : n=2^n.size-1
-    · rw [if_pos hp,show missing n=0 by unfold missing;omega];simp
-    rw [if_neg hp,ih (n/2) (by omega),missing_half n hz]
-    have hb := Nat.lt_size_self n
-    have he : missing n≠0 := by unfold missing;omega
-    exact (size_half _ he).symm
-
-lemma exact_fill (n : ℕ) : s n=raised n := by
-  rw [s,exact_height,raised_arithmetic]
-  by_cases hn : n=0
-  · subst n;decide
-  rw [if_neg hn]
-  change n+(if 0<(missing n).size then 2^((missing n).size-1) else 0)=
-      n+(if missing n=0 then 0 else 2^(missing n).log2)
-  by_cases hc : missing n=0
-  · simp [hc]
-  · simp [hc,ExcedanceTable.size_of_pos _ (Nat.pos_of_ne_zero hc)]
-
-lemma exact_tail (n : ℕ) : f n=tail n := by simp [f,ell,tail,Nat.log2_eq_log_two]
-
-lemma exact_weight (n : ℕ) : wt n=BinaryStirling.wt n := FirstKind.wt_digits n
-
-end OMA.S_mo_437447
-
-/-! # The diagonal partial-matching numbers
-
-The vertex-deletion and diagonal lemmas are the finite matching calculation
-from the catalogue's A358631 proof. They connect the binary block recurrence
-to the partial permutations in A002720.
--/
-namespace OMA.S_mo_437447
-open Finset FirstKind
-
-private lemma match_term (a b r : ℕ) :
-    ((r+1).factorial:ℚ)*(a.choose r:ℚ)*((b+1).choose (r+1):ℚ) =
-      (b+1:ℚ)*((r.factorial:ℚ)*a.choose r*b.choose r) := by
-  rw [Nat.factorial_succ, Nat.cast_mul]
-  have h := Nat.add_one_mul_choose_eq b r
-  have hc : ((b:ℚ)+1)*(b.choose r:ℚ) = ((b+1).choose (r+1):ℚ)*((r:ℚ)+1) := by exact_mod_cast h
-  push_cast
-  linear_combination -(r.factorial:ℚ)*(a.choose r:ℚ)*hc
-
-private lemma matching_step (a b : ℕ) :
-    matching (a+1) (b+1) = matching a (b+1)+(b+1:ℚ)*matching a b := by
-  have term (r : ℕ) : ((r+1).factorial:ℚ)*((a+1).choose (r+1):ℚ)*((b+1).choose (r+1):ℚ) =
-      (r+1).factorial*(a.choose (r+1):ℚ)*((b+1).choose (r+1):ℚ)+
-      (b+1:ℚ)*((r.factorial:ℚ)*a.choose r*b.choose r) := by
-    rw [Nat.choose_succ_succ a r, Nat.cast_add]
-    linear_combination match_term a b r
-  unfold matching
-  rw [Finset.sum_range_succ' (n:=a+1)]
-  simp_rw [term]
-  rw [Finset.sum_add_distrib, ←Finset.mul_sum, Finset.sum_range_succ (n:=a) (f:=fun k =>
-    ((k+1).factorial:ℚ)*(a.choose (k+1):ℚ)*((b+1).choose (k+1):ℚ)),
-    Finset.sum_range_succ' (n:=a) (f:=fun k => (k.factorial:ℚ)*a.choose k*(b+1).choose k)]
-  simp;ring
-
-private lemma match_extend (a b t : ℕ) (ht : a ≤ t) :
-    matching a b = ∑ r∈range (t+1), (r.factorial:ℚ)*a.choose r*b.choose r := by
-  unfold matching;apply Finset.sum_subset_zero_on_sdiff (by intro i hi;simp at hi ⊢;omega)
-  · intro i hi;simp only [Finset.mem_sdiff, Finset.mem_range] at hi
-    rw [Nat.choose_eq_zero_of_lt (by omega : a < i)];simp
-  · intro i hi;rfl
-
-private lemma match_symm (a b : ℕ) : matching a b = matching b a := by
-  rw [match_extend a b (a+b) (by omega), match_extend b a (a+b) (by omega)]
-  apply Finset.sum_congr rfl;intro i hi;ring
-
-private lemma diagonal (a b : ℕ) :
-    matching (a+2) (b+2) = ((a:ℚ)+b+4)*matching (a+1) (b+1)-
-      ((a:ℚ)+1)*((b:ℚ)+1)*matching a b := by
-  rw [matching_step (a+1) (b+1)]
-  have hd : matching (a+1) (b+2) = matching (a+1) (b+1)+((a:ℚ)+1)*matching a (b+1) := by
-    rw [match_symm (a+1) (b+2), matching_step (b+1) a, match_symm (b+1) (a+1), match_symm (b+1) a]
-  rw [hd]
-  have he := matching_step a b
-  push_cast
-  linear_combination -((a:ℚ)+1)*he
-
-
-lemma diagonal_count (n : ℕ) : matching n n=(a n:ℚ) := by
-  simp [matching,a,pow_two,Nat.cast_sum,Nat.cast_mul,mul_assoc]
-
-theorem identify_diagonal (n : ℕ) : (A052852 (n+1):ℚ)=((n:ℚ)+1)*matching n n := by
-  induction n using Nat.strong_induction_on with
-  | h n ih =>
-    match n with
-    | 0 => norm_num [A052852,matching]
-    | 1 => norm_num [A052852,matching,Finset.sum_range_succ]
-    | n+2 =>
-      have h₀ := ih n (by omega)
-      have h₁ := ih (n+1) (by omega)
-      rw [show n+2+1=(n+1)+2 by omega,A052852]
-      push_cast
-      rw [h₀,h₁,diagonal n n]
-      push_cast
-      ring
-
-end OMA.S_mo_437447
-
-namespace OMA.S_mo_437447
-open Finset FirstKind ExcedanceTable
-
-lemma raised_lt (n : ℕ) (hn : 0<n) : raised (tail n)<n := by
-  have ht : tail n < 2^n.log2 := by
-    have h := Nat.lt_log2_self (n:=n)
-    have hl := (Nat.le_log2 hn.ne').mp (le_refl n.log2)
-    unfold tail
-    rw [pow_succ] at h
-    omega
-  have sizele := Nat.size_le.mpr ht
-  have hpow := Nat.pow_le_pow_right (by decide : 0<2) sizele
-  have hbound : raised (tail n)<2^(tail n).size := by
-    rw [raised_arithmetic]
-    by_cases hzero : tail n=0
-    · simp [hzero]
-    simp only [if_neg hzero]
-    let c := 2^(tail n).size-1-tail n
-    change tail n+(if c=0 then 0 else 2^c.log2)<2^(tail n).size
-    have hl := Nat.lt_size_self (tail n)
-    by_cases hc : c=0
-    · simpa [hc] using hl
-    rw [if_neg hc]
-    have hh := (Nat.le_log2 hc).mp (le_refl c.log2)
-    have hcTot : c+tail n+1=2^(tail n).size := by dsimp [c]; omega
-    omega
-  exact lt_of_lt_of_le hbound (hpow.trans ((Nat.le_log2 hn.ne').mp (le_refl n.log2)))
-
-theorem fuel_entry (n j fuel : ℕ) (hn : n<fuel) (hj : 0<j) : TAux fuel n j=P n j := by
+lemma pf_eq (fuel n j : ℕ) (hn : n<fuel) : Pf fuel n j=FirstKind.P n j := by
   induction fuel generalizing n j with
   | zero => omega
   | succ fuel ih =>
-    rw [TAux,if_neg (by omega)]
+    rw [Pf]
+    conv_rhs => rw [FirstKind.P]
     by_cases hz : n=0
-    · subst n; rw [P]; simp
-    rw [if_neg hz,P,dif_neg hz]
-    by_cases hc : j=1
-    · simp [hc]
-    rw [if_neg hc,if_neg hc,exact_tail,exact_fill,exact_gap,exact_weight]
-    have h₁ : tail n<fuel := lt_of_lt_of_le (Nat.sub_lt (Nat.pos_of_ne_zero hz) (Nat.two_pow_pos _)) (by omega)
-    have h₂ : raised (tail n)<fuel := lt_of_lt_of_le (raised_lt n (by omega)) (by omega)
-    rw [ih _ _ h₁ (by omega),ih _ _ h₂ hj]
-    ring
+    · subst n
+      by_cases hj : j<3 <;> simp [hj,show (j≤2) = (j<3) by omega]
+    by_cases hj : j=1
+    · simp [hz,hj,Nat.pos_of_ne_zero hz]
+    simp only [hz,hj,false_or,if_false,dif_neg]
+    have ht : tail n < n := Nat.sub_lt (Nat.pos_of_ne_zero hz) (Nat.two_pow_pos _)
+    have hr : FirstKind.raised (tail n) < n := FirstKind.raised_tail_lt _ (Nat.pos_of_ne_zero hz)
+    rw [drop_eq,weight_eq,b1_eq,b2_eq,ih _ _ (by omega),ih _ _ (by omega)]
+    simp [gap, Nat.log2_eq_log_two]
 
-theorem original_sum (n : ℕ) :
-    ∑ k ∈ range (2^n), ∑ j ∈ Icc 1 (wt k+2), T k j=2*(n+1)*a n := by
-  have hblock := FirstKind.block_sum n
-  have row_eq (k : ℕ) :
-      (∑ j ∈ Icc 1 (wt k+2), (T k j:ℚ)) =
-      ∑ j ∈ Icc 1 (BinaryStirling.wt k+2), (FirstKind.entry k j:ℚ) := by
-    rw [exact_weight]
-    apply Finset.sum_bij' (fun j _ => BinaryStirling.wt k+3-j)
-      (fun j _ => BinaryStirling.wt k+3-j)
-    · intro j hj; simp only [mem_Icc] at *;omega
-    · intro j hj; simp only [mem_Icc] at *;omega
-    · intro j hj; simp only [mem_Icc] at *;omega
-    · intro j hj; simp only [mem_Icc] at *;omega
-    · intro j hj
-      obtain ⟨hlo,hhi⟩ := mem_Icc.mp hj
-      simp only [T,FirstKind.entry,fuel_entry k j (k+1) (Nat.lt_succ_self _) hlo,
-        show BinaryStirling.wt k+3-(BinaryStirling.wt k+3-j)=j by omega]
-  have hh : (∑ k ∈ range (2^n), ∑ j ∈ Icc 1 (wt k+2), (T k j:ℚ)) =
-      2*((n:ℚ)+1)*(a n:ℚ) := by
-    simp_rw [row_eq]
-    rw [hblock,identify_diagonal,diagonal_count]
-    ring
-  exact_mod_cast hh
+lemma entry_eq (n j : ℕ) : T n j=FirstKind.entry n j := by
+  simp only [T,P,FirstKind.entry,weight_eq,pf_eq (n+1) n _ (Nat.lt_succ_self n)]
 
-end OMA.S_mo_437447
+lemma af_eq (fuel n : ℕ) (hn : n<fuel) : af fuel n=FirstKind.cypress n := by
+  induction fuel generalizing n with
+  | zero => omega
+  | succ fuel ih =>
+    rw [af]
+    conv_rhs => rw [FirstKind.cypress]
+    by_cases hz : n=0
+    · simp [hz]
+    have hhalf : n/2<fuel := by omega
+    have hclear : n/2-2^padicValNat 2 (n/2)<fuel := lt_of_le_of_lt (Nat.sub_le ..) hhalf
+    simp [hz,ih _ hhalf,ih _ hclear]
 
-theorem OMA.solution : type_of% @OMA.S_mo_437447.main := OMA.S_mo_437447.original_sum
+lemma cypress_eq (n : ℕ) : A347205 n=FirstKind.cypress n := af_eq (n+1) n (Nat.lt_succ_self n)
+
+lemma diagonal_eq (n : ℕ) : A052852 n=FirstKind.A052852 n := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    match n with
+    | 0 => rfl
+    | 1 => rfl
+    | a+2 => rw [A052852,FirstKind.A052852,ih (a+1) (by omega),ih a (by omega)]
+
+theorem fourIdentities : type_of% @main := by
+  refine ⟨?_,?_,?_,?_⟩
+  · intro n
+    simp only [entry_eq,weight_eq,cypress_eq]
+    exact FirstKind.first_entry n
+  · intro n
+    simp only [entry_eq,weight_eq]
+    exact_mod_cast FirstKind.alternating_row n
+  · intro n
+    simp only [entry_eq,weight_eq,diagonal_eq]
+    exact_mod_cast FirstKind.block_sum n
+  · intro m k
+    simp only [entry_eq,weight_eq,cypress_eq]
+    exact_mod_cast FirstKind.weighted_row m k
+end OMA.S_oeis_a358631
+
+theorem OMA.solution : type_of% @OMA.S_oeis_a358631.main := OMA.S_oeis_a358631.fourIdentities
