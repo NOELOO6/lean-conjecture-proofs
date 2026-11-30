@@ -62,7 +62,7 @@ lemma back_diff (w : List Bool) (x : ℕ) :
   | nil => simp
   | cons b w ih =>
     cases b
-    · simpa only [List.mem_cons, Bool.true_ne_false, false_or, back_zero, clearFirst] using ih (x+1)
+    · simpa only [List.mem_cons, (show (true = false) = False by decide), false_or, back_zero, clearFirst] using ih (x+1)
     · simp [back_one, clearFirst, back_zero, partialSum, sum_range_succ (n:=x+1)]
 
 lemma clear_length (w : List Bool) : (clearFirst w).length = w.length := by

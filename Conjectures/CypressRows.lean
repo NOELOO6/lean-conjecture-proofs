@@ -41,7 +41,10 @@ lemma prefix_length (g : ℕ) (u : List Bool) (h : u = [] ∨ ∃ t, u = true::t
     ((List.replicate g false ++ u).takeWhile (!·)).length = g := by
   induction g with
   | zero => rcases h with rfl|⟨t,rfl⟩ <;> simp
-  | succ g ih => simp [List.replicate_succ, List.takeWhile, ih]
+  | succ g ih =>
+    rw [List.replicate_succ, List.cons_append]
+    change ((List.replicate g false ++ u).takeWhile (!·)).length + 1 = g+1
+    rw [ih]
 
 lemma fill_prefix (g : ℕ) (u : List Bool) (h : u = [] ∨ ∃ t, u = true::t) :
     fill (List.replicate g false ++ u) = List.replicate g false ++ fillRun u := by
@@ -84,12 +87,12 @@ lemma row_coeff_high (d : ℕ) (v : List Bool) (hv : v.length ≤ d)
     have : v = [] := List.length_eq_zero_iff.mp (by omega)
     subst v
     simp at hk
-    simp [row, coeff_one, coeff_X, show k ≠ 0 by omega, show k ≠ 1 by omega]
+    simp [row, coeff_one, coeff_X, show k ≠ 0 by omega, show k ≠ 1 by omega, show 1 ≠ k by omega]
   | succ d ih =>
     cases v with
     | nil =>
       simp at hk
-      simp [row, coeff_one, coeff_X, show k ≠ 0 by omega, show k ≠ 1 by omega]
+      simp [row, coeff_one, coeff_X, show k ≠ 0 by omega, show k ≠ 1 by omega, show 1 ≠ k by omega]
     | cons b v =>
       have hv' : v.length ≤ d := by simpa using hv
       cases b
@@ -99,7 +102,7 @@ lemma row_coeff_high (d : ℕ) (v : List Bool) (hv : v.length ≤ d)
         obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show k≠0 by omega)
         have h1 := ih v hv' j (by omega)
         have h2 := ih (fill v) (by simpa using hv') (j+1) (by have := fill_count_le v; omega)
-        simp [row, cxp_succ, h1, h2]
+        simp only [row, coeff_add, cxp_succ, h1, h2, mul_zero, add_zero]
 
 def wordValue (w : List Bool) (x : ℕ) := process (w++[true]) (fun _=>1) x
 
