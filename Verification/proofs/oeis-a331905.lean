@@ -633,10 +633,14 @@ private lemma endpoints {n : ℕ} (e : E n) :
     Nat.add_mod_mod,Nat.add_assoc]
 
 @[simp] private lemma toFin_two (n : ℕ) : (ZMod.finEquiv (n+1)).symm 2=(2:V n) := by
-  exact map_natCast (ZMod.finEquiv (n+1)).symm 2
+  apply Fin.ext
+  change (2:ZMod (n+1)).val=(2:Fin (n+1)).val
+  rw [ZMod.val_ofNat,Fin.val_ofNat]
 
 @[simp] private lemma toFin_three (n : ℕ) : (ZMod.finEquiv (n+1)).symm 3=(3:V n) := by
-  exact map_natCast (ZMod.finEquiv (n+1)).symm 3
+  apply Fin.ext
+  change (3:ZMod (n+1)).val=(3:Fin (n+1)).val
+  rw [ZMod.val_ofNat,Fin.val_ofNat]
 
 private lemma pair_label {n : ℕ} (v : V n) (d : Fin 6) :
     edgePair (n+1) (label v d)=s(v,step v d) := by
