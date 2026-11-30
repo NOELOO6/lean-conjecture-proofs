@@ -25,12 +25,8 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
-        run: lake exe cache get Mathlib.Algebra.Polynomial.Degree.Operations Mathlib.Data.Nat.Init Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.RingTheory.AdjoinRoot Mathlib.RingTheory.Ideal.Quotient.Operations Mathlib.Tactic
-      - name: Check LightsAlgebra
+        run: lake exe cache get Mathlib.Data.Nat.Dist Mathlib.Data.ZMod.Basic Mathlib.LinearAlgebra.Matrix.ToLin Mathlib.Tactic
+      - name: Check LightsGrid
         if: always() && !cancelled()
         working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/LightsAlgebra.lean"
-      - name: Check LightsPolynomial
-        if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/LightsPolynomial.lean"
+        run: lake env lean "$GITHUB_WORKSPACE/Verification/LightsGrid.lean"
