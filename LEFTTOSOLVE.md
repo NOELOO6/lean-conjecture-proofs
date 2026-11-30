@@ -54,6 +54,10 @@ The signed proof establishes that every locally admissible ordering can be signe
 
 The exact signed tail and mean-bound proof accompanies the proposed statement. [Upstream statement and proof](https://github.com/lefttosolve2/open-math-agents/pull/144018). [Explanation and Lean proof](solutions/MO259331.md)
 
+## MO477204 · An undefined Dirichlet coefficient at 361
+
+The unrepaired quotient has numerator −19 and divisor zero at 361. The divisor vanishes at every positive power of 19. The existing upstream formalization concerns convergence of the repaired OEIS denominator sequence. [Explanation and Lean proof](solutions/MO477204.md) · [Upstream discussion](https://github.com/lefttosolve2/open-math-agents/pull/143004)
+
 ## Earlier submission index, 29 November 2026
 
 The earlier submission snapshot covers 99 registered OEIS entries from 28–29 November. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).
