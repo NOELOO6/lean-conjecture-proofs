@@ -12,15 +12,6 @@ def numerator (n : ℕ) : ℤ :=
 
 def curve (x y : ℕ) : ℤ := (x:ℤ)^3 - (x:ℤ)^2 - (y:ℤ)^2 - y
 
-def weight (n : ℕ) (z : ℤ) : ℤ :=
-  ∏ p ∈ n.primeFactors, if (p:ℤ) ∣ z then 1-(p:ℤ) else 1
-
-def denominator (n : ℕ) : ℚ :=
-  ((∑ x ∈ range n, ∑ y ∈ range n, weight n (curve x y) : ℤ) : ℚ) / n
-
-def repair (n : ℕ) : ℕ :=
-  if denominator n = 0 then 1 else ((numerator n : ℚ) / denominator n).den
-
 def totientInverse (k : ℕ) : ℤ :=
   ∑ d ∈ k.divisors, ArithmeticFunction.moebius d * (d : ℤ)
 
@@ -165,42 +156,32 @@ theorem modulus_y (x y : ℕ) : residueWeight x (y+19) = residueWeight x y := by
     ring
   simp [residueWeight, he, dvd_add_left]
 
-theorem denominator_power (a : ℕ) : denominator (19^(a+1)) = 0 := by
-  have hweight (x y : ℕ) : weight (19^(a+1)) (curve x y) = residueWeight x y := by
-    rw [weight, Nat.primeFactors_pow_succ, (show Nat.Prime 19 by decide).primeFactors]
-    simp [residueWeight]
-  have small : ∑ x ∈ range 19, ∑ y ∈ range 19, residueWeight x y = 0 := by decide +kernel
-  have hsum : ∑ x ∈ range (19^a*19), ∑ y ∈ range (19^a*19), residueWeight x y = 0 := by
-    simp_rw [show ∀ x, ∑ y ∈ range (19^a*19), residueWeight x y =
-        ((19^a:ℕ):ℤ) * ∑ y ∈ range 19, residueWeight x y from
-      fun x => periodic_sum (residueWeight x) 19 (modulus_y x) (19^a)]
-    rw [← mul_sum]
-    have hx : ∀ x, (∑ y ∈ range 19, residueWeight (x+19) y) = ∑ y ∈ range 19, residueWeight x y := by
-      intro x
-      simp_rw [modulus_x]
-    rw [periodic_sum (fun x => ∑ y ∈ range 19, residueWeight x y) 19 hx (19^a), small]
+theorem inverse_prime_power (k : ℕ) : totientInverse (19^(k+1)) = -18 := by
+  have pp : Nat.Prime 19 := by decide
+  induction k with
+  | zero => decide +kernel
+  | succ k ih =>
+    unfold totientInverse at ih ⊢
+    rw [Nat.sum_divisors_prime_pow pp] at ih ⊢
+    rw [sum_range_succ, ih, ArithmeticFunction.moebius_apply_prime_pow pp (by omega)]
     simp
-  unfold denominator
-  simp_rw [hweight]
-  rw [pow_succ, hsum]
-  simp
 
-theorem literal_weight (z : ℤ) :
-    totientInverse (Int.gcd z 361) = if (19:ℤ) ∣ z then -18 else 1 := by
-  let k := Int.gcd z 361
-  have hd : k ∣ 361 := Nat.gcd_dvd_right z.natAbs 361
-  have hmem : k ∈ ({1,19,361}:Finset ℕ) := by
-    rw [← show (361:ℕ).divisors = {1,19,361} by decide +kernel]
-    exact Nat.mem_divisors.mpr ⟨hd, by decide⟩
+theorem literal_weight (z : ℤ) (a : ℕ) :
+    totientInverse (Int.gcd z ((19^(a+1):ℕ):ℤ)) = if (19:ℤ) ∣ z then -18 else 1 := by
+  let k := Nat.gcd z.natAbs (19^(a+1))
+  have pp : Nat.Prime 19 := by decide
+  have hd : k ∣ 19^(a+1) := Nat.gcd_dvd_right .. 
+  obtain ⟨b, _, h⟩ := (Nat.dvd_prime_pow pp).mp hd
   have hz : (19:ℤ) ∣ z ↔ 19 ∣ k := by
-    change (19:ℤ) ∣ z ↔ 19 ∣ Nat.gcd z.natAbs 361
+    change (19:ℤ) ∣ z ↔ 19 ∣ Nat.gcd z.natAbs (19^(a+1))
     rw [Nat.dvd_gcd_iff]
-    have h19 : (19:ℕ) ∣ 361 := by decide
+    have h19 : (19:ℕ) ∣ 19^(a+1) := dvd_pow_self 19 (by omega)
     simpa [h19] using (@Int.natAbs_dvd_natAbs 19 z).symm
   change totientInverse k = _
-  simp only [hz]
-  simp only [mem_insert, mem_singleton] at hmem
-  rcases hmem with h | h | h <;> rw [h] <;> decide +kernel
+  simp only [hz, h]
+  cases b with
+  | zero => decide +kernel
+  | succ b => rw [inverse_prime_power, if_pos (dvd_pow_self 19 (by omega))]
 
 theorem shifted_sum (f : ℕ → ℤ) (n : ℕ) :
     ∑ i ∈ Icc 1 n, f i = ∑ i ∈ range n, f (1+i) := by
@@ -208,13 +189,13 @@ theorem shifted_sum (f : ℕ → ℤ) (n : ℕ) :
   rw [he, sum_Ico_eq_sum_range]
   simp [Nat.add_comm]
 
-theorem literal_zero : originalSum 361 = 0 := by
-  have hw (x y : ℕ) : totientInverse (Int.gcd (curve x y) 361) = residueWeight x y :=
-    literal_weight (curve x y)
+theorem literal_power (a : ℕ) : originalSum (19^(a+1)) = 0 := by
+  have hw (x y : ℕ) : totientInverse (Int.gcd (curve x y) ((19^(a+1):ℕ):ℤ)) = residueWeight x y :=
+    literal_weight (curve x y) a
   have hy (y : ℕ) :
-      ∑ x ∈ range 361, residueWeight (1+x) (1+y) =
-      (19:ℤ) * ∑ x ∈ range 19, residueWeight (1+x) (1+y) := by
-    apply periodic_sum (fun x => residueWeight (1+x) (1+y)) 19 _ 19
+      ∑ x ∈ range (19^a*19), residueWeight (1+x) (1+y) =
+      ((19^a:ℕ):ℤ) * ∑ x ∈ range 19, residueWeight (1+x) (1+y) := by
+    apply periodic_sum (fun x => residueWeight (1+x) (1+y)) 19 _ (19^a)
     intro k
     simpa only [← Nat.add_assoc] using modulus_x (1+k) (1+y)
   have hp (y : ℕ) : ∑ x ∈ range 19, residueWeight (1+x) (1+(y+19)) =
@@ -222,13 +203,13 @@ theorem literal_zero : originalSum 361 = 0 := by
     simp_rw [← Nat.add_assoc, modulus_y]
   have hsmall : ∑ y ∈ range 19, ∑ x ∈ range 19, residueWeight (1+x) (1+y) = 0 := by decide +kernel
   unfold originalSum
-  change ((∑ y ∈ Icc 1 361, ∑ x ∈ Icc 1 361, totientInverse (Int.gcd (curve x y) 361) : ℤ) : ℚ) / 361 = 0
   simp only [hw, shifted_sum]
+  simp only [pow_succ]
   simp_rw [hy]
-  rw [← mul_sum, periodic_sum (fun y => ∑ x ∈ range 19, residueWeight (1+x) (1+y)) 19 hp 19, hsmall]
+  rw [← mul_sum, periodic_sum (fun y => ∑ x ∈ range 19, residueWeight (1+x) (1+y)) 19 hp (19^a), hsmall]
   norm_num
 
-theorem denominator361 : denominator 361 = 0 := denominator_power 1
+theorem literal_zero : originalSum 361 = 0 := literal_power 1
 
 def accum (f : ℕ → ℤ) : ℕ → ℤ
   | 0 => 0
@@ -306,4 +287,4 @@ end
 end Conjectures.EtaRatio
 
 theorem OMA.solution : type_of% @OMA.S_mo_477204.main :=
-  ⟨Conjectures.EtaRatio.main, Conjectures.EtaRatio.denominator_power⟩
+  ⟨Conjectures.EtaRatio.main, Conjectures.EtaRatio.literal_power⟩
