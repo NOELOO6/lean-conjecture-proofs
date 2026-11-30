@@ -677,7 +677,13 @@ theorem progression_22_mod_32_multiple_1 (n : ℕ) (hn : 71 ≤ n) (hr : n % 32 
 /-- All even numerators in the unresolved parity class that are divisible by 3645 have witnesses. -/
 theorem multiples_3645 (n : ℕ) (hn : 71 ≤ n) (h : n % 4 = 2) (hd : 3645 ∣ n) : Has n := by
   have h135 : 135 ∣ n := dvd_trans (by decide : 135 ∣ 3645) hd
-  have cases : n%8=2 ∨ n%32=6 ∨ n%32=30 ∨ n%32=14 ∨ n%32=22 := by omega
+  have cases : n%8=2 ∨ n%32=6 ∨ n%32=30 ∨ n%32=14 ∨ n%32=22 := by
+    clear hd hn h135
+    rw [← Nat.mod_mod_of_dvd n (by decide : 8 ∣ 32)]
+    rw [← Nat.mod_mod_of_dvd n (by decide : 4 ∣ 32)] at h
+    have hlt : n % 32 < 32 := Nat.mod_lt _ (by decide)
+    generalize n % 32 = j at hlt h ⊢
+    interval_cases j <;> decide +revert
   rcases cases with h | h | h | h | h
   · exact progression_2_mod_8_multiple_3645 n hn h hd
   · exact progression_6_mod_32_multiple_135 n hn h h135
