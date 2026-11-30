@@ -40,8 +40,16 @@ private theorem sameSuffix_of_digits {u v : ℕ} (hu : 1 < u) (hv : 1 < v) (k x 
   induction k generalizing x y with
   | zero => rfl
   | succ k ih =>
-    have xp : 0 < x := by by_contra! h0; have : x=0 := by omega; simp [this] at hx
-    have yp : 0 < y := by by_contra! h0; have : y=0 := by omega; simp [this] at hy
+    have xp : 0 < x := by
+      apply Nat.pos_of_ne_zero
+      intro hz
+      subst x
+      simpa using hx
+    have yp : 0 < y := by
+      apply Nat.pos_of_ne_zero
+      intro hz
+      subst y
+      simpa using hy
     rw [Nat.digits_def' hu xp] at hx h
     rw [Nat.digits_def' hv yp] at hy h
     simp only [List.take_succ_cons, List.cons.injEq] at h
