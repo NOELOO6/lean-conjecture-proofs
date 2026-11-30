@@ -52,7 +52,9 @@ theorem newton_expansion (p q : ℝ) (j : ℕ) :
         C (lower p q (j+1))*basis p j := by
   rw [newton_step]
   simp [basis, lambda, upper, diagWeight, lower]
-  norm_num1
+  have hc : C (2:ℝ) = (2:ℝ[X]) := by
+    rw [show (2:ℝ)=1+1 by norm_num,map_add,map_one] <;> norm_num
+  simp only [hc]
   ring
 
 end
