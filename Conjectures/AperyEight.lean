@@ -17,7 +17,10 @@ theorem delannoy (n : ℕ) : ∑ k ∈ Finset.range (n+1), n.choose k * (n+k).ch
   let X : Polynomial ℕ := Polynomial.X
   have expansion : (X+1)^n*(X+Polynomial.C 2)^n =
       ∑ k ∈ Finset.range (n+1), (X+1)^(n+k) * Polynomial.C (n.choose k) := by
-    rw [show X+Polynomial.C 2=(X+1)+1 by norm_num [X]; ring, add_pow, Finset.mul_sum]
+    have translate : X+Polynomial.C 2=(X+1)+1 := by
+      norm_num
+      ring
+    rw [translate, add_pow (X+1) (1 : Polynomial ℕ) n, Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro k _
     rw [pow_add]
@@ -44,24 +47,27 @@ theorem apery_mod_eight (n : ℕ) :
   let S (k : ℕ) : ZMod 8 := (n.choose k : ZMod 8) * ((n+k).choose k : ZMod 8)
   have term (k : ℕ) (hk : 0 < k) : (S k)^2 = 2 * S k := by
     obtain ⟨v, ev⟩ := central_product_even n k hk
-    have eq : S k = 2 * (v : ZMod 8) := by exact_mod_cast ev
+    have eq : S k = 2 * (v : ZMod 8) := by
+      dsimp [S]
+      exact_mod_cast ev
     rw [eq]
     exact (by decide : ∀ z : ZMod 8, (2*z)^2=2*(2*z)) _
   have changeSum : ∑ k ∈ Finset.range (n+1), (S k)^2 =
       2 * (∑ k ∈ Finset.range (n+1), S k) - 1 := by
-    rw [Finset.sum_range_succ', Finset.sum_range_succ', Finset.mul_add, Finset.mul_sum]
+    rw [Finset.sum_range_succ', Finset.sum_range_succ', mul_add, Finset.mul_sum]
     simp_rw [term _ (Nat.succ_pos _)]
     simp [S]
     ring
   have de : (∑ k ∈ Finset.range (n+1), S k) =
       ∑ k ∈ Finset.range (n+1), (n.choose k : ZMod 8)^2 * 2^k := by
+    dsimp [S]
     exact_mod_cast delannoy n
   have trunc : 2*(∑ k ∈ Finset.range (n+1), (n.choose k : ZMod 8)^2 * 2^k) =
       2 + 4*(n : ZMod 8)^2 := by
     cases n with
     | zero => norm_num
     | succ j =>
-      rw [Finset.sum_range_succ', Finset.sum_range_succ', Finset.mul_add, Finset.mul_add,
+      rw [Finset.sum_range_succ', Finset.sum_range_succ', mul_add, mul_add,
         Finset.mul_sum]
       have zero (i : ℕ) : 2 * (((j+1).choose (i+1+1) : ZMod 8)^2 * 2^(i+1+1))=0 := by
         rw [pow_succ, pow_succ]
