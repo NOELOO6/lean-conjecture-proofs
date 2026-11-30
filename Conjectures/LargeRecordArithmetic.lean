@@ -37,12 +37,17 @@ theorem prime_bound {n p q : ℕ} (hn : Record n) (hp : p.Prime) (hp2 : p ≠ 2)
   by_contra! big
   obtain ⟨u,hu⟩ := hqn
   have un : u ∣ n := hu ▸ dvd_mul_left u q
-  have up : 0<u := by by_contra! hz; have h0 : u=0 := by omega; simp [h0] at hu; have := hn.1; omega
+  have up : 0<u := by
+    by_contra! hz
+    have h0 : u=0 := by omega
+    rw [h0, Nat.mul_zero] at hu
+    have hpos := hn.1
+    omega
   have h2 : p.Coprime 2 := hp.coprime_iff_not_dvd.mpr (fun d => hp2 ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp d))
   have hcop : p.Coprime (2*u) := h2.mul_right (hp.coprime_iff_not_dvd.mpr (fun d => hnp (d.trans un)))
   have hval : tau (p*(2*u)) = 2*tau (2*u) := by simpa using tau_prime_pow_mul hp hcop 1
   have hsmall : p*(2*u) < n := by rw [hu]; nlinarith [Nat.mul_lt_mul_of_pos_right big up]
-  have upper := hn.2 _ (by have := hp.pos; positivity) hsmall
+  have upper := hn.2 _ (show 0 < p*(2*u) by have := hp.pos; positivity) hsmall
   rw [hval,hu] at upper
   have hqv := (tau_prime_mul hq up).2
   have h2v := (tau_prime_mul Nat.prime_two up).1
@@ -67,7 +72,7 @@ theorem exponent_bound {n p q t : ℕ} (hn : Record n) (hp : p.Prime) (hnp : ¬p
   have hsmall : p*(q^a*u) < n := by
     rw [← hx, mul_comm p]
     exact Nat.mul_lt_mul_of_pos_left hlt (by have := hq.pos; positivity)
-  have hr := hn.2 _ (by have := hq.pos; have := hp.pos; positivity) hsmall
+  have hr := hn.2 _ (show 0 < p*(q^a*u) by have := hq.pos; have := hp.pos; positivity) hsmall
   have h1 : tau (p*(q^a*u)) = 2*((a+1)*tau u) := by
     simpa [tau_prime_pow_mul hq hcop a] using tau_prime_pow_mul hp hc 1
   have h2 : tau n = (e+1)*tau u := he ▸ tau_prime_pow_mul hq hcop e
