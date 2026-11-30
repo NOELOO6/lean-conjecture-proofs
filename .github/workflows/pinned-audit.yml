@@ -25,8 +25,8 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
-        run: lake exe cache get Mathlib.Algebra.CharP.Two Mathlib.Algebra.Polynomial.Degree.Operations Mathlib.Data.Nat.Init Mathlib.Data.ZMod.Basic Mathlib.RingTheory.AdjoinRoot Mathlib.RingTheory.Coprime.Basic Mathlib.Tactic
-      - name: Check LightsRankBundle
+        run: lake exe cache get Mathlib.Algebra.CharP.Two Mathlib.Algebra.Polynomial.Degree.Operations Mathlib.Data.ZMod.Basic Mathlib.RingTheory.AdjoinRoot Mathlib.Tactic
+      - name: Check LightsBits
         if: always() && !cancelled()
         working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/LightsRankBundle.lean"
+        run: lake env lean "$GITHUB_WORKSPACE/Verification/LightsBits.lean"
