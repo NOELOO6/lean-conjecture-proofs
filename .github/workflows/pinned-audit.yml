@@ -36,17 +36,17 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib
-      - name: Verify oeis-a331905
+      - name: Verify oeis-a109035
         if: always() && !cancelled()
         working-directory: oma
         run: |
           mkdir -p statements reductions proofs
-          cp ../Verification/statements/oeis-a331905.lean statements/oeis-a331905.lean
-          cp ../Verification/proofs/oeis-a331905.lean proofs/oeis-a331905.lean
+          cp ../Verification/statements/oeis-a109035.lean statements/oeis-a109035.lean
+          cp ../Verification/proofs/oeis-a109035.lean proofs/oeis-a109035.lean
           export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
           result=0
-          tools/check.sh proofs/oeis-a331905.lean /tmp/oeis-a331905.json || result=$?
-          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a331905.json | head -110
+          tools/check.sh proofs/oeis-a109035.lean /tmp/oeis-a109035.json || result=$?
+          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a109035.json | head -110
           exit "$result"
       - name: Retain complete checker verdicts
         if: always()
