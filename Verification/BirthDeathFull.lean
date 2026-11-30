@@ -192,7 +192,9 @@ theorem expected_time (n : ℕ) (c : ℝ) (hn : 0<n) (hc : 0<c) (hc1 : c<1)
     apply crossing_pos n c hn hc hc1;omega
   have mono (i j : ℕ) (hij:i≤j) (hj:j≤n) : F i≤F j := by
     induction j with
-    | zero => have : i=0 := by omega;subst i;rfl
+    | zero =>
+      have eq : i=0 := by omega
+      rw [eq]
     | succ j ih =>
       by_cases h:i=j+1
       · rw [h]
@@ -200,8 +202,7 @@ theorem expected_time (n : ℕ) (c : ℝ) (hn : 0<n) (hc : 0<c) (hc1 : c<1)
   have F0 : F 0=0 := by simp [F,mean]
   have nn (i : ℕ) (hi:i≤n) : 0≤F i := F0 ▸ mono 0 i (by omega) hi
   let S:=fun T i=>∑ t ∈ range T,P t i
-  have rec (T i : ℕ) (hi : i≠0) : S (T+1) i =
-      1+up n c i*S T (min (i+1) n)+down n c i*S T (i-1)+(1-up n c i-down n c i)*S T i := by
+  have firststep (T i : ℕ) (hi : i≠0) : S (T+1) i = 1+up n c i*S T (min (i+1) n)+down n c i*S T (i-1)+(1-up n c i-down n c i)*S T i := by
     dsimp only [S,P];rw [Finset.sum_range_succ']
     simp only [survival,kernel,if_neg hi,sum_add_distrib,←mul_sum];ring
   have rem (T i : ℕ) (hi:i≤n) : 0≤F i-S T i ∧ F i-S T i≤F n*P T i := by
@@ -221,7 +222,7 @@ theorem expected_time (n : ℕ) (c : ℝ) (hn : 0<n) (hc : 0<c) (hc1 : c<1)
         have A:=ih (min (i+1) n) (min_le_right _ _)
         have B:=ih (i-1) (by omega)
         have C:=ih i hi
-        rw [rec T i h]
+        rw [firststep T i h]
         change _ ∧ _ ≤ F n * kernel n c (P T) i
         rw [kernel,if_neg h]
         constructor
