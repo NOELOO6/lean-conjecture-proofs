@@ -1,18 +1,13 @@
 import OMAReductions.R_oeis_a330996_R1
 
 namespace PartitionRatio
-private abbrev ordinary := OMA.S_oeis_a330996.p
-private abbrev distinct := OMA.S_oeis_a330996.q
-end PartitionRatio
-
-namespace PartitionRatio
 
 private abbrev Bounded (strict : Bool) (k n : ℕ) :=
   {p : Nat.Partition n // (∀ x∈p.parts, x≤k) ∧ (strict=true → p.parts.Nodup)}
 
 private noncomputable def cnt (strict : Bool) (k n : ℕ) := Nat.card (Bounded strict k n)
 
-private theorem cnt_ordinary (n : ℕ) : cnt false n n = ordinary n := by
+private theorem cnt_ordinary (n : ℕ) : cnt false n n = OMA.S_oeis_a330996.p n := by
   let e : Bounded false n n ≃ Nat.Partition n := {
     toFun := Subtype.val
     invFun := fun p => ⟨p,fun _ h => Nat.Partition.le_of_mem_parts h,by simp⟩
@@ -20,13 +15,13 @@ private theorem cnt_ordinary (n : ℕ) : cnt false n n = ordinary n := by
     right_inv _ := rfl }
   exact (Nat.card_congr e).trans Nat.card_eq_fintype_card
 
-private theorem cnt_distinct (n : ℕ) : cnt true n n = distinct n := by
+private theorem cnt_distinct (n : ℕ) : cnt true n n = OMA.S_oeis_a330996.q n := by
   let e : Bounded true n n ≃ ↥(Nat.Partition.distincts n) := {
     toFun := fun p => ⟨p.val,Finset.mem_filter.mpr ⟨Finset.mem_univ _,p.property.2 rfl⟩⟩
     invFun := fun p => ⟨p.val,fun _ h => Nat.Partition.le_of_mem_parts h,fun _ => (Finset.mem_filter.mp p.property).2⟩
     left_inv _ := rfl
     right_inv _ := rfl }
-  simpa only [cnt,distinct,Nat.card_eq_fintype_card (α:=↥(Nat.Partition.distincts n)),Fintype.card_coe] using Nat.card_congr e
+  simpa only [cnt,OMA.S_oeis_a330996.q,Nat.card_eq_fintype_card (α:=↥(Nat.Partition.distincts n)),Fintype.card_coe] using Nat.card_congr e
 
 private theorem count_zero (s : Bool) (n : ℕ) : cnt s 0 n = if n=0 then 1 else 0 := by
   classical
@@ -920,9 +915,9 @@ private theorem qChecked92 : RowCorrect true 92 qRow92 :=
 private abbrev rowP := pRow92
 private abbrev rowQ := qRow92
 
-private theorem valueP {n : ℕ} (h : n ≤ 92) : arrayValue rowP n=ordinary n :=
+private theorem valueP {n : ℕ} (h : n ≤ 92) : arrayValue rowP n=OMA.S_oeis_a330996.p n :=
   (pChecked92 n h).trans ((cap_full false h).trans (cnt_ordinary n))
-private theorem valueQ {n : ℕ} (h : n ≤ 92) : arrayValue rowQ n=distinct n :=
+private theorem valueQ {n : ℕ} (h : n ≤ 92) : arrayValue rowQ n=OMA.S_oeis_a330996.q n :=
   (qChecked92 n h).trans ((cap_full true h).trans (cnt_distinct n))
 
 end PartitionRatio
@@ -937,11 +932,11 @@ private theorem verified_counts :
   decide +kernel
 
 theorem finite_partition_data :
-    (∀ n, 5 < n → n < 91 → ordinary n*distinct (n+1) ≤ ordinary (n+1)*distinct n) ∧
-    (∀ m, 2 ≤ m → m ≤ 32 → m ≠ 3 → 12*distinct m ≤ 11*distinct (m+1)) ∧
-    (11*distinct 92 ≤ 12*distinct 91) ∧
-    (distinct 0=1 ∧ distinct 1=1 ∧ distinct 2=1 ∧ distinct 3=2 ∧ distinct 4=2 ∧
-      distinct 5=3 ∧ distinct 6=4) := by
+    (∀ n, 5 < n → n < 91 → OMA.S_oeis_a330996.p n*OMA.S_oeis_a330996.q (n+1) ≤ OMA.S_oeis_a330996.p (n+1)*OMA.S_oeis_a330996.q n) ∧
+    (∀ m, 2 ≤ m → m ≤ 32 → m ≠ 3 → 12*OMA.S_oeis_a330996.q m ≤ 11*OMA.S_oeis_a330996.q (m+1)) ∧
+    (11*OMA.S_oeis_a330996.q 92 ≤ 12*OMA.S_oeis_a330996.q 91) ∧
+    (OMA.S_oeis_a330996.q 0=1 ∧ OMA.S_oeis_a330996.q 1=1 ∧ OMA.S_oeis_a330996.q 2=1 ∧ OMA.S_oeis_a330996.q 3=2 ∧ OMA.S_oeis_a330996.q 4=2 ∧
+      OMA.S_oeis_a330996.q 5=3 ∧ OMA.S_oeis_a330996.q 6=4) := by
   obtain ⟨a,b,c,d⟩ := verified_counts
   refine ⟨?_,?_,?_,?_⟩
   · intro n lo hi
