@@ -7,29 +7,23 @@ This reduction separates the ordering of the positive magnitudes from the choice
 -/
 namespace OMA.R_mo_514678_R1
 
-def localTest (b : ℕ → ℤ) (i : ℕ) : Prop :=
-  IsSquare (b (i+1)^2 - 4*b i*b (i+2)) ∨ IsSquare (b (i+1)^2 + 4*b i*b (i+2))
-
 /-- An unsigned ordering with an admissible discriminant at each triple. -/
 def H1 : Prop := ∀ n : ℕ, ∃ b : ℕ → ℤ,
-    Set.BijOn b (Set.Iio n) (Set.Icc 1 (n : ℤ)) ∧ ∀ i, i+2<n → localTest b i
+    Set.BijOn b (Set.Iio n) (Set.Icc 1 (n : ℤ)) ∧ ∀ i, i+2<n → (IsSquare (b (i+1)^2 - 4*b i*b (i+2)) ∨ IsSquare (b (i+1)^2 + 4*b i*b (i+2)))
 
 /-- The signs allowed independently by the triples can be realized simultaneously. -/
-def H2 : Prop := ∀ (n : ℕ) (b : ℕ → ℤ), (∀ i, i+2<n → localTest b i) →
+def H2 : Prop := ∀ (n : ℕ) (b : ℕ → ℤ), (∀ i, i+2<n → (IsSquare (b (i+1)^2 - 4*b i*b (i+2)) ∨ IsSquare (b (i+1)^2 + 4*b i*b (i+2)))) →
     ∃ s : ℕ → ℤ, (∀ i, s i = b i ∨ s i = -b i) ∧
       ∀ i, i+2<n → IsSquare (s (i+1)^2 - 4*s i*s (i+2))
-
-private def mirror (s : ℕ → ℤ) (n i : ℕ) : ℤ :=
-  if i < n then s i else if i = n then 0 else -s (2*n-i)
 
 theorem main : H1 → H2 → type_of% @OMA.S_mo_514678.main := by
   intro paths signs n
   obtain ⟨b, hb, tests⟩ := paths n
   obtain ⟨s, hs, sq⟩ := signs n b tests
-  let a := mirror s n
+  let a (i : ℕ) : ℤ := if i<n then s i else if i=n then 0 else -s (2*n-i)
   have left (i : ℕ) (h : i<n) : a i = s i := if_pos h
-  have mid : a n = 0 := by simp [a,mirror]
-  have right (i : ℕ) (h : n<i) : a i = -s (2*n-i) := by simp [a,mirror,show ¬i<n by omega,ne_of_gt h]
+  have mid : a n = 0 := by simp [a]
+  have right (i : ℕ) (h : n<i) : a i = -s (2*n-i) := by simp [a,show ¬i<n by omega,ne_of_gt h]
   have bounds (i : ℕ) (hi : i<n) : 1 ≤ b i ∧ b i ≤ (n:ℤ) := hb.mapsTo hi
   have abs_s (i : ℕ) (hi : i<n) : |s i| = b i := by
     rcases hs i with h|h <;> rw [h] <;> simp [abs_of_nonneg (show 0≤b i by have := bounds i hi; omega)]
