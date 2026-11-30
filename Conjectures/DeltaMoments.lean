@@ -58,8 +58,9 @@ theorem advance_X (p q : ℝ) (f : ℝ[X]) :
   induction f using Polynomial.induction_on' with
   | add f g hf hg => simp only [mul_add, map_add, hf, hg]; ring
   | monomial n c =>
-    simp only [X_mul_monomial, advance, extend_mono, smul_eq_C_mul, kernel,
-      ←C_mul_X_pow_eq_monomial, pow_succ]
+    rw [X_mul_monomial]
+    simp only [advance, extend_mono, smul_eq_C_mul, kernel]
+    rw [←C_mul_X_pow_eq_monomial, pow_succ]
     ring
 
 section
@@ -67,6 +68,8 @@ variable {a : ℕ → ℝ} {p q : ℝ}
 variable (ho : ∀ n, a (2*n+1) = a n)
 variable (he : ∀ i b, a (2^(i+1)*(2*b+1)) =
   p*a (2^i*(2*b+1))+q*a (2^(i+1)*b)+a (2^i*(4*b+1)))
+
+include ho he
 
 theorem odd_kernel (t b : ℕ) : a (2^t*(2*b+1)) = moment a b (kernel p q t) := by
   induction t generalizing b with
