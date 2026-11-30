@@ -1,0 +1,29 @@
+name: Verify the MO332294 rectangle search
+on:
+  push:
+    branches: [research/perfect-rectangles-39]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    defaults:
+      run:
+        working-directory: Research/perfect_rectangles
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reproduce the candidate and rectangle searches
+        run: |
+          c++ -std=c++20 -O3 core_extensions.cpp -o /tmp/extensions
+          /tmp/extensions 37 simple-cores-37.txt > /tmp/small37.txt
+          diff -w /tmp/small37.txt small-inventories-37.txt
+          python check_slices.py /tmp/small37.txt 32 33 34 35 36 37
+          /tmp/extensions 39 simple-cores-39.txt > /tmp/small39.txt
+          python check_slices.py /tmp/small39.txt 38 39
+      - uses: actions/upload-artifact@v4
+        with:
+          name: small-component-inventories
+          path: /tmp/small39.txt
