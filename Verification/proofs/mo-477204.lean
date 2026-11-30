@@ -199,9 +199,60 @@ theorem subseries_convergence (A : ℕ → ℤ) {s : ℂ} (hs : 3 < s.re) :
     simpa [majorant_convolution] using (show (repairedDen A n:ℝ) ≤ (majorant n:ℝ) by exact_mod_cast denom_le A hn)
 
 
+theorem prime_count_bound {p : ℕ} (hp : p.Prime) : affineCount p ≤ 2*(p:ℤ) := by
+  classical
+  let : Fact (Nat.Prime p) := ⟨hp⟩
+  have per (x : ℕ) : (∑ y ∈ range p, hit p x y) ≤ 2 := by
+    let S := (range p).filter fun y => (p:ℤ) ∣ curve (1+x) (1+y)
+    have hcard : (∑ y ∈ range p, hit p x y) = (S.card : ℤ) := by
+      simp [S, hit]
+    rw [hcard]
+    by_cases hempty : S = ∅
+    · simp [hempty]
+    obtain ⟨y, hy⟩ := Finset.nonempty_iff_ne_empty.mpr hempty
+    let g (z : ℕ) := (z : ZMod p)
+    have inj : Set.InjOn g S := by
+      intro a ha b hb he
+      have ha' := mem_range.mp (mem_filter.mp ha).1
+      have hb' := mem_range.mp (mem_filter.mp hb).1
+      simpa [g, ZMod.val_natCast_of_lt ha', ZMod.val_natCast_of_lt hb'] using congrArg ZMod.val he
+    have zero (z : ℕ) (hz : z ∈ S) :
+        ((1+(x:ZMod p))^3-(1+(x:ZMod p))^2-(1+(z:ZMod p))^2-(1+(z:ZMod p))) = 0 := by
+      have h := (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr (mem_filter.mp hz).2
+      simpa [curve] using h
+    have subset : S.image g ⊆ {g y, -3 - g y} := by
+      intro b hb
+      obtain ⟨z,hz,rfl⟩ := mem_image.mp hb
+      have hf : (g z-g y)*(g z+g y+3) = 0 := by
+        unfold g
+        linear_combination zero y hy - zero z hz
+      rcases mul_eq_zero.mp hf with h | h
+      · exact Finset.mem_insert.mpr (Or.inl (sub_eq_zero.mp h))
+      · apply mem_insert_of_mem
+        apply mem_singleton.mpr
+        linear_combination h
+    have hle := Finset.card_le_card subset
+    rw [Finset.card_image_of_injOn inj] at hle
+    have hc : ({g y, -3-g y}:Finset (ZMod p)).card ≤ 2 :=
+      (Finset.card_insert_le ..).trans (by simp)
+    exact_mod_cast hle.trans hc
+  unfold affineCount
+  rw [sum_comm]
+  apply (sum_le_sum (fun x (_ : x ∈ range p) => per x)).trans
+  simp [mul_comm]
+
+theorem prime_power_bound {p : ℕ} (hp : p.Prime) (a : ℕ) :
+    |originalSum (p^(a+1))| ≤ (p:ℚ)^(a+1) := by
+  have hlow : (0:ℚ) ≤ (affineCount p:ℚ) := by exact_mod_cast (count_bounds p).1
+  have hupp : (affineCount p:ℚ) ≤ 2*(p:ℚ) := by exact_mod_cast prime_count_bound hp
+  rw [prime_power_value hp a, abs_mul, abs_of_nonneg (by positivity : (0:ℚ) ≤ (p:ℚ)^a), pow_succ]
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  rw [abs_le]
+  constructor <;> linarith
+
 end
 end Conjectures.EtaRatio
 
 open Conjectures.EtaRatio in
 theorem OMA.solution : type_of% @OMA.S_mo_477204.main :=
-  ⟨divisor_formula, fun _ hp => prime_power_value hp, fun A _ hn => denom_le A hn, fun A _ hs => subseries_convergence A hs⟩
+  ⟨divisor_formula, fun _ hp => prime_power_value hp, fun _ hp => prime_power_bound hp, fun A _ hn => denom_le A hn, fun A _ hs => subseries_convergence A hs⟩

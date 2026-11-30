@@ -29,6 +29,7 @@ theorem main :
     (∀ n : ℕ, n ≠ 0 → originalSum n = (integralValue n : ℚ)) ∧
     (∀ p : ℕ, Nat.Prime p → ∀ a : ℕ, originalSum (p^(a+1)) =
       (p:ℚ)^a * (p-(affineCount p:ℚ))) ∧
+    (∀ p : ℕ, Nat.Prime p → ∀ a : ℕ, |originalSum (p^(a+1))| ≤ (p:ℚ)^(a+1)) ∧
     (∀ A : ℕ → ℤ, ∀ n : ℕ, n ≠ 0 → repairedDen A n ≤ majorant n) ∧
     (∀ A : ℕ → ℤ, ∀ s : ℂ, 3 < s.re → LSeriesSummable (fun n : ℕ => (repairedDen A n : ℂ)) s) := by
   sorry
