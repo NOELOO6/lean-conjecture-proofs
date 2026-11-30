@@ -655,28 +655,86 @@ private theorem interaction_verified : ObstructionCheck (decode 20 4643) 8 170 :
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-private theorem verified0 : Valid ⟨2,6,6,0,8⟩ := by decide +kernel
+private theorem all_verified : rows.all (fun e => decide (Valid e))=true := by decide +kernel
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem verified1 : Valid ⟨2,7,5,21,0⟩ := by decide +kernel
+theorem classify (N d : ℕ) (deg : (common N).natDegree=d) (small : smallDimension d=true) :
+    ∃ m, allowed d m=true ∧ m ∣ N ∧ ¬(2*m) ∣ N := by
+  have ds : d=2 ∨ d=4 ∨ d=6 ∨ d=8 ∨ d=10 := by simpa [smallDimension] using small
+  have nonzero : common N≠0 := by intro z; rw [z] at deg; simp at deg; omega
+  obtain ⟨u,repr⟩ := represent (common N) (by omega)
+  let s:=decode 11 u.val
+  change poly s=common N at repr
+  have sdeg : (poly s).natDegree=d := repr ▸ deg
+  have top : (degreeCode s).getD 0=d := by
+    cases eq : degreeCode s with
+    | none => exact (nonzero (repr.symm.trans (poly_eq_zero_of_none eq))).elim
+    | some k => simpa [eq] using (natDegree_of_some eq).symm.trans sdeg
+  have fixed : same (subst s varShift) s=true := by
+    apply (same_iff ..).mpr
+    rw [poly_subst,poly_varShift,repr]
+    exact common_invariant N
+  have cov := List.all_eq_true.mp cover_verified u.val (List.mem_range.mpr u.isLt)
+  change (if smallDimension ((degreeCode s).getD 0) && same (subst s varShift) s then _ else true)=true at cov
+  rw [top,small,fixed] at cov
+  obtain ⟨e,em,match_e⟩ := List.any_eq_true.mp cov
+  obtain ⟨ed,eu⟩ : e.dimension=d ∧ e.mask=u.val := by simpa using match_e
+  have val := of_decide_eq_true (List.all_eq_true.mp all_verified e em)
+  obtain ⟨period,more⟩ := val
+  have pdeg : (poly (decode 11 e.mask)).natDegree=e.dimension := by rw [eu,ed]; exact sdeg
+  have div : e.period ∣ N := (period_sound pdeg period N).mp (by
+    rw [eu]; change poly s ∣ _; rw [repr]; exact gcd_dvd_left _ _)
+  rw [ed] at more
+  by_cases skip : e.reject=0
+  · rw [if_pos skip] at more
+    exact ⟨e.period,more.1,div,obstruction_sound nonzero deg more.2⟩
+  · rw [if_neg skip] at more
+    exact (obstruction_sound nonzero deg more div).elim
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem verified2 : Valid ⟨4,18,30,126,0⟩ := by decide +kernel
+theorem no_intersection (N : ℕ) (h : (common N).natDegree=8) : ¬170 ∣ N := by
+  apply obstruction_sound _ h interaction_verified
+  intro z; simp [z] at h
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem verified5 : Valid ⟨4,21,5,0,107⟩ := by decide +kernel
+theorem size_factor {N m : ℕ} (hd : m ∣ N) (even : ¬(2*m) ∣ N) :
+    ∃ k, Odd k ∧ N=m*k := by
+  obtain ⟨k,hk⟩ := hd
+  refine ⟨k,?_,hk⟩
+  rcases Nat.even_or_odd k with ⟨t,ht⟩ | h
+  · exact (even ⟨t,by rw [hk,ht]; ring⟩).elim
+  · exact h
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem verified17 : Valid ⟨8,261,17,0,4959⟩ := by decide +kernel
+theorem five_cases (N : ℕ) :
+  ((common N).natDegree=2 → ∃ k, Odd k ∧ N=6*k) ∧
+  ((common N).natDegree=4 → ∃ k, Odd k ∧ N=5*k) ∧
+  ((common N).natDegree=6 → ∃ k, Odd k ∧ N=12*k) ∧
+  ((common N).natDegree=8 → (∃ k, Odd k ∧ N=10*k ∧ ¬17 ∣ N) ∨
+    (∃ k, Odd k ∧ N=17*k ∧ ¬10 ∣ N)) ∧
+  ((common N).natDegree=10 → ∃ k, Odd k ∧ N=30*k) := by
+  refine ⟨?_,?_,?_,?_,?_⟩
+  · intro h
+    obtain ⟨m,fit,hd,ne⟩ := classify N 2 h (by decide)
+    have eq : m=6 := by simpa [allowed] using fit
+    subst m; exact size_factor hd ne
+  · intro h
+    obtain ⟨m,fit,hd,ne⟩ := classify N 4 h (by decide)
+    have eq : m=5 := by simpa [allowed] using fit
+    subst m; exact size_factor hd ne
+  · intro h
+    obtain ⟨m,fit,hd,ne⟩ := classify N 6 h (by decide)
+    have eq : m=12 := by simpa [allowed] using fit
+    subst m; exact size_factor hd ne
+  · intro h
+    obtain ⟨m,fit,hd,ne⟩ := classify N 8 h (by decide)
+    have eq : m=10 ∨ m=17 := by simpa [allowed] using fit
+    have no_both (a : 10 ∣ N) (b : 17 ∣ N) : False :=
+      no_intersection N h (show 170 ∣ N from Nat.lcm_dvd a b)
+    obtain ⟨k,hk,hN⟩ := size_factor hd ne
+    rcases eq with rfl | rfl
+    · exact Or.inl ⟨k,hk,hN,no_both hd⟩
+    · exact Or.inr ⟨k,hk,hN,fun a => no_both a hd⟩
+  · intro h
+    obtain ⟨m,fit,hd,ne⟩ := classify N 10 h (by decide)
+    have eq : m=30 := by simpa [allowed] using fit
+    subst m; exact size_factor hd ne
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem verified61 : Valid ⟨10,1911,20,5189,0⟩ := by decide +kernel
-
-#print axioms cover_verified
-#print axioms interaction_verified
+#print axioms five_cases
 end LightsTable
