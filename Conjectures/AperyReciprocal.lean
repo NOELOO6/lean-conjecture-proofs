@@ -60,8 +60,9 @@ theorem reciprocal_solves {p : ℕ} [CharP K p] (hp : 2 ≤ p) {b c a : K}
     {f : K[X]} (hf : op b c a f = 0) (deg : f.natDegree < p) :
     op b c a (reciprocal (p-1) c f) = 0 := by
   have high (i : ℕ) (hi : p ≤ i) : (reciprocal (p-1) c f).coeff i=0 := by
-    simp [reciprocal, coeff_reflect, revAt_eq_self_of_lt (show p-1<i by omega),
-      coeff_eq_zero_of_natDegree_lt (show f.natDegree < i by omega)]
+    have di : p - 1 < i := by omega
+    have fi : f.natDegree < i := by omega
+    simp [reciprocal, coeff_reflect, revAt_eq_self_of_lt di, coeff_eq_zero_of_natDegree_lt fi]
   ext n
   change (op b c a (reciprocal (p-1) c f)).coeff n = 0
   cases n with
