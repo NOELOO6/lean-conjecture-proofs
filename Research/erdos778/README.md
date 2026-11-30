@@ -4,9 +4,15 @@ Bob wins the ordinary clique-building game on the complete graph on nine vertice
 
 The published small-board computation covers three through eight vertices. Malekshahian and Spiro prove that the set of Bob-winning orders has asymptotic density at least three quarters. The unrestricted game remains open. [Cambie and Provoost, Proposition 9](https://arxiv.org/html/2505.03497v2) · [Malekshahian and Spiro, Theorem 1](https://arxiv.org/html/2410.18304v2) · [Registered problem](https://lefttosolve.com/p/erdos-778)
 
+## Results from the coordinated pass
+
+- A complete Lean kernel replay proves the nine-vertex instance of the registered ordinary game. [Proof and reproduction](KERNEL.md)
+- On ten vertices a blue four-clique completed by Bob’s eighth move guarantees him a win. After the ninth move it still suffices whenever Alice lacks an immediate red five-clique. There is a legal ninth-move counterexample to the unconditional guarantee. [Certificates and sharpness example](Ten.md)
+- For all sufficiently large $n$, the earliest favourable opening in which Bob could commit to fixed reply pairs has length $\Theta(n)$. This counts previously coloured edges and permits the opening to be favourable to Bob. [Proof of the general bounds](LinearOpening.md)
+
 ## Replay the strategy
 
-The certificate records one position just before Alice moves. A branching position covers all legal Alice moves up to permutations of the nine vertices that preserve both colours. It gives a legal Bob response and the resulting position for each representative. At a leaf, the specified disjoint pairs of free edges hit every four-clique that is still available to Alice. Bob can take the partner of a newly claimed edge whenever it is free. A move outside the pairs, or one whose partner Bob already owns, permits an arbitrary free reply. Alice can never acquire both edges of any pair. Induction on the remaining moves verifies the root position.
+Each certificate entry records a position just before Alice moves. A branching position covers all legal Alice moves up to permutations of the nine vertices that preserve both colours. It gives a legal Bob response and the resulting position for each representative. At a leaf, the specified disjoint pairs of free edges hit every four-clique that is still available to Alice. Bob can take the partner of a newly claimed edge whenever it is free. A move outside the pairs, or one whose partner Bob already owns, permits an arbitrary free reply. Alice can never acquire both edges of any pair. Induction on the remaining moves verifies the root position.
 
 From this directory, decompress the certificate to a temporary file and run either independent checker. The C++ checker aggregates coverage of all 126 four-vertex sets in two machine words. It constructs a group of colour-preserving vertex permutations from explicitly tested transpositions. The Python checker enumerates the cliques and tests pair containment separately.
 
