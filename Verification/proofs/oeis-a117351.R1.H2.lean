@@ -636,4 +636,4 @@ theorem OMA.solution : OMA.R_oeis_a117351_R1.H2 := by
     intro eq
     obtain ⟨r,c,he⟩ := ha p x hx.1 eq
     exact hx.2 r c he
-  exact PrimeArray.Density.zero_density a missing avoid
+  exact @PrimeArray.Density.zero_density a missing (Classical.decPred _) avoid

@@ -9,22 +9,17 @@ from a prime-modulus obstruction, a finite sieve, and Euler's theorem.
 namespace OMA.R_oeis_a117351_R1
 open OMA.S_oeis_a117351
 
-/-- Missing positive values strictly below n. -/
-noncomputable def omissions (A : ℕ → ℕ → ℕ) (n : ℕ) : ℕ := by
-  classical
-  exact ((Finset.range n).filter (fun m => 0<m ∧ ∀ r c, A r c≠m)).card
-
 /-- Remaining question: would a single omission force positive upper density? -/
 def H1 : Prop := ∀ A : ℕ → ℕ → ℕ,
     (∀ r c, IsLeast {m | Eligible A r c m} (A r c)) →
     (∃ m : ℕ, 0<m ∧ ∀ r c, A r c≠m) →
-    ∃ k : ℕ, ∀ N : ℕ, ∃ n≥N, n<k*omissions A n
+    ∃ k : ℕ, ∀ N : ℕ, ∃ n≥N, n<k*(@Finset.filter ℕ (fun m => 0<m ∧ ∀ r c, A r c≠m) (Classical.decPred _) (Finset.range n)).card
 
 /-- The greedy array exists, is injective, and represents a density-one set. -/
 def H2 : Prop := ∃ A : ℕ → ℕ → ℕ,
     (∀ r c, IsLeast {m | Eligible A r c m} (A r c)) ∧
     Function.Injective (fun cell : ℕ × ℕ => A cell.1 cell.2) ∧
-    ∀ k : ℕ, ∃ N : ℕ, ∀ n≥N, k*omissions A n≤n
+    ∀ k : ℕ, ∃ N : ℕ, ∀ n≥N, k*(@Finset.filter ℕ (fun m => 0<m ∧ ∀ r c, A r c≠m) (Classical.decPred _) (Finset.range n)).card≤n
 
 theorem main : H1 → H2 → type_of% @OMA.S_oeis_a117351.main := by
   rintro spread ⟨A,greedy,inj,thin⟩
