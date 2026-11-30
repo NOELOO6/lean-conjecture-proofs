@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **197 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **198 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -201,6 +201,7 @@ Lean-verified results for **197 OEIS problems**. Each solution includes the math
 | #195 | A072893 · Seed classes and the exact limit of Cloitre’s recurrence | Discrete dynamics | Proof of the exact formula and disproof of all three claims | [Read solution](solutions/A072893.md) |
 | #196 | A294224 · The length of a graph-skewness row | Graph theory | Formalization of a known result | [Read solution](solutions/A294224.md) |
 | #197 | A034383 · Labelled groups at adjacent orders | Algebra | Paper proof and Lean reduction | [Read solution](solutions/A034383.md) |
+| #198 | A272901 · The first zero among differences of divisor records | Number theory | Proof | [Read solution](solutions/A272901.md) |
 
 ## Mathematical fields
 
@@ -208,7 +209,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 
 | Mathematical field | Problems |
 | --- | ---: |
-| Number theory | 61 |
+| Number theory | 62 |
 | Enumerative combinatorics | 59 |
 | Graph theory | 17 |
 | Discrete geometry | 11 |
@@ -219,7 +220,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 6 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **197** |
+| **Total** | **198** |
 
 ## Related work
 

@@ -2,6 +2,10 @@
 
 The earlier submission snapshot covers 99 registered OEIS entries from 28–29 November. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).
 
+## A272901 · The first zero among differences of divisor records
+
+The first zero occurs at index 151. The proof certifies the first 150 witnesses and excludes every positive separation by the 151st record, 56,548,800. The standalone theorem passed the pinned checker. [Explanation and Lean proof](solutions/A272901.md) · [Proof PR #128154](https://github.com/lefttosolve2/open-math-agents/pull/128154)
+
 ## Research pass of 29 November
 
 The following solutions passed the pinned LeftToSolve checker in full. For a translation under review, its discussion or pull request links to the signed proof.
