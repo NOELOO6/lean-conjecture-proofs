@@ -62,7 +62,7 @@ theorem first_sum (r : ℕ) : (∑ x ∈ first r,x^3)=minimum r := by
 
 theorem cap_bound {n cap : ℕ} {S : Finset ℕ} (sc : S.card=n) (pos : 0∉S)
     (bound : ∀ x ∈ S,x≤cap) :
-    (∑ x ∈ S,x^3)+minimum (cap-n)≤minimum cap := by
+    (∑ x ∈ S,x^3)+minimum (cap-n) ≤ minimum cap := by
   have sub : S ⊆ first cap := by
     intro x hx
     exact first_spec.mpr ⟨Nat.pos_of_ne_zero (fun e => pos (e ▸ hx)),bound x hx⟩
@@ -96,7 +96,7 @@ theorem scan_hit {n t : ℕ} {child : ℕ → Bool} (len x y : ℕ)
 def possible : ℕ → ℕ → ℕ → Bool
   | 0,_,t => decide (t=0)
   | n+1,cap,t =>
-    if cap<n+1 ∨ 4*t<mass4 (n+1) ∨ mass4 cap<4*t+mass4 (cap-(n+1)) then false
+    if cap<n+1 ∨ 4*t < mass4 (n+1) ∨ mass4 cap<4*t+mass4 (cap-(n+1)) then false
     else if 4*t=mass4 (n+1) then true
     else scan n t (fun x => possible n (x-1) (t-x^3)) (cap-n) (n+1)
 
@@ -112,7 +112,7 @@ theorem complete : ∀ n (S : Finset ℕ), S.card=n → 0∉S → ∀ cap, (∀ 
     have nc : n+1≤cap := hs ▸ card_bound S pos cap hcap
     have low := min_bound _ _ hs pos
     have upper := cap_bound hs pos hcap
-    have drop : ¬(cap<n+1 ∨ 4*(∑ x ∈ S,x^3)<mass4 (n+1) ∨
+    have drop : ¬(cap<n+1 ∨ 4*(∑ x ∈ S,x^3) < mass4 (n+1) ∨
         mass4 cap<4*(∑ x ∈ S,x^3)+mass4 (cap-(n+1))) := by simp only [mass4_spec];omega
     rw [possible,if_neg drop]
     split
@@ -165,7 +165,7 @@ theorem verified_rep {n w} (h : verified n w=true) : Rep n w.value := by
   exact ⟨p,numbers w,c,z,v⟩
 
 def excludes (n k low : ℕ) : Bool :=
-  decide (4*(low-1)^3<mass4 n) && (List.range' low (k-low)).all fun t => !(possible n t (t^3))
+  decide (4*(low-1)^3 < mass4 n) && (List.range' low (k-low)).all fun t => !(possible n t (t^3))
 
 theorem comparison {n low : ℕ} {w v : Witness} (a : verified n w=true)
     (b : verified (n+1) v=true) (e : excludes (n+1) w.value low=true) :

@@ -18,7 +18,9 @@ noncomputable def row (q : ℕ) : PowerSeries ℝ :=
 
 noncomputable def R (q k : ℕ) : ℝ := PowerSeries.coeff k (row q)
 
-def walks (m k : ℕ) : ℕ := Matrix.trace (((SimpleGraph.pathGraph m).adjMatrix ℕ)^(2*k))
+noncomputable def walks (m k : ℕ) : ℕ := by
+  classical
+  exact Matrix.trace (((SimpleGraph.pathGraph m).adjMatrix ℕ)^(2*k))
 
 theorem main :
     (∀ q k : ℕ, 1 ≤ q → R q k =
