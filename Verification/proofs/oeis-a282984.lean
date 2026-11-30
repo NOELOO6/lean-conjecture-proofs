@@ -2434,14 +2434,61 @@ theorem periodic_ext (TB WIN : ℕ) (m M : ℕ → ℕ → ℕ) (hTB : 240 ≤ T
 
 /-! ### Part B: the six identities and H1-H3 at the times covered by a kernel computation -/
 
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+def cachedColumn : {n : ℕ // n = col0f 1302} := ⟨_, by conv => rhs; whnf⟩
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+def cachedTriangle : {n : ℕ // n = trif 1301} := ⟨_, by conv => rhs; whnf⟩
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+def cachedDiagonal : {n : ℕ // n = sdf 1301} := ⟨_, by conv => rhs; whnf⟩
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+def cachedFrame : {n : ℕ // n = full} := ⟨_, by conv => rhs; whnf⟩
+
+def cachedFill (g s : ℕ) : ℕ :=
+  (g ||| (s <<< 1693902)) ||| (((g ||| (s <<< 1693902)) &&& cachedDiagonal.1) >>> 1301)
+
+def cachedCore (gm : ℕ) : ℕ :=
+  let l := ((gm <<< 1) &&& (cachedFrame.1 ^^^ cachedColumn.1)) ||| ((gm >>> 1) &&& cachedColumn.1)
+  let r := gm >>> 1
+  let u := gm >>> 1302
+  let d := ((gm <<< 1302) &&& cachedFrame.1) ||| ((gm >>> 1302) &&& 1)
+  let a := l ^^^ r
+  let b := l &&& r
+  let c2 := u ^^^ d
+  let d2 := u &&& d
+  let p0 := a ^^^ c2
+  let k := a &&& c2
+  let s1 := (b ^^^ d2) ^^^ k
+  let s2 := b &&& d2
+  ((((gm ^^^ cachedFrame.1) &&& ((p0 &&& s1) ^^^ cachedFrame.1)) &&& (s2 ^^^ cachedFrame.1)) |||
+    (gm &&& ((p0 &&& (s1 ^^^ cachedFrame.1)) ||| s2))) &&& cachedTriangle.1
+
+def cachedStep (g s : ℕ) : ℕ := cachedCore (cachedFill g s)
+
+def cachedNext (T : ℕ) (s : S3) : S3 :=
+  ⟨cachedStep s.g (supN T s), ((s.re <<< 429) % 1 <<< 61776) ||| ((s.g >>> 1506414) % 1 <<< 429),
+    ((s.rd <<< 872) % 1 <<< 83712) ||| ((s.g >>> 1631787) % 1 <<< 872)⟩
+
+lemma cachedNext_eq (T : ℕ) (s : S3) : cachedNext T s = next3 T s := by
+  simp only [cachedNext, cachedStep, cachedCore, cachedFill, next3, stepf, core, gmf,
+    cachedColumn.2, cachedDiagonal.2, cachedTriangle.2, cachedFrame.2]
+
 def iter3 : ℕ → ℕ → S3 → S3
   | 0, _, s => s
-  | n + 1, T, s => iter3 n (T + 1) (next3 T s)
+  | n + 1, T, s => iter3 n (T + 1) (cachedNext T s)
 
 lemma st_add : ∀ (n T : ℕ), st (T + n) = iter3 n T (st T)
   | 0, T => rfl
   | n + 1, T => by
       rw [show T + (n + 1) = (T + 1) + n by omega, st_add n (T + 1)]
+      change _ = iter3 n (T+1) (cachedNext T (st T))
+      rw [cachedNext_eq]
       rfl
 
 def rowp (g r c0 w : ℕ) : ℕ := (g >>> (r * 1302 + c0)) % 2 ^ w
