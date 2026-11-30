@@ -4991,16 +4991,24 @@ lemma period_from_block (d c t mask : ℕ) (s : S3)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp4_0 : periodBlock 100 4 3500 mG4.1 (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by decide +kernel
+lemma bp4_0 : periodBlock 100 4 3500 mG4.1 (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by
+  unfold periodBlock
+  decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp4_100 : periodBlock 100 4 3600 mG4.1 (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by decide +kernel
+lemma bp4_100 : periodBlock 100 4 3600 mG4.1 (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by
+  unfold periodBlock
+  decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp4_200 : periodBlock 89 4 3700 mG4.1 (S3.mk ckg37.1 ckre37.1 ckrd37.1) := by decide +kernel
+lemma bp4_200 : periodBlock 89 4 3700 mG4.1 (S3.mk ckg37.1 ckre37.1 ckrd37.1) := by
+  unfold periodBlock
+  decide +kernel
 
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
 lemma allp4 (k : ℕ) (hk : k < 289) : ((iter3 k 3500 s0).g ^^^ (iter3 (k+4) 3500 s0).g) &&& mG4.1 = 0 := by
   rw [← G_iter 3500 k s0 st_s0, ← G_iter 3500 (k+4) s0 st_s0, ← Nat.add_assoc]
   by_cases h0 : k < 100
@@ -5017,12 +5025,18 @@ lemma allp4 (k : ℕ) (hk : k < 289) : ((iter3 k 3500 s0).g ^^^ (iter3 (k+4) 350
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp144_0 : periodBlock 100 144 3500 mG144.1 (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by decide +kernel
+lemma bp144_0 : periodBlock 100 144 3500 mG144.1 (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by
+  unfold periodBlock
+  decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp144_100 : periodBlock 49 144 3600 mG144.1 (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by decide +kernel
+lemma bp144_100 : periodBlock 49 144 3600 mG144.1 (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by
+  unfold periodBlock
+  decide +kernel
 
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
 lemma allp144 (k : ℕ) (hk : k < 149) : ((iter3 k 3500 s0).g ^^^ (iter3 (k+144) 3500 s0).g) &&& mG144.1 = 0 := by
   rw [← G_iter 3500 k s0 st_s0, ← G_iter 3500 (k+144) s0 st_s0, ← Nat.add_assoc]
   by_cases h0 : k < 100
@@ -5035,12 +5049,18 @@ lemma allp144 (k : ℕ) (hk : k < 149) : ((iter3 k 3500 s0).g ^^^ (iter3 (k+144)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp100_0 : periodBlock 100 100 3500 mG100.1 (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by decide +kernel
+lemma bp100_0 : periodBlock 100 100 3500 mG100.1 (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by
+  unfold periodBlock
+  decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp100_100 : periodBlock 93 100 3600 mG100.1 (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by decide +kernel
+lemma bp100_100 : periodBlock 93 100 3600 mG100.1 (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by
+  unfold periodBlock
+  decide +kernel
 
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
 lemma allp100 (k : ℕ) (hk : k < 193) : ((iter3 k 3500 s0).g ^^^ (iter3 (k+100) 3500 s0).g) &&& mG100.1 = 0 := by
   rw [← G_iter 3500 k s0 st_s0, ← G_iter 3500 (k+100) s0 st_s0, ← Nat.add_assoc]
   by_cases h0 : k < 100
@@ -5053,16 +5073,24 @@ lemma allp100 (k : ℕ) (hk : k < 193) : ((iter3 k 3500 s0).g ^^^ (iter3 (k+100)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp28_0 : periodBlock 100 28 3500 mG28.1 (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by decide +kernel
+lemma bp28_0 : periodBlock 100 28 3500 mG28.1 (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by
+  unfold periodBlock
+  decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp28_100 : periodBlock 100 28 3600 mG28.1 (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by decide +kernel
+lemma bp28_100 : periodBlock 100 28 3600 mG28.1 (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by
+  unfold periodBlock
+  decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp28_200 : periodBlock 65 28 3700 mG28.1 (S3.mk ckg37.1 ckre37.1 ckrd37.1) := by decide +kernel
+lemma bp28_200 : periodBlock 65 28 3700 mG28.1 (S3.mk ckg37.1 ckre37.1 ckrd37.1) := by
+  unfold periodBlock
+  decide +kernel
 
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
 lemma allp28 (k : ℕ) (hk : k < 265) : ((iter3 k 3500 s0).g ^^^ (iter3 (k+28) 3500 s0).g) &&& mG28.1 = 0 := by
   rw [← G_iter 3500 k s0 st_s0, ← G_iter 3500 (k+28) s0 st_s0, ← Nat.add_assoc]
   by_cases h0 : k < 100
@@ -5079,16 +5107,24 @@ lemma allp28 (k : ℕ) (hk : k < 265) : ((iter3 k 3500 s0).g ^^^ (iter3 (k+28) 3
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp44_0 : periodBlock 100 44 3500 mG44.1 (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by decide +kernel
+lemma bp44_0 : periodBlock 100 44 3500 mG44.1 (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by
+  unfold periodBlock
+  decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp44_100 : periodBlock 100 44 3600 mG44.1 (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by decide +kernel
+lemma bp44_100 : periodBlock 100 44 3600 mG44.1 (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by
+  unfold periodBlock
+  decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp44_200 : periodBlock 49 44 3700 mG44.1 (S3.mk ckg37.1 ckre37.1 ckrd37.1) := by decide +kernel
+lemma bp44_200 : periodBlock 49 44 3700 mG44.1 (S3.mk ckg37.1 ckre37.1 ckrd37.1) := by
+  unfold periodBlock
+  decide +kernel
 
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
 lemma allp44 (k : ℕ) (hk : k < 249) : ((iter3 k 3500 s0).g ^^^ (iter3 (k+44) 3500 s0).g) &&& mG44.1 = 0 := by
   rw [← G_iter 3500 k s0 st_s0, ← G_iter 3500 (k+44) s0 st_s0, ← Nat.add_assoc]
   by_cases h0 : k < 100
