@@ -323,6 +323,18 @@
     "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46354184652"
   },
   {
+    "id": "oeis-a163511.R1.H2",
+    "parentPR": 148119,
+    "parentBlob": "0a728c2c5b745493e28129586add113badf5c829",
+    "proof": "https://github.com/NOELOO6/open-math-agents/blob/55141b32a7032964f3ce13fa4328b5b5328cf19d/proofs/oeis-a163511.R1.H2.lean",
+    "proofBlob": "2e9180e29d89822ab2f5e9a5579911f07069278e",
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46393178851",
+    "dependencies": {
+      "statements/oeis-a163511.lean": "34a9cf7833c74fe92b29476d73b2082b44d22911",
+      "reductions/oeis-a163511.R1.lean": "0a728c2c5b745493e28129586add113badf5c829"
+    }
+  },
+  {
     "id": "oeis-a167154",
     "parentPR": 121180,
     "parentBlob": "2c703aab493fe8fa8659a7a51f70381b73e913b6",
