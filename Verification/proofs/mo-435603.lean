@@ -22,10 +22,10 @@ private lemma ja {f g : ℝ→ℝ} {v a b w d e : ℝ} (F : Jet f v a b) (G : Je
   · filter_upwards [F.near,G.near] with x hf hg using hf.add hg
 private lemma jm {f g : ℝ→ℝ} {v a b w d e : ℝ} (F : Jet f v a b) (G : Jet g w d e) :
     Jet (fun x=>f x*g x) (v*w) (a*w+v*d) (b*w+2*a*d+v*e) := by
-  refine ⟨by simp [F.val,G.val],by simpa [F.val,G.val] using F.first.mul G.first,?_,?_⟩
+  refine ⟨by simp [F.val,G.val],by convert! F.first.mul G.first using 1 <;> first | rfl | simp [F.val,G.val],?_,?_⟩
   · have gradient := (F.second.mul G.first).add (F.first.mul G.second)
     have GG : HasDerivAt (fun x=>deriv f x*g x+f x*deriv g x) (b*w+2*a*d+v*e) 1 := by
-      convert gradient using 1 <;> rw [F.val,G.val,F.first.deriv,G.first.deriv] <;> ring
+      convert! gradient using 1 <;> first | rfl | (simp [F.val,G.val,F.first.deriv,G.first.deriv] <;> ring)
     apply GG.congr_of_eventuallyEq
     filter_upwards [F.near,G.near] with x hf hg using (hf.hasDerivAt.mul hg.hasDerivAt).deriv
   · filter_upwards [F.near,G.near] with x hf hg using hf.mul hg
@@ -33,10 +33,10 @@ private lemma ji {f : ℝ→ℝ} {a b : ℝ} (F : Jet f 1 a b) :
     Jet (fun x=>(f x)⁻¹) 1 (-a) (2*a^2-b) := by
   have nz : f 1≠0 := by rw [F.val];norm_num
   have near : ∀ᶠ x in 𝓝 (1:ℝ), f x≠0 := F.first.continuousAt.eventually_ne nz
-  refine ⟨by simp [F.val],by simpa [F.val] using F.first.inv nz,?_,?_⟩
+  refine ⟨by simp [F.val],by convert! F.first.inv nz using 1 <;> first | rfl | simp [F.val],?_,?_⟩
   · have gradient:=F.second.neg.div (F.first.pow 2) (pow_ne_zero 2 nz)
     have GG : HasDerivAt (fun x=> -(deriv f x)/(f x)^2) (2*a^2-b) 1 := by
-      convert gradient using 1 <;> simp [F.val,F.first.deriv] <;> ring
+      convert! gradient using 1 <;> first | rfl | (simp [F.val,F.first.deriv] <;> ring)
     apply GG.congr_of_eventuallyEq
     filter_upwards [F.near,near] with x hf hx using (hf.hasDerivAt.inv hx).deriv
   · filter_upwards [F.near,near] with x hf hx using hf.inv hx
