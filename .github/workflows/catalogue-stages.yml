@@ -1,0 +1,180 @@
+name: Verify the complete public catalogue in stages
+on:
+  push:
+    branches: [research/catalogue-211]
+permissions:
+  contents: read
+jobs:
+  stage1:
+    name: Catalogue modules 1–32
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: ~/.cache/mathlib
+          key: square-factorial-lean4331-full-v1
+      - name: Fetch the mathlib objects
+        run: lake exe cache get Mathlib
+      - name: Compile modules one at a time
+        env:
+          LEAN_NUM_THREADS: 1
+        run: |
+          lake build Conjectures.A268601
+          lake build Conjectures.A080894
+          lake build Conjectures.A371798
+          lake build Conjectures.DecimalSquareOrbits
+          lake build Conjectures.A368593
+          lake build Conjectures.HannaSeries
+          lake build Conjectures.A276051
+          lake build Conjectures.A396695
+          lake build Conjectures.A358612
+          lake build Conjectures.A357990
+          lake build Conjectures.A226729
+          lake build Conjectures.A373183
+          lake build Conjectures.A358631
+          lake build Conjectures.A270668
+          lake build Conjectures.A114726
+          lake build Conjectures.A188288
+          lake build Conjectures.EqualFans
+          lake build Conjectures.A307804
+          lake build Conjectures.A230823
+          lake build Conjectures.NumberSquareIslands
+          lake build Conjectures.A366105
+          lake build Conjectures.A285766
+          lake build Conjectures.A360753
+          lake build Conjectures.A294115
+          lake build Conjectures.A295607
+          lake build Conjectures.A232434
+          lake build Conjectures.A331905
+          lake build Conjectures.A299322
+          lake build Conjectures.A214979
+          lake build Conjectures.A214981
+          lake build Conjectures.A117414
+          lake build Conjectures.A131649
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalogue-build-1
+          path: .lake/build
+          include-hidden-files: true
+          retention-days: 1
+          compression-level: 1
+  stage2:
+    name: Catalogue modules 33–64
+    needs: stage1
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: ~/.cache/mathlib
+          key: square-factorial-lean4331-full-v1
+      - name: Fetch the mathlib objects
+        run: lake exe cache get Mathlib
+      - uses: actions/download-artifact@v4
+        with:
+          name: catalogue-build-1
+          path: .lake/build
+      - name: Compile modules one at a time
+        env:
+          LEAN_NUM_THREADS: 1
+        run: |
+          lake build Conjectures.A202941
+          lake build Conjectures.A203278
+          lake build Conjectures.A357097
+          lake build Conjectures.A366410
+          lake build Conjectures.RamseyArrays
+          lake build Conjectures.KimberlingWythoffTails
+          lake build Conjectures.A339950
+          lake build Conjectures.KimberlingZeroPositions
+          lake build Conjectures.SubstochasticVertices
+          lake build Conjectures.A397059
+          lake build Conjectures.PolypletGrowthGap
+          lake build Conjectures.NanotubeCircuits
+          lake build Conjectures.KurkovDigital
+          lake build Conjectures.A290615
+          lake build Conjectures.TriwordIntervals
+          lake build Conjectures.A399306
+          lake build Conjectures.LucasOddCriterion
+          lake build Conjectures.InverseDerivativeDigits
+          lake build Conjectures.A022344
+          lake build Conjectures.KimberlingRow
+          lake build Conjectures.DottedEFinal
+          lake build Conjectures.KimberlingPrefix
+          lake build Conjectures.A358359Even
+          lake build Conjectures.A333086
+          lake build Conjectures.CloitreCycles
+          lake build Conjectures.AdjacentPrimeFree
+          lake build Conjectures.WythoffPrimeRepresentation
+          lake build Conjectures.GraphSkewness
+          lake build Conjectures.GreedyObstruction
+          lake build Conjectures.PrimeGapDebt
+          lake build Conjectures.LargeRecordFinal
+          lake build Conjectures.A167154
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalogue-build-2
+          path: .lake/build
+          include-hidden-files: true
+          retention-days: 1
+          compression-level: 1
+  stage3:
+    name: Catalogue modules 65–76
+    needs: stage2
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: ~/.cache/mathlib
+          key: square-factorial-lean4331-full-v1
+      - name: Fetch the mathlib objects
+        run: lake exe cache get Mathlib
+      - uses: actions/download-artifact@v4
+        with:
+          name: catalogue-build-2
+          path: .lake/build
+      - name: Compile modules one at a time
+        env:
+          LEAN_NUM_THREADS: 1
+        run: |
+          lake build Conjectures.CypressComplete
+          lake build Conjectures.DeltaSequence
+          lake build Conjectures.BinomialVectorFinal
+          lake build Conjectures.ShiftedExcedanceRecursion
+          lake build Conjectures.SchurSubstitution
+          lake build Conjectures.StirlingBinaryFinal
+          lake build Conjectures.SchroderColors
+          lake build Conjectures.PartialMatchingFinal
+          lake build Conjectures.CubePathAll
+          lake build Conjectures.SchurGridFormal
+          lake build Conjectures.HurwitzCurve
+          lake build Conjectures.CoronaCounting
+          lake build
