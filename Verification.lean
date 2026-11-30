@@ -273,4 +273,93 @@ theorem no_square_from_cert {k K q : ℕ} (hk : 1 < k) (hK : k ≤ K) (hq : 0 < 
     simp [eq, Nat.sqrt_eq'] at htest
     omega
 
+theorem power_weight {K : ℕ} (hK : 3 ≤ K) (n : ℕ) : 3*n ≤ K^n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    cases n with
+    | zero => simpa using hK
+    | succ n =>
+      have hprod := Nat.mul_le_mul ih hK
+      rw [pow_succ]
+      nlinarith
+
+theorem not_perfect {K : ℕ} (h5 : 5 ∣ K) (h25 : ¬ 25 ∣ K) :
+    ¬ ∃ j e : ℕ, 2 ≤ e ∧ j^e=K := by
+  rintro ⟨j,e,he,rfl⟩
+  have h := (by decide : Nat.Prime 5).dvd_of_dvd_pow h5
+  exact h25 ((pow_dvd_pow_of_dvd h 2).trans (pow_dvd_pow j he))
+
+theorem square_lte {K n : ℕ} (hk : 1 < K) (ho : Odd K) (hn : 0 < n) :
+    padicValNat 2 ((K^n)^2-1) = padicValNat 2 (K^2-1)+padicValNat 2 n := by
+  letI : Fact (Nat.Prime 2) := ⟨by decide⟩
+  have hko := Nat.odd_iff.mp ho
+  have h := padicValNat.pow_two_sub_pow (y:=1) hk (by omega) (by omega)
+    (show 2*n ≠ 0 by omega) (show Even (2*n) from ⟨n, by omega⟩)
+  simp only [one_pow, padicValNat.mul (p:=2) (by decide : (2:ℕ) ≠ 0) hn.ne',
+    padicValNat_self] at h
+  have hs : (K^n)^2 = K^(2*n) := by rw [← pow_mul, Nat.mul_comm n 2]
+  rw [hs, val_square_sub hk]
+  omega
+
+set_option maxRecDepth 10000 in
+theorem small_residues : ∀ r : Fin 25, r.val % 5 ≠ 0 →
+    ∃ c : Fin 20, c.val % 2 = 1 ∧ (1+c.val*r.val)%5=0 ∧ (1+c.val*r.val)%25≠0 := by decide
+
+theorem choose_large {s : ℕ} (hs : 2 ≤ s) :
+    ∃ K : ℕ, 3 ≤ K ∧ Odd K ∧ 5 ∣ K ∧ ¬ 25 ∣ K ∧ K ≤ 20*2^s ∧
+      padicValNat 2 (K^2-1) = s+1 := by
+  letI : Fact (Nat.Prime 2) := ⟨by decide⟩
+  let d := 2^s
+  let r : Fin 25 := ⟨d%25, Nat.mod_lt _ (by decide)⟩
+  have hd5 : ¬ 5 ∣ d := fun h => (by decide : ¬ 5 ∣ 2) ((by decide : Nat.Prime 5).dvd_of_dvd_pow h)
+  have hr5 : r.val%5 ≠ 0 := by dsimp [r]; omega
+  obtain ⟨c,hc,h5,h25⟩ := small_residues r hr5
+  let K := 1+c.val*d
+  have hmod25 : K%25=(1+c.val*r.val)%25 := by simp [K,r,Nat.add_mod,Nat.mul_mod]
+  have hmod5 : K%5=(1+c.val*r.val)%5 := by
+    dsimp [r] at hmod25 ⊢
+    omega
+  have hcd : 1 ≤ c.val := by omega
+  have hd4 : 4 ∣ d := pow_dvd_pow 2 hs
+  have hdpos : 0 < d := by dsimp [d]; positivity
+  have hbig : d ≤ c.val*d := by simpa using Nat.mul_le_mul_right d hcd
+  have hmul4 : 4 ∣ c.val*d := dvd_mul_of_dvd_right hd4 _
+  have hodd : Odd K := by rw [Nat.odd_iff]; dsimp [K]; omega
+  have hK : 3 ≤ K := by dsimp [K]; omega
+  have hbound : K ≤ 20*d := by
+    have h := Nat.mul_le_mul_right d (show c.val ≤ 19 by omega)
+    dsimp [K]; omega
+  refine ⟨K,hK,hodd,by omega,by omega,hbound,?_⟩
+  have hm : K-1=c.val*d := by dsimp [K]; omega
+  have hp : padicValNat 2 (K+1) = 1 := by
+    apply val_eq_exact (by omega)
+    · dsimp [K]; norm_num; omega
+    · dsimp [K]; norm_num; omega
+  have hcval : padicValNat 2 c.val = 0 := padicValNat.eq_zero_of_not_dvd (by omega)
+  rw [val_square_sub (by omega), hp, hm, padicValNat.mul (by omega) hdpos.ne', hcval,
+    show padicValNat 2 d=s by exact padicValNat.prime_pow s]
+  omega
+
+theorem large_gap {n : ℕ} (hn : 64 ≤ n) : 401*n*4^n < 5^n := by
+  induction n,hn using Nat.le_induction with
+  | base => decide
+  | succ n hn ih =>
+    rw [pow_succ, pow_succ]
+    have hstep : 4*(n+1) ≤ 5*n := by omega
+    have hh := Nat.mul_le_mul_right (401*4^n) hstep
+    nlinarith
+
+theorem exponent_room {n : ℕ} (hn : 64 ≤ n) : 2 ≤ n-padicValNat 2 n := by
+  let v:=padicValNat 2 n
+  have hpow : 2^v ≤ n := Nat.le_of_dvd (by omega) pow_padicValNat_dvd
+  have aux (j : ℕ) (hj : 2 ≤ j) : j+2 ≤ 2^j := by
+    induction j,hj using Nat.le_induction with
+    | base => decide
+    | succ j hj ih => rw [pow_succ]; omega
+  change 2 ≤ n-v
+  by_cases hv : 2 ≤ v
+  · have h := aux v hv; omega
+  · omega
+
 end TetrationSpeed
