@@ -1,0 +1,2 @@
+import Conjectures.CommonSuffixRecords
+#print axioms CommonSuffix396363.exceptional_record
