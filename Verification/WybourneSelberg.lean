@@ -110,6 +110,66 @@ theorem raise_dim (m a b g : ℕ) :
     field_simp [(gamma_pos _).ne',(chain_pos ..).ne']
     <;> ring
 
+theorem dim_quot (m a b g : ℕ) :
+    sel (m+1) a b g / sel m (a+g) b g =
+    halfGamma a * halfGamma (b+g*m) * halfGamma (2+g+g*m) /
+      (halfGamma (2+g)*halfGamma (a+b+2*(g*m))) := by
+  rw [div_eq_div_iff (sel_pos ..).ne' (mul_pos (gamma_pos _) (gamma_pos _)).ne']
+  linear_combination (norm := ring) raise_dim m a b g
+
+theorem shift_quot (m a b g : ℕ) (hm : 0<m) :
+    sel m (a+g) b g / sel m a b g =
+    halfGamma (a+g*m)*halfGamma (a+b+g*(m-1)) /
+      (halfGamma a*halfGamma (a+b+g*(2*m-1))) := by
+  rw [div_eq_div_iff (sel_pos ..).ne' (mul_pos (gamma_pos _) (gamma_pos _)).ne']
+  linear_combination (norm := ring) shift_a m a b g hm
+
+theorem odd_pair (n : ℕ) :
+    2*4^n*halfGamma (2*n+3)*halfGamma (2*n+2) =
+    (2*(n:ℚ)+1)*halfGamma (4*n+2) := by
+  rw [show 2*n+3=(2*n+1)+2 by omega,gamma_step (2*n+1) (by omega),←gamma_dup n]
+  push_cast
+  ring
+
+theorem even_pair (n : ℕ) :
+    4^(n+1)*halfGamma (2*n+3)*halfGamma (2*n+2) = 2*halfGamma (4*n+4) := by
+  rw [show 4*n+4=(4*n+2)+2 by omega,gamma_step (4*n+2) (by omega),pow_succ]
+  push_cast
+  linear_combination (norm := ring) 2*odd_pair n
+
+theorem dim_small (m : ℕ) :
+    4^m * (sel (m+1) 1 1 2 / sel m 3 1 2) = (m:ℚ)+1 := by
+  rw [dim_quot m 1 1 2]
+  rw [show halfGamma 1=1 by rfl,show halfGamma (2+2)=1 by norm_num [halfGamma]]
+  rw [show 1+2*m=2*m+1 by omega,show 2+2+2*m=(2*m+2)+2 by omega,
+    gamma_step (2*m+2) (by omega),show 1+1+2*(2*m)=4*m+2 by omega]
+  field_simp [(gamma_pos _).ne']
+  push_cast
+  linear_combination (norm := ring) ((m:ℚ)+1)*gamma_dup m
+
+theorem dim_large (m : ℕ) :
+    6*4^(3*m+2) * (sel (m+1) 3 5 6 / sel m 9 5 6) =
+    (3*(m:ℚ)+3)*(3*(m:ℚ)+2) := by
+  rw [dim_quot m 3 5 6]
+  rw [show halfGamma 3=1/2 by norm_num [halfGamma],
+    show halfGamma (2+6)=6 by norm_num [halfGamma]]
+  let n:=3*m+2
+  have hd := gamma_dup n
+  have h1 : 2*n+1=5+6*m := by dsimp [n]; omega
+  have h2 : 2*n+2=6*m+6 := by dsimp [n]; omega
+  have h3 : 4*n+2=(3+5+2*(6*m))+2 := by dsimp [n]; omega
+  rw [h1,h2,h3,gamma_step (3+5+2*(6*m)) (by omega)] at hd
+  rw [show 2+6+6*m=(6*m+6)+2 by omega,gamma_step (6*m+6) (by omega)]
+  field_simp [(gamma_pos _).ne']
+  push_cast at *
+  dsimp [n] at hd
+  first | linear_combination (norm := ring) (3*(m:ℚ)+3)*hd |
+    linear_combination (norm := ring) (6*(m:ℚ)+6)*hd |
+    linear_combination (norm := ring) (18*(m:ℚ)+18)*hd |
+    linear_combination (norm := ring) (36*(m:ℚ)+36)*hd
+
+#print axioms dim_small
+#print axioms dim_large
 #print axioms raise_dim
 #print axioms gamma_dup
 #print axioms shift_a
