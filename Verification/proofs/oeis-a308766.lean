@@ -4796,12 +4796,12 @@ theorem refute (h : ∀ L : ℕ, ∃ N > L, ∃ A : Finset ℕ,
   have hs : Real.sqrt (9+12*(N : ℝ)) ≤ 2*((A.card : ℝ)+1) := by
     linarith [rnd_lower (Real.sqrt (9+12*(N : ℝ))/2)]
   have hs' := sq_le_sq' (by linarith [Real.sqrt_nonneg (9+12*(N : ℝ)),
-    show (0:ℝ) ≤ A.card by positivity]) hs
+    (show (0:ℝ) ≤ A.card from by positivity)]) hs
   rw [Real.sq_sqrt (by positivity)] at hs'
   by_cases hbig : (100 : ℝ) ≤ A.card
-  · nlinarith only [mul_nonneg (show 0 ≤ (A.card : ℝ) - 100 by linarith) (show 0 ≤ (A.card : ℝ) by positivity),
+  · nlinarith only [mul_nonneg (show 0 ≤ (A.card : ℝ) - 100 from by linarith) (show 0 ≤ (A.card : ℝ) from by positivity),
       hs', hcardR, hNR]
-  · have hsq := mul_nonneg (show 0 ≤ (100 : ℝ) - A.card by linarith) (show 0 ≤ (100 : ℝ) + A.card by positivity)
+  · have hsq := mul_nonneg (show 0 ≤ (100 : ℝ) - A.card from by linarith) (show 0 ≤ (100 : ℝ) + A.card from by positivity)
     nlinarith only [hs', hsq, hbig, hNR]
 
 end A308766Corollary
