@@ -1,6 +1,8 @@
 # LeftToSolve submissions and first-solve credit
 
-The 30 November audit covers all 207 numbered entries. At the time of the audit, LeftToSolve credited 50 to NOELOO6 and 73 to other solvers. Another 34 had an open standalone proof PR from NOELOO6, six had a registered statement awaiting an exact proof from this account, and 44 had no merged statement under the same ID. The audit records the authored PRs, individual credit links, proposed statements and public proof comments. [All 207 entries](Research/lefttosolve/recognition.txt) · [Live solver profile](https://lefttosolve.com/a/NOELOO6)
+The 30 November audit covers all 207 numbered entries. At the time of the audit, LeftToSolve credited 50 to NOELOO6 and 73 to other solvers. Another 36 had an open standalone proof PR from NOELOO6, four had a registered statement awaiting an exact proof from this account, and 44 had no merged statement under the same ID. The audit records the authored PRs, individual credit links, proposed statements and public proof comments. [All 207 entries](Research/lefttosolve/recognition.txt) · [Live solver profile](https://lefttosolve.com/a/NOELOO6)
+
+The two latest standalone filings cover Hanna’s digit conjecture and Zaman’s black-queen recurrence. A separate proof verifies the three properties in the proposed correction to A327035. [Hanna proof](https://github.com/lefttosolve2/open-math-agents/pull/137516) · [Queen proof](https://github.com/lefttosolve2/open-math-agents/pull/137428) · [Fibonacci correction and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/126016#issuecomment-7269151634)
 
 ## Submitting a verified result
 

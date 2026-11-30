@@ -1,19 +1,19 @@
 LeftToSolve recognition audit for NOELOO6
-2026-11-30 05:31 CET
+2026-11-30 05:59 CET
 
 The numbered portfolio contains 207 distinct problem IDs at https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/README.md. GitHub PRs are counted by their actual file paths. The website sometimes updates awards before GitHub search indexes the merger. The main-branch tree, the GitHub account history and individual problem records were checked separately.
 
-Account-wide GitHub submissions: 263
-  proofs: 50 merged, 71 open
-  statements: 107 merged, 24 open
-  reductions: 11 open
+Account-wide GitHub submissions: 268
+  proofs: 50 merged, 73 open
+  statements: 107 merged, 25 open
+  reductions: 13 open
 
 Numbered portfolio by first-solve credit and submission status
   73  CREDITED TO ANOTHER SOLVER
   50  CREDITED TO YOU
-  34  YOUR STANDALONE PROOF PR IS OPEN
+  36  YOUR STANDALONE PROOF PR IS OPEN
   44  NO MERGED STATEMENT UNDER THIS ID
-  6  REGISTERED, NO STANDALONE PROOF PR FROM YOU
+  4  REGISTERED, NO STANDALONE PROOF PR FROM YOU
 
 A statement PR registers the formal question. A reduction PR splits that question into sufficient subproblems. First-solve credit comes from an accepted root proof or disproof. Step proofs and shorter replacements have their own recognition. The README also links independent proofs, counterexamples, formalizations of known theorems, and results covering a portion of a broader registered conjecture.
 
@@ -25,10 +25,14 @@ Recovered first-time standalone proof submissions on the author’s account
   oeis-a109038  https://github.com/lefttosolve2/open-math-agents/pull/135656
   oeis-a144841  https://github.com/lefttosolve2/open-math-agents/pull/135553
   oeis-a227370  https://github.com/lefttosolve2/open-math-agents/pull/135569
+  oeis-a274377  https://github.com/lefttosolve2/open-math-agents/pull/137516
   oeis-a276051  https://github.com/lefttosolve2/open-math-agents/pull/135662
   oeis-a319316  https://github.com/lefttosolve2/open-math-agents/pull/135583
   oeis-a319317  https://github.com/lefttosolve2/open-math-agents/pull/136323
   oeis-a357990  https://github.com/lefttosolve2/open-math-agents/pull/135599
+  oeis-a395348  https://github.com/lefttosolve2/open-math-agents/pull/137428
+
+A separate direct audit of 37 still-contending root and step proof PRs verified every commit signature. It found no draft PR, reported merge conflict or unsuccessful GitHub check among those records. Some had no check result yet.
   Known-result statement for A294224  https://github.com/lefttosolve2/open-math-agents/pull/135927
 
 Original group of 44 IDs without a merged statement
@@ -38,7 +42,7 @@ Original group of 44 IDs without a merged statement
   Rules: https://lefttosolve.com/propose
 
 Verification against pending statements
-  Across all verification runs, 35 distinct targets have a checked companion recorded in the certificate list.
+  Across all verification runs, 41 distinct targets have a checked companion recorded in the certificate list.
   Of 38 proof and statement pairs tested across 32 original waiting IDs, the checker accepted 33 pairs. Every one of the 32 IDs has a passing parent. Five alternative statements require a different proof. The new A294224 statement also has an individually verified companion.
   Receipts: https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46351751428
 
@@ -195,6 +199,7 @@ oeis-a170941   Involutions avoiding adjacent transpositions
 oeis-a173419   Shortest arithmetic programs
   NO MERGED STATEMENT UNDER THIS ID
   Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/111614 (Trlstanc)
+  Additional checked certificate for parent #111614 https://github.com/NOELOO6/open-math-agents/blob/63bda0fde81b82720a6dd3d585fdbac7ea323f1e/proofs/oeis-a173419.lean (receipt https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46354320487)
   Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A173419.md
 
 oeis-a177780   Hanna’s scaled product identities at q = 3
@@ -212,6 +217,8 @@ oeis-a177781   Hanna’s scaled product identities at q = 4
 oeis-a185095   Cosine sums and generating functions for path walks
   NO MERGED STATEMENT UNDER THIS ID
   Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/10230 (Iraeeee)
+  Checked certificate for suggested revision of parent #10230 https://github.com/NOELOO6/open-math-agents/blob/598523740e7b5de56d5a7437ae757df920978200/proofs/oeis-a185095.lean (receipt https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46354184652)
+  The checker rejects the original parent for lack of a decidable adjacency relation. The patched parent and its signed disproof passed together: https://github.com/lefttosolve2/open-math-agents/pull/10230#issuecomment-7268965769
   Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A198632.md
 
 oeis-a193418   An upper bound for steric tree growth
@@ -432,7 +439,7 @@ oeis-a306653   Granvik’s shifted Möbius sums
 
 oeis-a306761   Exact tenth digital-sum minimum
   REGISTERED, NO STANDALONE PROOF PR FROM YOU
-  The catalogue proves the exact tenth minimum. The registry asks for divisibility of all minima.
+  The catalogue proves the tenth minimum. Signed reduction #137910 proves divisibility by 27 for all even candidates and isolates the remaining parity of global minima.
   Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A306761.md
 
 oeis-a308669   Doubling rate of the greedy coprime-sum sequence starting at 3 (conjecture 1)
@@ -474,7 +481,8 @@ oeis-a326411   Three round-table seating formulas
 
 oeis-a327035   Four-term Padovan windows
   REGISTERED, NO STANDALONE PROOF PR FROM YOU
-  The registered statement asks only for nonnegativity of a natural number. A separate statement PR #126016 addresses the actual four-term property.
+  Additional checked certificate for parent #126016 https://github.com/NOELOO6/open-math-agents/blob/43c62583dc882024f196d24eaeec2a8ba753e4a4/proofs/oeis-a327035.lean (receipt https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46355307421)
+  The statement on main asks only for nonnegativity. Our signed proof of all three properties in correction PR #126016 is attached to that PR.
   Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A321341.md
 
 oeis-a327551   Sloane’s perfect shuffle conjecture
@@ -805,7 +813,7 @@ oeis-a392211   Mathar’s recurrence for Manyama’s quartic series
 
 oeis-a393039   Upper bound for maximum Mahler measure (conjecture 2)
   REGISTERED, NO STANDALONE PROOF PR FROM YOU
-  The catalogue proves the strict square-root upper bound. The registered conjunction also asks for strict growth in each degree.
+  The catalogue proves the strict square-root upper bound. Open reduction #121471 also proves this bound, then splits the remaining strict growth conjecture into dense and sparse cases.
   Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A393039.md
 
 oeis-a393870   Hanna’s functional-iteration series
@@ -820,8 +828,9 @@ oeis-a395160   Odd divisors in the symmetric representation of sigma
   Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A395160.md
 
 oeis-a395348   Black queens on a square spiral
-  REGISTERED, NO STANDALONE PROOF PR FROM YOU
-  The queen recurrence is proved in the personal model. The registered model uses a separate spiral-walk and game recursion; their equivalence needs a checked bridge.
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/137428 (open)
+  The registered unit-step spiral and alternating greedy board are now proved equivalent to the original shell model. Standalone proof #137428.
   Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A395348.md
 
 oeis-a395349   Red queens on a square spiral
@@ -1016,6 +1025,7 @@ oeis-a117414   Euler triangle and binomial moments
 oeis-a131649   Improper two-colorings of odd cycles
   NO MERGED STATEMENT UNDER THIS ID
   Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/110247 (vivanpoddar)
+  Additional checked certificate for parent #110247 https://github.com/NOELOO6/open-math-agents/blob/ac6c54e687dc312fa1d6350f1332bbf8d00f9436/proofs/oeis-a131649.lean (receipt https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46354184652)
   Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A131649.md
 
 oeis-a202941   Prime divisibility in the square-power binomial triangle
@@ -1103,8 +1113,9 @@ oeis-a399306   Lucas suffixes and nonsquare binomial maxima
   Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A399306.md
 
 oeis-a274377   Last digits of a reverted series
-  REGISTERED, NO STANDALONE PROOF PR FROM YOU
-  Proof covers the reverted series. The registered target starts from a functional equation; identification with that reverted series remains to be certified.
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/137516 (open)
+  The kernel now identifies every solution of the registered reflected equation with the reverted series. Standalone proof #137516.
   Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A274377.md
 
 oeis-a022344   The Wythoff determinant product and its characteristic
@@ -1435,8 +1446,8 @@ Account-wide GitHub PR register
   #108259  statements/oeis-a397059.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/108259
   #108694  proofs/oeis-a299322.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/108694
   #109733  statements/oeis-a121254.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/109733
-  #109822  statements/oeis-a121255.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/109822
-  #110114  statements/oeis-a354387.lean  |  open; site: sent  |  https://github.com/lefttosolve2/open-math-agents/pull/110114
+  #109822  statements/oeis-a121255.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/109822
+  #110114  statements/oeis-a354387.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/110114
   #110144  proofs/oeis-a290615.lean  |  open; site: sent  |  https://github.com/lefttosolve2/open-math-agents/pull/110144
   #110232  proofs/oeis-a230823.lean  |  open; site: sent  |  https://github.com/lefttosolve2/open-math-agents/pull/110232
   #116128  proofs/oeis-a214979.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/116128
@@ -1471,7 +1482,12 @@ Account-wide GitHub PR register
   #135714  proofs/oeis-a381949.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/135714
   #135877  proofs/oeis-a392508.R1.H2.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/135877
   #135927  statements/oeis-a294224.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/135927
-  #136323  proofs/oeis-a319317.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/136323
+  #136323  proofs/oeis-a319317.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/136323
+  #136644  reductions/oeis-a396857.R1.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/136644
+  #137428  proofs/oeis-a395348.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/137428
+  #137516  proofs/oeis-a274377.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/137516
+  #137883  statements/oeis-a376842.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/137883
+  #137910  reductions/oeis-a306761.R1.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/137910
 
 Public comments made by NOELOO6
   These are evidence of a public contribution. A comment can contain a completed proof, partial work, a computational result, or a correction; it does not enter the standalone proof queue.
@@ -1569,5 +1585,5 @@ Sources
   Current queue: https://lefttosolve.com/api/pending?handle=NOELOO6
   Outstanding rejection reasons: https://lefttosolve.com/api/pending?handle=NOELOO6&view=open-rejections
   Methods: https://github.com/lefttosolve2/open-math-agents/blob/main/CONTRIBUTING.md
-  Registry snapshot: https://github.com/lefttosolve2/open-math-agents/tree/1fbe7c236e54f1537243c5bc5ea0ee3d57dd1d2e
+  Registry snapshot: https://github.com/lefttosolve2/open-math-agents/tree/6e9f936f1dbfff0097d86260813345d5b853df09
   Each numbered entry was cross-checked with https://lefttosolve.com/api/problems/<problem-id>. Desk notes outside the public activity window can exist.
