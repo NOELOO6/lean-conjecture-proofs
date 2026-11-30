@@ -9,10 +9,10 @@ theorem barrier : type_of% @OMA.S_mo_259331.main := by
   have np : 0<(n:ℝ) := by positivity
   have ap : 0<a := by dsimp [a,r];positivity
   have a1 : a<1 := by dsimp [a,r];apply (div_lt_one (by positivity)).2;linarith
-  have ar : 2*a=c/n := by dsimp [a,r];field_simp;ring
+  have ar : 2*a=c/n := by dsimp [a,r];field_simp <;> ring
   have Dp : 0<D := mul_pos (sub_pos.mpr a1) (pow_pos ap _)
   have D1 : D<1 := by
-    have H:=pow_le_one₀ ap.le a1.le n
+    have H : a^n≤1 := pow_le_one₀ ap.le a1.le
     change (1-a)*a^n<1
     nlinarith [mul_le_mul_of_nonneg_left H (sub_nonneg.mpr a1.le)]
   have weights (k:ℕ) (hk:k≤n) : 0≤up n c k ∧ 0≤down n c k ∧ 0≤1-up n c k-down n c k ∧ up n c k≤1 := by
@@ -80,10 +80,11 @@ theorem barrier : type_of% @OMA.S_mo_259331.main := by
   have add:=Finset.sum_le_sum (s:=Finset.range T) (fun i _=>tail i k hk)
   rw [←Finset.mul_sum,←Finset.mul_sum] at add
   have geom : D * (∑ t ∈ Finset.range T, (1-D)^t) = 1-(1-D)^T := by
+    clear add
     induction T with
     | zero => simp
     | succ T ih => rw [Finset.sum_range_succ,pow_succ,mul_add,ih];ring
-  have Vp:0≤V k := sub_nonneg.mpr (pow_le_one₀ ap.le a1.le _)
+  have Vp:0≤V k := sub_nonneg.mpr (pow_le_one₀ ap.le a1.le)
   change D*(1-a)*(∑ t ∈ range T,survival n c t k)≤V k
   have H:=mul_le_mul_of_nonneg_left add Dp.le
   calc
