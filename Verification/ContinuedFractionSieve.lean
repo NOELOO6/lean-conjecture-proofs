@@ -1048,7 +1048,7 @@ theorem each_odd_prime_power_is_least (p b e r T : ℕ) (hp : p.Prime) (hp3 : 3�
   have hpm : p.Coprime m := (Nat.coprime_of_lt_prime (by decide : 2 ≠ 0) (by omega) hp).pow_right _
   obtain ⟨v,_,hvr,hvd⟩ := crt_above hm hd (hcop2.pow_left _) r 0 0
   have hpo := hp.odd_of_ne_two (by omega)
-  obtain ⟨t,ht⟩ := hpo.pow b
+  obtain ⟨t,ht⟩ := (hpo.pow : Odd (p^b))
   obtain ⟨n,hn,hnp,hnv⟩ := crt_above (pow_pos (pow_pos hp.pos b) 2) (Nat.mul_pos hm hd)
     (((hpm.mul_right hpd).pow_left b).pow_left 2) (1+p^b*t) v (T+p^b+71)
   have hc : n ≡ r [MOD m] := (hnv.of_dvd (dvd_mul_right m d)).trans hvr
