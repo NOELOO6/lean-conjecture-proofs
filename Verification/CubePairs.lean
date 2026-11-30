@@ -41,8 +41,9 @@ theorem pair_stats (a : ℕ) (s : Finset ℕ) (pos : 0∉s) (width : ∀ x ∈ s
   have lm : Set.InjOn (fun x => a-2*x) (s: Set ℕ) := by
     intro x hx y hy eq
     have:=width x hx;have:=width y hy
+    dsimp at eq
     omega
-  have rm : Set.InjOn (fun x => a+2*x) (s: Set ℕ) := by intro x _ y _ h;omega
+  have rm : Set.InjOn (fun x => a+2*x) (s: Set ℕ) := by intro x _ y _ h;dsimp at h;omega
   have dis : Disjoint (s.image fun x => a-2*x) (s.image fun x => a+2*x) := by
     rw [Finset.disjoint_left]
     intro v vl vr
@@ -56,7 +57,7 @@ theorem pair_stats (a : ℕ) (s : Finset ℕ) (pos : 0∉s) (width : ∀ x ∈ s
       sum_image (fun x hx y hy h => rm hx hy h),←sum_add_distrib]
     calc
       _ = ∑ x ∈ s,(2*a^3+24*a*x^2) := sum_congr rfl fun x hx => cubic_pair (width x hx)
-      _ = _ := by rw [sum_add_distrib,←mul_sum];simp;ring
+      _ = _ := by rw [sum_add_distrib,sum_const,←mul_sum];simp only [nsmul_eq_mul];ring
 
 theorem pair_properties {a c v : ℕ} {s : Finset ℕ} (width : ∀ x ∈ s,c+2*x<a)
     (hv : v∈pairs a s) : c<v ∧ v%2=a%2 := by
@@ -106,7 +107,7 @@ theorem assemble {r k a b c u v : ℕ} (hk : 0<k) (hb : r<b) (hc : b<c)
     · have:=pair_properties widthS h;omega
     · have:=pair_properties widthT h;omega
   refine ⟨hk,head ∪ (pairs a s∪ pairs (a+1) t),?_,?_,?_⟩
-  · rw [card_union_of_disjoint d2,card_union_of_disjoint d1,hcard,sx.1,tx.1,sc,tc];omega
+  · rw [card_union_of_disjoint d2,card_union_of_disjoint d1,hcard,sx.1,tx.1,sc,tc]
   · intro h
     rcases mem_union.mp h with h|h
     · have:=hh h;omega
