@@ -75,7 +75,16 @@ private def correctRun (r : ℕ) : Bool :=
 
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 3600000 in
-private theorem run_certificate : (List.range 661).all correctRun = true := by decide
+private theorem run_block (b : Fin 21) :
+    (List.range 32).all (fun i => correctRun (32*b.val+i)) = true := by
+  fin_cases b <;> decide
+
+private theorem run_certificate (r : ℕ) (hr : r < 661) : correctRun r = true := by
+  have block : r/32 < 21 := by omega
+  have h := List.all_eq_true.mp (run_block ⟨r/32,block⟩) (r%32)
+    (List.mem_range.mpr (Nat.mod_lt _ (by decide)))
+  change correctRun (32*(r/32)+r%32) = true at h
+  rwa [show 32*(r/32)+r%32=r by omega] at h
 
 private theorem checked_prefix (r : ℕ) (hr : r ≤ 661) :
     (moves r).foldl (advance 165) (expected 0) = expected r := by
@@ -83,7 +92,7 @@ private theorem checked_prefix (r : ℕ) (hr : r ≤ 661) :
   | zero => rfl
   | succ r ih =>
     rw [moves_succ, List.foldl_append, ih (by omega)]
-    have h := List.all_eq_true.mp run_certificate r (List.mem_range.mpr (by omega))
+    have h := run_certificate r (by omega)
     exact of_decide_eq_true h
 
 private theorem length_pairs (t : ℕ) : (moves (2*t)).length = t*(t+1) := by
@@ -96,34 +105,44 @@ private theorem length_pairs (t : ℕ) : (moves (2*t)).length = t*(t+1) := by
     rw [h, Nat.mul_div_cancel_left _ (by decide : 0 < 2)]
     ring
 
-set_option maxRecDepth 8000 in
+private def origin : Walk := ⟨0,0,0⟩
+
+private theorem circle_eval (n r : ℕ) (len : (2*n+1)^2 = (moves r).length) :
+    a n = ((moves r).foldl (advance n) origin).total := by
+  rw [fold_score, a, Finset.sum_filter, len]
+  simp only [origin, zero_add]
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [pos_on_walk k r (Finset.mem_range.mp hk).le]
+  rfl
+
 private theorem circle_sum : a 165 = 993168 := by
-  have len : (moves 661).length = (2*165+1)^2 := by
-    change (moves (2*330+1)).length = _
+  have len : (2*165+1)^2 = (moves 661).length := by
+    change _ = (moves (2*330+1)).length
     rw [moves_succ, List.length_append, List.length_replicate, length_pairs]
     decide
-  have g := fold_score 165 (moves 661) (expected 0)
-  rw [checked_prefix 661 le_rfl, len] at g
-  have last : (expected 661).total = 993168 := by decide
-  have start : expected 0 = ⟨0,0,0⟩ := by decide
-  rw [last, start] at g
-  simp only [Nat.zero_add, zero_add] at g
   calc
-    a 165 = ∑ k ∈ Finset.range ((2*165+1)^2), weight 165 k ((moves 661).take k).sum := by
-      rw [a, Finset.sum_filter]
-      apply Finset.sum_congr rfl
-      intro k hk
-      rw [pos_on_walk k 661 (by rw [len]; exact (Finset.mem_range.mp hk).le)]
-      rfl
-    _ = 993168 := g.symm
+    a 165 = ((moves 661).foldl (advance 165) origin).total := circle_eval _ _ len
+    _ = (expected 661).total := congrArg Walk.total (checked_prefix 661 le_rfl)
+    _ = 993168 := by decide
 
 end Spiral309573
 
 set_option maxRecDepth 4000 in
 theorem OMA.disproof : ¬ (type_of% @OMA.S_oeis_a309573.main) := by
   intro h
-  have witness : OMA.S_oeis_a309573.A277699 876 = 993168 := by decide +kernel
-  have different : OMA.S_oeis_a309573.A277699 165 = 52601 := by decide +kernel
+  have ev : (876 : ℕ).factorization 2 = 2 := by
+    rw [show (876 : ℕ) = 2^2*219 by decide, Nat.factorization_mul (by decide) (by decide),
+      Finsupp.add_apply, Nat.factorization_pow_self Nat.prime_two,
+      Nat.factorization_eq_zero_of_not_dvd (by decide : ¬2 ∣ 219)]
+    all_goals decide
+  have witness : OMA.S_oeis_a309573.A277699 876 = 993168 := by
+    rw [OMA.S_oeis_a309573.A277699, OMA.S_oeis_a309573.A065621, ev]
+    decide
+  have different : OMA.S_oeis_a309573.A277699 165 = 52601 := by
+    rw [OMA.S_oeis_a309573.A277699, OMA.S_oeis_a309573.A065621,
+      Nat.factorization_eq_zero_of_not_dvd (by decide : ¬2 ∣ 165)]
+    decide
   have equality := (h 165 (by decide)).mp ⟨876, by decide, witness.trans Spiral309573.circle_sum.symm⟩
   rw [Spiral309573.circle_sum, different] at equality
   norm_num at equality
