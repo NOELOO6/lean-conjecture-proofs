@@ -225,6 +225,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 
 | Open problem | Mathematical field | Verified result |
 | --- | --- | --- |
+| A228945 · Prime differences at highly composite numbers | Number theory | [Independent verification of Eldar’s tabulated counterexample](solutions/A228945.md) |
 | A228943 · Goldbach counts at highly composite numbers | Number theory | [Computational disproof at indices 65 and 66](solutions/A228943.md) |
 | A380333 · A prime on the negative vertical axis | Number theory | [Independent verification of the previously reported disproof](solutions/A380333.md) |
 | A376055 · Greedy sums of unit fractions | Number theory | [Reduction to two divisibility questions at prime powers](solutions/A376055.md) |

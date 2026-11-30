@@ -1,4 +1,4 @@
-"""Reproduce the drop in OEIS A228943 with two small sieve windows.
+"""Reproduce the drops in OEIS A228943 and A228945 with two small sieve windows.
 
 Run with Python 3.10 or later. The highly composite inputs are also recovered
 from their defining divisor records.
@@ -55,32 +55,37 @@ def odd_prime_flags(first, length, primes):
     return flags
 
 
-def goldbach_pairs(n, primes, window=1 << 19):
-    """Count unordered prime pairs summing to an even n > 4."""
+def prime_pairs(n, primes, *, difference=False, window=1 << 19):
+    """Count Goldbach pairs or prime pairs (p, n+p) with p <= n."""
+    end = n if difference else n // 2
     total = 0
-    for first in range(3, n // 2 + 1, 2 * window):
-        length = min(window, (n // 2 - first) // 2 + 1)
+    for first in range(3, end + 1, 2 * window):
+        length = min(window, (end - first) // 2 + 1)
         last = first + 2 * (length - 1)
         low = odd_prime_flags(first, length, primes)
-        high = odd_prime_flags(n - last, length, primes)
-        # Reversing the upper window pairs p with n-p. An intersecting byte
-        # contains precisely one set bit exactly when both numbers are prime.
-        intersection = int.from_bytes(low, "little") & int.from_bytes(high[::-1], "little")
+        if difference:
+            high = odd_prime_flags(n + first, length, primes)
+        else:
+            high = odd_prime_flags(n - last, length, primes)[::-1]
+        # The aligned flags pair p with p+n or with n-p. An intersecting
+        # byte contains one set bit exactly when both numbers are prime.
+        intersection = int.from_bytes(low, "little") & int.from_bytes(high, "little")
         total += intersection.bit_count()
     return total
 
 
 def main():
     upper = 735134400
-    primes = primes_through(isqrt(upper))
+    primes = primes_through(isqrt(2 * upper))
     records = highly_composite_records(upper, primes)
     assert len(records) == 66
     assert records[64:] == [(698377680, 1280), (735134400, 1344)]
-    for i, expected in [(65, 5407251), (66, 5347980)]:
+    for i, expected in [(65, (5407251, 10088565)), (66, (5347980, 9977643))]:
         value, divisors = records[i - 1]
-        count = goldbach_pairs(value, primes)
-        print(i, value, divisors, count, flush=True)
-        assert count == expected
+        sums = prime_pairs(value, primes)
+        differences = prime_pairs(value, primes, difference=True)
+        print(i, value, divisors, sums, differences, flush=True)
+        assert (sums, differences) == expected
 
 
 if __name__ == "__main__":
