@@ -929,10 +929,14 @@ private theorem triangles (n : ℕ) : ∀ k, hanna n k=triangle n k := by
         rw [hanna,triangle]
         simp only [Nat.succ_ne_zero, dite_false, ite_false, Nat.succ_le_succ_iff,Nat.succ_sub_succ_eq_sub,Nat.add_sub_cancel]
         split_ifs with h
-        · simp only [Nat.sub_zero,show n+1-(k+1)+1=n-k+1 by omega]
-          apply congrArg (fun f : Fin (n-k+1) → ℤ => ∑ j, f j)
-          funext j
-          rw [ih (n-k) (by omega), ih (j.val+k) (by have := j.isLt;omega)]
+        · simp only [Nat.sub_zero]
+          rw [Fin.sum_univ_eq_sum_range (fun j => hanna (n-k) j * hanna (j+k) k),
+              Fin.sum_univ_eq_sum_range (fun j => triangle (n-k) j * triangle (j+k) k)]
+          simp only [Nat.succ_sub_succ_eq_sub, Nat.add_sub_add_right]
+          apply Finset.sum_congr rfl
+          intro j hj
+          have hj' := Finset.mem_range.mp hj
+          rw [ih (n-k) (by omega), ih (j+k) (by omega)]
         · rfl
       intro k
       cases k with

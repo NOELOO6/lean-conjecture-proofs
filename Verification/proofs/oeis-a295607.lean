@@ -150,7 +150,9 @@ open OMA.S_oeis_a295607 in
 theorem OMA.solution : type_of% @OMA.S_oeis_a295607.main := by
   refine ⟨Archive295607.start,by decide,?_⟩
   rintro ⟨n,hn,off⟩
-  have h : Archive295607.BaseTwoPseudoprime n := ⟨hn.1,hn.2.2.1,hn.2.2.2⟩
+  have h : Archive295607.BaseTwoPseudoprime n := ⟨hn.1,hn.2.2.1,by
+    change 2^(n-1)%n = 1%n
+    simpa [Nat.mod_eq_of_lt hn.1] using hn.2.2.2⟩
   have gap := Conjectures.PseudoprimeGap.missing 0 n h
   apply gap
   simpa [Archive295607.offset, Nat.log2_eq_log_two] using off
