@@ -1,7 +1,7 @@
 name: Audit standalone LeftToSolve proof
 on:
   push:
-    branches: [research/oscillator-tip-and-prefix-284025]
+    branches: [research/rule782-support-clock]
 permissions:
   contents: read
 jobs:
@@ -49,5 +49,17 @@ jobs:
           export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
           tools/check.sh statements/oeis-a284025.lean
           tools/check.sh reductions/oeis-a284025.R1.lean
-          tools/check.sh proofs/oeis-a284025.R1.H2.lean
-          tools/check.sh proofs/oeis-a284025.R1.H3.lean
+          cd "$OMA_FC"
+          lake build +OMAReductions.R_oeis_a284025_R1
+          cp "$GITHUB_WORKSPACE/Research/rule782/SupportClock.lean" SupportClock.lean
+          printf '\n#print axioms Rule782.support_drives\n#print axioms Rule782.support_hypothesis_iff_clock\n' >> SupportClock.lean
+          set -o pipefail
+          lake env lean SupportClock.lean | tee "$RUNNER_TEMP/clock.log"
+          python3 - <<'PYCODE'
+          import os,re
+          from pathlib import Path
+          s = (Path(os.environ['RUNNER_TEMP'])/'clock.log').read_text()
+          for name in ['support_drives','support_hypothesis_iff_clock']:
+              m = re.search(r"'Rule782\."+name+"' depends on axioms: \[([^\]]+)\]",s)
+              assert m and set(x.strip() for x in m.group(1).split(',')) <= {'propext','Classical.choice','Quot.sound'}
+          PYCODE
