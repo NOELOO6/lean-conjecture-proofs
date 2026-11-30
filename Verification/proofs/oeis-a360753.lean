@@ -614,8 +614,8 @@ private lemma inv_block (r k : ℕ) : (T_inv (r+1) (k+1):ℚ)=Stab r k := by
         simp [hj,z]
     simp only [Fin.val_zero,Nat.not_succ_le_zero,ite_false,Int.cast_zero,zero_add]
     simp_rw [one]
-    rw [Fin.sum_univ_eq_sum_range]
-    rw [if_neg diag] at orig;linarith
+    simp only [if_neg (show ¬k+1≤0 by omega),Int.cast_zero,zero_add]
+    rw [←Fin.sum_univ_eq_sum_range,if_neg diag] at orig;linarith
 
 private noncomputable def atCoeff (p : P) (x : ℚ) (i : ℕ) := (taylor x p).coeff i
 
@@ -700,12 +700,15 @@ private lemma D_zero_recur (n : ℕ) :
   rw [D_coeff,D_coeff,p,atCoeff_mul,atCoeff_mul_zero]
   have van : atCoeff (rise (n+1)) 0 0=0 := by
     simp only [atCoeff,taylor_coeff_zero,rise_at_zero]
-  simp [van];ring
+  simp [van]
 
 private lemma D_diag (r : ℕ) : Dtab r r=1 := by
   have eq:=(inverse_blocks r r).2.2.1
   rw [product,sum_range_succ,show Ctab r r=1 from shifted_diag 0 r,one_mul] at eq
-  rw [sum_eq_zero fun j hj => mul_eq_zero_of_right _ (coord_high _ _ (mem_range.mp hj))] at eq
+  have vanish (j : ℕ) (hj : j∈range r) : Ctab r j*Dtab j r=0 := by
+    have z : Dtab j r=0:=coord_high _ _ (mem_range.mp hj)
+    rw [z,mul_zero]
+  rw [sum_eq_zero vanish] at eq
   simpa using eq
 
 private lemma signed_diag (r : ℕ) : A354795 (r+1) (r+1)=1 := by
@@ -721,7 +724,7 @@ private lemma signed_recur (n k : ℕ) (hk:k≤n) :
   have h21 : ¬n+2<k+1 := by omega
   have h1 : ¬n+1<k+1 := by omega
   simp only [A354795,if_neg h3,if_neg h2,if_neg h21,if_neg h1]
-  rw [t (n+3) (k+2)]
+  rw [t]
   simp only [if_neg h3,if_neg (show n+3≠k+2 by omega),if_neg (show k+2≠0 by omega),
     show n+3-2=n+1 by omega,show n+3-1=n+2 by omega,show k+2-1=k+1 by omega,
     show n+3-(k+2)=(n-k)+1 by omega,show n+2-(k+2)=n-k by omega,
@@ -733,7 +736,7 @@ private lemma signed_zero (n : ℕ) :
   have z (m : ℕ) : t (m+1) 0=0 := by rw [t];simp
   simp only [A354795,if_neg (show ¬n+3<1 by omega),if_neg (show ¬n+2<1 by omega),
     show n+3-1=n+2 by omega,show n+2-1=n+1 by omega]
-  rw [t (n+3) 1]
+  rw [t]
   simp only [if_neg (show ¬n+3<1 by omega),if_neg (show n+3≠1 by omega),if_neg (by decide : (1:ℕ)≠0),
     show n+3-2=n+1 by omega,show n+3-1=n+2 by omega,show 1-1=0 by decide,z,mul_zero,zero_sub,add_zero]
   rw [pow_succ _ (n+1)]
@@ -752,8 +755,8 @@ private lemma signed_D (r k : ℕ) : (A354795 (r+1) (k+1):ℚ)=Dtab r k := by
       cases r with
       | zero =>
         obtain rfl : k=0 := by omega
-        rw [D_coeff]
-        norm_num [A354795,t,rise,atCoeff]
+        rw [show A354795 2 1 = -1 by decide,D_coeff]
+        norm_num [rise,atCoeff]
       | succ n =>
         cases k with
         | zero =>
