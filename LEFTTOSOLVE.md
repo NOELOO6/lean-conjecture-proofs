@@ -15,6 +15,10 @@ The two latest standalone filings cover Hanna’s digit conjecture and Zaman’s
 
 The earlier submission snapshot covers 99 registered OEIS entries from 28–29 November. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).
 
+## MO335398 · An annihilator for a weighted one-row Schur series
+
+The proposed operator fails at degree one. The corrected operator follows from the Newton recurrence and diagonal conjugation, for arbitrary formal weights. [Explanation and Lean proof](solutions/MO335398.md) · [Upstream submission](https://github.com/lefttosolve2/open-math-agents/pull/139265)
+
 ## MO418405 · A negative-binomial Schur expansion
 
 A signed finite sum gives each coefficient for arbitrary finite alphabets and complex exponent. The upstream statement PR includes the verified standalone proof. [Explanation and Lean proof](solutions/MO418405.md) · [Statement and proof](https://github.com/lefttosolve2/open-math-agents/pull/138925)
