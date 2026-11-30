@@ -139,6 +139,7 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a390642.main := by
     rw [contact, div_self]
     have h := contact n
     exact_mod_cast (show term n ≠ 0 by omega)
+  change Tendsto (fun n : ℕ => ((pairs (fun j => a (j+1)) n (a (n+1)) + (n+1) : ℕ) : ℝ) / (a (n+1) : ℝ)) atTop (𝓝 1)
   simpa only [e] using (tendsto_const_nhds (x:= (1:ℝ)) (f:=atTop (α:=ℕ)))
 
 end OMA.R_oeis_a390642_R1
