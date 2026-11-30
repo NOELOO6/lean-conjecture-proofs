@@ -200,7 +200,7 @@ Lean-verified results for **198 OEIS problems**. Each solution includes the math
 | #194 | A333086 · Prime entries in primitive Wythoff rows | Number theory | Disproof of row infinitude | [Read solution](solutions/A333086.md) |
 | #195 | A072893 · Seed classes and the exact limit of Cloitre’s recurrence | Discrete dynamics | Proof of the exact formula and disproof of all three claims | [Read solution](solutions/A072893.md) |
 | #196 | A294224 · The length of a graph-skewness row | Graph theory | Formalization of a known result | [Read solution](solutions/A294224.md) |
-| #197 | A034383 · Labelled groups at adjacent orders | Algebra | Paper proof and Lean reduction | [Read solution](solutions/A034383.md) |
+| #197 | A034383 · Labelled groups at adjacent orders | Algebra | Complete Lean proof | [Read solution](solutions/A034383.md) |
 | #198 | A272901 · The first zero among differences of divisor records | Number theory | Proof | [Read solution](solutions/A272901.md) |
 
 ## Mathematical fields
