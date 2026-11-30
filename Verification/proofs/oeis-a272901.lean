@@ -194,8 +194,9 @@ def trialPrime (p : ℕ) : Bool :=
       decide (d < 2 ∨ p.sqrt < d ∨ p % d ≠ 0)
 
 theorem trialPrime_sound {p : ℕ} (h : trialPrime p = true) : p.Prime := by
-  obtain ⟨hp,checks⟩ := Bool.and_eq_true.mp h
-  refine Nat.prime_def_le_sqrt.mpr ⟨of_decide_eq_true hp,?_⟩
+  simp only [trialPrime, Bool.and_eq_true, decide_eq_true_eq] at h
+  obtain ⟨hp,checks⟩ := h
+  refine Nat.prime_def_le_sqrt.mpr ⟨hp,?_⟩
   intro d hd hu hm
   have base := List.all_eq_true.mp checks (d/64) (List.mem_range.mpr (by omega))
   have part := of_decide_eq_true (List.all_eq_true.mp base (d%64) (List.mem_range.mpr (by omega)))
@@ -1197,7 +1198,7 @@ theorem tail_rep {n : ℕ} (hn : Record n) (h13 : ¬13 ∣ n) : Values tailSlots
     have hd := Nat.dvd_of_mem_primeFactors hq
     have hq13 : q ≠ 13 := by rintro rfl; exact h13 hd
     have hbound : q ≤ 26 := prime_bound hn (p:=13) (by decide) (by decide) h13 hprime hd
-    interval_cases q <;> first | decide | norm_num at hprime | contradiction
+    interval_cases q <;> first | decide | contradiction | norm_num at hprime
   · intro s hs
     simp only [tailSlots,List.mem_cons,List.not_mem_nil,or_false] at hs
     rcases hs with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
@@ -1315,8 +1316,14 @@ private theorem missing_small_prime {n : ℕ} (hn : 0<n) (hb : n≤60540480) :
   by_cases h23 : 23∣n
   swap
   · exact ⟨23,by decide,by decide,h23,by decide⟩
-  have hd : 111546435 ∣ n := (Nat.lcm_dvd (Nat.lcm_dvd (Nat.lcm_dvd (Nat.lcm_dvd (Nat.lcm_dvd (Nat.lcm_dvd (Nat.lcm_dvd h3 h5) h7) h11) h13) h17) h19) h23)
-  have := Nat.le_of_dvd hn hd
+  have prod15 : 15 ∣ n := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide : Nat.Coprime 3 5) h3 h5
+  have prod105 : 105 ∣ n := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide : Nat.Coprime 15 7) prod15 h7
+  have prod1155 : 1155 ∣ n := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide : Nat.Coprime 105 11) prod105 h11
+  have prod15015 : 15015 ∣ n := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide : Nat.Coprime 1155 13) prod1155 h13
+  have prod255255 : 255255 ∣ n := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide : Nat.Coprime 15015 17) prod15015 h17
+  have prod4849845 : 4849845 ∣ n := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide : Nat.Coprime 255255 19) prod255255 h19
+  have prod111546435 : 111546435 ∣ n := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide : Nat.Coprime 4849845 23) prod4849845 h23
+  have := Nat.le_of_dvd hn prod111546435
   omega
 
 theorem prefix_rep {n : ℕ} (hn : Record n) (hb : n≤60540480) : Values prefixSlots n (tau n) := by
@@ -1335,8 +1342,9 @@ theorem prefix_rep {n : ℕ} (hn : Record n) (hb : n≤60540480) : Values prefix
       (by decide : prefixSlots.all (fun a => decide (60540480<a.1^(a.2+1)))=true) s hs)
     by_contra! h
     have ord : s.1^(n.factorization s.1) ≤ n := Nat.ordProj_le s.1 (by have := hn.1; omega)
-    have le := Nat.pow_le_pow_right (primes s hs).pos h
-    omega
+    have le : s.1^(s.2+1) ≤ s.1^(n.factorization s.1) :=
+      Nat.pow_le_pow_right (primes s hs).pos (by omega)
+    exact Nat.not_lt_of_ge (le.trans (ord.trans hb)) hr
 
 private def prefixFront2 : Table :=
   (.node (8192,14) (.node (64,7) (.node (8,4) (.node (2,2) (.node (1,1) .empty .empty) (.node (4,3) .empty .empty)) (.node (32,6) (.node (16,5) .empty .empty) .empty)) (.node (1024,11) (.node (256,9) (.node (128,8) .empty .empty) (.node (512,10) .empty .empty)) (.node (4096,13) (.node (2048,12) .empty .empty) .empty))) (.node (1048576,21) (.node (131072,18) (.node (32768,16) (.node (16384,15) .empty .empty) (.node (65536,17) .empty .empty)) (.node (524288,20) (.node (262144,19) .empty .empty) .empty)) (.node (8388608,24) (.node (4194304,23) (.node (2097152,22) .empty .empty) .empty) (.node (33554432,26) (.node (16777216,25) .empty .empty) .empty))))
@@ -1486,7 +1494,8 @@ theorem prefix_iff {n : ℕ} (hb : n≤60540480) : Record n ↔ n∈prefixNumber
       exact (Nat.not_le_of_lt hkm) (Nat.sInf_le (show k∈S from ⟨hk,hkn⟩))
     have hmr := prefix_record_row hr (by omega)
     have checks := List.all_eq_true.mp order_checked _ hmr
-    have cmp := of_decide_eq_true (List.all_eq_true.mp (Bool.and_eq_true.mp checks).2 _ hrow)
+    simp only [Bool.and_eq_true] at checks
+    have cmp := of_decide_eq_true (List.all_eq_true.mp checks.2 _ hrow)
     have hd' : tau m≤d := cmp (by change m≤n; omega)
     have hstrict : tau n<tau m := hm.2
     change 0<n ∧ tau n=d at corr
@@ -1495,7 +1504,7 @@ theorem prefix_iff {n : ℕ} (hb : n≤60540480) : Record n ↔ n∈prefixNumber
 
 
 
-def nthRecord (n : ℕ) : ℕ := Nat.nth Record (n-1)
+noncomputable def nthRecord (n : ℕ) : ℕ := Nat.nth Record (n-1)
 
 private def sample (i : ℕ) := prefixNumbers.getD i 0
 
@@ -1518,8 +1527,9 @@ theorem prefix_rank (i : ℕ) (hi : i<152) : Nat.nth Record i = sample i := by
     · rintro ⟨hj,lt⟩
       exact ⟨lt,(prefix_iff (by change j≤60540480; change j<sample i at lt; omega)).2 hj⟩
   have hcount : Nat.count Record x = i := by rw [Nat.count_eq_card_filter_range,eqset]; exact hc
-  rw [←hcount]
-  exact Nat.nth_count hpred
+  calc
+    Nat.nth Record i = Nat.nth Record (Nat.count Record x) := congrArg (Nat.nth Record) hcount.symm
+    _ = sample i := Nat.nth_count hpred
 
 private def jump (i : ℕ) : ℕ := if prefixNumbers.contains (sample (i+1)-sample i) then 1 else 2
 
