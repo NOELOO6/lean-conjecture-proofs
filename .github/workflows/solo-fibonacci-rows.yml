@@ -16,6 +16,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Install Boost headers
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libboost-dev
       - name: Compute exact signed subsets
         working-directory: Research/fibonacci_pascal_search
         env:
