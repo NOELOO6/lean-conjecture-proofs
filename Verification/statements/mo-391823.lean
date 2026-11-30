@@ -38,8 +38,8 @@ def ones {d : ℕ} (N : ℕ) : Profile d := fun t => (N : ℚ) ^ t.parts.card
 
 def unitWeight {d : ℕ} (t : Nat.Partition d) : Profile d := fun u => if t = u then 1 else 0
 
-theorem main {m d : ℕ} (Z : Module.Basis (Nat.Partition (m+d)) ℚ (Profile (m+d)))
-    (f : Profile m) (V : Nat.Partition d → Profile d) (l : Nat.Partition (m+d)) :
+theorem main : ∀ {m d : ℕ} (Z : Module.Basis (Nat.Partition (m+d)) ℚ (Profile (m+d)))
+    (f : Profile m) (V : Nat.Partition d → Profile d) (l : Nat.Partition (m+d)),
     (rows Z).det ≠ 0 ∧
     (∀ w : Profile d, evaluation (skew Z f V l) w =
       ((rows Z).updateRow l (replacement f V w)).det / (rows Z).det) ∧
