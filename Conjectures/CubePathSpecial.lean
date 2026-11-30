@@ -24,11 +24,11 @@ lemma tight_bounds {s t u S T U : ℝ} (k : Small s t u) (K : Small S T U)
   have htu : t*u≤1/4 := by nlinarith [mul_nonneg (sub_nonneg.mpr ht) k.hu]
   let w := 1/(2*u)
   let v := (1-t*u)/(2*u)
-  have hw : u*w=1/2 := by dsimp [w]; field_simp; ring
+  have hw : u*w=1/2 := by dsimp [w]; field_simp <;> ring
   have hv : 2*u*v=1-t*u := by dsimp [v]; field_simp
   have wp : 0≤ w := by dsimp [w]; positivity
   have vp : 0≤ v := by dsimp [v]; apply div_nonneg <;> linarith
-  have wv : w-t/2=v := by dsimp [w,v]; field_simp; ring
+  have wv : w-t/2=v := by dsimp [w,v]; field_simp <;> ring
   have hSv : S*v=1/2 := by
     apply (mul_left_cancel₀ (show 2*u≠0 by positivity))
     calc
@@ -71,7 +71,7 @@ lemma tight_bounds {s t u S T U : ℝ} (k : Small s t u) (K : Small S T U)
   have L3 : Real.sqrt 2≤ length3 tight.left ⟨s*t,t,1⟩+s*t := by
     have dr := sqrt_shift 1 (s*t) 1 (mul_nonneg k.hs k.ht) (by norm_num)
     norm_num only [one_pow,one_add_one_eq_two] at dr
-    apply dr.trans (add_le_add_right _ _)
+    refine dr.trans (add_le_add_left ?_ _)
     apply (sq_le_sq₀ (Real.sqrt_nonneg _) (length3_nonneg ..)).1
     rw [Real.sq_sqrt (by positivity),length3_sq]
     simp [tight,sqLength,linear]
@@ -92,7 +92,7 @@ lemma tight_bounds {s t u S T U : ℝ} (k : Small s t u) (K : Small S T U)
     rw [A]
     have B := sqrt_shift u (u*(s*t)) ((1-t*u)^2+u^2)
       (mul_nonneg k.hu (mul_nonneg k.hs k.ht)) c
-    apply B.trans (add_le_add_right _ _)
+    refine B.trans (add_le_add_left ?_ _)
     apply (sq_le_sq₀ (Real.sqrt_nonneg _) (length3_nonneg ..)).1
     rw [Real.sq_sqrt (by positivity),length3_sq]
     simp only [tight,coords,sqLength,linear]
@@ -123,12 +123,20 @@ lemma tight_region (b : Box) (hU : b.z.hi≤1/2) (hT : b.y.hi≤ b.z.lo/2) : Goo
   have X' : S*T*U=u := by linarith
   have Y' : T*U=1-t*u := by linarith
   have Z' : U=2*u-s*t*u := by linarith
-  have up : 0<u := lt_of_le_of_ne k.hu (by rintro rfl; simp_all)
+  have up : 0<u := by
+    apply lt_of_le_of_ne k.hu
+    rintro rfl
+    have U0 : U=0 := by simpa using Z'
+    rw [U0] at Y'
+    norm_num at Y'
   have a : t*u≤ (b.y.hi:ℝ) := box.2.1.2
   have b₁ : (b.z.lo:ℝ)≤ u := box.2.2.1
   have b₂ : u≤ (b.z.hi:ℝ) := box.2.2.2
   have A : (b.y.hi:ℝ)≤ (b.z.lo:ℝ)/2 := by exact_mod_cast hT
-  have B : (b.z.hi:ℝ)≤1/2 := by exact_mod_cast hU
+  have B : (b.z.hi:ℝ)≤1/2 := by
+    have h := (Rat.cast_le (K:=ℝ)).mpr hU
+    norm_num at h ⊢
+    exact h
   have ht : t≤1/2 := by apply le_of_mul_le_mul_right (a:=u) _ up; linarith
   exact tight_bounds k K ht (b₂.trans B) X' Y' Z'
 end Conjectures.CubePath

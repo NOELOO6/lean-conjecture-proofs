@@ -18,30 +18,33 @@ def orderRank : List (Fin 8) → ℕ
   | [] => 0
   | a::l => (l.filter (·<a)).length * l.length.factorial + orderRank l
 
-def orderCheck (cases : Array Configuration) (ids : Array ℕ) (l : List (Fin 8)) : Bool :=
+abbrev OrderCodes := Array (Array ℕ)
+def locate (ids : OrderCodes) (n : ℕ) : ℕ := ((ids[n/256]?.getD #[])[n%256]?).getD 0
+
+def orderCheck (cases : Array Configuration) (ids : OrderCodes) (l : List (Fin 8)) : Bool :=
   let v := firstQuad l; let w := nextQuad l
   if detGram v.rows ≠ 1 then true else
-  let code := ids[orderRank l]?.getD 0
+  let code := locate ids (orderRank l)
   let model := cases[code/2]?.getD default
-  decide (validGeom v w ∧ if code%2=0 then Matched (quadConfig v w) model else Matched (quadConfig w v) model)
+  decide (code/2<cases.size ∧ validGeom v w ∧ if code%2=0 then Matched (quadConfig v w) model else Matched (quadConfig w v) model)
 
-def Covered (cases : Array Configuration) := ∀ i : ℕ, Certified (cases[i]?.getD default)
+def Covered (cases : Array Configuration) := ∀ i : ℕ, i<cases.size → Certified (cases[i]?.getD default)
 
 def PairConclusion (v w : Quad) : Prop :=
   ∀ s t u S T U : ℝ, 0≤ s → 0≤ t → 0≤ u → 0≤ S → 0≤ T → 0≤ U →
     pointTip v (coords s t u)=pointTip w (coords S T U) →
     (threshold:ℝ)≤ halfCost v.rows s t u+halfCost w.rows S T U
 
-lemma from_order_check (cases : Array Configuration) (ids : Array ℕ) (allGood : Covered cases)
+lemma from_order_check (cases : Array Configuration) (ids : OrderCodes) (allGood : Covered cases)
     (l : List (Fin 8)) (verified : orderCheck cases ids l=true)
     (unit : detGram (firstQuad l).rows=1) : PairConclusion (firstQuad l) (nextQuad l) := by
   let v := firstQuad l; let w := nextQuad l
-  let code := ids[orderRank l]?.getD 0
+  let code := locate ids (orderRank l)
   let model := cases[code/2]?.getD default
-  have cert : Certified model := allGood (code/2)
-  have pass : validGeom v w ∧ (if code%2=0 then Matched (quadConfig v w) model else Matched (quadConfig w v) model) := by
+  have pass : code/2<cases.size ∧ validGeom v w ∧ (if code%2=0 then Matched (quadConfig v w) model else Matched (quadConfig w v) model) := by
     simpa [orderCheck,unit,v,w,code,model] using verified
-  obtain ⟨⟨hL,hR,iv,iw⟩,hm⟩ := pass
+  obtain ⟨index,⟨hL,hR,iv,iw⟩,hm⟩ := pass
+  have cert : Certified model := allGood (code/2) index
   intro s t u S T U hs ht hu hS hT hU eq
   change pointTip v _=pointTip w _ at eq
   by_cases parity : code%2=0
@@ -93,6 +96,7 @@ lemma covered_order (a b c d e f g h : Fin 8)
     apply (Multiset.toFinset_card_eq_card_iff_nodup (m := (l : Multiset (Fin 8)))).mp
     change l.toFinset.card=l.length
     rw [allFin]
+    change Fintype.card (Fin 8)=8
     decide
   apply List.mem_permutations.mpr
   apply (List.perm_ext_iff_of_nodup n (List.nodup_finRange _)).mpr
