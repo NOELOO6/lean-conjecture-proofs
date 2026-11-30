@@ -2,6 +2,26 @@
 
 The earlier submission snapshot covers 99 registered OEIS entries from 28–29 November. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).
 
+## A358631 · Four identities for the binary first-kind triangle
+
+The one-file proof of all four identities passed the pinned checker against the merged statement. [Written proof](solutions/A358631.md) · [Proof PR](https://github.com/lefttosolve2/open-math-agents/pull/134901)
+
+## MO437447 · The binary partial-permutation sum
+
+The sum of the first $2^n$ rows is $2(n+1)$ times the number of partial permutations on $n$ elements. The signed proof checks the original digit operations and the proposed statement’s fuel bounds. [Explanation and Lean proof](solutions/MO437447.md) · [Upstream certificate](https://github.com/lefttosolve2/open-math-agents/pull/120669#issuecomment-7267553654)
+
+## MO490937 · Colored Schröder paths
+
+The continued fraction counts the proposed colorings for nonnegative palettes and gives the signed weight sum for integer weights. The signed certificate passed the pinned verifier. [Explanation and Lean proof](solutions/MO490937.md) · [Statement and proof submission](https://github.com/lefttosolve2/open-math-agents/pull/134434)
+
+## MO474865 · Binary moments and Stirling numbers
+
+Kurkov’s recurrence gives the proposed square-root generating function at $q=2$ and the stated exponential series for every positive $q$. The proof constructs the sequence and establishes uniqueness. [Explanation and Lean proof](solutions/MO474865.md) · [Upstream certificate](https://github.com/lefttosolve2/open-math-agents/pull/113558#issuecomment-7267224009)
+
+## MO414165 · A Schur content identity
+
+For the ordinary Schur specialization, the two sides at the partition $(2)$ have coefficients 43 and 2 at degree three in $1/N$. The edited skew-tableau formula also fails there. [Explanation and Lean disproof](solutions/MO414165.md) · [Upstream certificate](https://github.com/lefttosolve2/open-math-agents/pull/114786#issuecomment-7267508028)
+
 ## MO471139 · Shifted excedance counts
 
 The bounded-suffix formula holds for every index. An unrestricted shift can give 17 where the correct value is 7. Both results are in the signed certificate, linked from the new statement PR. [Explanation and Lean proof](solutions/MO471139.md) · [Statement and proof submission](https://github.com/lefttosolve2/open-math-agents/pull/131889)

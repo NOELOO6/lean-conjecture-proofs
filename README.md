@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **203 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **207 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -207,6 +207,10 @@ Lean-verified results for **203 problems** from the OEIS and MathOverflow. Each 
 | #201 | MO403711 · The DELTA triangle for an alternating binary subsequence | Enumerative combinatorics | Proof | [Read solution](solutions/MO403711.md) |
 | #202 | MO474166 · A binomial-free algorithm for A329369 | Enumerative combinatorics | Proof | [Read solution](solutions/MO474166.md) |
 | #203 | MO471139 · Shifted excedance counts and the width of a binary suffix | Enumerative combinatorics | Proof for bounded suffixes and disproof without the bound | [Read solution](solutions/MO471139.md) |
+| #204 | MO414165 · A counterexample to the Schur content identity | Algebra | Disproof | [Read solution](solutions/MO414165.md) |
+| #205 | MO474865 · A binary Stirling recurrence and its generating functions | Enumerative combinatorics | Proof | [Read solution](solutions/MO474865.md) |
+| #206 | MO490937 · A continued fraction for colored Schröder paths | Enumerative combinatorics | Proof | [Read solution](solutions/MO490937.md) |
+| #207 | MO437447 · The binary partial-permutation block sum | Enumerative combinatorics | Proof | [Read solution](solutions/MO437447.md) |
 
 ## Mathematical fields
 
@@ -215,17 +219,17 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Mathematical field | Problems |
 | --- | ---: |
 | Number theory | 62 |
-| Enumerative combinatorics | 63 |
+| Enumerative combinatorics | 66 |
 | Graph theory | 17 |
 | Discrete geometry | 11 |
 | Analysis | 10 |
 | Combinatorics on words | 10 |
-| Algebra | 10 |
+| Algebra | 11 |
 | Discrete dynamics | 8 |
 | Linear algebra | 6 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **203** |
+| **Total** | **207** |
 
 ## Related work
 
@@ -253,4 +257,4 @@ lake exe cache get
 LEAN_NUM_THREADS=1 MIMALLOC_PURGE_DELAY=0 lake build
 ```
 
-The full catalogue built successfully at commit `c27a4cc`, covering entries #1–#192. Later entries link to their own verification runs. [Full Lean build log](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46307669937) · [LeftToSolve submission history](LEFTTOSOLVE.md)
+Lean checked [catalogue entries #1–#203](https://github.com/NOELOO6/lean-conjecture-proofs/tree/fcb85abe926bb96b9b838051ce18695621b52659) together. Each solution also links to its own verification record. [Full Lean build log](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46341433955) · [LeftToSolve submission history](LEFTTOSOLVE.md)

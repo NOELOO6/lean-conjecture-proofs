@@ -67,3 +67,7 @@ import Conjectures.CypressComplete
 import Conjectures.DeltaSequence
 import Conjectures.BinomialVectorFinal
 import Conjectures.ShiftedExcedanceRecursion
+import Conjectures.SchurSubstitution
+import Conjectures.StirlingBinaryFinal
+import Conjectures.SchroderColors
+import Conjectures.PartialMatchingFinal
