@@ -20,7 +20,9 @@ private theorem split_parts (s : Multiset ℕ) : odds s + double (evens s) = s :
     by_cases h : Even a
     · have ha : 2*(a/2)=a := by obtain ⟨j,hj⟩ := h; omega
       simpa [odds,evens,double,h,ha] using congrArg (a ::ₘ ·) ih
-    · simpa [odds,evens,double,h] using congrArg (a ::ₘ ·) ih
+    · simp only [odds,evens,double,Multiset.filter_cons_of_pos (p:=fun x => ¬Even x) s h,
+        Multiset.filter_cons_of_neg (p:=Even) s h,Multiset.cons_add]
+      exact congrArg (a ::ₘ ·) ih
 
 private theorem sum_double (s : Multiset ℕ) : (double s).sum = 2*s.sum := by
   induction s using Multiset.induction_on with
@@ -46,8 +48,9 @@ private theorem decode (o e : Multiset ℕ) (ho : ∀ x∈o, ¬Even x) :
   constructor
   · simpa only [odds,Multiset.filter_add,show o.filter (fun x => ¬Even x)=o from odd_o,
       show (double e).filter (fun x => ¬Even x)=0 from odd_e,add_zero]
-  · simp only [evens,Multiset.filter_add,even_o,even_e,zero_add,double,Multiset.map_map]
-    simpa [Function.comp_def] using Multiset.map_id e
+  · change ((o+double e).filter Even).map (·/2) = e
+    rw [Multiset.filter_add,even_o,zero_add,even_e]
+    simp [double,Multiset.map_map,Function.comp_def]
 
 private abbrev Choices (n : ℕ) :=
   Σ j : Fin (n/2+1), (↥(Nat.Partition.odds (n-2*j.val)) × Nat.Partition j.val)
