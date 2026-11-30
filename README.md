@@ -253,6 +253,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 
 | Open problem | Mathematical field | Verified result |
 | --- | --- | --- |
+| Erdős #778 · The clique-building game | Combinatorial game theory | [Lean proof that Bob wins on nine vertices](Research/erdos778/README.md) |
 | A279141 · Rule 137 on the square lattice | Cellular automata | [Persistent dark cells at depths 15 through 31](solutions/A279141.md) |
 | A284027 · Rule 782 on the square lattice | Cellular automata | [A lit cell at (1, 0) forces (2, 1) to be lit from time 22](solutions/A284027.md) |
 | A330996 · Ratio of ordinary to distinct partitions | Enumerative combinatorics | [Proof and Lean reduction to Dong and Ji’s distinct-part log-concavity theorem](solutions/A330996.md) |
