@@ -36,4 +36,6 @@ Enumerate the primes in $(10^{16},10^{16}+692419]$, keeping the offsets $t$ with
 
 Run `python3 verify.py`. It checks the gap coefficients, sieves the interval by all primes up to the exact square root of the upper endpoint, counts 18,856 primes, and prints one offset for each of the 121 residue pairs. The rows are indexed by $S_t$ and the columns by $H_t$, starting at zero. The largest offset in the table is 18,856. The prime counts through $10^{16}$ are tabulated inputs. [Verifier](verify.py)
 
-The complete disproof uses the published prime counts and the finite certificate. Formal verification of the full statement is still in progress.
+A hosted check recomputed all 16 prime counts using both the Gourdon and the Deleglise–Rivat algorithms. It then reproduced the interval certificate. [Verification run](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46530765255)
+
+Lean checks the argument from the two gap coefficients and the residue cover to a single admissible index where every separator yields a composite concatenation. The theorem `from_counts_and_cover` uses the actual sequence of primes and the recursive decimal concatenation. Its axiom report lists `propext`, `Classical.choice`, and `Quot.sound`. The two finite numerical hypotheses are independently verified outside Lean. Certifying them inside Lean remains the obligation for a full registry submission. [Lean proof](Obstruction.lean)
