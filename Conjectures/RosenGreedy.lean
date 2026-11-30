@@ -59,12 +59,11 @@ noncomputable def term (m : ℕ) : ℕ := a (m+1)
 
 private theorem next (m : ℕ) :
     term m = sInf {x : ℕ | pairs term m x + (m+1) ≤ x} := by
-  unfold term a
-  simp only [Nat.add_sub_cancel, L, List.getD_append_right _ _ _ _ (by simp [len]),
-    len, Nat.sub_self, List.getD_cons_zero]
-  congr 1
+  change (L (m+1)).getD ((m+1)-1) 0 = _
+  rw [Nat.add_sub_cancel, L, List.getD_append_right _ _ _ _ (show (L m).length ≤ m by rw [len]), len, Nat.sub_self, List.getD_cons_zero]
+  apply congrArg sInf
   ext x
-  change _ + (m+1) ≤ x ↔ _ + (m+1) ≤ x
+  simp only [Set.mem_setOf_eq, pairs, term]
   suffices hh : ((Finset.range m ×ˢ Finset.range m).filter
         (fun p : ℕ × ℕ => p.1 ≤ p.2 ∧ (L m).getD p.1 0 + (L m).getD p.2 0 ≤ x)) =
       ((Finset.range m ×ˢ Finset.range m).filter
@@ -92,13 +91,13 @@ theorem contact (m : ℕ) : pairs term m (term m) + (m+1) = term m := by
   have he : ({x : ℕ | pairs term m x + (m+1) ≤ x}).Nonempty :=
     ⟨m*m+(m+1),Nat.add_le_add_right (pair_bound term m _) _⟩
   have hs : pairs term m (term m) + (m+1) ≤ term m := by
-    simpa only [next m] using Nat.sInf_mem he
+    simpa only [Set.mem_setOf_eq, ← next m] using Nat.sInf_mem he
   apply Nat.le_antisymm hs
   by_contra! h
   have hm := pair_mono (u:=term) (m:=m) (m':=m) (x:=term m-1) (x':=term m)
     le_rfl (Nat.sub_le _ _)
   have good : term m-1 ∈ {x : ℕ | pairs term m x+(m+1)≤x} := by
-    change _ ≤ _
+    simp only [Set.mem_setOf_eq]
     omega
   have bad := Nat.sInf_le good
   rw [← next m] at bad
@@ -112,7 +111,7 @@ theorem term_strict : StrictMono term := by
   have h₂ := pair_mono (u:=term) (m:=m) (m':=m+1) (x:=term (m+1)) (x':=term (m+1))
     (by omega) le_rfl
   have good : term (m+1) ∈ {x : ℕ | pairs term m x + (m+1) ≤ x} := by
-    change _ ≤ _
+    simp only [Set.mem_setOf_eq]
     omega
   have e := Nat.sInf_le good
   rw [← next m] at e
@@ -120,5 +119,40 @@ theorem term_strict : StrictMono term := by
   rw [eq] at h₁ h₂
   have h₃ := contact m
   omega
+
+theorem all_strict : StrictMono a := by
+  apply strictMono_nat_of_lt_succ
+  intro n
+  cases n with
+  | zero =>
+    have h := contact 0
+    change 0 < term 0
+    omega
+  | succ m => exact term_strict (Nat.lt_succ_self m)
+
+/-- Relative gaps between consecutive selected integers vanish. -/
+def H1 : Prop :=
+  Tendsto (fun n : ℕ => (a (n+2) : ℝ) / (a (n+1) : ℝ)) atTop (𝓝 1)
+
+/-- The discrete square-root Tauberian implication for a strictly increasing sequence
+starting at zero, when its cumulative unordered pair count is asymptotically the
+identity along its positive support and successive support ratios tend to one. -/
+def H2 : Prop := ∀ u : ℕ → ℕ, u 0 = 0 → StrictMono u →
+  Tendsto (fun n : ℕ => (u (n+2) : ℝ) / (u (n+1) : ℝ)) atTop (𝓝 1) →
+  Tendsto (fun n : ℕ => ((pairs (fun j => u (j+1)) n (u (n+1)) + (n+1) : ℕ) : ℝ) /
+    (u (n+1) : ℝ)) atTop (𝓝 1) →
+  Asymptotics.IsEquivalent atTop (fun n : ℕ => (u n : ℝ))
+    (fun n : ℕ => Real.pi / 8 * (n : ℝ)^2)
+
+theorem main (h₁ : H1) (h₂ : H2) : Asymptotics.IsEquivalent atTop (fun n : ℕ => (a n : ℝ))
+    (fun n : ℕ => Real.pi / 8 * (n : ℝ)^2) := by
+  apply h₂ a rfl all_strict h₁
+  have e (n : ℕ) : ((pairs (fun j => a (j+1)) n (a (n+1)) + (n+1) : ℕ) : ℝ) /
+      (a (n+1) : ℝ) = 1 := by
+    change ((pairs term n (term n) + (n+1) : ℕ) : ℝ) / (term n : ℝ) = 1
+    rw [contact, div_self]
+    have h := contact n
+    exact_mod_cast (show term n ≠ 0 by omega)
+  simpa only [e] using (tendsto_const_nhds (x:= (1:ℝ)) (f:=atTop (α:=ℕ)))
 
 end OMA.R_oeis_a390642_R1
