@@ -1,0 +1,47 @@
+name: Lift exact continued-fraction progressions
+on:
+  push:
+    branches: [research/a336344-lifted-cover]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  lift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        progression: ['6 32','30 32','2 8']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: rules-${{ matrix.progression }}
+          run-id: 46406065210
+          github-token: ${{ github.token }}
+          path: Verification/continued
+      - uses: actions/download-artifact@v4
+        with:
+          name: extended-${{ matrix.progression }}
+          run-id: 46406573407
+          github-token: ${{ github.token }}
+          path: Verification/continued
+      - name: Derive congruences from polynomial quotient identities
+        working-directory: Verification/continued
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet python-sat
+          read -r base stride <<< '${{ matrix.progression }}'
+          gzip -d rules*.gz
+          python3 lift.py "$base" "$stride" 25000 900 "rules${base}.txt" | tee lift.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lifted-${{ matrix.progression }}
+          path: |
+            Verification/continued/lifted*.txt
+            Verification/continued/liftmodel*.json
+            Verification/continued/lift.log
