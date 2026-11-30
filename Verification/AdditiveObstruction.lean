@@ -9,7 +9,7 @@ private instance (a b c : ℕ) : Decidable (AdditiveTriple a b c) :=
   inferInstanceAs (Decidable (a = b+c ∨ b = a+c ∨ c = a+b))
 
 private theorem noInteriorPeak (a b c d m : ℕ)
-    (ha : 0 < a ∧ a≤m) (hb : 0 < b ∧ b≤m) (hc : 0 < c ∧ c≤m) (hd : 0 < d ∧ d≤m)
+    (ha : 0 < a ∧ a ≤ m) (hb : 0 < b ∧ b ≤ m) (hc : 0 < c ∧ c ≤ m) (hd : 0 < d ∧ d ≤ m)
     (ends : a ≠ d) (one : AdditiveTriple a b c) (two : AdditiveTriple b c d) :
     b ≠ m ∧ c ≠ m := by
   rcases one with h|h|h <;> rcases two with g|g|g <;> constructor <;> omega
