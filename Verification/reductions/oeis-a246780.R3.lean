@@ -5,11 +5,11 @@ import OMAStatements.S_oeis_a246780
 namespace PrimeRecordR3Combinatorics
 open OMA.S_oeis_a246780
 
-/-- Later integer prime-root values can rise by at most one in a single step. -/
-def UnitSteps : Prop := ∀ n : ℕ, 31 ≤ n → b (n+1) ≤ b n + 1
+/- Later integer prime-root values can rise by at most one in a single step. -/
 
-/-- The starting point of the consecutive records, including the preceding prefix. -/
-def InitialRecords : Prop := a 16 = 21 ∧ b 31 = 21 ∧ ∀ n : ℕ, 1 ≤ n → n < 31 → b n ≤ 20
+
+/- The starting point of the consecutive records, including the preceding prefix. -/
+
 
 lemma nth_bound : ∀ n : ℕ, n+1 ≤ Nat.nth Nat.Prime n := by
   intro n
@@ -53,7 +53,7 @@ lemma unbounded (v i : ℕ) : ∃ n : ℕ, i < n ∧ v < b n := by
   change v < ⌊(P:ℝ)^(1+1/(n:ℝ))⌋₊ - P
   omega
 
-lemma next_record (jump : UnitSteps) (early : ∀ i : ℕ, 1 ≤ i → i < 31 → b i ≤ 20)
+lemma next_record (jump : (∀ n : ℕ, 31 ≤ n → b (n+1) ≤ b n + 1)) (early : ∀ i : ℕ, 1 ≤ i → i < 31 → b i ≤ 20)
     {v : ℕ} (hv : 21 ≤ v) (seen : ∃ i : ℕ, 1 ≤ i ∧ b i = v) :
     nextVal v = v+1 ∧ ∃ i : ℕ, 1 ≤ i ∧ b i=v+1 := by
   classical
@@ -81,7 +81,7 @@ lemma next_record (jump : UnitSteps) (early : ∀ i : ℕ, 1 ≤ i → i < 31 �
   have eq : b j=v+1 := by omega
   exact ⟨eq, j, by omega, eq⟩
 
-theorem record_formula : UnitSteps → InitialRecords → type_of% @OMA.S_oeis_a246780.main := by
+theorem record_formula : (∀ n : ℕ, 31 ≤ n → b (n+1) ≤ b n + 1) → (a 16 = 21 ∧ b 31 = 21 ∧ ∀ n : ℕ, 1 ≤ n → n < 31 → b n ≤ 20) → type_of% @OMA.S_oeis_a246780.main := by
   intro h1 h2 n hn
   obtain ⟨base,at31,early⟩ := h2
   have step : ∀ k : ℕ, a (16+k)=21+k ∧ ∃ i : ℕ, 1 ≤ i ∧ b i=21+k := by
@@ -126,11 +126,11 @@ lemma val_of_powers (n p v : ℕ) (hn : 0 < n) (hp : p.Prime) (hc : Nat.count Na
   rw [← hc,Nat.nth_count hp,flo]
   omega
 
-def vals : List ℕ := [0, 2, 2, 3, 4, 6, 6, 8, 8, 9, 11, 11, 12, 13, 13, 13, 14, 15, 15, 16, 16, 16, 17, 17, 18, 19, 19, 19, 19, 19, 19, 21]
+
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 0 in
-lemma table (n : ℕ) (hn : 1 ≤ n) (hn' : n ≤ 31) : b n=vals.getD n 0 := by
+lemma table (n : ℕ) (hn : 1 ≤ n) (hn' : n ≤ 31) : b n=([0, 2, 2, 3, 4, 6, 6, 8, 8, 9, 11, 11, 12, 13, 13, 13, 14, 15, 15, 16, 16, 16, 17, 17, 18, 19, 19, 19, 19, 19, 19, 21] : List ℕ).getD n 0 := by
   interval_cases n
   · change b 1=2
     exact val_of_powers 1 2 2 (by decide) (by decide) (by decide) (by decide) (by decide)
@@ -196,9 +196,9 @@ lemma table (n : ℕ) (hn : 1 ≤ n) (hn' : n ≤ 31) : b n=vals.getD n 0 := by
     exact val_of_powers 31 127 21 (by decide) (by decide) (by decide) (by decide) (by decide)
 
 lemma next_table (v j k w : ℕ) (hj : 1 ≤ j) (hjk : j<k) (hk : k≤31)
-    (valj : vals.getD j 0=v) (valk : vals.getD k 0=w) (hvw : v<w)
-    (hfirst : ∀ i : ℕ, i < j → 1 ≤ i → vals.getD i 0 ≠ v)
-    (hwait : ∀ i : ℕ, i < k → j < i → vals.getD i 0 ≤ v) : nextVal v=w := by
+    (valj : ([0, 2, 2, 3, 4, 6, 6, 8, 8, 9, 11, 11, 12, 13, 13, 13, 14, 15, 15, 16, 16, 16, 17, 17, 18, 19, 19, 19, 19, 19, 19, 21] : List ℕ).getD j 0=v) (valk : ([0, 2, 2, 3, 4, 6, 6, 8, 8, 9, 11, 11, 12, 13, 13, 13, 14, 15, 15, 16, 16, 16, 17, 17, 18, 19, 19, 19, 19, 19, 19, 21] : List ℕ).getD k 0=w) (hvw : v<w)
+    (hfirst : ∀ i : ℕ, i < j → 1 ≤ i → ([0, 2, 2, 3, 4, 6, 6, 8, 8, 9, 11, 11, 12, 13, 13, 13, 14, 15, 15, 16, 16, 16, 17, 17, 18, 19, 19, 19, 19, 19, 19, 21] : List ℕ).getD i 0 ≠ v)
+    (hwait : ∀ i : ℕ, i < k → j < i → ([0, 2, 2, 3, 4, 6, 6, 8, 8, 9, 11, 11, 12, 13, 13, 13, 14, 15, 15, 16, 16, 16, 17, 17, 18, 19, 19, 19, 19, 19, 19, 21] : List ℕ).getD i 0 ≤ v) : nextVal v=w := by
   have atj := (table j hj (by omega)).trans valj
   have atk := (table k (by omega) hk).trans valk
   have low : firstPos v ≤ j := Nat.sInf_le (show j ∈ {i : ℕ | 1 ≤ i ∧ b i = v} from ⟨hj,atj⟩)
@@ -221,7 +221,7 @@ lemma next_table (v j k w : ℕ) (hj : 1 ≤ j) (hjk : j<k) (hk : k≤31)
   change b (sInf S)=w
   rwa [eq]
 
-theorem initial : PrimeRecordR3Combinatorics.InitialRecords := by
+theorem initial : (a 16 = 21 ∧ b 31 = 21 ∧ ∀ n : ℕ, 1 ≤ n → n < 31 → b n ≤ 20) := by
   constructor
   · change seq 15=21
     have hb : b 1=2 := table 1 (by decide) (by decide)
@@ -244,7 +244,7 @@ theorem initial : PrimeRecordR3Combinatorics.InitialRecords := by
   · refine ⟨table 31 (by decide) (by decide),?_⟩
     intro i hi hi'
     rw [table i hi (by omega)]
-    have bound : ∀ i < 31, vals.getD i 0 ≤ 20 := by decide
+    have bound : ∀ i < 31, ([0, 2, 2, 3, 4, 6, 6, 8, 8, 9, 11, 11, 12, 13, 13, 13, 14, 15, 15, 16, 16, 16, 17, 17, 18, 19, 19, 19, 19, 19, 19, 21] : List ℕ).getD i 0 ≤ 20 := by decide
     exact bound i hi'
 
 end PrimeRecordR3Prefix
@@ -368,7 +368,7 @@ def H2 : Prop := ∀ n : ℕ, 33609 ≤ n →
   let q : ℝ := Nat.nth Nat.Prime n
   q-p ≤ p/(25*Real.log p^2)
 
-theorem unit_steps : H1 → H2 → PrimeRecordR3Combinatorics.UnitSteps := by
+theorem unit_steps : H1 → H2 → (∀ n : ℕ, 31 ≤ n → b (n+1) ≤ b n + 1) := by
   intro finite dusart n hn
   by_cases hcut : n<33609
   · exact finite _ hn hcut
@@ -401,7 +401,7 @@ theorem unit_steps : H1 → H2 → PrimeRecordR3Combinatorics.UnitSteps := by
   change ⌊hi⌋₊-Q≤⌊lo⌋₊-P+1
   omega
 
-theorem main (finite : H1) (gaps : H2) : type_of% @OMA.S_oeis_a246780.main :=
-  PrimeRecordR3Combinatorics.record_formula (unit_steps finite gaps) PrimeRecordR3Prefix.initial
+theorem main : H1 → H2 → type_of% @OMA.S_oeis_a246780.main :=
+  fun finite gaps => PrimeRecordR3Combinatorics.record_formula (unit_steps finite gaps) PrimeRecordR3Prefix.initial
 
 end OMA.R_oeis_a246780_R3
