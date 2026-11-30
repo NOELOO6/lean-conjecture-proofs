@@ -76,3 +76,4 @@ import Conjectures.SchurGridFormal
 import Conjectures.HurwitzCurve
 import Conjectures.CoronaCounting
 import Conjectures.ZonalFormula
+import Conjectures.DoubleSchurExponential

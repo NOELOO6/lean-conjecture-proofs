@@ -8,6 +8,14 @@
     "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46360098555"
   },
   {
+    "id": "mo-382503",
+    "parentPR": 140794,
+    "parentBlob": "abab45a4153f4ef9b7d7b4c94be345e2fc7fe3e3",
+    "proof": "https://github.com/NOELOO6/open-math-agents/blob/1d0094218ab1f0aa645abe08878dcd5fb9ffe56b/proofs/mo-382503.lean",
+    "proofBlob": "07d4e900b8e37125fbd359a36d4176a4cf4f4290",
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46365025842"
+  },
+  {
     "id": "mo-393308",
     "parentPR": 139987,
     "parentBlob": "aa6a89fd1302956db6aa2c13be5e33d44a347441",
