@@ -68,3 +68,64 @@ theorem nonsingular (p : ℕ) [hp : Fact p.Prime] (p5 : p ≠ 5)
   simp [norm,ex,ey] at hu
 
 end FibonacciNorm
+
+namespace FibonacciNorm
+
+private theorem cast_norm (p : ℕ) (x y : ℤ) :
+    ((norm x y : ℤ) : ZMod p) = norm (x : ZMod p) (y : ZMod p) := by
+  unfold norm
+  push_cast
+  rfl
+
+private theorem linear_correction {p : ℕ} [Fact p.Prime] (D E t : ℤ)
+    (unit : (D : ZMod p) ≠ 0 ∨ (E : ZMod p) ≠ 0) :
+    ∃ a b : ℤ, (p : ℤ) ∣ t+D*a+E*b := by
+  obtain h | h := unit
+  · let z : ZMod p := -(t : ZMod p) / (D : ZMod p)
+    refine ⟨z.val,0,(ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp ?_⟩
+    push_cast
+    rw [ZMod.natCast_zmod_val]
+    dsimp [z]
+    field_simp
+    ring
+  · let z : ZMod p := -(t : ZMod p) / (E : ZMod p)
+    refine ⟨0,z.val,(ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp ?_⟩
+    push_cast
+    rw [ZMod.natCast_zmod_val]
+    dsimp [z]
+    field_simp
+    ring
+
+/-- Every integer prime to p is a value of the Cassini norm modulo every
+positive power of p, for all primes p other than five. -/
+theorem unit_at_prime_power (p : ℕ) [hp : Fact p.Prime] (p5 : p ≠ 5)
+    (u : ℤ) (hu : (u : ZMod p) ≠ 0) (j : ℕ) :
+    ∃ x y : ℤ, (p:ℤ)^(j+1) ∣ norm x y-u := by
+  induction j with
+  | zero =>
+    obtain ⟨⟨x,y⟩,eq⟩ := norm_surjective_prime p p5 (u : ZMod p)
+    refine ⟨x.val,y.val,?_⟩
+    rw [zero_add,pow_one,←ZMod.intCast_zmod_eq_zero_iff_dvd]
+    rw [Int.cast_sub,cast_norm]
+    simpa using sub_eq_zero.mpr eq
+  | succ j ih =>
+    obtain ⟨x,y,t,h⟩ := ih
+    let q : ℤ := (p:ℤ)^(j+1)
+    have pq : (p:ℤ) ∣ q := ⟨(p:ℤ)^j,by dsimp [q]; rw [pow_succ]; ring⟩
+    have same : norm (x : ZMod p) (y : ZMod p) = (u : ZMod p) := by
+      apply sub_eq_zero.mp
+      rw [←cast_norm,←Int.cast_sub,ZMod.intCast_zmod_eq_zero_iff_dvd,h]
+      exact dvd_mul_of_dvd_left pq _
+    have unit := nonsingular p p5 (same ▸ hu)
+    have unit' : ((-y-2*x : ℤ) : ZMod p) ≠ 0 ∨ ((2*y-x : ℤ) : ZMod p) ≠ 0 := by
+      push_cast
+      exact unit
+    obtain ⟨a,b,v,hv⟩ := linear_correction (-y-2*x) (2*y-x) t unit'
+    refine ⟨x+q*a,y+q*b, v+(p:ℤ)^j*norm a b,?_⟩
+    change norm (x+q*a) (y+q*b)-u = q*p*(v+(p:ℤ)^j*norm a b)
+    rw [norm_change]
+    change norm x y-u = q*t at h
+    have qp : (p:ℤ)^j*p = q := (pow_succ ..).symm
+    linear_combination h + q*hv - q*norm a b*qp
+
+end FibonacciNorm
