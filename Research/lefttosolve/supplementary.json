@@ -605,7 +605,7 @@
   {
     "id": "oeis-a336344",
     "status": "Verified reduction and signed proof of the affine step",
-    "scope": "49 affine families cover 112 classes modulo 2048. Lean proves the remaining even case for multiples of 3645. Each of the three open progressions has possible counterexample density below 2.9 × 10⁻²². Exhaustive calculation gives a prime witness at most 1789 at every such numerator from 71 through one trillion. Lean proves that the least witness is unbounded within every dyadic class congruent to 2 modulo 4. The unbounded even case remains open.",
+    "scope": "49 affine families cover 112 classes modulo 2048. Lean proves the remaining even case for multiples of 3645. Each of the three open progressions has possible counterexample density below 2.9 × 10⁻²². Exhaustive calculation gives a prime witness at most 1789 at every such numerator from 71 through one trillion. Lean proves that every odd prime occurs as the exact least witness at arbitrarily large numerators in every even residue class modulo a power of two. The unbounded even case remains open.",
     "publications": [
       "https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A336344.md"
     ],

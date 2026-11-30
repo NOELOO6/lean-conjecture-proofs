@@ -866,4 +866,100 @@ theorem least_witness_primorial_example :
     · rw [primorial_len_4099_1,primorial_len_4099_2] at hl; omega
     · rw [primorial_len_4111_1,primorial_len_4111_2] at hl; omega
 
+
+/-- Every odd denominator at least three has an explicit full residue class of witnesses. -/
+theorem odd_denominator_family {k t n : ℕ} (hk : k=2*t+1) (hk3 : 3≤k) (hkn : k≤n)
+    (hclass : n ≡ 1+k*t [MOD k^2]) :
+    1≤k ∧ k≤n ∧ Nat.gcd n k=1 ∧ cfLen (n^2) (k^2)=2*cfLen n k := by
+  have h1 : n%k=1 := by
+    have h := hclass.of_dvd (by simp [pow_two] : k ∣ k^2)
+    calc n%k=(1+k*t)%k := h
+         _ = 1 := by rw [Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt (by omega)]
+  let u := k*(2*t)+1
+  have hu : u<k^2 := by dsimp [u]; rw [hk]; nlinarith
+  have hrepr : (1+k*t)^2 = (t^2)*(k^2)+u := by dsimp [u]; rw [hk]; ring
+  have h2 : (n^2)%(k^2)=u := by
+    calc (n^2)%(k^2)=((1+k*t)^2)%(k^2) := hclass.pow 2
+         _ = u := by rw [hrepr,Nat.mul_add_mod_self_right,Nat.mod_eq_of_lt hu]
+  have last := terminal (2*t) (by omega)
+  have middle := prepend k (by omega) last
+  have first := prepend 1 (by decide) middle
+  have htop : cfLen (k^2) u = 3 := by
+    have hnum : 1*(k*(2*t)+1)+(2*t)=k^2 := by rw [hk]; ring
+    simpa only [hnum] using first.2.2.2
+  have hbot : cfLen k 1 = 1 := by rw [step k 1 (by decide),Nat.mod_one,cfLen]
+  refine ⟨by omega,hkn,?_,?_⟩
+  · calc Nat.gcd n k = Nat.gcd k n := Nat.gcd_comm ..
+         _ = Nat.gcd (n%k) k := Nat.gcd_rec ..
+         _ = 1 := by rw [h1,Nat.gcd_one_left]
+  · rw [step (n^2) (k^2) (by positivity), step n k (by omega), h1,h2,htop,hbot]
+
+private theorem crt_above {m d : ℕ} (hm : 0<m) (hd : 0<d) (cop : m.Coprime d)
+    (a b T : ℕ) : ∃ n : ℕ, T≤n ∧ n ≡ a [MOD m] ∧ n ≡ b [MOD d] := by
+  let v := Nat.chineseRemainder cop a b
+  let z := T*(m*d)
+  have hzm : m ∣ z := dvd_mul_of_dvd_right (dvd_mul_right m d) T
+  have hzd : d ∣ z := dvd_mul_of_dvd_right (dvd_mul_left d m) T
+  have hz : T≤z := Nat.le_mul_of_pos_right _ (Nat.mul_pos hm hd)
+  refine ⟨v.val+z,by omega,?_,?_⟩
+  · simpa using v.property.1.add (Nat.modEq_zero_iff_dvd.mpr hzm)
+  · simpa using v.property.2.add (Nat.modEq_zero_iff_dvd.mpr hzd)
+
+/-- Every odd prime is the *least* witness at arbitrarily large numerators in
+every even residue class modulo every positive power of two. -/
+theorem each_odd_prime_is_least (p e r T : ℕ) (hp : p.Prime) (hp3 : 3≤p)
+    (hr : r < 2^(e+1)) (he : Even r) :
+    ∃ n : ℕ, T ≤ n ∧ n%(2^(e+1))=r ∧
+      IsLeast {k : ℕ | 1≤k ∧ k≤n ∧ Nat.gcd n k=1 ∧ cfLen (n^2) (k^2)=2*cfLen n k} p := by
+  let m : ℕ := 2^(e+1)
+  let S := (Finset.range p).filter fun k => Odd k
+  let d := ∏ k ∈ S, k
+  have hm : 0<m := pow_pos (by decide) _
+  have hd : 0<d := by
+    apply Finset.prod_pos
+    intro i hi
+    obtain ⟨v,hv⟩ := (Finset.mem_filter.mp hi).2
+    omega
+  have hcop2 : (2 : ℕ).Coprime d := by
+    apply Nat.coprime_prod_right_iff.mpr
+    intro i hi
+    exact Nat.coprime_two_left.mpr (Finset.mem_filter.mp hi).2
+  have hpd : p.Coprime d := by
+    apply Nat.coprime_prod_right_iff.mpr
+    intro i hi
+    obtain ⟨hi,ho⟩ := Finset.mem_filter.mp hi
+    obtain ⟨v,hv⟩ := ho
+    exact Nat.coprime_of_lt_prime (by omega) (Finset.mem_range.mp hi) hp
+  have hpm : p.Coprime m := (Nat.coprime_of_lt_prime (by decide : 2 ≠ 0) (by omega) hp).pow_right _
+  have hmd : m.Coprime d := hcop2.pow_left _
+  obtain ⟨v,_,hvr,hvd⟩ := crt_above hm hd hmd r 0 0
+  obtain ⟨t,ht⟩ := hp.odd_of_ne_two (by omega)
+  obtain ⟨n,hn,hnp,hnv⟩ := crt_above (pow_pos hp.pos _) (Nat.mul_pos hm hd)
+    ((hpm.mul_right hpd).pow_left 2) (1+p*t) v (T+p+71)
+  have hclass : n ≡ r [MOD m] := (hnv.of_dvd (dvd_mul_right m d)).trans hvr
+  have hnmod : n%m=r := Eq.trans (show n%m=r%m from hclass) (Nat.mod_eq_of_lt hr)
+  have hdiv : d ∣ n := Nat.modEq_zero_iff_dvd.mp ((hnv.of_dvd (dvd_mul_left d m)).trans hvd)
+  have h2m : 2 ∣ m := by dsimp [m]; rw [pow_succ]; exact dvd_mul_left _ _
+  have hpar : 2 ∣ n := by
+    have h := hclass.of_dvd h2m
+    have hr' : 2 ∣ r := even_iff_two_dvd.mp he
+    exact Nat.modEq_zero_iff_dvd.mp (h.trans (Nat.modEq_zero_iff_dvd.mpr hr'))
+  refine ⟨n,by omega,hnmod,odd_denominator_family (by omega : p=2*t+1) hp3 (by omega) hnp,?_⟩
+  intro k hk
+  by_contra! small
+  rcases hk with ⟨hk1,_,hg,hl⟩
+  have hk2 : 2≤k := by
+    by_contra! h
+    have h1 : k=1 := by omega
+    subst k
+    have lone (a : ℕ) : cfLen a 1=1 := by rw [step a 1 (by decide),Nat.mod_one,cfLen]
+    simp [lone] at hl
+  by_cases hke : 2 ∣ k
+  · have hz := Nat.dvd_gcd hpar hke
+    rw [hg] at hz; omega
+  · have hko : Odd k := ⟨k/2,by omega⟩
+    have mem : k∈S := Finset.mem_filter.mpr ⟨Finset.mem_range.mpr small,hko⟩
+    have hkd : k ∣ d := Finset.dvd_prod_of_mem (fun i : ℕ => i) mem
+    rw [Nat.gcd_eq_right (dvd_trans hkd hdiv)] at hg; omega
+
 end ContinuedFractionSieve
