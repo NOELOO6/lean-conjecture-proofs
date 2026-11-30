@@ -1,0 +1,2 @@
+import Conjectures.AperyCongruenceBridge
+#print axioms AperyCoefficientProof.all_congruences
