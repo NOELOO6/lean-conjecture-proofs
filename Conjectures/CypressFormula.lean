@@ -1,6 +1,5 @@
 import Conjectures.CypressDuality
 import Conjectures.CypressRows
-import Conjectures.CypressEncoding
 
 namespace Conjectures.KurkovCypress
 
@@ -85,7 +84,7 @@ theorem polynomial_formula (w : List Bool) (m : ℕ) :
   change wordValue w (m+1) = _
   have hv := row_value w.length w (le_refl _) (m+1)
   rw [backwards_sum] at hv
-  rw [Nat.Icc_eq_Ico_succ, sum_Ico_eq_sum_range]
+  rw [←Finset.Ico_succ_right_eq_Icc, sum_Ico_eq_sum_range]
   simp only [Nat.add_sub_cancel, Nat.succ_sub_one, Nat.add_sub_add_right, Nat.one_add,
     Nat.succ_sub_succ_eq_sub] at *
   have hn : ((w.count true+1).factorial:ℚ) ≠ 0 := by positivity

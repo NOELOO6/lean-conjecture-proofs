@@ -78,6 +78,7 @@ theorem numeric_argument (n m : ℕ) (hn : 0 < n) :
   simp only [read_append, List.length_append, List.length_map, List.length_cons, List.length_nil,
     hl, readLow, Bool.toNat_false, Nat.mul_zero, Nat.zero_add, Nat.add_zero,
     reverseBlock, hb, pow_succ]
+  rw [show (n + 2^b*2).log2 = b+1 by simpa [pow_succ] using hb, pow_succ]
   change readLow (w.map (!·)) + P*2*2 * readLow (List.replicate (m+1) true) =
     2*(3*(P*2)-(n+P*2)-1 + P*2*2*(2^m-1))
   have hsub : 3*(P*2)-(n+P*2)-1+ (n+P*2)+1 = 3*(P*2) := by omega
