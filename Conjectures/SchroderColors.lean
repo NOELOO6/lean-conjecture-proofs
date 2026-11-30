@@ -40,7 +40,8 @@ theorem colored_count (f g : ℕ → ℕ) (n k : ℕ) :
       pathCount (fun j => (f j:ℤ)) (fun j => (g j:ℤ)) n k := by
   rw [Fintype.card_sigma]
   push_cast
-  rw [pathCount,←sum_attach]
+  rw [pathCount,←Finset.sum_coe_sort ((family n).filter (fun p => p.rises=k))
+    (fun p => peakWeight (fun j => (f j:ℤ)) (fun j => (g j:ℤ)) p)]
   apply sum_congr rfl
   intro p _
   rw [palette_card,mul_palette]

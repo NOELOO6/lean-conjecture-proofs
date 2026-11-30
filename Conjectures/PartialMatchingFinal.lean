@@ -24,7 +24,7 @@ lemma raised_lt (n : ℕ) (hn : 0<n) : raised (tail n)<n := by
     · simpa [hc] using hl
     rw [if_neg hc]
     have hh := (Nat.le_log2 hc).mp (le_refl c.log2)
-    dsimp [c] at hh
+    have hcTot : c+tail n+1=2^(tail n).size := by dsimp [c]; omega
     omega
   exact lt_of_lt_of_le hbound (hpow.trans ((Nat.le_log2 hn.ne').mp (le_refl n.log2)))
 
@@ -59,7 +59,7 @@ theorem original_sum (n : ℕ) :
     · intro j hj; simp only [mem_Icc] at *;omega
     · intro j hj
       obtain ⟨hlo,hhi⟩ := mem_Icc.mp hj
-      simp only [T,FirstKind.entry,fuel_entry _ _ _ (by omega) hlo,
+      simp only [T,FirstKind.entry,fuel_entry k j (k+1) (Nat.lt_succ_self _) hlo,
         show BinaryStirling.wt k+3-(BinaryStirling.wt k+3-j)=j by omega]
   have hh : (∑ k ∈ range (2^n), ∑ j ∈ Icc 1 (wt k+2), (T k j:ℚ)) =
       2*((n:ℚ)+1)*(a n:ℚ) := by
