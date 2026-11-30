@@ -842,7 +842,7 @@
     "id": "oeis-a338042",
     "parentPR": 97656,
     "parentBlob": "eb60617120689a187782967b985e2e8d587a931c",
-    "proof": "https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a338042.lean",
+    "proof": "https://github.com/NOELOO6/open-math-agents/blob/8c05ae121eb84458a22171896f6e29d6fff340d7/proofs/oeis-a338042.lean",
     "proofBlob": "ca012aa540601ee4801690c1617548877896e732",
     "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46351751428"
   },
