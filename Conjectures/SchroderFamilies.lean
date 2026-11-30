@@ -115,7 +115,7 @@ theorem row_next (f g : ℕ → ℤ) (h n : ℕ) : row f g h (n+1)=
   unfold row
   rw [family_sum]
   simp only [contribute_level,contribute_arch,mul_sum,sum_mul,mul_assoc]
-  congr 1
+  rw [add_right_inj]
   apply sum_congr rfl
   intro i _
   rw [sum_comm]

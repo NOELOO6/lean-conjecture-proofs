@@ -6,8 +6,8 @@ open ExcedanceTable FirstKind
 
 lemma size_half (n : ℕ) (hn : n≠0) : n.size=(n/2).size+1 := by
   induction n using Nat.binaryRec with
-  | z => contradiction
-  | f b n ih =>
+  | zero => contradiction
+  | bit b n ih =>
     rw [Nat.size_bit hn]
     congr 1
     rw [Nat.bit_val]
@@ -33,7 +33,10 @@ lemma exact_gap (n : ℕ) : g n=gap n := by
     by_cases hp : n=2^n.log2
     · rw [if_pos hp,gap,tail,show n-2^n.log2=0 by omega]; simp
     rw [if_neg hp,ih (n/2) (by omega)]
-    have hn : 2≤n := by by_contra h; have : n=1 := by omega; subst n; exact hp (by decide)
+    have hn : 2≤n := by
+      by_contra h
+      have he : n=1 := by omega
+      exact hp (by subst n; decide)
     have le := (Nat.le_log2 hz).mp (le_refl n.log2)
     have ht : tail n≠0 := by unfold tail;omega
     rw [gap,gap,tail_half n hn,size_half _ ht,log_half n hn]
