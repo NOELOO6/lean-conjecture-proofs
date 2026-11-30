@@ -601,5 +601,15 @@
     ],
     "discussions": [],
     "certificates": []
+  },
+  {
+    "id": "oeis-a336344",
+    "status": "Partial result on a registered root",
+    "scope": "In each remaining even progression the upper density of possible counterexamples is below 2.9 × 10⁻²². The complete-block bound is proved in Lean. Two exhaustive implementations agree on all 563 local counts.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A336344.md"
+    ],
+    "discussions": [],
+    "certificates": []
   }
 ]

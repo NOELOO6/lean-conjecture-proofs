@@ -6,7 +6,7 @@ Standalone filings include Hanna’s digit conjecture and Zaman’s black-queen 
 
 The registry accepted 20 of our 22 checked shorter-proof submissions through existing PRs. It awards these records separately from the first solve. Each comparison includes the two source hashes, official lengths and available checker or merger evidence. [Shorter-proof register](Research/lefttosolve/shorter-proofs.json)
 
-A further 43 problem IDs have published work outside the numbered catalogue. The register names the precise result for each and links its supporting evidence, including partial Lean proofs and independently reproduced counterexamples. [Supplementary results](Research/lefttosolve/supplementary.json)
+A further 47 problem IDs have published work outside the numbered catalogue. The register names the precise result for each and links its supporting evidence, including partial Lean proofs and independently reproduced counterexamples. [Supplementary results](Research/lefttosolve/supplementary.json)
 
 ## Submitting a verified result
 
@@ -37,6 +37,10 @@ A391794 has two checked submissions waiting on successive prerequisites. The que
 ## MO425311 · Lattice dominoes
 
 The signed H2 proof is queued for submission when the registered reduction matches its checked source. Keevash and Lim proved the full mathematical theorem. [Reduction #149893](https://github.com/lefttosolve2/open-math-agents/pull/149893) · [Signed step proof](https://github.com/NOELOO6/open-math-agents/blob/509a82a30c891cb618f87ff49f73ee977402ed0f/proofs/mo-425311.R1.H2.lean) · [Checker receipt](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46402599920)
+
+## A336344 · Continued fractions after squaring
+
+In each remaining even progression, fewer than $2.9\times10^{-22}$ of the terms can be counterexamples in upper natural density. [Proof and two independent enumerations](solutions/A336344.md)
 
 ## A343419 · Directed difference sets
 
