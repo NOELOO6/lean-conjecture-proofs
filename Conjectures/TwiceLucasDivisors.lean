@@ -93,7 +93,7 @@ private theorem odd_multiple (a k : ℕ) (ha : Even a) : lucas a ∣ lucas ((2*k
     have idx : (2*(k+1)+1)*a = a+a+r := by dsimp [r]; ring
     have mult := even_product a r ha
     rw [idx]
-    apply (Nat.dvd_add_iff_left ih).mp
+    apply (Nat.dvd_add_iff_left ih).mpr
     rw [←mult]
     exact dvd_mul_right _ _
 
