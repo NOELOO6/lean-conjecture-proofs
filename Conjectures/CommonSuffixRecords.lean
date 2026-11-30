@@ -197,7 +197,7 @@ theorem next_record_bound {n : ℕ} (hn : 65664 < n) (h : OtherBaseRecord n) :
 
 private theorem zeros (k : ℕ) : SharesDigits (4^k) 2 4 k := by
   have h2 : Nat.digits 2 (4^k) = List.replicate k 0 ++ Nat.digits 2 (2^k) := by
-    simpa only [←mul_pow] using Nat.digits_base_pow_mul (b:=2) (k:=k) (m:=2^k)
+    simpa only [←mul_pow, show (2:ℕ)*2=4 by decide] using Nat.digits_base_pow_mul (b:=2) (k:=k) (m:=2^k)
       (by decide) (by positivity)
   have h4 : Nat.digits 4 (4^k) = List.replicate k 0 ++ Nat.digits 4 1 := by
     simpa using Nat.digits_base_pow_mul (b:=4) (k:=k) (m:=1) (by decide) (by decide)
@@ -209,7 +209,7 @@ private theorem four_below_five (r : ℕ) : 4^(r+8) < 5^(r+7) := by
   induction r with
   | zero => decide
   | succ r ih =>
-    rw [show r+1+8=r+8+1 by omega,show r+1+7=r+7+1 by omega,pow_succ,pow_succ]
+    rw [show r+1+8=r+8+1 by omega,show r+1+7=r+7+1 by omega,pow_succ 4 (r+8),pow_succ 5 (r+7)]
     omega
 
 private theorem digit_eq {u v k x y : ℕ} (h : sameSuffix u v k x y=true)
@@ -217,10 +217,12 @@ private theorem digit_eq {u v k x y : ℕ} (h : sameSuffix u v k x y=true)
   induction i generalizing k x y with
   | zero =>
     obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show k ≠ 0 by omega)
-    simpa [sameSuffix] using (Bool.and_eq_true.mp h).1
+    simp only [sameSuffix, Bool.and_eq_true, beq_iff_eq] at h
+    simpa using h.1
   | succ i ih =>
     obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show k ≠ 0 by omega)
-    have h' : sameSuffix u v k (x/u) (y/v)=true := (Bool.and_eq_true.mp h).2
+    simp only [sameSuffix, Bool.and_eq_true, beq_iff_eq] at h
+    have h' : sameSuffix u v k (x/u) (y/v)=true := h.2
     simpa only [Nat.div_div_eq_div_mul, pow_succ', Nat.mul_comm u, Nat.mul_comm v]
       using ih h' (by omega)
 
@@ -294,7 +296,7 @@ theorem main (endpoint : H1) (inside : H2) :
     have p := Nat.pow_le_pow_left v5 (k-1)
     omega
   subst v
-  obtain ⟨m,b,c,mp,before,ms⟩ : ∃ m b c : ℕ, 0<m ∧ m<n ∧ SharesDigits m b c k := by
+  obtain ⟨m,b,c,mp,before,ms⟩ : ∃ m b c : ℕ, 0 < m ∧ m < n ∧ SharesDigits m b c k := by
     rcases upper.lt_or_eq with lt|eq
     · have hu : u=2 ∨ u=3 := by have:=share.1;have:=share.2.1;omega
       rcases hu with rfl|rfl
