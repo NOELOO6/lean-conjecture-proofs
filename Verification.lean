@@ -1,0 +1,93 @@
+import Mathlib
+
+namespace TetrationDistance
+
+structure Enclosure where
+  lower : ℕ
+  upper : ℕ
+  scale : ℕ
+
+ def Enclosure.valid (e : Enclosure) (n : ℕ) : Prop :=
+  e.lower * 2^e.scale ≤ n ∧ n ≤ e.upper * 2^e.scale
+
+ def exactValue (x : ℕ) : Enclosure := ⟨x,x,0⟩
+
+ theorem valid_exact (x : ℕ) : (exactValue x).valid x := by
+  simp [exactValue,Enclosure.valid]
+
+ def times (x y : Enclosure) : Enclosure :=
+  let hi := x.upper*y.upper
+  let shift := hi.log2-128
+  let power := 2^shift
+  ⟨x.lower*y.lower/power, hi/power+1, shift+x.scale+y.scale⟩
+
+ theorem valid_times {x y : Enclosure} {a b : ℕ} (hx : x.valid a) (hy : y.valid b) :
+    (times x y).valid (a*b) := by
+  let s := (x.upper*y.upper).log2-128
+  let p := 2^s
+  have hp : 0 < p := by dsimp [p]; positivity
+  have he : 2^(s+x.scale+y.scale) = p*2^x.scale*2^y.scale := by rw [pow_add,pow_add]
+  change x.lower*y.lower/p * 2^(s+x.scale+y.scale) ≤ a*b ∧
+    a*b ≤ (x.upper*y.upper/p+1) * 2^(s+x.scale+y.scale)
+  rw [he]
+  constructor
+  · calc
+      _ = (x.lower*y.lower/p*p)*(2^x.scale*2^y.scale) := by ring
+      _ ≤ (x.lower*y.lower)*(2^x.scale*2^y.scale) := Nat.mul_le_mul_right _ (Nat.div_mul_le_self _ _)
+      _ = (x.lower*2^x.scale)*(y.lower*2^y.scale) := by ring
+      _ ≤ a*b := Nat.mul_le_mul hx.1 hy.1
+  · have hquot : x.upper*y.upper ≤ (x.upper*y.upper/p+1)*p := by
+      have hmod := Nat.mod_lt (x.upper*y.upper) hp
+      have hsum := Nat.mod_add_div (x.upper*y.upper) p
+      rw [Nat.mul_comm p _] at hsum
+      rw [Nat.add_mul]
+      omega
+    calc
+      _ ≤ (x.upper*2^x.scale)*(y.upper*2^y.scale) := Nat.mul_le_mul hx.2 hy.2
+      _ = (x.upper*y.upper)*(2^x.scale*2^y.scale) := by ring
+      _ ≤ ((x.upper*y.upper/p+1)*p)*(2^x.scale*2^y.scale) := Nat.mul_le_mul_right _ hquot
+      _ = _ := by ring
+
+ def powerBounds (a : ℕ) (e : ℕ) : Enclosure :=
+  if h : e=0 then exactValue 1 else
+    let half := powerBounds a (e/2)
+    let sq := times half half
+    if e%2=0 then sq else times sq (exactValue a)
+ termination_by e
+ decreasing_by omega
+
+ theorem valid_power (a e : ℕ) : (powerBounds a e).valid (a^e) := by
+  induction e using Nat.strong_induction_on with
+  | h e ih =>
+    rw [powerBounds]
+    split_ifs with hz hr
+    · subst e; simpa using valid_exact 1
+    · have h := ih (e/2) (by omega)
+      have he : e=e/2+e/2 := by omega
+      nth_rw 3 [he]
+      rw [pow_add]
+      exact valid_times h h
+    · have h := ih (e/2) (by omega)
+      have he : a^e=(a^(e/2)*a^(e/2))*a := by
+        conv_lhs => rw [show e=e/2+e/2+1 by omega,pow_succ,pow_add]
+      rw [he]
+      exact valid_times (valid_times h h) (valid_exact a)
+
+ def separated (x y : Enclosure) : Bool :=
+  decide (x.scale ≤ y.scale ∧ x.upper+16777212 < y.lower*2^(min 192 (y.scale-x.scale)))
+
+ theorem gap_of_separated {x y : Enclosure} {a b : ℕ} (hx : x.valid a) (hy : y.valid b)
+    (h : separated x y = true) : a + 16777212 < b := by
+  have hc : x.scale ≤ y.scale ∧ x.upper+16777212 < y.lower*2^(min 192 (y.scale-x.scale)) := of_decide_eq_true h
+  have hr := Nat.pow_le_pow_right (by decide : 0 < 2) (min_le_right 192 (y.scale-x.scale))
+  have hlt := hc.2.trans_le (Nat.mul_le_mul_left y.lower hr)
+  have hpos : 0 < 2^x.scale := by positivity
+  have hc' := Nat.mul_lt_mul_of_pos_right hlt hpos
+  have hc'' : 2^(y.scale-x.scale)*2^x.scale = 2^y.scale := by rw [←pow_add, Nat.sub_add_cancel hc.1]
+  rw [Nat.mul_assoc, hc'', Nat.add_mul] at hc'
+  have hm : 16777212 ≤ 16777212*2^x.scale := by nlinarith
+  have ha:=hx.2
+  have hb:=hy.1
+  omega
+
+end TetrationDistance
