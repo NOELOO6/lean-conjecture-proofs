@@ -6,26 +6,6 @@ open Filter Asymptotics Real
 open scoped Topology
 noncomputable section
 
-def H1 : Prop :=
-  let geom : ℕ → PowerSeries ℤ := fun m => PowerSeries.mk fun n => if m ∣ n then 1 else 0
-  let ordPart : ℕ → ℤ := fun n => PowerSeries.coeff n (∏ k ∈ Finset.range n, geom (k+1))
-  ∀ a b : ℕ → ℤ, (∀ n : ℕ, ∃ M₀ : ℕ, ∀ M : ℕ, M₀ ≤ M →
-  PowerSeries.coeff n (∑ k ∈ Finset.range (2*M+1),
-    (-1 : PowerSeries ℤ)^k * ∏ j ∈ Finset.range k,(geom (j+2)*geom (2*j+2))) = a n) → (∀ n : ℕ,
-  b n = PowerSeries.coeff n (∏ k ∈ Finset.range n,(geom (k+1)*geom (2*k+2)))) → ∀ n : ℕ, 2 ≤ n →
-  |2*a n-(b n-b (n-1))| ≤ 2*|b n-2*b (n-1)+b (n-2)| + 16*(ordPart n+1)
-
-def H2 : Prop :=
-  let geom : ℕ → PowerSeries ℤ := fun m => PowerSeries.mk fun n => if m ∣ n then 1 else 0
-  let ordPart : ℕ → ℤ := fun n => PowerSeries.coeff n (∏ k ∈ Finset.range n, geom (k+1))
-  ∀ b : ℕ → ℤ, (∀ n : ℕ,
-  b n = PowerSeries.coeff n (∏ k ∈ Finset.range n,(geom (k+1)*geom (2*k+2)))) → ∃ K : ℝ, 0 < K ∧ ∀ᶠ n : ℕ in atTop,
-  0 < (b n : ℝ) ∧
-  |Real.log (b n) - (π * √(n:ℝ) - 5/4*Real.log n - Real.log 8)| ≤ K / √(n:ℝ) ∧
-  |((b n:ℝ) - b (n-1))/(b n:ℝ) - π/(2*√(n:ℝ))| ≤ K / n ∧
-  |(b n:ℝ) - 2*b (n-1) + b (n-2)| ≤ K*(b n:ℝ)/n ∧
-  ((ordPart n:ℝ)+1) ≤ K*(b n:ℝ)/n
-
 private theorem numeric {a b c d p s K : ℝ} (hb : 0 < b) (hs : 0 < s) (hk : 0 < K)
   (h : |2*a-(b-c)| ≤ 2*|b-2*c+d| + 16*(p+1))
   (hc : |(b-c)/b - π/(2*s)| ≤ K/s^2)
@@ -64,8 +44,30 @@ private theorem log_close {v : ℝ} (h : |v-1| ≤ 1/2) : |Real.log v| ≤ 2*|v-
   apply (div_le_iff₀ (show 0<1-|v-1| by linarith)).mpr
   nlinarith [mul_nonneg (abs_nonneg (v-1)) (show 0≤1-2*|v-1| by linarith)]
 
+def H1 : Prop :=
+  let geom : ℕ → PowerSeries ℤ := fun m => PowerSeries.mk fun n => if m ∣ n then 1 else 0
+  let ordPart : ℕ → ℤ := fun n => PowerSeries.coeff n (∏ k ∈ Finset.range n, geom (k+1))
+  ∀ a b : ℕ → ℤ, (∀ n : ℕ, ∃ M₀ : ℕ, ∀ M : ℕ, M₀ ≤ M →
+  PowerSeries.coeff n (∑ k ∈ Finset.range (2*M+1),
+    (-1 : PowerSeries ℤ)^k * ∏ j ∈ Finset.range k,(geom (j+2)*geom (2*j+2))) = a n) → (∀ n : ℕ,
+  b n = PowerSeries.coeff n (∏ k ∈ Finset.range n,(geom (k+1)*geom (2*k+2)))) → ∀ n : ℕ, 2 ≤ n →
+  |2*a n-(b n-b (n-1))| ≤ 2*|b n-2*b (n-1)+b (n-2)| + 16*(ordPart n+1)
+
+def H2 : Prop :=
+  let geom : ℕ → PowerSeries ℤ := fun m => PowerSeries.mk fun n => if m ∣ n then 1 else 0
+  let ordPart : ℕ → ℤ := fun n => PowerSeries.coeff n (∏ k ∈ Finset.range n, geom (k+1))
+  ∀ b : ℕ → ℤ, (∀ n : ℕ,
+  b n = PowerSeries.coeff n (∏ k ∈ Finset.range n,(geom (k+1)*geom (2*k+2)))) → ∃ K : ℝ, 0 < K ∧ ∀ᶠ n : ℕ in atTop,
+  0 < (b n : ℝ) ∧
+  |Real.log (b n) - (π * √(n:ℝ) - 5/4*Real.log n - Real.log 8)| ≤ K / √(n:ℝ) ∧
+  |((b n:ℝ) - b (n-1))/(b n:ℝ) - π/(2*√(n:ℝ))| ≤ K / n ∧
+  |(b n:ℝ) - 2*b (n-1) + b (n-2)| ≤ K*(b n:ℝ)/n ∧
+  ((ordPart n:ℝ)+1) ≤ K*(b n:ℝ)/n
+
 theorem main : H1 → H2 → type_of% @OMA.S_oeis_a391794.main := by
-  intro comb analytic a b ha hb
+  intro comb analytic
+  dsimp only
+  intro a b ha hb
   let geom : ℕ → PowerSeries ℤ := fun m => PowerSeries.mk fun n => if m ∣ n then 1 else 0
   let ordPart : ℕ → ℤ := fun n => PowerSeries.coeff n (∏ k ∈ Finset.range n, geom (k+1))
   obtain ⟨K,hK,hB⟩ := analytic b hb
