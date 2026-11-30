@@ -606,7 +606,6 @@ theorem tree_formula (c : ℕ → ℤ) (hc : (PowerSeries.mk c)*den=num)
 
 end Original331905
 
-open Original331905 in
 namespace CycleSubsets
 
 open Original331905 OMA.S_oeis_a331905 Finset Function
@@ -614,7 +613,7 @@ open Original331905 OMA.S_oeis_a331905 Finset Function
 abbrev V (n : ℕ) := Fin (n+1)
 abbrev E (n : ℕ) := V n × Fin 3
 abbrev D (n : ℕ) := V n → Fin 6
-abbrev step {n : ℕ} (v : V n) (d : Fin 6) : V n := v+Original331905.offset (N:=n+1) d
+abbrev step {n : ℕ} (v : V n) (d : Fin 6) : V n := v+(show V n from Original331905.offset (N:=n+1) d)
 def sizeOfStep (d : Fin 6) : Fin 3 := ⟨d.val/2,by have := d.isLt;omega⟩
 def label {n : ℕ} (v : V n) (d : Fin 6) : E n :=
   (if d.val%2=0 then v else step v d,sizeOfStep d)
@@ -624,7 +623,7 @@ def legal {n : ℕ} (d : D n) : Prop :=
   d 0=0 ∧ ∀ v,Reaches (0:V n) (fun v => step v (d v)) v
 
 private lemma endpoints {n : ℕ} (e : E n) :
-    edgeEndpoints (n+1) e=(e.1,e.1+(e.2.val+1:ℕ)) := by
+    edgeEndpoints (n+1) e=(e.1,e.1+((e.2.val+1:ℕ):V n)) := by
   apply Prod.ext rfl
   apply Fin.ext
   simp [edgeEndpoints,Fin.val_add,Nat.add_mod_mod]
@@ -719,7 +718,7 @@ private theorem valid_tree {n : ℕ} {d : D n} (good : legal d) :
     rfl
   refine ⟨fun e he => not_loop he,pairs,?_⟩
   have adjacent (v : V n) (hv : v≠0) : G.Adj v (step v (d v)) := by
-    apply SimpleGraph.fromEdgeSet_adj.mpr
+    apply (SimpleGraph.fromEdgeSet_adj _).mpr
     exact ⟨⟨_,edge_mem v hv,pair_label v (d v)⟩,(different good hv).symm⟩
   have reachRoot (v : V n) : G.Reachable v 0 := by
     induction k : depth d good v using Nat.strong_induction_on generalizing v with
@@ -737,8 +736,153 @@ private theorem valid_tree {n : ℕ} {d : D n} (good : legal d) :
     constructor
     · exact And.left
     · rintro ⟨f,hf,rfl⟩;exact ⟨⟨f,hf,rfl⟩,not_loop hf⟩
-  rw [edges,Nat.card_eq_fintype_card,Fintype.card_coe,card_image_of_injOn pairs,edge_card good]
+  rw [edges]
+  change Nat.card ↥((takeEdges d).image (edgePair (n+1)))+1=Nat.card (V n)
+  rw [Nat.card_eq_finsetCard,card_image_of_injOn pairs,edge_card good]
   simp
+
+
+private lemma label_injOn {n : ℕ} {d : D n} (good : legal d) :
+    Set.InjOn (fun v => label v (d v)) (↑(univ.erase (0:V n)) : Set (V n)) := by
+  intro v hv w hw eq
+  apply child_injective good (mem_erase.mp hv).1 (mem_erase.mp hw).1
+  simpa only [pair_label] using congrArg (edgePair (n+1)) eq
+
+private def height {n : ℕ} (f : V n → ℕ) (e : E n) :=
+    max (f (edgeEndpoints (n+1) e).1) (f (edgeEndpoints (n+1) e).2)
+
+private lemma height_label {n : ℕ} (f : V n → ℕ) (v : V n) (c : Fin 6) :
+    height f (label v c)=max (f v) (f (step v c)) := by
+  obtain h | h := Sym2.eq_iff.mp (pair_label v c)
+  · simp only [height,h.1,h.2]
+  · simp only [height,h.1,h.2,max_comm]
+
+private theorem unique_orientation {n : ℕ} {d e : D n} (hd : legal d) (he : legal e)
+    (same : takeEdges d=takeEdges e) : d=e := by
+  classical
+  let f := depth d hd
+  let t := univ.erase (0:V n)
+  have key (a : D n) (ha : legal a) : ∑ edge∈takeEdges a,height f edge =
+      ∑ v∈t,max (f v) (f (step v (a v))) := by
+    rw [takeEdges,sum_image (label_injOn ha)]
+    exact sum_congr rfl (fun i _ => height_label f i (a i))
+  have old : (∑ v∈t,max (f v) (f (step v (d v))))=∑ v∈t,f v := by
+    apply sum_congr rfl
+    intro v hv;exact max_eq_left (down hd v (mem_erase.mp hv).1).le
+  have obs : (∑ v∈t,f v) = ∑ v∈t,max (f v) (f (step v (e v))) := by
+    rw [←old,←key d hd,←key e he,same]
+  have weak (v : V n) (hv : v≠0) : f (step v (e v))≤f v := by
+    by_contra! hg
+    have strict := sum_lt_sum (s:=t) (fun i _ => le_max_left (f i) (f (step i (e i))))
+      ⟨v,mem_erase.mpr ⟨hv,mem_univ _⟩,lt_of_lt_of_le hg (le_max_right _ _)⟩
+    omega
+  funext v
+  by_cases hz : v=0
+  · subst v;exact hd.1.trans he.1.symm
+  have el : label v (e v)∈takeEdges d := by
+    rw [same];exact mem_image.mpr ⟨v,mem_erase.mpr ⟨hz,mem_univ _⟩,rfl⟩
+  obtain ⟨u,hu,h⟩:=mem_image.mp el
+  have hu0 := (mem_erase.mp hu).1
+  have equiv := congrArg (edgePair (n+1)) h
+  simp only [pair_label] at equiv
+  rcases Sym2.eq_iff.mp equiv with ⟨rfl,_⟩ | ⟨u_eq,v_eq⟩
+  · exact label_injective v (different hd hz) h
+  · have loss := down hd u hu0
+    have gain := weak v hz
+    change f (step u (d u))<f u at loss
+    rw [v_eq,u_eq] at loss
+    omega
+
+private theorem realize_tree {n : ℕ} (S : Finset (E n)) (ht : IsSpanningTree (n+1) S) :
+    ∃ d : D n,legal d ∧ takeEdges d=S := by
+  classical
+  let G:=inducedGraph (n+1) S
+  have tree : G.IsTree := ht.2.2
+  have choice (v : V n) : ∃ c : Fin 6,(v=0 → c=0) ∧ (v≠0 →
+      label v c∈S ∧ G.dist (step v c) 0<G.dist v 0) := by
+    by_cases zero : v=0
+    · exact ⟨0,fun _ => rfl,fun h => (h zero).elim⟩
+    obtain ⟨p,plen⟩ := tree.isConnected.exists_walk_length_eq_dist v 0
+    have adj : ∃ w : V n,G.Adj v w ∧ G.dist w 0<G.dist v 0 := by
+      cases p with
+      | nil => contradiction
+      | cons h tail =>
+        refine ⟨_,h,?_⟩
+        have small:=SimpleGraph.dist_le tail
+        rw [←plen,SimpleGraph.Walk.length_cons];omega
+    obtain ⟨w,edge,low⟩:=adj
+    obtain ⟨⟨e,he,hpair⟩,_⟩:=(SimpleGraph.fromEdgeSet_adj _).mp edge
+    obtain ⟨c,chosen,aim⟩:=realize hpair
+    exact ⟨c,fun h => (zero h).elim,fun _ => ⟨chosen ▸ he,aim ▸ low⟩⟩
+  choose d hd using choice
+  have good : legal d := by
+    refine ⟨(hd 0).1 rfl,?_⟩
+    intro v
+    induction k : G.dist v 0 using Nat.strong_induction_on generalizing v with
+    | h k ih =>
+      by_cases z : v=0
+      · subst v;exact ⟨0,rfl⟩
+      have hlt := ((hd v).2 z).2
+      obtain ⟨i,hi⟩ := ih (G.dist (step v (d v)) 0) (by omega) (step v (d v)) rfl
+      exact ⟨i+1,by rw [iterate_succ_apply];exact hi⟩
+  refine ⟨d,good,eq_of_subset_of_card_le ?_ ?_⟩
+  · intro e he
+    obtain ⟨v,hv,rfl⟩:=mem_image.mp he;exact ((hd v).2 (mem_erase.mp hv).1).1
+  · have edges : G.edgeSet=S.image (edgePair (n+1)) := by
+      ext e
+      simp only [G,inducedGraph,SimpleGraph.edgeSet_fromEdgeSet,Set.mem_diff,Set.mem_setOf_eq,
+        Finset.coe_image,Set.mem_image]
+      constructor
+      · exact And.left
+      · rintro ⟨e,he,rfl⟩;exact ⟨⟨e,he,rfl⟩,ht.1 e he⟩
+    have hc:=(SimpleGraph.isTree_iff_connected_and_card.mp tree).2
+    rw [edges] at hc
+    change Nat.card ↥(S.image (edgePair (n+1)))+1=Nat.card (V n) at hc
+    rw [Nat.card_eq_finsetCard,card_image_of_injOn ht.2.1] at hc
+    rw [edge_card good]
+    simpa using (show S.card+1≤Fintype.card (V n) by simpa using hc.le)
+
+private theorem counts (n : ℕ) : OMA.S_oeis_a331905.a (n+1)=Original331905.trees (n+1) := by
+  classical
+  change (univ.filter (fun S : Finset (E n) => IsSpanningTree _ S)).card=_
+  let dirs:= (Fintype.piFinset (Original331905.allowed (N:=n+1))).filter (fun d =>
+    ∀ i,Reaches 0 (Original331905.parent d) i)
+  change _=dirs.card
+  have membership (d : D n) : d ∈ dirs ↔ legal d := by
+    simp only [dirs,mem_filter,Fintype.mem_piFinset,legal,Original331905.parent,step]
+    constructor
+    · rintro ⟨ha,hr⟩;refine ⟨?_,hr⟩;simpa [Original331905.allowed] using ha 0
+    · rintro ⟨hz,hr⟩;refine ⟨?_,hr⟩;intro i
+      by_cases hi : i=0 <;> simp [Original331905.allowed,hi,hz]
+  symm
+  apply card_bij (fun d _ => takeEdges d)
+  · intro d hd;exact mem_filter.mpr ⟨mem_univ _,valid_tree ((membership _).mp hd)⟩
+  · intro d hd e he h;exact unique_orientation ((membership _).mp hd) ((membership _).mp he) h
+  · intro S hS
+    obtain ⟨d,hd,eq⟩:=realize_tree S (mem_filter.mp hS).2
+    exact ⟨d,(membership _).mpr hd,eq⟩
+
+private theorem seq_eq (n : ℕ) : A005822 n=Original331905.b n := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    by_cases hn : n<8
+    · interval_cases n <;> rw [Original331905.b,dif_pos (by decide)] <;> rfl
+    obtain ⟨k,rfl⟩ : ∃ k,n=k+8 := ⟨n-8,by omega⟩
+    rw [A005822,Original331905.b_rec,ih (k+6) (by omega),ih (k+4) (by omega),
+      ih (k+2) (by omega),ih k (by omega)]
+
+theorem formula (N : ℕ) (hn : 1≤N) :
+    (OMA.S_oeis_a331905.a N:ℤ)=(if N%2=0 then 2 else 1)*(N:ℤ)*A005822 N^2 := by
+  obtain _|n := N
+  · omega
+  rw [counts,seq_eq]
+  have hg : (n+1).gcd 2=if (n+1)%2=0 then 2 else 1 := by
+    by_cases h:(n+1)%2=0
+    · rw [if_pos h];exact Nat.gcd_eq_right (Nat.dvd_of_mod_eq_zero h)
+    · rw [if_neg h,Nat.gcd_comm,Nat.gcd_rec,show (n+1)%2=1 by omega];simp
+  have fromC:=Original331905.spanning_trees_square (n+1)
+  rw [hg] at fromC
+  split_ifs at fromC ⊢ <;> exact_mod_cast fromC
 
 end CycleSubsets
 
