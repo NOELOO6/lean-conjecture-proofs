@@ -104,11 +104,11 @@ theorem prime_power_bound {k : ℕ} (hk : 1 < k) :
   · rw [padicValNat.eq_zero_of_not_dvd h, zero_add]
     exact Nat.le_of_dvd (by omega) pow_padicValNat_dvd
 
-theorem lower_bound_unit {k n : ℕ} (hk : 1 < k) (hn : 0 < n) (hfive : ¬ 5 ∣ k)
+theorem unit_valuation {k n : ℕ} (hk : 1 < k) (hn : 0 < n) (hfive : ¬ 5 ∣ k)
     (hsp : ∃ B, ∀ b ≥ B,
       min (padicValNat 2 (gap (k^n) (b+1))) (padicValNat 5 (gap (k^n) (b+1))) =
       min (padicValNat 2 (gap (k^n) b)) (padicValNat 5 (gap (k^n) b)) + n) :
-    5 ^ (n - padicValNat 5 n) ≤ k^2+1 := by
+    n - padicValNat 5 n ≤ padicValNat 5 (k^4-1) := by
   letI : Fact (Nat.Prime 5) := ⟨by decide⟩
   obtain ⟨B,hB⟩ := hsp
   have hkn : 1 < k^n := Nat.one_lt_pow hn.ne' hk
@@ -121,8 +121,7 @@ theorem lower_bound_unit {k n : ℕ} (hk : 1 < k) (hn : 0 < n) (hfive : ¬ 5 ∣
   have comm : (k^n)^4 = (k^4)^n := by rw [← pow_mul, ← pow_mul, Nat.mul_comm n 4]
   simp only [one_pow] at h
   rw [comm, h] at hb
-  exact (Nat.pow_le_pow_right (by decide : 0 < 5) (show n-padicValNat 5 n ≤ _ by omega)).trans
-    (prime_power_bound hk)
+  omega
 
 theorem tower_odd {m : ℕ} (hm : Odd m) (b : ℕ) : Odd (tower m b) := by
   cases b with
@@ -259,14 +258,22 @@ theorem no_square_from_cert {k K q : ℕ} (hk : 1 < k) (hK : k ≤ K) (hq : 0 < 
   have hmon : k^2 ≤ K^2 := Nat.pow_le_pow_left hK 2
   rcases hd with ⟨j,hj⟩ | ⟨j,hj⟩
   · have hj' : j*q=k^2-1 := by simpa [Nat.mul_comm] using hj.symm
-    have hpos : 0 < j := by by_contra! hz; have : j=0 := by omega; simp [this] at hj'; omega
+    have hpos : 0 < j := by
+      by_contra! hz
+      have hj0 : j=0 := by omega
+      rw [hj0,zero_mul] at hj'
+      omega
     have hbound : j ≤ (K^2+1)/q := (Nat.le_div_iff_mul_le hq).mpr (by omega)
     have htest := (hcert j (Finset.mem_Icc.mpr ⟨hpos,hbound⟩)).2
     have eq : j*q+1=k^2 := by omega
     simp [eq, Nat.sqrt_eq'] at htest
     omega
   · have hj' : j*q=k^2+1 := by simpa [Nat.mul_comm] using hj.symm
-    have hpos : 0 < j := by by_contra! hz; have : j=0 := by omega; simp [this] at hj'
+    have hpos : 0 < j := by
+      by_contra! hz
+      have hj0 : j=0 := by omega
+      rw [hj0,zero_mul] at hj'
+      omega
     have hbound : j ≤ (K^2+1)/q := (Nat.le_div_iff_mul_le hq).mpr (by omega)
     have htest := (hcert j (Finset.mem_Icc.mpr ⟨hpos,hbound⟩)).1
     have eq : j*q-1=k^2 := by omega
@@ -361,5 +368,75 @@ theorem exponent_room {n : ℕ} (hn : 64 ≤ n) : 2 ≤ n-padicValNat 2 n := by
   by_cases hv : 2 ≤ v
   · have h := aux v hv; omega
   · omega
+
+def measured (m V : ℕ) : Prop :=
+  ¬ 10 ∣ m ∧ ∃ B, ∀ b ≥ B,
+    min (padicValNat 2 (gap m (b+1))) (padicValNat 5 (gap m (b+1))) =
+    min (padicValNat 2 (gap m b)) (padicValNat 5 (gap m b)) + V
+
+def admissible (n K : ℕ) : Prop :=
+  1 < K ∧ (¬ ∃ j e : ℕ, 2 ≤ e ∧ j^e=K) ∧ measured (K^n) n
+
+theorem valid_witness {K n : ℕ} (hK : 3 ≤ K) (ho : Odd K) (h5 : 5 ∣ K)
+    (h25 : ¬ 25 ∣ K) (hn : 0 < n) (hv : padicValNat 2 ((K^n)^2-1) = n+1) : admissible n K := by
+  have hkn : 1 < K^n := Nat.one_lt_pow hn.ne' (by omega)
+  have hodd : Odd (K^n) := ho.pow
+  have hunit := Nat.odd_iff.mp hodd
+  rw [val_square_sub hkn] at hv
+  exact ⟨by omega, not_perfect h5 h25, by omega,
+    speed_of_odd_multiple hkn hodd (dvd_pow h5 hn.ne') (power_weight hK n) hv⟩
+
+theorem solve (n k : ℕ) (hn : 2 < n) (hmin : IsLeast {K : ℕ | admissible n K} k) : 5 ∣ k := by
+  letI : Fact (Nat.Prime 5) := ⟨by decide⟩
+  letI : Fact (Nat.Prime 2) := ⟨by decide⟩
+  by_contra hk5
+  obtain ⟨hk,_,hsp⟩ := hmin.1
+  have needed := unit_valuation hk (show 0 < n by omega) hk5 hsp.2
+  by_cases hsmall : n < 64
+  · let index : Fin 64 := ⟨n,hsmall⟩
+    let K := (finiteSeed n).1
+    let z := (finiteSeed n).2
+    have hc := finite_certificate index (show 3 ≤ n by omega)
+    change 3 ≤ K ∧ K%2=1 ∧ K%5=0 ∧ K%25 ≠ 0 ∧ 5^z ∣ n ∧ ¬ 5^(z+1) ∣ n ∧
+      2^(n+1) ∣ (K^n)^2-1 ∧ ¬ 2^(n+2) ∣ (K^n)^2-1 ∧ excludesSquares K (5^(n-z)) at hc
+    obtain ⟨hK,ho,h5,h25,hz,hz',hv,hv',hsq⟩ := hc
+    have hkn : 1 < K^n := Nat.one_lt_pow (by omega) (by omega)
+    have hkn2 : 1 < (K^n)^2 := Nat.one_lt_pow (by decide) hkn
+    have valK := val_eq_exact (p:=2) (a:=(K^n)^2-1) (z:=n+1) (by omega) hv hv'
+    have hlow := hmin.2 (valid_witness hK (Nat.odd_iff.mpr ho) (by omega) (by omega) (by omega) valK)
+    have he := val_eq_exact (p:=5) (a:=n) (by omega) hz hz'
+    have hd := divide_square_side hk needed
+    rw [he] at hd
+    exact no_square_from_cert hk hlow (by positivity) hd hsq
+  · let s := n-padicValNat 2 n
+    have hs := exponent_room (show 64 ≤ n by omega)
+    obtain ⟨K,hK,ho,h5,h25,hbound,hsval⟩ := choose_large hs
+    have hpow2 : 2^padicValNat 2 n ≤ n := Nat.le_of_dvd (by omega) pow_padicValNat_dvd
+    have hroom := Nat.lt_two_pow_self (n:=padicValNat 2 n)
+    have hval := square_lte (show 1<K by omega) ho (show 0<n by omega)
+    rw [hsval] at hval
+    have hallowed := valid_witness hK ho h5 h25 (show 0<n by omega) (by omega)
+    have hsmallk := hmin.2 hallowed
+    have limit := prime_power_bound hk
+    have low := (Nat.pow_le_pow_right (by decide : 0 < 5) needed).trans limit
+    have h5pow : 5^padicValNat 5 n ≤ n := Nat.le_of_dvd (by omega) pow_padicValNat_dvd
+    have va5 : padicValNat 5 n ≤ n := by
+      have hv := Nat.lt_two_pow_self (n:=padicValNat 5 n)
+      have hp := Nat.pow_le_pow_left (by decide : 2 ≤ 5) (padicValNat 5 n)
+      omega
+    have hpower : 5^(n-padicValNat 5 n)*5^padicValNat 5 n=5^n := by
+      rw [←pow_add, Nat.sub_add_cancel va5]
+    have up1 := Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.sub_le n (padicValNat 2 n))
+    have up : k ≤ 20*2^n := by omega
+    have upsq := Nat.pow_le_pow_left up 2
+    have scale : (2^n)^2=4^n := by rw [←pow_mul, Nat.mul_comm n 2, pow_mul]; norm_num
+    have ku : k^2+1 ≤ 401*4^n := by
+      rw [mul_pow,scale] at upsq
+      have h4 : 0 < (4:ℕ)^n := by positivity
+      nlinarith
+    have vv := Nat.mul_le_mul (low.trans ku) h5pow
+    have g := large_gap (show 64 ≤ n by omega)
+    rw [hpower] at vv
+    nlinarith
 
 end TetrationSpeed
