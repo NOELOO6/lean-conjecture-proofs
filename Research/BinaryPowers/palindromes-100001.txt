@@ -1,0 +1,1 @@
+odd_exponents=5..100001 total=49999 residue_classes=784479 surviving_windows=[]

@@ -1,0 +1,3 @@
+refine 1475875 7 0 1
+refine 7296651 12 0 1
+odd_exponents=5..10000001 total=4999999 residue_classes=111611414 intervals_to_refine=2

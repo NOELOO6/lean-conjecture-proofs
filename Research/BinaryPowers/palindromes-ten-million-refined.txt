@@ -1,0 +1,1 @@
+odd_exponents=5..10000001 total=4999999 residue_classes=111611414 refinements_cleared=2 surviving_classes=0
