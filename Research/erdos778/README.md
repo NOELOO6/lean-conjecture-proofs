@@ -10,6 +10,8 @@ The published small-board computation covers three through eight vertices. Malek
 - On ten vertices a blue four-clique completed by Bob’s eighth move guarantees him a win. After the ninth move it still suffices whenever Alice lacks an immediate red five-clique. There is a legal ninth-move counterexample to the unconditional guarantee. [Certificates and sharpness example](Ten.md)
 - For all sufficiently large $n$, the earliest favourable opening in which Bob could commit to fixed reply pairs has length $\Theta(n)$. This counts previously coloured edges and permits the opening to be favourable to Bob. [Proof of the general bounds](LinearOpening.md)
 
+The [reduction notes](Reductions.md) give the later-turn test, a seven-vertex subgame, and the obstruction to one proposed extension from nine to eleven vertices.
+
 ## Replay the strategy
 
 Each certificate entry records a position just before Alice moves. A branching position covers all legal Alice moves up to permutations of the nine vertices that preserve both colours. It gives a legal Bob response and the resulting position for each representative. At a leaf, the specified disjoint pairs of free edges hit every four-clique that is still available to Alice. Bob can take the partner of a newly claimed edge whenever it is free. A move outside the pairs, or one whose partner Bob already owns, permits an arbitrary free reply. Alice can never acquire both edges of any pair. Induction on the remaining moves verifies the root position.

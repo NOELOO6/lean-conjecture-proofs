@@ -37,8 +37,9 @@ def main():
     statement.parent.mkdir()
     statement.write_bytes(registered)
     (build / 'compact.txt').write_bytes(compact)
-    foundations = ['RamseyBridge', 'Pairing', 'Relabel', 'Interface', 'FastLeaf', 'LeafSpeed', 'Branch', 'NoFixed', 'MirrorBulk']
-    for name in foundations:
+    foundations = ['RamseyBridge', 'Pairing', 'Relabel', 'Interface', 'FastLeaf', 'LeafSpeed', 'Branch', 'NoFixed', 'MirrorBulk', 'Outside', 'TruthTables',
+                   'FixedSixCertified', 'NineCoreCertified']
+    for name in [*foundations, 'Nine']:
         shutil.copyfile(ROOT / (name + '.lean'), build / (name + '.lean'))
     subprocess.run([sys.executable, ROOT / 'leafgen.py', '--certificate', build / 'compact.txt', '--out', build], check=True)
     subprocess.run([sys.executable, ROOT / 'make_branches.py', build / 'compact.txt', build], check=True)
@@ -66,6 +67,7 @@ def main():
         for _ in pool.map(compile_file, shards):
             pass
     compile_file(build / 'LeafAll.lean')
+    compile_file(build / 'NineTree.lean')
     log = compile_file(build / 'Nine.lean')
     expected = "'Erdos778.bob_wins_nine' depends on axioms: [propext, Classical.choice, Quot.sound]"
     if expected not in log:

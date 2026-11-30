@@ -1,6 +1,6 @@
 # Kernel replay of the nine-vertex ordinary game
 
-`Erdos778.bob_wins_nine` states the nine-vertex instance of the registered first question in Erdős 778, with the original definition of `OMA.S_erdos_778.AliceForces`. It composes 1,951 certified branching positions and 23,464 certified pairing leaves. The compact strategy reaches a pairing within ten complete rounds on every path. The Python generators produce Lean expressions and concrete data. Lean checks the legality and completeness of the replies, the vertex relabellings, every terminal pairing, and the final implication to the ordinary game. The two independent checkers for the earlier, larger certificate are also preserved.
+[The final Lean theorem](Nine.lean) states the nine-vertex instance of the registered first question in Erdős 778, with the original definition of `OMA.S_erdos_778.AliceForces`. It composes 1,951 certified branching positions and 23,464 certified pairing leaves. The compact strategy reaches a pairing within ten complete rounds on every path. The Python generators produce Lean expressions and concrete data. Lean checks the legality and completeness of the replies, the vertex relabellings, every terminal pairing, and the final implication to the ordinary game. The two independent checkers for the earlier, larger certificate are also preserved.
 
 ## Rebuild
 
