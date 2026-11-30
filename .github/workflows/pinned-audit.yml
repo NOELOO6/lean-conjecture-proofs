@@ -1,4 +1,4 @@
-name: Verify cube certificates
+name: Verify Yang cube construction
 on:
   push:
     branches: [research/nov30-combinatorics-verification]
@@ -7,22 +7,20 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Search remaining cube certificates
+      - name: Reconstruct finite certificates
         working-directory: Verification
         run: |
-          g++ -std=c++17 -O3 cube_patch.cpp -o cube_patch
-          split -n l/4 -d cube-needed.txt missing-
-          for f in missing-*; do ./cube_patch "$f" "$f.found" "$f.miss" & done
-          wait
-          cat missing-*.found | sort -n > cube-found.txt
-          cat missing-*.miss | sort -n > cube-missing.txt
-          wc -l cube-found.txt cube-missing.txt
+          g++ -std=c++17 -O2 cube_pairs.cpp -o cube_pairs
+          ./cube_pairs 10001 499999 cube-pairs-tail.txt missing.txt
+          test ! -s missing.txt
+          python3 pack_tail.py
+      - name: Verify every finite index independently
+        working-directory: Verification
+        run: python3 verify.py
       - uses: actions/upload-artifact@v4
         with:
-          name: cube-gaps
-          path: |
-            Verification/cube-found.txt
-            Verification/cube-missing.txt
+          name: verified-cube-certificates
+          path: Verification/paired.bin.gz
