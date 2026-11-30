@@ -3,6 +3,7 @@ import Mathlib.Algebra.Polynomial.Degree.Support
 import Mathlib.Algebra.Polynomial.Monic
 import Mathlib.Data.Nat.Choose.Dvd
 import Mathlib.Data.ZMod.Basic
+import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Tactic
 
 namespace HankelPrime
@@ -144,10 +145,98 @@ theorem basis_det (n : ℕ) (L : ℤ[X] →ₗ[ℤ] ℤ) (b : Fin n → ℤ[X])
 theorem translate_det (n : ℕ) (L : ℤ[X] →ₗ[ℤ] ℤ) (c : ℤ) :
     (hankel (fun k => L ((X+C c)^k)) n).det = (hankel (fun k => L (X^k)) n).det := by
   let b (j : Fin n) : ℤ[X] := (X+C c)^j.val
-  have hd (j : Fin n) : (b j).natDegree=j.val := by simp [b,natDegree_pow]
+  have hd (j : Fin n) : (b j).natDegree=j.val := by simp only [b,natDegree_pow,natDegree_X_add_C,mul_one]
   have hm (j : Fin n) : (b j).Monic := (monic_X_add_C _).pow _
-  simpa [b,hankel,pow_add,Matrix.of] using basis_det n L b hd hm
+  have he : hankel (fun k => L ((X+C c)^k)) n = Matrix.of (fun i j => L (b i*b j)) := by
+    ext i j
+    change L ((X+C c)^(i.val+j.val))=L ((X+C c)^i.val*(X+C c)^j.val)
+    rw [pow_add]
+  exact he ▸ basis_det n L b hd hm
 
+/-- Pascal's rule expresses the complete row preceding a prime modulo that prime. -/
+theorem choose_prime_pred {p : ℕ} (hp : p.Prime) (k : ℕ) (hk : k<p) :
+    ((p-1).choose k : ZMod p) = (-1)^k := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    have dh := hp.dvd_choose_self (k:=k+1) (by omega) hk
+    have hzero := (ZMod.natCast_eq_zero_iff _ _).mpr dh
+    have hp1 : p-1+1=p := by have := hp.pos; omega
+    have hpas := Nat.choose_succ_succ' (p-1) k
+    rw [hp1] at hpas
+    rw [hpas,Nat.cast_add,ih (by omega)] at hzero
+    rw [pow_succ]
+    linear_combination hzero
+
+/-- Lifting an element congruent to 1 mod p to its p-th power gives 1 mod p². -/
+theorem power_lift (p : ℕ) (z : ℤ) (hz : (p:ℤ) ∣ z-1) :
+    (z : ZMod (p^2))^p=1 := by
+  obtain ⟨k,h⟩ := hz
+  let t : ZMod (p^2) := (p:ℕ)
+  have t2 : t*t=0 := by
+    change (p:ZMod (p^2))*(p:ZMod (p^2))=0
+    rw [←pow_two,←Nat.cast_pow,ZMod.natCast_self]
+  have zform : (z:ZMod (p^2))=1+t*(k:ℤ) := by
+    have eq : z=1+(p:ℤ)*k := by omega
+    rw [eq]; push_cast; rfl
+  have expand (i : ℕ) : (1+t*(k:ℤ))^i=1+(i:ZMod (p^2))*t*(k:ℤ) := by
+    induction i with
+    | zero => simp
+    | succ i ih =>
+      rw [pow_succ,ih,Nat.cast_succ]
+      linear_combination (norm := ring) (i:ZMod (p^2))*(k:ℤ)^2*t2
+  rw [zform,expand]
+  change 1+(t*t)*(k:ℤ)=1
+  rw [t2,zero_mul,add_zero]
+
+def centeredCLF (n : ℕ) : ℤ := if n%2=0 then 2^n*(n.choose (n/2):ℤ)^2 else 0
+
+theorem clf_high {p : ℕ} (hp : p.Prime) (n : ℕ) (h1 : p≤n) (h2 : n≤2*p-2) :
+    (p:ℤ)^2 ∣ centeredCLF n := by
+  unfold centeredCLF
+  split_ifs with h
+  · have d := hp.dvd_choose (a:=n/2) (b:=n) (by omega) (by omega) h1
+    have dz : (p:ℤ) ∣ (n.choose (n/2):ℤ) := by exact_mod_cast d
+    exact dvd_mul_of_dvd_right (pow_dvd_pow_of_dvd dz 2) _
+  · exact dvd_zero _
+
+theorem centered_clf {p : ℕ} (hp : p.Prime) (odd : p≠2) :
+    (hankel centeredCLF p).det ≡ (-1)^((p-1)/2) [ZMOD (p:ℤ)^2] := by
+  letI : Fact p.Prime := ⟨hp⟩
+  have po : p%2=1 := by have := hp.eq_two_or_odd; omega
+  have diagonal : (centeredCLF (p-1) : ZMod p)=1 := by
+    have nz : (2:ZMod p)≠0 := by
+      have h : ¬p ∣ 2 := fun d => odd ((Nat.dvd_prime Nat.prime_two).mp d |>.resolve_left hp.ne_one)
+      exact_mod_cast (ZMod.natCast_eq_zero_iff 2 p).not.mpr h
+    simp only [centeredCLF,if_pos (show (p-1)%2=0 by omega), Int.cast_mul,Int.cast_pow,
+      Int.cast_ofNat,Int.cast_natCast,ZMod.pow_card_sub_one_eq_one nz,one_mul]
+    rw [choose_prime_pred hp _ (by omega),←pow_mul,Nat.mul_comm,pow_mul]
+    norm_num
+  have zd : (p:ℤ) ∣ centeredCLF (p-1)-1 := by
+    apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp
+    simpa [diagonal]
+  let M := hankel centeredCLF p
+  let f := Int.castRingHom (ZMod (p^2))
+  have hv (i j : Fin p) (h : p ≤ i.val+j.val) : (M.map f) i j=0 := by
+    change ((centeredCLF (i.val+j.val):ℤ):ZMod (p^2))=0
+    apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr
+    norm_cast
+    exact clf_high hp _ h (by have := i.isLt; have := j.isLt; omega)
+  have hd (i j : Fin p) (h : i.val+j.val+1=p) :
+      (M.map f) i j = (centeredCLF (p-1):ZMod (p^2)) := by
+    change ((centeredCLF (i.val+j.val):ℤ):ZMod (p^2))=_
+    rw [show i.val+j.val=p-1 by omega]
+  have hdet := anti_det p (M.map f) _ hv hd
+  rw [power_lift p _ zd,mul_one,←RingHom.map_det] at hdet
+  have idx : p.choose 2=p*((p-1)/2) := by
+    rw [Nat.choose_two_right,show p-1=2*((p-1)/2) by omega]
+    omega
+  rw [idx,pow_mul,show (-1:ZMod (p^2))^p= -1 by
+    exact (Odd.neg_one_pow ((Nat.odd_iff.mpr po)))] at hdet
+  have res := (ZMod.intCast_eq_intCast_iff M.det ((-1)^((p-1)/2)) (p^2)).mp (by simpa [f] using hdet)
+  simpa [M] using res
+
+#print axioms centered_clf
 #print axioms translate_det
 #print axioms centered_inert
 #print axioms anti_det
