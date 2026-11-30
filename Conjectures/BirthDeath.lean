@@ -256,3 +256,55 @@ theorem expected_time (n : ℕ) (c : ℝ) (hn : 0<n) (hc : 0<c) (hc1 : c<1)
     squeeze_zero (fun t=>(rem t k hk).1) (fun t=>(rem t k hk).2) (by simpa using tend.const_mul (F n))
   simpa [S,P,F] using (tendsto_const_nhds (x:=F k)).sub zero
 end BirthDeathMean
+namespace BirthDeathMean
+open OMA.S_mo_259331 Finset
+private noncomputable def mass (n : ℕ) (c : ℝ) (k : ℕ) :=
+  (1-c)^k*c^(n-k)*(n.choose k:ℝ)
+private lemma balance (n k : ℕ) (c : ℝ) (hk:k<n) :
+    mass n c k*up n c k = mass n c (k+1)*down n c (k+1) := by
+  have H := Nat.choose_succ_right_eq n k
+  have eq : (n.choose (k+1):ℝ)*((k:ℝ)+1)=(n.choose k:ℝ)*((n:ℝ)-k) := by
+    have Q := congrArg (fun x:ℕ=>(x:ℝ)) H
+    push_cast [Nat.cast_sub hk.le] at Q;exact Q
+  have np : (n:ℝ)≠0 := by exact_mod_cast Nat.ne_of_gt (show 0<n by omega)
+  unfold mass up down
+  rw [show n-k=(n-(k+1))+1 by omega,pow_succ c,pow_succ (1-c)]
+  push_cast
+  field_simp
+  linear_combination -(1-c)^k*(1-c)*c^(n-(k+1))*c*eq
+
+/-- Even from state one the mean grows exponentially with n for fixed c. -/
+theorem from_one (n : ℕ) (c : ℝ) (hn : 0<n) (hc : 0<c) (hc1 : c<1) :
+    mean n c 1=(1-c^n)/((1-c)*c^n) := by
+  let p:=mass n c;let F:=mean n c
+  let J:=fun j=>p j*up n c j*(F (j+1)-F j)
+  have flow (k:ℕ) (hk:0<k) (kn:k≤n) : J (k-1)-J k=p k := by
+    have eq:=poisson n c hn hc k hk kn
+    change kernel n c F k=F k-1 at eq
+    rw [kernel,if_neg (Nat.ne_of_gt hk)] at eq
+    have bal:=balance n (k-1) c (by omega)
+    rw [show k-1+1=k by omega] at bal
+    dsimp only [J,p];rw [show k-1+1=k by omega,bal]
+    by_cases top:k=n
+    · have Z : up n c k=0 := by subst k;simp [up,ne_of_gt (show 0<(n:ℝ) by positivity)]
+      rw [Z] at eq ⊢;linear_combination -(mass n c k)*eq
+    · rw [min_eq_left (by omega)] at eq
+      linear_combination -(mass n c k)*eq
+  have telesc (m:ℕ) (hm:m≤n) : (∑ j ∈ range m,p (j+1))=J 0-J m := by
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      rw [sum_range_succ,ih (by omega)]
+      have H:=flow (m+1) (by omega) hm
+      simp only [Nat.add_one_sub_one] at H;linarith
+  have allmass : (∑ k ∈ range (n+1),p k)=1 := by
+    simpa [p,mass] using (add_pow (1-c) c n).symm
+  rw [sum_range_succ',telesc n (le_refl n)] at allmass
+  have Z : up n c n=0 := by simp [up,ne_of_gt (show 0<(n:ℝ) by positivity)]
+  have F0 : F 0=0 := by simp [F,mean]
+  simp only [J,p,mass,Z,F0] at allmass
+  simp [up] at allmass
+  apply (eq_div_iff (mul_ne_zero (by linarith) (pow_ne_zero n hc.ne'))).2
+  change F 1*((1-c)*c^n)=_
+  linarith only [allmass]
+end BirthDeathMean
