@@ -14,10 +14,13 @@ lemma jet_pair (c : ℤ) : derivative ℚ (jet (-c))*derivative ℚ (jet c)=1 :=
 lemma jet_opposite (c : ℤ) : jet (-c)*derivative ℚ (jet c)=jet c := by
   by_cases h : c=0
   · subst c; simp [jet_deriv]
-  apply mul_left_cancel₀ (show (C (c:ℚ):PS)≠0 by simpa using h)
+  apply mul_left_cancel₀ (show (C (c:ℚ):PS)≠0 by
+    have hq : (c:ℚ)≠0 := by exact_mod_cast h
+    simpa using hq)
   have hp := jet_pair c
   rw [jet_deriv (-c)] at hp
   push_cast at hp
+  rw [map_neg] at hp
   linear_combination (jet_deriv c) - hp
 
 lemma ode_unique {f g z : PS} (init : constantCoeff f=constantCoeff g)
@@ -67,10 +70,12 @@ lemma moment_square : (1-2*X)*(momentSeries 2)^2=1 := by
   apply ode_unique (z:=0)
   · norm_num [momentSeries,initial,constantCoeff_mk]
   · have h := moment_ode 2
-    norm_num at h
+    norm_num [map_ofNat] at h
     simp only [Derivation.leibniz,map_sub,derivative_X,Derivation.map_one_eq_zero,
       derivative_pow,smul_eq_mul,Nat.cast_ofNat,Nat.reduceSub,pow_one,mul_zero]
-    norm_num
+    have htwo : derivative ℚ (2:PS)=0 := (derivative ℚ).map_natCast 2
+    rw [htwo]
+    norm_num [map_ofNat]
     linear_combination 2*momentSeries 2*h
   · simp
 
