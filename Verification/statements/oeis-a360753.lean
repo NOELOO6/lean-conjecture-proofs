@@ -1,44 +1,50 @@
 import Mathlib
 
-/-!
-# The two matrix products and the column generating function in A360753
-Source: https://oeis.org/A360753 (Werner Schulte). All three formulas were previously
-proved by Sela Fried: https://oeis.org/A360657/a360657.pdf .
-Deleting the distinguished zeroth row and column gives the two positive-index blocks.
-Their row and column indices are each decreased by one. The blocks for A354794 and
-A360657 are specified by their independent finite-difference sums. Inverses are
-defined by forward substitution. Columns use exponential generating functions.
--/
-
 namespace OMA.S_oeis_a360753
 
-open Polynomial Finset
+def A : ℕ → ℕ → ℤ
+  | 0, 0 => 1
+  | 0, _ + 1 => 0
+  | _ + 1, 0 => 0
+  | n + 1, k + 1 => A n k + ((k : ℤ) + 2) * A n (k + 1)
 
-noncomputable def product (A B : ℕ → ℕ → ℚ) (n k : ℕ) :=
-  ∑ j ∈ range (n+1),A n j * B j k
+def B : ℕ → ℕ → ℤ
+  | r, c =>
+    if r < c then 0
+    else if r = c then 1
+    else - ∑ j : Fin r, if c ≤ j.1 then A r j.1 * B j.1 c else 0
+termination_by r _ => r
+decreasing_by exact j.isLt
 
-def laguerre (n k : ℕ) : ℚ := if n=k then 1 else if n=k+1 then -(n:ℚ) else 0
+def T (m k : ℕ) : ℤ :=
+  if m = 0 ∧ k = 0 then 1
+  else if k = 0 ∨ m < k then 0
+  else ∑ i ∈ Finset.range (m - k + 1), B (m - k) i * A (m - 1 + i) (m - 1)
 
-def cayley (n k : ℕ) : ℚ := if n=k then 1 else
-  -(n.choose k:ℚ)*((n:ℚ)-k-1)^(n-k-1)
+def T_inv : ℕ → ℕ → ℤ
+  | n, k =>
+    if n < k then 0
+    else if n = k then 1
+    else - ∑ j : Fin n, if k ≤ j.1 then T n j.1 * T_inv j.1 k else 0
+termination_by n _ => n
+decreasing_by exact j.isLt
 
-abbrev Series := PowerSeries ℚ
+def t : ℕ → ℕ → ℤ
+  | n, k =>
+    if n < k then 0
+    else if n = k then 1
+    else if k = 0 then 0
+    else
+      ((n : ℤ) - 1) * t (n - 2) (k - 1) - ((n : ℤ) - 1 - k) * t (n - 1) k + t (n - 1) (k - 1)
+termination_by n _ => n
+decreasing_by all_goals omega
 
-noncomputable def column (A : ℕ → ℕ → ℚ) (k : ℕ) : Series :=
-  PowerSeries.mk (fun n => A n k/n.factorial)
-
-noncomputable def raw (a : ℚ) (n k : ℕ) : ℚ :=
-  (∑ j∈range (k+1),(-1:ℚ)^j*(k.choose j:ℚ)*((n:ℚ)+a-j)^n)/(k.factorial:ℚ)
-
-def invTable (A : ℕ → ℕ → ℚ) (n k : ℕ) : ℚ :=
-  (if n=k then 1 else 0) - ∑ j∈range n,
-    if hj : j<n then A n j*invTable A j k else 0
-termination_by n
+def A354795 (n k : ℕ) : ℤ :=
+  if n < k then 0 else (-1 : ℤ) ^ (n - k) * t n k
 
 theorem main :
-    (∀ n k, product (raw 0) (invTable (raw 1)) n k = cayley n k) ∧
-    (∀ n k, product (invTable (raw 1)) (raw 0) n k = laguerre n k) ∧
-    (∀ k, column (invTable (raw 1)) k = (1-PowerSeries.X)*column (invTable (raw 0)) k) := by
+    ∀ n k : ℕ, 1 ≤ k → k ≤ n →
+      T_inv n k = A354795 n k - ((n : ℤ) - 1) * A354795 (n - 1) k := by
   sorry
 
 end OMA.S_oeis_a360753

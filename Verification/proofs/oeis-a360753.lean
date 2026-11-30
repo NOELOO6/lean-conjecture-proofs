@@ -1,6 +1,34 @@
 import OMAStatements.S_oeis_a360753
+import Mathlib
 
-namespace OMA.S_oeis_a360753
+namespace Original360753
+
+open Polynomial Finset
+
+noncomputable def product (A B : ℕ → ℕ → ℚ) (n k : ℕ) :=
+  ∑ j ∈ range (n+1),A n j * B j k
+
+def laguerre (n k : ℕ) : ℚ := if n=k then 1 else if n=k+1 then -(n:ℚ) else 0
+
+def cayley (n k : ℕ) : ℚ := if n=k then 1 else
+  -(n.choose k:ℚ)*((n:ℚ)-k-1)^(n-k-1)
+
+abbrev Series := PowerSeries ℚ
+
+noncomputable def column (A : ℕ → ℕ → ℚ) (k : ℕ) : Series :=
+  PowerSeries.mk (fun n => A n k/n.factorial)
+
+noncomputable def raw (a : ℚ) (n k : ℕ) : ℚ :=
+  (∑ j∈range (k+1),(-1:ℚ)^j*(k.choose j:ℚ)*((n:ℚ)+a-j)^n)/(k.factorial:ℚ)
+
+def invTable (A : ℕ → ℕ → ℚ) (n k : ℕ) : ℚ :=
+  (if n=k then 1 else 0) - ∑ j∈range n,
+    if hj : j<n then A n j*invTable A j k else 0
+termination_by n
+end Original360753
+
+
+namespace Original360753
 
 open Polynomial Finset
 
@@ -351,8 +379,181 @@ theorem column_exact (k : ℕ) :
     column (invTable (raw 1)) k = (1-PowerSeries.X)*column (invTable (raw 0)) k := by
   rw [raw_inverses.1,raw_inverses.2];exact column_formula k
 
-end OMA.S_oeis_a360753
+end Original360753
 
-open OMA.S_oeis_a360753 in
-theorem OMA.solution : type_of% @OMA.S_oeis_a360753.main :=
-  ⟨first_exact,second_exact,column_exact⟩
+namespace Original360753
+open Polynomial Finset
+open OMA.S_oeis_a360753 (A B T T_inv t A354795)
+
+private def weight : ℕ → ℚ
+  | 0 => 0
+  | j+1 => (j:ℚ)+2
+
+private noncomputable def fallingPoly : ℕ → P
+  | 0 => 1
+  | j+1 => (X-C (weight j))*fallingPoly j
+
+private lemma fall_degree (j : ℕ) : (fallingPoly j).degree=j := by
+  induction j with
+  | zero => simp [fallingPoly]
+  | succ j ih => rw [fallingPoly,degree_mul,degree_X_sub_C,ih];push_cast;ac_rfl
+
+private noncomputable def falling : Seq := ⟨fallingPoly,fall_degree⟩
+
+private lemma fall_monic (j : ℕ) : (fallingPoly j).Monic := by
+  induction j with
+  | zero => simp [fallingPoly]
+  | succ j ih => exact (monic_X_sub_C _).mul ih
+
+private lemma fall_diag (j : ℕ) : (fallingPoly j).coeff j=1 := by
+  have hn : (fallingPoly j).natDegree=j := natDegree_eq_of_degree_eq_some (fall_degree j)
+  simpa only [←hn] using (fall_monic j).coeff_natDegree
+
+private lemma fall_high (j k : ℕ) (h : j<k) : (fallingPoly j).coeff k=0 := by
+  exact coeff_eq_zero_of_natDegree_lt ((natDegree_eq_of_degree_eq_some (fall_degree j)) ▸ h)
+
+private lemma x_fall (j : ℕ) : X*falling j=falling (j+1)+weight j • falling j := by
+  change X*fallingPoly j=(X-C (weight j))*fallingPoly j+_
+  rw [smul_eq_C_mul];ring
+
+private lemma x_rise (j : ℕ) : X*rising j=rising (j+1)+(-(j:ℚ)) • rising j := by
+  change X*rise j=rise j*(X+C (j:ℚ))+_
+  rw [smul_eq_C_mul];simp only [map_neg];ring
+
+private noncomputable def read (F : Seq) (k : ℕ) : P →ₗ[ℚ] ℚ := (basis F).coord k
+
+private lemma read_apply (F : Seq) (k : ℕ) (p : P) : read F k p=coord F p k := rfl
+
+private lemma coords_succ (F : Seq) (w : ℕ → ℚ)
+    (law : ∀ j,X*F j=F (j+1)+w j • F j) (p : P) (k : ℕ) :
+    coord F (X*p) (k+1)=coord F p k + w (k+1)*coord F p (k+1) := by
+  have eq : (read F (k+1)).comp (LinearMap.mulLeft ℚ X)=
+      read F k + w (k+1) • read F (k+1) := by
+    apply (basis F).ext
+    intro j
+    simp only [basis_val,LinearMap.comp_apply,LinearMap.mulLeft_apply,law,map_add,map_smul,
+      LinearMap.add_apply,LinearMap.smul_apply,read_apply,coord_self,smul_eq_mul]
+    by_cases h : j=k
+    · subst j;simp
+    · by_cases e : j=k+1
+      · subst j;simp
+      · simp [h,e]
+  exact DFunLike.congr_fun eq p
+
+private lemma coords_zero (F : Seq) (w : ℕ → ℚ)
+    (law : ∀ j,X*F j=F (j+1)+w j • F j) (p : P) :
+    coord F (X*p) 0=w 0*coord F p 0 := by
+  have eq : (read F 0).comp (LinearMap.mulLeft ℚ X)=w 0 • read F 0 := by
+    apply (basis F).ext
+    intro j
+    simp only [basis_val,LinearMap.comp_apply,LinearMap.mulLeft_apply,law,map_add,map_smul,
+      LinearMap.smul_apply,read_apply,coord_self,smul_eq_mul]
+    by_cases h:j=0 <;> simp [h]
+  exact DFunLike.congr_fun eq p
+
+private lemma A_coord (n k : ℕ) : (A n k : ℚ)=coord falling (X^n) k := by
+  induction n generalizing k with
+  | zero =>
+    change _=coord falling (X^0) _
+    rw [pow_zero];change _=coord falling (falling 0) k
+    rw [coord_self];cases k <;> simp [A]
+  | succ n ih =>
+    rw [pow_succ']
+    cases k with
+    | zero => rw [coords_zero falling weight x_fall];simp [A,weight]
+    | succ k => rw [coords_succ falling weight x_fall,←ih,←ih]
+                simp [A,weight]
+
+private lemma A_diag (n : ℕ) : A n n=1 := by
+  have front (i j : ℕ) (h : i<j) : A i j=0 := by
+    induction i generalizing j with
+    | zero => cases j <;> simp_all [A]
+    | succ i ih => cases j with
+                   | zero => omega
+                   | succ j => simp [A,ih j (by omega),ih (j+1) (by omega)]
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [A,ih,front n (n+1) (by omega)]
+
+private lemma B_coeff (n c : ℕ) : (B n c:ℚ)=(fallingPoly n).coeff c := by
+  induction n using Nat.strong_induction_on generalizing c with
+  | h n ih =>
+    rw [B]
+    by_cases low : n<c
+    · simp [low,fall_high n c low]
+    rw [if_neg low]
+    by_cases diag:n=c
+    · subst c;simp [fall_diag]
+    rw [if_neg diag]
+    have rec := reconstruction falling (X^n) n (by rw [degree_X_pow];exact_mod_cast Nat.lt_succ_self n)
+    apply_fun (fun p : P => p.coeff c) at rec
+    simp only [finsetSum_coeff,coeff_smul,smul_eq_mul,← A_coord,coeff_X_pow] at rec
+    rw [sum_range_succ,A_diag] at rec
+    have jterm (j : Fin n) :
+        ((if c≤j.val then A n j.val*B j.val c else 0 : ℤ):ℚ)=
+          (A n j.val:ℚ)*(fallingPoly j.val).coeff c := by
+      by_cases hj:c≤j.val
+      · simp [hj,ih j j.isLt c]
+      · simp [hj,fall_high j c (by omega)]
+    push_cast
+    rw [← Fin.sum_univ_eq_sum_range] at rec
+    change (∑ j : Fin n,(A n j:ℚ)*(fallingPoly j).coeff c)+(1:ℤ)*(fallingPoly n).coeff c =
+      (if n=c then 1 else 0) at rec
+    simp [diag] at rec
+    simp_rw [jterm];linarith
+
+private noncomputable def entry (s d r : ℕ) : ℚ := coord falling (X^s * falling d) r
+
+private lemma entry_succ (s d r : ℕ) :
+    entry (s+1) d r=entry s (d+1) r+weight d * entry s d r := by
+  have eq : X^(s+1)*falling d=X^s*falling (d+1)+weight d • (X^s*falling d) := by
+    rw [pow_succ,mul_assoc,x_fall,mul_add,smul_eq_C_mul,smul_eq_C_mul];ring
+  change read falling r _=_
+  rw [eq,map_add,map_smul];rfl
+
+private lemma entry_out (s d r : ℕ) (hr : r<d) : entry s d r=0 := by
+  induction s generalizing d with
+  | zero => simp [entry,coord_self,hr.ne']
+  | succ s ih => rw [entry_succ,ih (d+1) (by omega),ih d hr];ring
+
+private lemma coord_shift_succ (m r k : ℕ) :
+    coord rising ((X+C ((r:ℚ)+1))^(m+1)) (k+1) =
+      coord rising ((X+C ((r:ℚ)+1))^m) k+
+      ((r:ℚ)-k)*coord rising ((X+C ((r:ℚ)+1))^m) (k+1) := by
+  rw [pow_succ',add_mul,←smul_eq_C_mul]
+  change read rising (k+1) (_+_) = _
+  rw [map_add,map_smul];simp only [read_apply,smul_eq_mul,coords_succ rising _ x_rise];push_cast;ring
+
+private lemma coord_shift_zero (m r : ℕ) :
+    coord rising ((X+C ((r:ℚ)+1))^(m+1)) 0 =
+      ((r:ℚ)+1)*coord rising ((X+C ((r:ℚ)+1))^m) 0 := by
+  rw [pow_succ',add_mul,←smul_eq_C_mul]
+  change read rising 0 (_+_) = _
+  rw [map_add,map_smul];simp [read_apply,coords_zero rising _ x_rise]
+
+private lemma entry_shift (s d k : ℕ) (hd : 0<d) :
+    entry s d (d+k)=coord rising ((X+C ((d+k:ℕ):ℚ)+1)^s) k := by
+  induction s generalizing d k with
+  | zero =>
+    simp only [entry,pow_zero,one_mul,coord_self]
+    change _=coord rising (rising 0) k
+    rw [coord_self];cases k <;> simp
+  | succ s ih =>
+    have shift (r : ℕ) : X+C (r:ℚ)+1=(X+C ((r:ℚ)+1):P) := by simp [add_assoc]
+    have w : weight d=(d:ℚ)+1 := by cases d <;> simp_all [weight] <;> ring
+    rw [entry_succ,w]
+    cases k with
+    | zero =>
+      simp only [Nat.add_zero]
+      rw [entry_out _ (d+1) d (by omega),zero_add,shift,coord_shift_zero]
+      simpa [shift] using congrArg (((d:ℚ)+1)*·) (ih d 0 hd)
+    | succ k =>
+      have hi := ih (d+1) k (by omega)
+      rw [show d+1+k=d+(k+1) by omega] at hi
+      rw [hi,ih d (k+1) hd,shift,coord_shift_succ]
+      simp only [shift];push_cast;ring
+
+end Original360753
+
+theorem OMA.solution : type_of% @OMA.S_oeis_a360753.main := by
+  exact Original360753.registered_formula
