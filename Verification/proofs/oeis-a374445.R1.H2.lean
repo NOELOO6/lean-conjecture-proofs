@@ -21,6 +21,6 @@ theorem hit {S : Finset ℕ} (h : (fun S : Finset ℕ => ∀ N, ∃ n ≥ N, (((
 
 end PrimorialWalk
 
-theorem OMA.proof : OMA.R_oeis_a374445_R1.H2 := by
+theorem OMA.solution : OMA.R_oeis_a374445_R1.H2 := by
   intro S hS x hx he
   exact PrimorialWalk.hit hS hx he
