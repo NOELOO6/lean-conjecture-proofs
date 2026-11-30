@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **215 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **216 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 LeftToSolve tracks first-solve credit and pull requests separately. The submission index links every numbered entry to its published result, registry status and available proof PR. [Submission index](LEFTTOSOLVE.md)
 
@@ -221,6 +221,7 @@ LeftToSolve tracks first-solve credit and pull requests separately. The submissi
 | #213 | MO382503 · A test for double-Schur content-product expansions | Enumerative combinatorics | Criterion and disproof | [Read solution](solutions/MO382503.md) |
 | #214 | MO482878 · A rectangular sum of symplectic Schur dimensions | Enumerative combinatorics | Proof | [Read solution](solutions/MO482878.md) |
 | #215 | MO435254 · A closed determinant for the self-conjugate Schur sum | Enumerative combinatorics | Proof | [Read solution](solutions/MO435254.md) |
+| #216 | MO300511 · A positive evaluation of the second Schur derivative | Enumerative combinatorics | Proof | [Read solution](solutions/MO300511.md) |
 
 ## Mathematical fields
 
@@ -229,7 +230,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Mathematical field | Problems |
 | --- | ---: |
 | Number theory | 62 |
-| Enumerative combinatorics | 72 |
+| Enumerative combinatorics | 73 |
 | Graph theory | 17 |
 | Discrete geometry | 13 |
 | Analysis | 10 |
@@ -239,7 +240,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 6 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **215** |
+| **Total** | **216** |
 
 ## Related work
 

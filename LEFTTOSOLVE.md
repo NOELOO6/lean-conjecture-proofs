@@ -20,6 +20,10 @@ A further 43 problem IDs have published work outside the numbered catalogue. The
 
 The earlier submission snapshot covers 99 registered OEIS entries from 28–29 November. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).
 
+## MO300511 · A positive evaluation of the second Schur derivative
+
+Half the second Euler derivative at the unit point is a positive sum of binomial coefficients weighted by interlacing-chain multiplicities. [Explanation and Lean proof](solutions/MO300511.md) · [Upstream submission](https://github.com/lefttosolve2/open-math-agents/pull/142577)
+
 ## MO435254 · A closed determinant for the self-conjugate Schur sum
 
 One marked determinant evaluates the tableau-weighted sum over all self-conjugate Schur polynomials in every finite alphabet. [Explanation and Lean proof](solutions/MO435254.md) · [Upstream submission](https://github.com/lefttosolve2/open-math-agents/pull/142198)
