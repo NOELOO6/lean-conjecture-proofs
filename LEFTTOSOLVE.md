@@ -2,6 +2,10 @@
 
 The earlier submission snapshot covers 99 registered OEIS entries from 28–29 November. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).
 
+## MO474865 · Binary moments and Stirling numbers
+
+Kurkov’s recurrence gives the proposed square-root generating function at $q=2$ and the stated exponential series for every positive $q$. The proof constructs the sequence and establishes uniqueness. [Explanation and Lean proof](solutions/MO474865.md) · [Upstream certificate](https://github.com/lefttosolve2/open-math-agents/pull/113558#issuecomment-7267224009)
+
 ## MO414165 · A Schur content identity
 
 For the ordinary Schur specialization, the two sides at the partition $(2)$ have coefficients 43 and 2 at degree three in $1/N$. The edited skew-tableau formula also fails there. [Explanation and Lean disproof](solutions/MO414165.md) · [Upstream certificate](https://github.com/lefttosolve2/open-math-agents/pull/114786#issuecomment-7267508028)
