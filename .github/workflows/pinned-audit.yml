@@ -7,10 +7,19 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 65e063b1636c122154af9a418835b749e46c8673
+          path: oma
+          sparse-checkout: |
+            data
+            tools
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -25,16 +34,76 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
-        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Algebra.BigOperators.Intervals Mathlib.Algebra.CharP.Two Mathlib.Algebra.Order.Ring.Nat Mathlib.Data.Finset.Card Mathlib.Data.Finset.Max Mathlib.Data.Nat.Dist Mathlib.Data.Nat.Find Mathlib.Data.Nat.ModEq Mathlib.Data.Nat.Sqrt Mathlib.Data.ZMod.Basic Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.LinearAlgebra.Matrix.ToLin Mathlib.Tactic
-      - name: Check CubeTailBundle
+        run: lake exe cache get Mathlib
+      - name: Verify oeis-a144841
         if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/CubeTailBundle.lean"
-      - name: Check LightsMultiplicityBundle
+        working-directory: oma
+        run: |
+          mkdir -p statements proofs
+          cp ../Verification/statements/oeis-a144841.lean statements/
+          cp ../Verification/proofs/oeis-a144841.lean proofs/
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          tools/check.sh proofs/oeis-a144841.lean
+      - name: Verify oeis-a227370
         if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/LightsMultiplicityBundle.lean"
-      - name: Check CubeSearch
+        working-directory: oma
+        run: |
+          mkdir -p statements proofs
+          cp ../Verification/statements/oeis-a227370.lean statements/
+          cp ../Verification/proofs/oeis-a227370.lean proofs/
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          tools/check.sh proofs/oeis-a227370.lean
+      - name: Verify oeis-a319316
         if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/CubeSearch.lean"
+        working-directory: oma
+        run: |
+          mkdir -p statements proofs
+          cp ../Verification/statements/oeis-a319316.lean statements/
+          cp ../Verification/proofs/oeis-a319316.lean proofs/
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          tools/check.sh proofs/oeis-a319316.lean
+      - name: Verify oeis-a357990
+        if: always() && !cancelled()
+        working-directory: oma
+        run: |
+          mkdir -p statements proofs
+          cp ../Verification/statements/oeis-a357990.lean statements/
+          cp ../Verification/proofs/oeis-a357990.lean proofs/
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          tools/check.sh proofs/oeis-a357990.lean
+      - name: Verify oeis-a109035
+        if: always() && !cancelled()
+        working-directory: oma
+        run: |
+          mkdir -p statements proofs
+          cp ../Verification/statements/oeis-a109035.lean statements/
+          cp ../Verification/proofs/oeis-a109035.lean proofs/
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          tools/check.sh proofs/oeis-a109035.lean
+      - name: Verify oeis-a109037
+        if: always() && !cancelled()
+        working-directory: oma
+        run: |
+          mkdir -p statements proofs
+          cp ../Verification/statements/oeis-a109037.lean statements/
+          cp ../Verification/proofs/oeis-a109037.lean proofs/
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          tools/check.sh proofs/oeis-a109037.lean
+      - name: Verify oeis-a109038
+        if: always() && !cancelled()
+        working-directory: oma
+        run: |
+          mkdir -p statements proofs
+          cp ../Verification/statements/oeis-a109038.lean statements/
+          cp ../Verification/proofs/oeis-a109038.lean proofs/
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          tools/check.sh proofs/oeis-a109038.lean
+      - name: Verify oeis-a276051
+        if: always() && !cancelled()
+        working-directory: oma
+        run: |
+          mkdir -p statements proofs
+          cp ../Verification/statements/oeis-a276051.lean statements/
+          cp ../Verification/proofs/oeis-a276051.lean proofs/
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          tools/check.sh proofs/oeis-a276051.lean
