@@ -14,6 +14,16 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
+          repository: lefttosolve2/open-math-agents
+          ref: 575536a195c9f6bd492e6b51b04aabb17005a414
+          path: oma
+          sparse-checkout: |
+            data
+            tools
+            content/proposals
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
           repository: google-deepmind/formal-conjectures
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal-conjectures
@@ -26,7 +36,39 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib
-      - name: Check MO382934
+      - name: Verify mo-496970
         if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/MO382934.lean"
+        working-directory: oma
+        run: |
+          mkdir -p statements reductions proofs
+          cp ../Verification/statements/mo-496970.lean statements/mo-496970.lean
+          cp ../Verification/proofs/mo-496970.lean proofs/mo-496970.lean
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          cat > /tmp/math-log-init <<'MATHLOG'
+          trap 'if [[ -n "${SUB:-}" ]]; then printf "%s\n" "${LOG:-}" > /tmp/lean-compiler.txt; fi' EXIT
+          MATHLOG
+          result=0
+          BASH_ENV=/tmp/math-log-init tools/check.sh proofs/mo-496970.lean /tmp/mo-496970.json || result=$?
+          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/mo-496970.json | head -110
+          exit "$result"
+      - name: Verify proposed statement mo-496970
+        if: always() && !cancelled()
+        working-directory: oma
+        run: |
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          cat > /tmp/math-log-init <<'MATHLOG'
+          trap 'if [[ -n "${SUB:-}" ]]; then printf "%s\n" "${LOG:-}" > /tmp/lean-compiler.txt; fi' EXIT
+          MATHLOG
+          result=0
+          tools/check.sh statements/mo-496970.lean /tmp/mo-496970-parent.json || result=$?
+          jq -c '{file,verdict,reason}' /tmp/mo-496970-parent.json
+          exit "$result"
+      - name: Retain complete checker verdicts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recognition-transfer-verdicts
+          path: |
+            /tmp/oeis-*.json
+            /tmp/mo-*.json
+            /tmp/lean-compiler.txt
