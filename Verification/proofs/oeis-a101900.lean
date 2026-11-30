@@ -778,12 +778,13 @@ private theorem in_middle (l : List ℕ) (x : ℕ) (m t : List ℕ) (P : ℕ →
   have at_k (k : ℕ) (lo : l.length < k) (hi : k < (l++x::m).length) :
       value ((l++x::m)++t) k = value m (k-l.length-1) := by
     obtain ⟨j,eq⟩ : ∃ j, k-l.length=j+1 := ⟨k-l.length-1,by omega⟩
-    simp [value,List.getElem?_append_left hi,List.getElem?_append_right lo.le,eq]
+    have hj : j < m.length := by simp at hi; omega
+    simp [value,List.getElem?_append_left hi,List.getElem?_append_right lo.le,eq,List.getElem?_append_left hj]
   constructor
   · rintro ⟨k,lo,hi,q⟩
     rw [at_k k lo hi] at q
-    have hk : k-l.length-1<m.length := by simp at hi; omega
-    exact ⟨_,val_get m _ hk ▸ List.getElem_mem ..,q⟩
+    have hk : k-l.length-1 < m.length := by simp at hi; omega
+    exact ⟨_,by rw [val_get m _ hk]; exact List.getElem_mem ..,q⟩
   · rintro ⟨z,hz,q⟩
     obtain ⟨j,hj,rfl⟩ := List.mem_iff_getElem.mp hz
     let k := l.length+1+j
@@ -810,7 +811,7 @@ private theorem compare_cuts (l : List ℕ) (x : ℕ) (m : List ℕ) (y : ℕ) (
       (∃ k, l.length<k ∧ k<(l++x::m).length ∧ x<value ((l++x::m)++y::t) k)) ↔
     ((∃ z∈l,y<z ∧ z<x) ∨ ∃ z∈m,x<z) := by
   apply or_congr
-  · rw [List.append_assoc]; exact in_before _ _ _
+  · rw [List.append_assoc]; exact in_before l ((x::m)++y::t) (fun z => y<z ∧ z<x)
   · exact in_middle _ _ _ _ _
 
 private theorem indexed_iff (w : List ℕ) : indexed w ↔ avoids w := by
@@ -818,7 +819,7 @@ private theorem indexed_iff (w : List ℕ) : indexed w ↔ avoids w := by
   · intro h pre y t hw l x m hp inv
     subst pre; subst w
     obtain ⟨a,b⟩ := endpoints l x m y t
-    have q:=h l.length (l++x::m).length (by simp;omega) (by simp;omega) (by simpa [a,b] using inv)
+    have q:=h l.length (l++x::m).length (by simp <;> omega) (by simp <;> omega) (by rw [a,b]; exact inv)
     rw [a,b] at q
     exact (compare_cuts ..).mp q
   · intro h i j ij jw inv
@@ -840,15 +841,19 @@ private theorem preserved {n : ℕ} (p : Equiv.Perm (Fin n)) : avoids (word p) �
   constructor
   · intro h a b ab ba
     have ne : (p b).val<(word p).length := by simpa [word] using (p b).isLt
-    have inv : value (word p) (p b).val < value (word p) (p a).val := by simpa only [position,Equiv.symm_apply_apply] using ba
+    have inv : value (word p) (p b).val < value (word p) (p a).val := by
+      simpa only [position,Equiv.symm_apply_apply,Fin.lt_def] using ba
     rcases h _ _ ab ne inv with ⟨k,hk,hb,ha⟩|⟨k,ha,hb,hz⟩
     · let z : Fin n := ⟨k,lt_trans hk (p a).isLt⟩
-      refine Or.inl ⟨p.symm z,?_,?_,by simpa [z] using hk⟩
-      · simpa only [←position p z,position,Equiv.symm_apply_apply] using hb
-      · simpa only [←position p z,position,Equiv.symm_apply_apply] using ha
+      have kv : value (word p) k=(p.symm z).val := position p z
+      simp only [kv,position,Equiv.symm_apply_apply] at hb ha
+      exact Or.inl ⟨p.symm z,by simpa only [Fin.lt_def] using hb,
+        by simpa only [Fin.lt_def] using ha,by simpa [Fin.lt_def,z] using hk⟩
     · let z : Fin n := ⟨k,lt_trans hb (p b).isLt⟩
-      refine Or.inr ⟨p.symm z,?_,by simpa [z] using ha,by simpa [z] using hb⟩
-      simpa only [←position p z,position,Equiv.symm_apply_apply] using hz
+      have kv : value (word p) k=(p.symm z).val := position p z
+      simp only [kv,position,Equiv.symm_apply_apply] at hz
+      exact Or.inr ⟨p.symm z,by simpa only [Fin.lt_def] using hz,
+        by simpa [Fin.lt_def,z] using ha,by simpa [Fin.lt_def,z] using hb⟩
   · intro h i j ij jw inv
     let y : Fin n := ⟨j,by simpa [word] using jw⟩
     let x : Fin n := ⟨i,lt_trans ij y.isLt⟩
@@ -857,10 +862,10 @@ private theorem preserved {n : ℕ} (p : Equiv.Perm (Fin n)) : avoids (word p) �
     change value (word p) i = _ at hx
     change value (word p) j = _ at hy
     rw [hx,hy] at inv ⊢
-    rcases h (p.symm x) (p.symm y) (by simpa only [Equiv.apply_symm_apply] using ij) inv with
+    rcases h (p.symm x) (p.symm y) (by simpa [Fin.lt_def,x,y] using ij) inv with
       ⟨z,byz,bzx,before⟩|⟨z,axz,after,before⟩
-    · exact Or.inl ⟨(p z).val,by simpa [x] using before,by simpa [position] using byz,by simpa [position] using bzx⟩
-    · exact Or.inr ⟨(p z).val,by simpa [x] using after,by simpa [y] using before,by simpa [position] using axz⟩
+    · exact Or.inl ⟨(p z).val,by simpa [Fin.lt_def,x] using before,by simpa [Fin.lt_def,position] using byz,by simpa [Fin.lt_def,position] using bzx⟩
+    · exact Or.inr ⟨(p z).val,by simpa [Fin.lt_def,x] using after,by simpa [Fin.lt_def,y] using before,by simpa [Fin.lt_def,position] using axz⟩
 
 private abbrev Words (n : ℕ) := {l : List ℕ // l ∈ (List.range n).permutations}
 private theorem word_valid {n : ℕ} (p : Equiv.Perm (Fin n)) : word p ∈ (List.range n).permutations := by
@@ -879,8 +884,8 @@ private noncomputable def wordEquiv (n : ℕ) : Equiv.Perm (Fin n) ≃ Words n :
   · intro p q eq
     have v := congrArg Subtype.val eq
     have f := List.ofFn_injective v
-    have sy : p.symm = q.symm := by ext i; exact Fin.ext (congrFun f i)
-    exact Equiv.symm_injective sy
+    have sy : p.symm = q.symm := by ext i; exact congrFun f i
+    simpa using congrArg (fun e : Equiv.Perm (Fin n) => e.symm) sy
   · rintro ⟨l,hl⟩
     have perm := List.mem_permutations.mp hl
     have len : l.length=n := by simpa using perm.length_eq
@@ -924,7 +929,9 @@ private theorem triangles (n : ℕ) : ∀ k, hanna n k=triangle n k := by
         rw [hanna,triangle]
         simp only [Nat.succ_ne_zero, dite_false, ite_false, Nat.succ_le_succ_iff,Nat.succ_sub_succ_eq_sub,Nat.add_sub_cancel]
         split_ifs with h
-        · apply Finset.sum_congr rfl; intro j _
+        · simp only [Nat.sub_zero]
+          apply congrArg (fun f : Fin (n-k+1) → ℤ => ∑ j, f j)
+          funext j
           rw [ih (n-k) (by omega), ih (j.val+k) (by have := j.isLt;omega)]
         · rfl
       intro k
