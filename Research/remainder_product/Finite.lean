@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Data.Nat.Choose.Factorization
+import Mathlib.NumberTheory.PrimeCounting
+import Mathlib.NumberTheory.LucasPrimality
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # Finite part of the completeness proof for OEIS A180493
@@ -876,7 +880,9 @@ private theorem small_0 (p : ℕ) (hp : p.Prime) (hl : 0 ≤ p) (hu : p < 251) :
     (dividesFactorial p ↔ p.primeCounting' + 1 ∈ listedIndices) := by
   by_cases h_48 : p < 48
   · have h := block_0 ⟨p-0, by omega⟩
-    simpa only [Fin.val_mk, show 0 + (p-0) = p by omega] using h hp
+    have hval : 0 + (p-0) = p := by omega
+    simp only [Fin.val_mk, hval] at h
+    exact h hp
   by_cases h_96 : p < 96
   · have h := block_48 ⟨p-48, by omega⟩
     have hval : 48 + (p-48) = p := by omega

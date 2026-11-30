@@ -20,4 +20,4 @@ jobs:
       - name: Fetch pinned Mathlib objects
         run: lake exe cache get Mathlib
       - name: Kernel-check the finite classification
-        run: lake env lean -j1 -M 6200 Research/remainder_product/Finite.lean
+        run: lake env lean -j1 --profile Research/remainder_product/Finite.lean
