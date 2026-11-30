@@ -71,7 +71,7 @@ theorem period_pos {ks} (hs : separated ks = true) : 0 < period ks := by
 
 theorem misses_period (ks : List ℕ) (i : ℕ) : misses ks (i%period ks) = misses ks i := by
   unfold misses
-  apply List.all_congr
+  apply List.all_congr rfl
   intro k hk
   have hh : good k (i % period ks) = good k i := by
     rw [← good_mod k (i%period ks), Nat.mod_mod_of_dvd _ (dvd_period hk), good_mod]
@@ -92,7 +92,7 @@ theorem holes_bound (ks : List ℕ) (sep : separated ks = true) : (holes ks).car
       simp only [misses,List.all_cons,Bool.and_eq_true,Bool.not_eq_true'] at h
       apply Finset.mem_product.mpr
       constructor
-      · exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (Nat.mod_lt _ hm),by simpa [good_mod] using h.1⟩
+      · exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (Nat.mod_lt _ hm),by change good k (i%(k^2)) = false; rw [good_mod]; exact h.1⟩
       · exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (Nat.mod_lt _ ht),by rw [misses_period]; exact h.2⟩
     have inj : Set.InjOn code (holes (k::ks) : Set ℕ) := by
       intro a ha b hb h
@@ -122,6 +122,34 @@ theorem exceptions_per_block (ks : List ℕ) (sep : separated ks = true) (t : �
     cases eq : good k (t*period ks+i) with
     | false => rfl
     | true => exact (h.2 (realizes _ _ (large k hk).1 (by have := (large k hk).2; omega) eq)).elim
-  rwa [← misses_period, Nat.mul_add_mod_self_left, Nat.mod_eq_of_lt h.1] at nope
+  rwa [← misses_period, Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt h.1] at nope
+
+/-- The same bound holds on every complete block in a progression with coprime stride. -/
+theorem exceptions_in_progression (ks : List ℕ) (sep : separated ks = true)
+    (a s : ℕ) (cop : (period ks).Coprime s) (large : ∀ k ∈ ks, 0 < k ∧ k ≤ a) :
+    Set.ncard {i : ℕ | i < period ks ∧ ¬ Has (a+s*i)} ≤ bound ks := by
+  classical
+  let exceptions := (Finset.range (period ks)).filter fun i => ¬ Has (a+s*i)
+  have hset : {i : ℕ | i < period ks ∧ ¬ Has (a+s*i)} = (exceptions : Set ℕ) := by
+    ext; simp [exceptions]
+  rw [hset,Set.ncard_coe_finset]
+  apply le_trans _ (holes_bound ks sep)
+  let code := fun i : ℕ => (a+s*i) % period ks
+  apply Finset.card_le_card_of_injOn code
+  · intro i hi
+    refine Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (Nat.mod_lt _ (period_pos sep)),?_⟩
+    change misses ks ((a+s*i)%period ks) = true
+    rw [misses_period]
+    simp only [misses,List.all_eq_true,Bool.not_eq_true']
+    intro k hk
+    have hn := (Finset.mem_filter.mp hi).2
+    cases eq : good k (a+s*i) with
+    | false => rfl
+    | true => exact (hn (realizes _ _ (large k hk).1 (by have := (large k hk).2; omega) eq)).elim
+  · intro i hi j hj hij
+    have h : a+s*i ≡ a+s*j [MOD period ks] := hij
+    have h' := Nat.ModEq.cancel_left_of_coprime cop (Nat.ModEq.add_left_cancel' a h)
+    exact h'.eq_of_lt_of_lt (Finset.mem_range.mp (Finset.mem_filter.mp hi).1)
+      (Finset.mem_range.mp (Finset.mem_filter.mp hj).1)
 
 end ContinuedFractionSieve
