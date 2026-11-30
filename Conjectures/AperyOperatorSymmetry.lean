@@ -56,6 +56,6 @@ theorem translate_at_root (b c a t : K) (root : t^3+b*t^2+c*t=0) (f : K[X]) :
       map_mul, map_pow, Polynomial.C_ofNat]
     linear_combination h
   simp only [op, map_add, shift_derivative, taylor_mul, cubic, taylor_X, taylor_C]
-  rw [map_add, add_assoc]
+  rw [add_assoc X (C t) (C a)]
 
 end AperyODE
