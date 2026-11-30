@@ -2,6 +2,10 @@
 
 The earlier submission snapshot covers 99 registered OEIS entries from 28–29 November. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).
 
+## MO490937 · Colored Schröder paths
+
+The continued fraction counts the proposed colorings for nonnegative palettes and gives the signed weight sum for integer weights. The signed certificate passed the pinned verifier. [Explanation and Lean proof](solutions/MO490937.md) · [Statement and proof submission](https://github.com/lefttosolve2/open-math-agents/pull/134434)
+
 ## MO474865 · Binary moments and Stirling numbers
 
 Kurkov’s recurrence gives the proposed square-root generating function at $q=2$ and the stated exponential series for every positive $q$. The proof constructs the sequence and establishes uniqueness. [Explanation and Lean proof](solutions/MO474865.md) · [Upstream certificate](https://github.com/lefttosolve2/open-math-agents/pull/113558#issuecomment-7267224009)
