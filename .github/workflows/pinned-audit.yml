@@ -42,6 +42,12 @@ jobs:
         working-directory: oma
         run: |
           export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          python - <<'REPORT'
+          from pathlib import Path
+          p=Path('tools/check.sh')
+          s=p.read_text().replace('rm -f "$SUB"', 'printf \'%s\\n\' "$LOG" | grep -A 8 -E \':[0-9]+:[0-9]+: error:\' | head -150 || true\nrm -f "$SUB"')
+          p.write_text(s)
+          REPORT
           for statement in statements/*.lean; do
             tools/check.sh "$statement"
           done
