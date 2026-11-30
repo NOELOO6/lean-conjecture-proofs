@@ -38,7 +38,8 @@ theorem holes_bound (s : Finset Nat.Primes) (r : Nat.Primes → ℕ)
       refine ⟨Finset.mem_range.mpr (Nat.mod_lt _ (period_pos s)),?_⟩
       intro q hq
       change i % period s % q.val ≠ r q
-      rw [Nat.mod_mod_of_dvd _ (Finset.dvd_prod_of_mem _ hq)]
+      have hd : q.val ∣ period s := Finset.dvd_prod_of_mem (fun u : Nat.Primes => u.val) hq
+      rw [Nat.mod_mod_of_dvd i hd]
       exact h q (Finset.mem_insert_of_mem hq)
     have inj : Set.InjOn code (holes (insert p s) r : Set ℕ) := by
       intro a ha b hb h
@@ -69,7 +70,8 @@ theorem prefix_bound (E : Set ℕ) [DecidablePred (· ∈ E)] (r : Nat.Primes �
     refine Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (Nat.mod_lt _ (period_pos s)),?_⟩
     intro p hp
     change i % period s % p.val ≠ r p
-    rw [Nat.mod_mod_of_dvd _ (Finset.dvd_prod_of_mem _ hp)]
+    have hd : p.val ∣ period s := Finset.dvd_prod_of_mem (fun u : Nat.Primes => u.val) hp
+    rw [Nat.mod_mod_of_dvd i hd]
     exact avoid i hE p
   have inj : Set.InjOn code ((range N).filter (· ∈ E) : Set ℕ) := by
     intro a _ b _ h
@@ -121,7 +123,7 @@ theorem arbitrarily_thin (ε : ℝ) (he : 0 < ε) :
     intro p _
     have hpos : (0:ℝ) < p.val := by exact_mod_cast p.property.pos
     rw [Nat.cast_sub p.property.one_lt.le]; push_cast
-    field_simp; ring
+    field_simp <;> ring
   apply (div_lt_iff₀ hm).mp
   rw [ratio]
   by_contra! h
