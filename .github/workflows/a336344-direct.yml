@@ -1,0 +1,22 @@
+name: Reproduce every prime-denominator count directly
+on:
+  push:
+    branches: [research/a336344-direct-check]
+permissions:
+  contents: read
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        limits: ['3 511','512 1023','1024 1535','1536 2047','2048 2559','2560 3071','3072 3583','3584 4095']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Cross-check the published counts by direct squaring
+        run: |
+          g++ -O3 -std=c++20 -Wall -Wextra Verification/continued/independent.cpp -o /tmp/direct
+          /tmp/direct ${{ matrix.limits }} Verification/continued/prime-counts.txt
