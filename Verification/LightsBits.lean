@@ -68,8 +68,8 @@ theorem poly_trim (s : Bits) : poly (trim s)=poly s := by
     | true => simp [trim,poly,ih]
     | false =>
       cases h : trim s with
-      | nil => simp [h,poly] at ih; simp [trim,h,poly,←ih]
-      | cons x xs => simp [trim,h,poly,←ih]
+      | nil => simp [h,poly] at ih; simp [trim,h,poly,bit,←ih]
+      | cons x xs => simp [trim,h,poly,bit,←ih]
 
 def plus : Bits → Bits → Bits
   | [],t => t
@@ -124,8 +124,111 @@ theorem short_ne {g r : Bits} (gdeg : ℕ) (hd : (poly g).natDegree=gdeg)
   have lt := natDegree_le_of_dvd dvd hn
   have cz : (poly r).coeff (poly r).natDegree=0 := by
     rw [coeff,digit_out _ _ (by omega)]; rfl
-  exact (leadingCoeff_ne_zero.mpr hn) ((coeff_natDegree _).symm.trans cz)
+  exact (leadingCoeff_ne_zero.mpr hn) (coeff_natDegree.symm.trans cz)
 
+def degreeCode : Bits → Option ℕ
+  | [] => none
+  | b::s => match degreeCode s with
+    | some k => some (k+1)
+    | none => if b then some 0 else none
+
+theorem degree_spec (s : Bits) :
+    match degreeCode s with
+    | none => ∀ i, digit s i=false
+    | some k => digit s k=true ∧ ∀ i, k<i → digit s i=false := by
+  induction s with
+  | nil => intro _; rfl
+  | cons b s ih =>
+    cases h : degreeCode s with
+    | none =>
+      rw [h] at ih
+      cases b with
+      | false =>
+        simp only [degreeCode,h,Bool.false_eq_true,if_false]
+        intro i; cases i with | zero => rfl | succ k => exact ih k
+      | true =>
+        simp only [degreeCode,h,if_true]
+        refine ⟨rfl,?_⟩
+        intro i hi
+        cases i with | zero => omega | succ k => exact ih k
+    | some k =>
+      rw [h] at ih
+      simp only [degreeCode,h]
+      refine ⟨ih.1,?_⟩
+      intro i hi
+      cases i with | zero => omega | succ t => exact ih.2 t (by omega)
+
+theorem poly_eq_zero_of_none {s : Bits} (h : degreeCode s=none) : poly s=0 := by
+  have sp := degree_spec s
+  rw [h] at sp
+  ext i
+  simp [coeff,sp,bit]
+
+theorem natDegree_of_some {s : Bits} {k : ℕ} (h : degreeCode s=some k) :
+    (poly s).natDegree=k := by
+  have sp := degree_spec s
+  rw [h] at sp
+  have c : (poly s).coeff k ≠ 0 := by simp [coeff,sp.1,bit]
+  apply Nat.le_antisymm _ (le_natDegree_of_ne_zero c)
+  apply natDegree_le_iff_coeff_eq_zero.mpr
+  intro i hi
+  simp [coeff,sp.2 i hi,bit]
+
+def subst (s x : Bits) : Bits := s.foldr (fun b rest =>
+  plus (if b then [true] else []) (times x rest)) []
+
+theorem poly_subst (s x : Bits) : poly (subst s x)=(poly s).comp (poly x) := by
+  induction s with
+  | nil => simp [subst,poly]
+  | cons b s ih =>
+    change poly (plus (if b then [true] else []) (times x (subst s x)))=_
+    cases b <;> simp [poly_plus,poly_times,poly,bit,ih,add_comp,mul_comp]
+
+def asNat : Bits → ℕ
+  | [] => 0
+  | a::s => a.toNat+2*asNat s
+
+def decode : ℕ → ℕ → Bits
+  | 0,_ => []
+  | n+1,k => decide (k%2=1)::decode n (k/2)
+
+theorem decode_asNat (s : Bits) : decode s.length (asNat s)=s := by
+  induction s with
+  | nil => rfl
+  | cons b s ih =>
+    cases b <;> simp [asNat,decode,ih,Nat.add_mul_div_left]
+
+theorem asNat_lt (s : Bits) : asNat s < 2^s.length := by
+  induction s with
+  | nil => decide
+  | cons b s ih =>
+    cases b <;> simp only [asNat,List.length_cons,pow_succ,Bool.toNat_false,Bool.toNat_true] <;> omega
+
+theorem digit_get (s : Bits) (i : ℕ) : digit s i = (s[i]?).getD false := by
+  induction s generalizing i with
+  | nil => simp [digit]
+  | cons b s ih => cases i <;> simp [digit,ih]
+
+theorem represent (p : K[X]) (h : p.natDegree<11) :
+    ∃ u : Fin 2048, poly (decode 11 u.val)=p := by
+  let v (i : Fin 11) := decide (p.coeff i.val=1)
+  let s := List.ofFn v
+  have len : s.length=11 := List.length_ofFn
+  have small := asNat_lt s
+  rw [len] at small
+  refine ⟨⟨asNat s,small⟩,?_⟩
+  rw [←len,decode_asNat]
+  ext k
+  rw [coeff]
+  by_cases hk : k<11
+  · have digitV : digit s k=v ⟨k,hk⟩ := by simp [digit_get,s,List.getElem?_ofFn,hk]
+    rw [digitV]
+    have eq : ∀ a : K, a=0 ∨ a=1 := by decide
+    rcases eq (p.coeff k) with h0 | h1 <;> simp [v,bit,h0,h1]
+  · rw [digit_out _ _ (by omega), coeff_eq_zero_of_natDegree_lt (by omega : p.natDegree<k)]
+    rfl
+
+#print axioms represent
 #print axioms mk_reduce
 #print axioms short_ne
 end LightsBits
