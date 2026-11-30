@@ -33,14 +33,14 @@ private theorem small_prime_bound {r p : ℕ} (hr : 0 < r) (hp : p.Prime) (hodd 
     simp only [Nat.add_sub_cancel_left]
     exact Nat.sub_eq_of_eq_add (by ring)
   have one : 1 ≡ (2^r)^2 [MOD 2^r+1] :=
-    (Nat.modEq_iff_dvd' (by positivity)).2 sq
+    (Nat.modEq_iff_dvd' (show 1 ≤ (2^r)^2 from Nat.pow_pos (Nat.two_pow_pos _))).2 sq
   have power : ((2^r)^2)^(p-1) = a^(2*r) := by
     dsimp [a]
     simp only [←pow_mul]
     congr 1
     ring
   have divides : 2^r+1 ∣ a^(2*r)-1 := by
-    apply (Nat.modEq_iff_dvd' (by positivity)).mp
+    apply (Nat.modEq_iff_dvd' (show 1 ≤ a^(2*r) from Nat.pow_pos (by omega))).mp
     simpa only [one_pow,power] using one.pow (p-1)
   have nz : a^(2*r)-1 ≠ 0 := by have := Nat.one_lt_pow (by omega : 2*r ≠ 0) ap; omega
   have v := Nat.factorization_le_iff_dvd (by positivity : 2^r+1 ≠ 0) nz |>.2 divides
@@ -57,14 +57,16 @@ private theorem small_prime_bound {r p : ℕ} (hr : 0 < r) (hp : p.Prime) (hodd 
       _ ≤ p^p := Nat.pow_le_pow_right hp.pos (Nat.sub_le ..)
   have br := valuation_log hp (by omega : 0 < 2*r)
   rw [Nat.mul_comm 2 r,Nat.log_mul_base (by decide) hr.ne'] at br
+  rw [Nat.mul_comm r 2] at br
   omega
 
 private theorem sq_le_pow (j : ℕ) (hj : 5 ≤ j) : j^2 ≤ 2^j := by
   induction j, hj using Nat.le_induction with
   | base => decide
   | succ k hk ih =>
-    rw [pow_succ]
-    nlinarith [Nat.mul_le_mul_left 2 ih, Nat.mul_self_le_mul_self hk]
+    rw [pow_succ 2]
+    obtain ⟨t,rfl⟩ := Nat.exists_eq_add_of_le hk
+    nlinarith [Nat.mul_le_mul_left 2 ih]
 
 /-- For every fixed factor M, M times the number of prime factors of 2^r+1
 is at most r for all sufficiently large r. -/
@@ -77,7 +79,7 @@ theorem few_prime_factors (M : ℕ) : ∃ R, ∀ r ≥ R, M * Ω (2^r+1) ≤ r :
   have rpos : 0 < r := (Nat.two_pow_pos _).trans_le hr
   let j := Nat.log 2 r
   have hj : A+P+10 ≤ j := (Nat.le_log_iff_pow_le (by decide) rpos.ne').2 hr
-  have jp : j^2 ≤ r := (sq_le_pow j (by omega)).trans (Nat.pow_log_le_self _ rpos.ne')
+  have jp : j^2 ≤ r := (sq_le_pow j ((by omega : 5 ≤ A+P+10).trans hj)).trans (Nat.pow_log_le_self _ rpos.ne')
   let n := 2^r+1
   let s := n.primeFactors.filter (fun p => p < P)
   let b := n.primeFactors.filter (fun p => ¬p < P)
@@ -94,11 +96,11 @@ theorem few_prime_factors (M : ℕ) : ∃ R, ∀ r ≥ R, M * Ω (2^r+1) ≤ r :
     have := small_prime_bound rpos prime (oddN.of_dvd_nat dvd)
     dsimp [E,n,j]
     omega
-  have sc : s.card ≤ P := Finset.card_le_card (show s ⊆ Finset.range P from fun p hp =>
+  have sc : s.card ≤ P := by simpa using Finset.card_le_card (show s ⊆ Finset.range P from fun p hp =>
     Finset.mem_range.mpr (Finset.mem_filter.mp hp).2)
   have sb : ∑ p ∈ s,E p ≤ P*(P+j+1) := calc
     _ ≤ ∑ _p ∈ s, (P+j+1) := Finset.sum_le_sum small
-    _ ≤ _ := by simpa only [Finset.sum_const,nsmul_eq_mul] using Nat.mul_le_mul_right (P+j+1) sc
+    _ ≤ _ := by simpa using Nat.mul_le_mul_right (P+j+1) sc
   have lb : D*(∑ p ∈ b,E p) ≤ r+1 := by
     apply (Nat.pow_le_pow_iff_right (by decide : 1<2)).mp
     calc
@@ -106,7 +108,7 @@ theorem few_prime_factors (M : ℕ) : ∃ R, ∀ r ≥ R, M * Ω (2^r+1) ≤ r :
       _ ≤ ∏ p ∈ b,p^(E p) := Finset.prod_le_prod' fun p hp =>
         Nat.pow_le_pow_left (by simpa using (Finset.mem_filter.mp hp).2 : P ≤ p) _
       _ ≤ ∏ p ∈ n.primeFactors,p^(E p) := Finset.prod_le_prod_of_subset_of_one_le
-        (Finset.filter_subset ..) (fun p hp _ => Nat.pow_pos (Nat.prime_of_mem_primeFactors hp).pos)
+        (Finset.filter_subset ..) (fun _ _ => Nat.zero_le _) (fun p hp _ => Nat.pow_pos (Nat.prime_of_mem_primeFactors hp).pos)
       _ = n := by exact Nat.prod_factorization_pow_eq_self (by dsimp [n]; positivity)
       _ ≤ 2^(r+1) := by dsimp [n]; rw [pow_succ]; have := Nat.two_pow_pos r; omega
   have ss : 2*M*(∑ p ∈ s,E p) ≤ r := by
