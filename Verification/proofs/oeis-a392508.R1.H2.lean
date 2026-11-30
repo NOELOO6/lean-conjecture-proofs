@@ -25,7 +25,7 @@ theorem descent (p : ℕ) (hp : p.Prime) (h : ¬(2*p+nextPrime p).Prime) : f p <
   rcases OMA.R_oeis_a392508_R1.f_cases p hp with a | ⟨d, b⟩ | c
   · exact (h a).elim
   · exact (average_not_prime p d b).elim
-  · exact c
+  · exact c.2
 
 end PrimeGap392508
 
