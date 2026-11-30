@@ -5,7 +5,6 @@ import Mathlib
 so the claimed tail bound already fails for walks of length one. -/
 namespace RareEdge
 open OMA.S_mo_143115 Finset
-attribute [local reducible] OMA.S_mo_143115.Edge
 private def edge {n : ℕ} (hn : 2 ≤ n) : Edge n :=
   ⟨(⟨0,by omega⟩,⟨1,by omega⟩),by change 0 < 1; decide⟩
 private noncomputable def graph {n : ℕ} (hn : 2 ≤ n) (w : Bool) (e : Edge n) : Bool := by
