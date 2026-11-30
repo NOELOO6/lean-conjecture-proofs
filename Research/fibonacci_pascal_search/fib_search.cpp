@@ -91,7 +91,7 @@ int main(int argc,char **argv){
  for(int j=0;j<nb;j++){
    Block b;b.base=readI(in);I period=readI(in);
    if(period>std::numeric_limits<int64_t>::max())return 3;
-   b.period=period;int l;in>>l;
+   b.period=static_cast<uint64_t>(period);int l;in>>l;
    for(int z=0;z<l;z++){int i,e;in>>i;I v=readI(in);in>>e;b.terms.push_back({i,e,v});}
    b.index();s.blocks.push_back(std::move(b));
  }
