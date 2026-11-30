@@ -90,9 +90,28 @@ def factored : List (ℕ × ℕ) → ℕ × ℕ
   | [] => (1,1)
   | (p,e)::ps => let v := factored ps; (p^e*v.1,(e+1)*v.2)
 
+/-- Check trial divisors in blocks to keep kernel reduction shallow for eight-digit primes. -/
+def trialPrime (p : ℕ) : Bool :=
+  decide (2 ≤ p) && (List.range (p.sqrt / 64 + 1)).all fun block =>
+    (List.range 64).all fun i =>
+      let d := 64 * block + i
+      decide (d < 2 ∨ p.sqrt < d ∨ p % d ≠ 0)
+
+theorem trialPrime_sound {p : ℕ} (h : trialPrime p = true) : p.Prime := by
+  obtain ⟨hp,checks⟩ := Bool.and_eq_true.mp h
+  refine Nat.prime_def_le_sqrt.mpr ⟨of_decide_eq_true hp,?_⟩
+  intro d hd hu hm
+  have base := List.all_eq_true.mp checks (d/64) (List.mem_range.mpr (by omega))
+  have part := of_decide_eq_true (List.all_eq_true.mp base (d%64) (List.mem_range.mpr (by omega)))
+  have heq : 64 * (d/64) + d%64 = d := by omega
+  dsimp only at part
+  rw [heq] at part
+  have hdvd := Nat.mod_eq_zero_of_dvd hm
+  omega
+
 def factorsOK : List (ℕ × ℕ) → Bool
   | [] => true
-  | (p,_)::ps => decide (Nat.Prime p ∧ p.Coprime (factored ps).1) && factorsOK ps
+  | (p,_)::ps => (trialPrime p && decide (p.Coprime (factored ps).1)) && factorsOK ps
 
 theorem factored_correct {ps} (ok : factorsOK ps = true) :
     0 < (factored ps).1 ∧ tau (factored ps).1 = (factored ps).2 := by
@@ -101,7 +120,8 @@ theorem factored_correct {ps} (ok : factorsOK ps = true) :
   | cons head ps ih =>
     obtain ⟨p,e⟩ := head
     simp only [factorsOK, Bool.and_eq_true, decide_eq_true_eq] at ok
-    obtain ⟨hp,hc⟩ := ok.1
+    have hp := trialPrime_sound ok.1.1
+    have hc := ok.1.2
     obtain ⟨hpos,heq⟩ := ih ok.2
     simp only [factored]
     exact ⟨Nat.mul_pos (pow_pos hp.pos _) hpos,
@@ -179,5 +199,71 @@ theorem CertifiedTable.correct {s : CertifiedTable} (ok : s.valid=true) :
       rwa [ok.1.1.2] at h
     · exact ihl ok.1.2 a hl
     · exact ihr ok.2 a hr
+
+/-- Either the row is exact, or its smaller integer has a strictly larger divisor count. -/
+def Represents (a : ℕ × ℕ) (n d : ℕ) : Prop :=
+  a = (n,d) ∨ a.1 < n ∧ d < a.2
+
+theorem Table.representative {t : Table} {n d : ℕ} (ok : t.test n d = true) :
+    ∃ a ∈ t.rows, Represents a n d := by
+  rcases t.test_sound ok with h|⟨a,hm,hs⟩
+  · exact ⟨(n,d),h,Or.inl rfl⟩
+  · exact ⟨a,hm,Or.inr hs⟩
+
+theorem Represents.trans {a b : ℕ × ℕ} {n d : ℕ} (h : Represents a b.1 b.2)
+    (g : Represents b n d) : Represents a n d := by
+  rcases g with he|⟨hlt,hgt⟩
+  · subst b; exact h
+  · rcases h with he|⟨hle,hge⟩
+    · rw [he]; exact Or.inr ⟨hlt,hgt⟩
+    · exact Or.inr ⟨hle.trans hlt,hgt.trans hge⟩
+
+def Covers (L : ℕ) (ps : List (ℕ × ℕ)) (t : Table) : Prop :=
+  ∀ {n d}, Values ps n d → n ≤ L → ∃ a ∈ t.rows, Represents a n d
+
+def oneRow : Table := .node (1,1) .empty .empty
+
+theorem covers_nil (L : ℕ) : Covers L [] oneRow := by
+  intro n d h _
+  cases h
+  exact ⟨(1,1),by decide,Or.inl rfl⟩
+
+/-- Test each surviving row from the previous primes with each admissible new exponent. -/
+def stageOK (L p cap : ℕ) (old next : Table) : Bool :=
+  old.rows.all fun a => (List.range (cap+1)).all fun e =>
+    let n := p^e*a.1
+    decide (L<n) || next.test n ((e+1)*a.2)
+
+theorem covers_cons {L p cap : ℕ} {ps old next} (hp : 0<p) (prev : Covers L ps old)
+    (ok : stageOK L p cap old next = true) : Covers L ((p,cap)::ps) next := by
+  intro n d rep bound
+  cases rep with
+  | @cons _ _ e u w _ he hrest =>
+    have hpos : 0<p^e := pow_pos hp e
+    have hule : u≤p^e*u := Nat.le_mul_of_pos_left _ hpos
+    obtain ⟨a,ha,har⟩ := prev hrest (hule.trans bound)
+    have scaled : Represents (p^e*a.1,(e+1)*a.2) (p^e*u) ((e+1)*w) := by
+      rcases har with rfl|⟨hlt,hgt⟩
+      · exact Or.inl rfl
+      · exact Or.inr ⟨Nat.mul_lt_mul_of_pos_left hlt hpos,Nat.mul_lt_mul_of_pos_left hgt (by omega)⟩
+    have low : p^e*a.1≤L := by
+      rcases scaled with heq|hs
+      · exact (congrArg Prod.fst heq).le.trans bound
+      · exact hs.1.le.trans bound
+    have hv := List.all_eq_true.mp (List.all_eq_true.mp ok a ha) e (List.mem_range.mpr (by omega))
+    have ht : next.test (p^e*a.1) ((e+1)*a.2) = true := by
+      simpa [Nat.not_lt_of_ge low] using hv
+    obtain ⟨b,hb,hr⟩ := Table.representative ht
+    exact ⟨b,hb,Represents.trans (b := (p^e*a.1,(e+1)*a.2)) hr scaled⟩
+
+theorem covered_record {L ps n t} (h : Record n) (v : Values ps n (tau n)) (hl : n≤L)
+    (c : Covers L ps t) (correct : ∀ a ∈ t.rows, 0<a.1 ∧ tau a.1=a.2) :
+    (n,tau n) ∈ t.rows := by
+  obtain ⟨a,ha,he|hs⟩ := c v hl
+  · rwa [he] at ha
+  · obtain ⟨hp,he⟩ := correct a ha
+    have bad := h.2 _ hp hs.1
+    rw [he] at bad
+    exact ((Nat.not_lt_of_ge bad) hs.2).elim
 
 end Conjectures.LargeRecords
