@@ -20,6 +20,10 @@ A further 43 problem IDs have published work outside the numbered catalogue. The
 
 The earlier submission snapshot covers 99 registered OEIS entries from 28–29 November. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).
 
+## MO482878 · A rectangular sum of symplectic Schur dimensions
+
+The Weyl dimension sum over all partitions in a rectangle has the conjectured product value for every pair of positive dimensions. [Explanation and Lean proof](solutions/MO482878.md) · [Upstream submission](https://github.com/lefttosolve2/open-math-agents/pull/141585)
+
 ## MO382503 · A test for double-Schur content-product expansions
 
 Two coefficients recover the only possible nontrivial weight series. A polynomial one-point input disproves the proposed condition on poles. [Explanation and Lean proof](solutions/MO382503.md) · [Upstream submission](https://github.com/lefttosolve2/open-math-agents/pull/140794)

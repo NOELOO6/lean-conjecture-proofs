@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **213 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **214 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 LeftToSolve tracks first-solve credit and pull requests separately. The submission index links every numbered entry to its published result, registry status and available proof PR. [Submission index](LEFTTOSOLVE.md)
 
@@ -219,6 +219,7 @@ LeftToSolve tracks first-solve credit and pull requests separately. The submissi
 | #211 | A233332 · A power-of-two congruence for rhombus coronas | Discrete geometry | Proof | [Read solution](solutions/A233332.md) |
 | #212 | MO393308 · Zonal coefficients under a fractional linear substitution | Enumerative combinatorics | Proof | [Read solution](solutions/MO393308.md) |
 | #213 | MO382503 · A test for double-Schur content-product expansions | Enumerative combinatorics | Criterion and disproof | [Read solution](solutions/MO382503.md) |
+| #214 | MO482878 · A rectangular sum of symplectic Schur dimensions | Enumerative combinatorics | Proof | [Read solution](solutions/MO482878.md) |
 
 ## Mathematical fields
 
@@ -227,7 +228,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Mathematical field | Problems |
 | --- | ---: |
 | Number theory | 62 |
-| Enumerative combinatorics | 70 |
+| Enumerative combinatorics | 71 |
 | Graph theory | 17 |
 | Discrete geometry | 13 |
 | Analysis | 10 |
@@ -237,7 +238,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 6 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **213** |
+| **Total** | **214** |
 
 ## Related work
 
