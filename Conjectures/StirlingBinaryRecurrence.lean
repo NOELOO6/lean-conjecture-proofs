@@ -41,12 +41,12 @@ theorem obeys (q : ℕ) : satisfiesRecurrence q (sequence q) := by
         _ = ∑ i ∈ Icc 1 (m+1), ∑ j ∈ range (m+2), v j i := by
           apply sum_congr rfl
           intro i _
-          apply sum_subset (by intro j h; have := (mem_Icc.mp h).2; simpa using (show j<m+2 by omega))
+          apply sum_subset (by intro j h; have := (mem_Icc.mp h).2; simpa using (show j < m+2 by omega))
           intro j hj hn
           have htop := mem_range.mp hj
           exact small j i (by simp only [mem_Icc,not_and] at hn; omega)
         _ = _ := by
-          apply sum_subset (by intro i h; have := (mem_Icc.mp h).2; simpa using (show i<m+2 by omega))
+          apply sum_subset (by intro i h; have := (mem_Icc.mp h).2; simpa using (show i < m+2 by omega))
           intro i hi hn
           have htop := mem_range.mp hi
           have hz : i=0 := by simp only [mem_Icc,not_and] at hn; omega
