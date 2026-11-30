@@ -667,18 +667,23 @@ private theorem digit (n i : ℕ) : bitAt n i = 1 ↔ i∈supp n := by
   | succ i ih =>
     have h := Nat.mod_add_div n 2
     have div : bitAt n (i+1)=bitAt (n/2) i := by
-      simp only [bitAt,Nat.div_div_eq_mul,pow_succ'];rfl
+      simp only [bitAt,Nat.div_div_eq_div_mul,pow_succ']
     rw [div,ih]
     rcases (show n%2=0 ∨ n%2=1 by omega) with he | he
     · obtain ⟨t,rfl⟩ : ∃ t,n=2*t := ⟨n/2,by omega⟩
       simp [supp]
     · obtain ⟨t,rfl⟩ : ∃ t,n=2*t+1 := ⟨n/2,by omega⟩
-      simp [supp]
+      simp [supp,show (2*t+1)/2=t by omega]
 
 private lemma convolution (a b k : ℕ) :
     ((range (k+1)).filter (fun i => bitAt a i * bitAt b (k-i)=1)).Nonempty ↔
       k ∈ sumset (supp a) (supp b) := by
-  simp only [Finset.Nonempty,Finset.mem_filter,Finset.mem_range,Nat.mul_eq_one,
+  have one (x y : ℕ) : x*y=1 ↔ x=1 ∧ y=1 := by
+    constructor
+    · intro eq
+      exact ⟨Nat.dvd_one.mp ⟨y,eq.symm⟩,Nat.dvd_one.mp ⟨x,by simpa [Nat.mul_comm] using eq.symm⟩⟩
+    · rintro ⟨rfl,rfl⟩;rfl
+  simp only [Finset.Nonempty,Finset.mem_filter,Finset.mem_range,one,
     digit,Original188288.mem_sumset]
   constructor
   · rintro ⟨i,hi,ha,hb⟩
@@ -745,7 +750,7 @@ private theorem series : gtail=contributions := by
   have h := mem_Icc.mp hl
   unfold gterm denominator
   rw [mul_assoc,PowerSeries.coeff_X_pow_mul',if_pos h.2]
-  congr 2 <;> omega
+  rw [show l-1+1=l by omega,show l-1+3=l+2 by omega]
 
 end LunarEncoding
 
