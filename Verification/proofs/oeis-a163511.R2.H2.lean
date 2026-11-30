@@ -292,7 +292,7 @@ private theorem power_representation {n k : ℕ} (hk : 1 < k) (h : Shape k n) :
     refine ⟨x, ?_⟩
     have hb : Nat.digits 2 (2*t+1) = 1 :: Nat.digits 2 t := by
       rw [Nat.digits_eq_cons_digits_div (by decide) (by omega)]
-      rw [show (2*t+1)%2=1 by omega, show (2*t+1)/2=t by omega]
+      rw [show (2*t+1)%2 = 1 by omega, show (2*t+1)/2 = t by omega]
     rw [hb, List.dropLast_cons_of_ne_nil (Nat.digits_ne_nil_iff_ne_zero.mpr ht.ne')]
     exact hx
   | @shift t _ ih =>
@@ -342,12 +342,12 @@ theorem odd_pow_injective {k j x y : ℕ} (hk : Odd k) (hx : Odd x) (hy : Odd y)
 end BitPowers
 
 namespace BitPowers
-private theorem unshift {k t : ℕ} (hk : 1<k) (h : Shape k (2^k*t)) : Shape k t := by
-  generalize hm : 2^k*t=m at h
+private theorem unshift {k t : ℕ} (hk : 1 < k) (h : Shape k (2^k*t)) : Shape k t := by
+  generalize hm : 2^k*t = m at h
   cases h with
   | base =>
-    have hb : (2:ℕ)^(k-1)<2^k := Nat.pow_lt_pow_right (by decide) (by omega)
-    have hpos : (0:ℕ)<2^(k-1) := by positivity
+    have hb : (2:ℕ)^(k-1) < 2^k := Nat.pow_lt_pow_right (by decide) (by omega)
+    have hpos : (0:ℕ) < 2^(k-1) := by positivity
     cases t with
     | zero => simp only [Nat.mul_zero] at hm; omega
     | succ t =>
@@ -356,16 +356,16 @@ private theorem unshift {k t : ℕ} (hk : 1<k) (h : Shape k (2^k*t)) : Shape k t
   | @odd n _ =>
     have he : 2 ∣ 2^k*t := dvd_mul_of_dvd_left (dvd_pow_self _ (by omega)) _
     omega
-  | @shift n hn => exact (Nat.eq_of_mul_eq_mul_left (by positivity : 0<2^k) hm) ▸ hn
+  | @shift n hn => exact (Nat.eq_of_mul_eq_mul_left (by positivity : 0 < 2^k) hm) ▸ hn
 
-theorem shape_unshift_root {k t : ℕ} (hk : 1<k) (h : Shape k ((2*t)^k)) :
+theorem shape_unshift_root {k t : ℕ} (hk : 1 < k) (h : Shape k ((2*t)^k)) :
     Shape k (t^k) := unshift hk (by simpa only [mul_pow] using h)
 end BitPowers
 
 namespace BitPowers
 /-- After the trailing ones of any language word come at least k-1 zeros. -/
-theorem shape_suffix_block {k n : ℕ} (hk : 1<k) (h : Shape k n) :
-    ∃ t w : ℕ, n+1=2^t*(2^(k-1)*w+1) := by
+theorem shape_suffix_block {k n : ℕ} (hk : 1 < k) (h : Shape k n) :
+    ∃ t w : ℕ, n+1 = 2^t*(2^(k-1)*w+1) := by
   induction h with
   | base => exact ⟨0,1,by simp⟩
   | @odd v _ ih =>
@@ -374,13 +374,13 @@ theorem shape_suffix_block {k n : ℕ} (hk : 1<k) (h : Shape k n) :
     rw [pow_succ',mul_assoc,← e]; omega
   | @shift v _ _ =>
     refine ⟨0,2*v,?_⟩
-    rw [pow_zero,one_mul,←mul_assoc,←pow_succ, Nat.sub_add_cancel (by omega : 1≤k)]
+    rw [pow_zero,one_mul,←mul_assoc,←pow_succ, Nat.sub_add_cancel (by omega : 1 ≤ k)]
 
 private theorem odd_pow_cofactor {x k : ℕ} (hx : Odd x) (hk : Odd k) :
-    ∃ w : ℕ, x^k+1=(x+1)*(2*w+1) := by
+    ∃ w : ℕ, x^k+1 = (x+1)*(2*w+1) := by
   obtain ⟨u,hu⟩ := hx
   obtain ⟨j,hj⟩ := hk
-  rw [show k=2*j+1 by omega]
+  rw [show k = 2*j+1 by omega]
   clear hj k
   subst x
   induction j with
@@ -388,25 +388,25 @@ private theorem odd_pow_cofactor {x k : ℕ} (hx : Odd x) (hk : Odd k) :
   | succ j ih =>
     obtain ⟨v,h⟩ := ih
     refine ⟨(2*u+1)^2*v + (2*u+1)*u, ?_⟩
-    rw [show 2*(j+1)+1=2*j+1+2 by omega,pow_add]
+    rw [show 2*(j+1)+1 = 2*j+1+2 by omega,pow_add]
     nlinarith only [congrArg (fun q : ℕ => q*(2*u+1)^2) h]
 
 theorem valuation_pow_odd (t w : ℕ) : padicValNat 2 (2^t*(2*w+1)) = t := by
   rw [padicValNat.mul (by positivity) (by positivity), padicValNat.prime_pow,
-    padicValNat.eq_zero_of_not_dvd (by omega : ¬2∣2*w+1), Nat.add_zero]
+    padicValNat.eq_zero_of_not_dvd (by omega : ¬2 ∣ 2*w+1), Nat.add_zero]
 
-theorem valuation_sparse {x s k u : ℕ} (hk : 1<k)
-    (h : x=2^s*(2^(k-1)*u+1)) : padicValNat 2 x=s := by
+theorem valuation_sparse {x s k u : ℕ} (hk : 1 < k)
+    (h : x = 2^s*(2^(k-1)*u+1)) : padicValNat 2 x = s := by
   obtain ⟨v,hv⟩ : 2 ∣ 2^(k-1)*u := dvd_mul_of_dvd_left (dvd_pow_self _ (by omega)) _
   rw [h,hv,valuation_pow_odd]
 
 theorem odd_power_plus_one_val {x k : ℕ} (hx : Odd x) (ho : Odd k) :
-    padicValNat 2 (x^k+1)=padicValNat 2 (x+1) := by
+    padicValNat 2 (x^k+1) = padicValNat 2 (x+1) := by
   obtain ⟨d,hd⟩ := odd_pow_cofactor hx ho
   rw [hd,padicValNat.mul (by positivity) (by positivity),
-    padicValNat.eq_zero_of_not_dvd (by omega : ¬2∣2*d+1),Nat.add_zero]
+    padicValNat.eq_zero_of_not_dvd (by omega : ¬2 ∣ 2*d+1),Nat.add_zero]
 
-theorem shape_unshift_root_many {k x j : ℕ} (hk : 1<k) (h : Shape k ((2^j*x)^k)) :
+theorem shape_unshift_root_many {k x j : ℕ} (hk : 1 < k) (h : Shape k ((2^j*x)^k)) :
     Shape k (x^k) := by
   induction j with
   | zero => simpa using h
@@ -414,86 +414,86 @@ theorem shape_unshift_root_many {k x j : ℕ} (hk : 1<k) (h : Shape k ((2^j*x)^k
     rw [pow_succ',mul_assoc] at h
     exact ih (shape_unshift_root hk h)
 
-theorem shape_large {k n : ℕ} (hk : 1<k) (h : Shape k n) : 2≤n := by
+theorem shape_large {k n : ℕ} (hk : 1 < k) (h : Shape k n) : 2 ≤ n := by
   induction h with
-  | base => exact by simpa only [pow_one] using (Nat.pow_le_pow_right (by decide : 0<2) (by omega : 1≤k-1))
+  | base => exact by simpa only [pow_one] using (Nat.pow_le_pow_right (by decide : 0 < 2) (by omega : 1 ≤ k-1))
   | odd _ ih => omega
   | shift _ ih => exact ih.trans (Nat.le_mul_of_pos_left _ (by positivity))
 
 /-- An odd-exponent counterexample whose base is 1 modulo 4 is 1 modulo 2^k.
-In particular each such base x>1 requires 2^k≤x-1. -/
-theorem root_one_mod_four {x k : ℕ} (hx : x%4=1) (hk : 1<k) (ho : Odd k)
+In particular each such base x > 1 requires 2^k ≤ x-1. -/
+theorem root_one_mod_four {x k : ℕ} (hx : x%4 = 1) (hk : 1 < k) (ho : Odd k)
     (h : Shape k (x^k)) : x ≡ 1 [MOD 2^k] := by
   have hodd : Odd x := ⟨x/2,by omega⟩
-  have h1 : padicValNat 2 (x+1)=1 := by
-    have hh : x+1=2^1*(2*(x/4)+1) := by rw [pow_one]; omega
+  have h1 : padicValNat 2 (x+1) = 1 := by
+    have hh : x+1 = 2^1*(2*(x/4)+1) := by rw [pow_one]; omega
     rw [hh,valuation_pow_odd]
   obtain ⟨t,w,hs⟩ := shape_suffix_block hk h
-  have ht : t=1 := (valuation_sparse hk hs).symm.trans ((odd_power_plus_one_val hodd ho).trans h1)
+  have ht : t = 1 := (valuation_sparse hk hs).symm.trans ((odd_power_plus_one_val hodd ho).trans h1)
   rw [ht,pow_one,Nat.mul_add,←mul_assoc,←pow_succ',
-    Nat.sub_add_cancel (by omega : 1≤k)] at hs
-  have eq : x^k=2^k*w+1 := by omega
+    Nat.sub_add_cancel (by omega : 1 ≤ k)] at hs
+  have eq : x^k = 2^k*w+1 := by omega
   apply odd_pow_injective ho hodd odd_one
   simp only [eq,one_pow,Nat.ModEq,Nat.mul_add_mod_self_left]
 end BitPowers
 namespace BitPowers
 /-- If the root already ends in at least two ones preceded by k-1 zeros, its odd
 kth power cannot satisfy the language. This includes every odd Mersenne base at least 3. -/
-theorem mersenne_residue_excludes_odd {x s k u : ℕ} (hs : 2≤s)
-    (hx : x+1=2^s*(2^(k-1)*u+1)) (hk : 1<k) (ho : Odd k) : ¬ Shape k (x^k) := by
+theorem mersenne_residue_excludes_odd {x s k u : ℕ} (hs : 2 ≤ s)
+    (hx : x+1 = 2^s*(2^(k-1)*u+1)) (hk : 1 < k) (ho : Odd k) : ¬ Shape k (x^k) := by
   intro shape
   have hd4 : 4 ∣ x+1 := hx ▸ dvd_mul_of_dvd_left (pow_dvd_pow 2 hs) _
   obtain ⟨b,hb⟩ := hd4
-  have hx1 : 1<x := by
-    have hp : 0<2^s := by positivity
+  have hx1 : 1 < x := by
+    have hp : 0 < 2^s := by positivity
     omega
   have hodd : Odd x := ⟨x/2,by omega⟩
   obtain ⟨t,w,eq⟩ := shape_suffix_block hk shape
   have hvx := valuation_sparse hk hx
-  have hV : padicValNat 2 (x^k+1)=s := (odd_power_plus_one_val hodd ho).trans hvx
+  have hV : padicValNat 2 (x^k+1) = s := (odd_power_plus_one_val hodd ho).trans hvx
   have hdiv : 2 ∣ 2^(k-1)*w := dvd_mul_of_dvd_left (dvd_pow_self _ (by omega)) _
   obtain ⟨v,hv⟩ := hdiv
-  have ht : t=s := by rw [eq,hv,valuation_pow_odd] at hV; exact hV
+  have ht : t = s := by rw [eq,hv,valuation_pow_odd] at hV; exact hV
   subst t
   let e := k-1
-  have hepos : 0<e := by dsimp [e]; omega
+  have hepos : 0 < e := by dsimp [e]; omega
   have heven : Even e := by
     obtain ⟨j,hj⟩ := ho
     exact ⟨j,by dsimp [e]; omega⟩
-  have hfac : x*(x^e-1)=x^k-x := by
-    rw [Nat.mul_sub, Nat.mul_one, ← pow_succ', show e+1=k by dsimp [e]; omega]
+  have hfac : x*(x^e-1) = x^k-x := by
+    rw [Nat.mul_sub, Nat.mul_one, ← pow_succ', show e+1 = k by dsimp [e]; omega]
   have dvd : 2^(s+e) ∣ x^k-x := by
     refine ⟨w-u,?_⟩
-    have hh : x^k+1=2^s*2^e*w+2^s := by
+    have hh : x^k+1 = 2^s*2^e*w+2^s := by
       dsimp [e]; simpa only [Nat.mul_add,mul_assoc,mul_one] using eq
-    have hh' : x+1=2^s*2^e*u+2^s := by
+    have hh' : x+1 = 2^s*2^e*u+2^s := by
       dsimp [e]; simpa only [Nat.mul_add,mul_assoc,mul_one] using hx
     rw [pow_add,Nat.mul_sub]; omega
   have hdv : 2^(s+e) ∣ x^e-1 := by
     rw [← hfac] at dvd
     exact (hodd.coprime_two_left.pow_left (s+e)).dvd_of_dvd_mul_left dvd
-  have xpos : 1<x^e := one_lt_pow₀ hx1 hepos.ne'
+  have xpos : 1 < x^e := one_lt_pow₀ hx1 hepos.ne'
   have hlow : s+e ≤ padicValNat 2 (x^e-1) :=
     (padicValNat_dvd_iff_le (by omega)).mp hdv
-  have h1 : padicValNat 2 (x-1)=1 := by
+  have h1 : padicValNat 2 (x-1) = 1 := by
     have dd : x-1 = 2^1*(2*(b-1)+1) := by simp only [pow_one]; omega
     rw [dd,valuation_pow_odd]
-  have lift := padicValNat.pow_two_sub_one hx1 (by omega : ¬2∣x) hepos.ne' heven
+  have lift := padicValNat.pow_two_sub_one hx1 (by omega : ¬2 ∣ x) hepos.ne' heven
   rw [hvx,h1] at lift
   have hE : e ≤ padicValNat 2 e := by omega
   have impossible := Nat.le_of_dvd hepos ((padicValNat_dvd_iff_le hepos.ne').mpr hE)
-  have strict : e<2^e := Nat.lt_two_pow_self
+  have strict : e < 2^e := Nat.lt_two_pow_self
   omega
 end BitPowers
 namespace BitPowers
 
 /-- Top two set bits of a language word have positions differing by a multiple of k.
 A word with just one set bit has its bit position congruent to -1 modulo k. -/
-theorem shape_top_bits {k n : ℕ} (hk : 1<k) (h : Shape k n) :
-    (∃ a : ℕ, n=2^a ∧ k ∣ a+1) ∨
-    (∃ a b z : ℕ, n=2^a+2^b+z ∧ z<2^b ∧ b<a ∧ k ∣ a-b) := by
+theorem shape_top_bits {k n : ℕ} (hk : 1 < k) (h : Shape k n) :
+    (∃ a : ℕ, n = 2^a ∧ k ∣ a+1) ∨
+    (∃ a b z : ℕ, n = 2^a+2^b+z ∧ z < 2^b ∧ b < a ∧ k ∣ a-b) := by
   induction h with
-  | base => exact Or.inl ⟨k-1,rfl, by rw [Nat.sub_add_cancel (by omega : 1≤k)]⟩
+  | base => exact Or.inl ⟨k-1,rfl, by rw [Nat.sub_add_cancel (by omega : 1 ≤ k)]⟩
   | @odd t ht ih =>
     right
     rcases ih with ⟨a,ha,hd⟩ | ⟨a,b,z,ha,hz,hab,hd⟩
@@ -508,13 +508,13 @@ theorem shape_top_bits {k n : ℕ} (hk : 1<k) (h : Shape k n) :
       refine ⟨k+a,by rw [ha,pow_add],?_⟩
       rw [Nat.add_assoc]; exact dvd_add (dvd_refl _) hd
     · right
-      refine ⟨k+a,k+b,2^k*z,?_,?_,by omega,by rwa [show k+a-(k+b)=a-b by omega]⟩
+      refine ⟨k+a,k+b,2^k*z,?_,?_,by omega,by rwa [show k+a-(k+b) = a-b by omega]⟩
       · rw [ha,pow_add,pow_add]; ring
       · rw [pow_add]; exact Nat.mul_lt_mul_of_pos_left hz (by positivity)
 
 /-- Reading from the other end, each non-pure word ends in a multiple of k zero bits. -/
-theorem shape_low_bits {k n : ℕ} (_hk : 1<k) (h : Shape k n) :
-    (∃ a : ℕ, n=2^a) ∨ (∃ q w : ℕ, Odd w ∧ n=2^(k*q)*w) := by
+theorem shape_low_bits {k n : ℕ} (_hk : 1 < k) (h : Shape k n) :
+    (∃ a : ℕ, n = 2^a) ∨ (∃ q w : ℕ, Odd w ∧ n = 2^(k*q)*w) := by
   induction h with
   | base => exact Or.inl ⟨_,rfl⟩
   | @odd t ht ih => exact Or.inr ⟨0,2*t+1,⟨t,by omega⟩,by simp⟩
@@ -524,23 +524,23 @@ theorem shape_low_bits {k n : ℕ} (_hk : 1<k) (h : Shape k n) :
     · refine Or.inr ⟨q+1,w,ho,?_⟩
       rw [Nat.mul_succ,Nat.add_comm,pow_add,mul_assoc]
 
-private theorem half_of_odd {k n : ℕ} (hk : 1<k) (h : Shape k (2*n+1)) : Shape k n := by
-  generalize eq : 2*n+1=m at h
+private theorem half_of_odd {k n : ℕ} (hk : 1 < k) (h : Shape k (2*n+1)) : Shape k n := by
+  generalize eq : 2*n+1 = m at h
   cases h with
   | base =>
     have hd : 2 ∣ 2^(k-1) := dvd_pow_self _ (by omega)
     omega
   | @odd t ht =>
-    have he : n=t := by omega
+    have he : n = t := by omega
     exact he ▸ ht
   | @shift t ht =>
     have hd : 2 ∣ 2^k*t := dvd_mul_of_dvd_left (dvd_pow_self _ (by omega)) _
     omega
 
-private theorem position_unique {n a b z : ℕ} (h : n=2^a+2^b+z)
-    (hz : z<2^b) (hba : b<a) :
-    Nat.log 2 n=a ∧ Nat.log 2 (n-2^a)=b := by
-  have hgap : 2^(b+1)≤2^a := Nat.pow_le_pow_right (by decide) (by omega)
+private theorem position_unique {n a b z : ℕ} (h : n = 2^a+2^b+z)
+    (hz : z < 2^b) (hba : b < a) :
+    Nat.log 2 n = a ∧ Nat.log 2 (n-2^a) = b := by
+  have hgap : 2^(b+1) ≤ 2^a := Nat.pow_le_pow_right (by decide) (by omega)
   rw [pow_succ'] at hgap
   constructor
   · apply Nat.log_eq_of_pow_le_of_lt_pow (by omega)
@@ -549,22 +549,22 @@ private theorem position_unique {n a b z : ℕ} (h : n=2^a+2^b+z)
     rw [pow_succ']; omega
 
 /-- If the top two bit positions are A and B, their distance is divisible by k. -/
-theorem top_gap_divisible {k n A B : ℕ} (hk : 1<k) (h : Shape k n)
-    (hA : 2^A≤n) (hA' : n<2^(A+1)) (hB : 2^B≤n-2^A) (hB' : n-2^A<2^(B+1)) :
+theorem top_gap_divisible {k n A B : ℕ} (hk : 1 < k) (h : Shape k n)
+    (hA : 2^A ≤ n) (hA' : n < 2^(A+1)) (hB : 2^B ≤ n-2^A) (hB' : n-2^A < 2^(B+1)) :
     k ∣ A-B := by
   have hL := Nat.log_eq_of_pow_le_of_lt_pow hA hA'
   have hM := Nat.log_eq_of_pow_le_of_lt_pow hB hB'
   rcases shape_top_bits hk h with ⟨a,rfl,_⟩ | ⟨a,b,z,he,hz,hab,hd⟩
-  · have he : A=a := hL.symm.trans (Nat.log_pow (by decide) a)
+  · have he : A = a := hL.symm.trans (Nat.log_pow (by decide) a)
     rw [he,Nat.sub_self] at hB
-    have hp : 0<2^B := by positivity
+    have hp : 0 < 2^B := by positivity
     omega
   · obtain ⟨h1,h2⟩ := position_unique he hz hab
-    have ea : A=a := hL.symm.trans h1
-    have eb : B=b := by rw [←ea] at h2; exact hM.symm.trans h2
+    have ea : A = a := hL.symm.trans h1
+    have eb : B = b := by rw [←ea] at h2; exact hM.symm.trans h2
     rwa [ea,eb]
 
-private theorem binomial_remainder (B j : ℕ) (hB : 1≤B) :
+private theorem binomial_remainder (B j : ℕ) (hB : 1 ≤ B) :
     ∃ E : ℕ, (B+1)^(j+2) = B^(j+2)+(j+2)*B^(j+1)+E ∧
       E + (j+3)*B^j ≤ 2^(j+2)*B^j := by
   induction j with
@@ -572,29 +572,29 @@ private theorem binomial_remainder (B j : ℕ) (hB : 1≤B) :
   | succ j ih =>
     obtain ⟨E,hE,hb⟩ := ih
     refine ⟨E*B+E+(j+2)*B^(j+1),?_,?_⟩
-    · rw [show j+1+2=(j+2)+1 by omega,pow_succ,hE]
+    · rw [show j+1+2 = (j+2)+1 by omega,pow_succ,hE]
       ring
-    · have heB : E≤E*B := by simpa only [mul_one] using Nat.mul_le_mul_left E hB
+    · have heB : E ≤ E*B := by simpa only [mul_one] using Nat.mul_le_mul_left E hB
       have bound := Nat.mul_le_mul_right B hb
-      rw [show j+1+2=(j+2)+1 by omega, pow_succ 2,pow_succ B j]
+      rw [show j+1+2 = (j+2)+1 by omega, pow_succ 2,pow_succ B j]
       nlinarith only [heB,bound]
 
-private theorem high_digits {B k : ℕ} (hk : 2≤k) (hB : 2^k≤B) :
+private theorem high_digits {B k : ℕ} (hk : 2 ≤ k) (hB : 2^k ≤ B) :
     B^k+k*B^(k-1) ≤ (B+1)^k ∧ (B+1)^k < B^k+(k+1)*B^(k-1) := by
-  obtain ⟨j,hj⟩ : ∃ j,k=j+2 := ⟨k-2,by omega⟩
+  obtain ⟨j,hj⟩ : ∃ j,k = j+2 := ⟨k-2,by omega⟩
   subst k
-  have hpos : 0<B := (Nat.two_pow_pos _).trans_le hB
+  have hpos : 0 < B := (Nat.two_pow_pos _).trans_le hB
   obtain ⟨E,he,hbound⟩ := binomial_remainder B j hpos
   have hlarge := Nat.mul_le_mul_right (B^j) hB
-  have q : 0<(j+3)*B^j := by positivity
+  have q : 0 < (j+3)*B^j := by positivity
   have hright : E < B^(j+1) := by rw [pow_succ']; omega
-  have hsub : j+2-1=j+1 := by omega
+  have hsub : j+2-1 = j+1 := by omega
   rw [hsub,he]
   constructor
   · omega
   · nlinarith only [hright]
 
-private theorem low_binomial (B k : ℕ) : ∃ v : ℕ, (B+1)^k=1+B*(k+B*v) := by
+private theorem low_binomial (B k : ℕ) : ∃ v : ℕ, (B+1)^k = 1+B*(k+B*v) := by
   induction k with
   | zero => exact ⟨0,by simp⟩
   | succ k ih =>
@@ -602,22 +602,22 @@ private theorem low_binomial (B k : ℕ) : ∃ v : ℕ, (B+1)^k=1+B*(k+B*v) := b
     exact ⟨k+v*(B+1),by rw [pow_succ,hv]; ring⟩
 
 private theorem valuation_odd_factor {u : ℕ} (hu : Odd u) (b : ℕ) :
-    padicValNat 2 (2^b*u)=b := by
+    padicValNat 2 (2^b*u) = b := by
   obtain ⟨w,hw⟩ := hu
   rw [padicValNat.mul (by positivity) (by omega),padicValNat.prime_pow,
-    padicValNat.eq_zero_of_not_dvd (by omega : ¬2∣u),Nat.add_zero]
+    padicValNat.eq_zero_of_not_dvd (by omega : ¬2 ∣ u),Nat.add_zero]
 
-private theorem bottom_gap_fermat {s k : ℕ} (hs : 1≤s) (hk : 1<k) (ho : Odd k)
+private theorem bottom_gap_fermat {s k : ℕ} (hs : 1 ≤ s) (hk : 1 < k) (ho : Odd k)
     (h : Shape k ((2^s+1)^k)) : k ∣ s-1 := by
   obtain ⟨v,hv⟩ := low_binomial (2^s) k
   let w := k+2^s*v
-  have hw1 : 1<w := by dsimp [w]; omega
+  have hw1 : 1 < w := by dsimp [w]; omega
   have hd2 : 2 ∣ 2^s*v := dvd_mul_of_dvd_left (dvd_pow_self _ (by omega)) _
   have hodd : Odd w := by
     obtain ⟨a,ha⟩ := ho
     obtain ⟨b,hb⟩ := hd2
     exact ⟨a+b,by dsimp [w]; omega⟩
-  have he : (2^s+1)^k=2*(2^(s-1)*w)+1 := by
+  have he : (2^s+1)^k = 2*(2^(s-1)*w)+1 := by
     rw [←mul_assoc,←pow_succ', Nat.sub_add_cancel hs]
     dsimp [w]; omega
   rw [he] at h
@@ -626,75 +626,75 @@ private theorem bottom_gap_fermat {s k : ℕ} (hs : 1≤s) (hk : 1<k) (ho : Odd 
   · have val := congrArg (padicValNat 2) ha
     rw [valuation_odd_factor hodd, padicValNat.prime_pow] at val
     rw [←val] at ha
-    have hfalse : w=1 := Nat.eq_of_mul_eq_mul_left (by positivity : 0<2^(s-1))
-      (by simpa only [Nat.mul_one] using ha : 2^(s-1)*w=2^(s-1)*1)
+    have hfalse : w = 1 := Nat.eq_of_mul_eq_mul_left (by positivity : 0 < 2^(s-1))
+      (by simpa only [Nat.mul_one] using ha : 2^(s-1)*w = 2^(s-1)*1)
     omega
   · have val := congrArg (padicValNat 2) heq
     rw [valuation_odd_factor hodd, valuation_odd_factor hu] at val
     exact ⟨q,val⟩
 
-private theorem top_gap_fermat {s k : ℕ} (hk : 2≤k) (hks : k≤s)
+private theorem top_gap_fermat {s k : ℕ} (hk : 2 ≤ k) (hks : k ≤ s)
     (shape : Shape k ((2^s+1)^k)) : k ∣ s-Nat.log 2 k := by
   let B := 2^s
   let l := Nat.log 2 k
   let n := (B+1)^k
-  have hB : 2^k≤B := Nat.pow_le_pow_right (by decide) hks
+  have hB : 2^k ≤ B := Nat.pow_le_pow_right (by decide) hks
   obtain ⟨hlow,hhigh⟩ := high_digits hk hB
-  have hA : 2^(s*k)=B^k := pow_mul .. 
+  have hA : 2^(s*k) = B^k := pow_mul .. 
   have hBpos : 2^(s*(k-1)+l) = B^(k-1)*2^l := by rw [pow_add,pow_mul]
   have hBpos' : 2^(s*(k-1)+l+1) = B^(k-1)*2^(l+1) := by rw [Nat.add_assoc,pow_add 2 (s*(k-1)),pow_mul]
-  have hspl : B^(k-1)*B=B^k := by rw [←pow_succ,Nat.sub_add_cancel (by omega : 1≤k)]
-  have hK : k+1≤B := (Nat.lt_two_pow_self (n := k)).trans_le hB
-  have lowB := Nat.mul_le_mul_left (B^(k-1)) (Nat.pow_log_le_self 2 (by omega : k≠0))
-  have uppB := Nat.mul_le_mul_left (B^(k-1)) (Nat.lt_pow_succ_log_self (by decide : 1<2) k)
+  have hspl : B^(k-1)*B = B^k := by rw [←pow_succ,Nat.sub_add_cancel (by omega : 1 ≤ k)]
+  have hK : k+1 ≤ B := (Nat.lt_two_pow_self (n := k)).trans_le hB
+  have lowB := Nat.mul_le_mul_left (B^(k-1)) (Nat.pow_log_le_self 2 (by omega : k ≠ 0))
+  have uppB := Nat.mul_le_mul_left (B^(k-1)) (Nat.lt_pow_succ_log_self (by decide : 1 < 2) k)
   have uppA := Nat.mul_le_mul_left (B^(k-1)) hK
   rw [hspl, Nat.mul_comm (B^(k-1))] at uppA
   rw [Nat.mul_comm (B^(k-1)) k] at lowB
   rw [Nat.mul_comm (B^(k-1)) (k+1)] at uppB
-  have topL : 2^(s*k)≤n := by rw [hA]; dsimp [n]; omega
-  have topU : n<2^(s*k+1) := by rw [pow_succ',hA]; dsimp [n]; omega
+  have topL : 2^(s*k) ≤ n := by rw [hA]; dsimp [n]; omega
+  have topU : n < 2^(s*k+1) := by rw [pow_succ',hA]; dsimp [n]; omega
   have altL : 2^(s*(k-1)+l) ≤ n-2^(s*k) := by rw [hBpos,hA]; dsimp [n,l] at *; omega
   have altU : n-2^(s*k) < 2^(s*(k-1)+l+1) := by rw [hBpos',hA]; dsimp [n,l] at *; omega
-  have hh := top_gap_divisible (by omega : 1<k) shape topL topU altL altU
-  have hlen : s*k=s*(k-1)+s := by rw [←Nat.mul_succ,show (k-1).succ=k by omega]
-  rwa [hlen,show s*(k-1)+s-(s*(k-1)+l)=s-l by omega] at hh
+  have hh := top_gap_divisible (by omega : 1 < k) shape topL topU altL altU
+  have hlen : s*k = s*(k-1)+s := by rw [←Nat.mul_succ,show (k-1).succ = k by omega]
+  rwa [hlen,show s*(k-1)+s-(s*(k-1)+l) = s-l by omega] at hh
 
-/-- Every Fermat-type base 2^s+1 with s≥2 is excluded at every odd exponent k≥5. -/
-theorem fermat_excludes_odd {s k : ℕ} (hs : 2≤s) (hk : 5≤k) (ho : Odd k) :
+/-- Every Fermat-type base 2^s+1 with s ≥ 2 is excluded at every odd exponent k ≥ 5. -/
+theorem fermat_excludes_odd {s k : ℕ} (hs : 2 ≤ s) (hk : 5 ≤ k) (ho : Odd k) :
     ¬ Shape k ((2^s+1)^k) := by
   intro shape
   have hd4 : 4 ∣ 2^s := pow_dvd_pow 2 hs
-  have h4 : (2^s+1)%4=1 := by omega
+  have h4 : (2^s+1)%4 = 1 := by omega
   have hm := root_one_mod_four h4 (by omega) ho shape
   have hdiv : 2^k ∣ 2^s := Nat.modEq_zero_iff_dvd.mp (Nat.ModEq.add_right_cancel' 1
     (show 2^s+1 ≡ 0+1 [MOD 2^k] from hm))
-  have hks : k≤s := (Nat.pow_dvd_pow_iff_le_right (by decide : 1<2)).mp hdiv
+  have hks : k ≤ s := (Nat.pow_dvd_pow_iff_le_right (by decide : 1 < 2)).mp hdiv
   have lo := bottom_gap_fermat (by omega) (by omega) ho shape
   have hi := top_gap_fermat (by omega) hks shape
-  have big : 2≤Nat.log 2 k := (Nat.le_log_iff_pow_le (by decide) (by omega)).mpr (by omega)
+  have big : 2 ≤ Nat.log 2 k := (Nat.le_log_iff_pow_le (by decide) (by omega)).mpr (by omega)
   have small : Nat.log 2 k < k := Nat.log_lt_of_lt_pow (by omega) Nat.lt_two_pow_self
   have dd := Nat.dvd_sub lo hi
-  rw [show s-1-(s-Nat.log 2 k)=Nat.log 2 k-1 by omega] at dd
+  rw [show s-1-(s-Nat.log 2 k) = Nat.log 2 k-1 by omega] at dd
   have := Nat.le_of_dvd (by omega) dd
   omega
 
 
 end BitPowers
 namespace BitPowers
-private theorem gap_half {k n : ℕ} (hk : 1<k) (h : Shape k (2*n+1)) : Shape k n := by
-  generalize eq : 2*n+1=m at h
+private theorem gap_half {k n : ℕ} (hk : 1 < k) (h : Shape k (2*n+1)) : Shape k n := by
+  generalize eq : 2*n+1 = m at h
   cases h with
   | base =>
     have hd : 2 ∣ 2^(k-1) := dvd_pow_self _ (by omega)
     omega
   | @odd t ht =>
-    have he : n=t := by omega
+    have he : n = t := by omega
     exact he ▸ ht
   | @shift t ht =>
     have hd : 2 ∣ 2^k*t := dvd_mul_of_dvd_left (dvd_pow_self _ (by omega)) _
     omega
 
-private theorem gap_low_binomial (B k : ℕ) : ∃ v : ℕ, (B+1)^k=1+B*(k+B*v) := by
+private theorem gap_low_binomial (B k : ℕ) : ∃ v : ℕ, (B+1)^k = 1+B*(k+B*v) := by
   induction k with
   | zero => exact ⟨0,by simp⟩
   | succ k ih =>
@@ -702,19 +702,19 @@ private theorem gap_low_binomial (B k : ℕ) : ∃ v : ℕ, (B+1)^k=1+B*(k+B*v) 
     exact ⟨k+v*(B+1),by rw [pow_succ,hv]; ring⟩
 
 private theorem gap_v2 {u : ℕ} (hu : Odd u) (b : ℕ) :
-    padicValNat 2 (2^b*u)=b := by
+    padicValNat 2 (2^b*u) = b := by
   obtain ⟨w,hw⟩ := hu
   rw [padicValNat.mul (by positivity) (by omega),padicValNat.prime_pow,
-    padicValNat.eq_zero_of_not_dvd (by omega : ¬2∣u),Nat.add_zero]
+    padicValNat.eq_zero_of_not_dvd (by omega : ¬2 ∣ u),Nat.add_zero]
 
-/-- For any odd root x>1, the distance from its bottom bit to its next set bit minus
+/-- For any odd root x > 1, the distance from its bottom bit to its next set bit minus
 one is divisible by every putative odd counterexample exponent. -/
-theorem root_bottom_gap {s k u : ℕ} (hs : 1≤s) (hk : 1<k) (ho : Odd k) (hou : Odd u)
+theorem root_bottom_gap {s k u : ℕ} (hs : 1 ≤ s) (hk : 1 < k) (ho : Odd k) (hou : Odd u)
     (shape : Shape k ((2^s*u+1)^k)) : k ∣ s-1 := by
   obtain ⟨v,hv⟩ := gap_low_binomial (2^s*u) k
   let w := u*(k+2^s*u*v)
-  have hu : 1≤u := by obtain ⟨i,hi⟩ := hou; omega
-  have hw1 : 1<w := by
+  have hu : 1 ≤ u := by obtain ⟨i,hi⟩ := hou; omega
+  have hw1 : 1 < w := by
     dsimp [w]
     calc 1 < k+2^s*u*v := by omega
          _ ≤ u*(k+2^s*u*v) := Nat.le_mul_of_pos_left _ hu
@@ -724,7 +724,7 @@ theorem root_bottom_gap {s k u : ℕ} (hs : 1≤s) (hk : 1<k) (ho : Odd k) (hou 
     obtain ⟨a,ha⟩ := ho
     obtain ⟨b,hb⟩ := hd2
     exact ⟨a+b,by omega⟩
-  have he : (2^s*u+1)^k=2*(2^(s-1)*w)+1 := by
+  have he : (2^s*u+1)^k = 2*(2^(s-1)*w)+1 := by
     rw [←mul_assoc,←pow_succ', Nat.sub_add_cancel hs,hv]
     dsimp [w]; ring
   rw [he] at shape
@@ -733,8 +733,8 @@ theorem root_bottom_gap {s k u : ℕ} (hs : 1≤s) (hk : 1<k) (ho : Odd k) (hou 
   · have val := congrArg (padicValNat 2) ha
     rw [gap_v2 hodd, padicValNat.prime_pow] at val
     rw [←val] at ha
-    have hfalse : w=1 := Nat.eq_of_mul_eq_mul_left (by positivity : 0<2^(s-1))
-      (by simpa only [Nat.mul_one] using ha : 2^(s-1)*w=2^(s-1)*1)
+    have hfalse : w = 1 := Nat.eq_of_mul_eq_mul_left (by positivity : 0 < 2^(s-1))
+      (by simpa only [Nat.mul_one] using ha : 2^(s-1)*w = 2^(s-1)*1)
     omega
   · have val := congrArg (padicValNat 2) heq
     rw [gap_v2 hodd, gap_v2 hz] at val
@@ -742,20 +742,20 @@ theorem root_bottom_gap {s k u : ℕ} (hs : 1≤s) (hk : 1<k) (ho : Odd k) (hou 
 
 /-- The remaining exponents on a fixed base congruent to one modulo four
 are divisors of a specific nonzero number, after powers of two have been stripped. -/
-theorem registered_bottom_gap {s k j u y : ℕ} (hs : 1≤s) (hk : 1<k) (ho : Odd k) (hou : Odd u)
-    (he : OMA.S_oeis_a163511.a ((2^j*(2^s*u+1))^k)=y^k) : k ∣ s-1 :=
+theorem registered_bottom_gap {s k j u y : ℕ} (hs : 1 ≤ s) (hk : 1 < k) (ho : Odd k) (hou : Odd u)
+    (he : OMA.S_oeis_a163511.a ((2^j*(2^s*u+1))^k) = y^k) : k ∣ s-1 :=
   root_bottom_gap hs hk ho hou (shape_unshift_root_many hk (shape_of_power (by positivity) hk he))
 
 end BitPowers
 theorem OMA.solution : OMA.R_oeis_a163511_R2.H2 := by
   intro p u j y hp hu hu1 cases he
   have sh := BitPowers.shape_unshift_root_many hp.one_lt (BitPowers.shape_of_power (by positivity) hp.one_lt he)
-  by_cases e2 : p=2
+  by_cases e2 : p = 2
   · subst p; exact BitPowers.noPower2 _ sh
   have ho := hp.odd_of_ne_two e2
-  by_cases e3 : p=3
+  by_cases e3 : p = 3
   · subst p; exact BitPowers.noPower3 _ sh
-  have h5 : 5≤p := by obtain ⟨t,ht⟩ := ho; have := hp.two_le; omega
+  have h5 : 5 ≤ p := by obtain ⟨t,ht⟩ := ho; have := hp.two_le; omega
   rcases cases with h2|h3|hu0|⟨s,w,hs,h⟩|⟨s,hs,eu⟩|⟨s,v,hs,hv,eu,hd⟩
   · exact e2 h2
   · exact e3 h3
