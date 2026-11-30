@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: lefttosolve2/open-math-agents
-          ref: 1fbe7c236e54f1537243c5bc5ea0ee3d57dd1d2e
+          ref: 6e9f936f1dbfff0097d86260813345d5b853df09
           path: oma
           sparse-checkout: |
             data
@@ -36,17 +36,17 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib
-      - name: Verify oeis-a327035
+      - name: Verify oeis-a101900
         if: always() && !cancelled()
         working-directory: oma
         run: |
           mkdir -p statements reductions proofs
-          cp ../Verification/statements/oeis-a327035.lean statements/oeis-a327035.lean
-          cp ../Verification/proofs/oeis-a327035.lean proofs/oeis-a327035.lean
+          cp ../Verification/statements/oeis-a101900.lean statements/oeis-a101900.lean
+          cp ../Verification/proofs/oeis-a101900.lean proofs/oeis-a101900.lean
           export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
           result=0
-          tools/check.sh proofs/oeis-a327035.lean /tmp/oeis-a327035.json || result=$?
-          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a327035.json | head -110
+          tools/check.sh proofs/oeis-a101900.lean /tmp/oeis-a101900.json || result=$?
+          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a101900.json | head -110
           exit "$result"
       - name: Retain complete checker verdicts
         if: always()
