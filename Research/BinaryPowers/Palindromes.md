@@ -16,11 +16,11 @@ If $L<r$, the only possible base is $x=u$. Its binary expansion must be palindro
 $$ z\,2^{L-r}\le x<(z+1)\,2^{L-r}. $$
 The possible powers after scaling out $2^{k(L-r)}$ belong to $[z^k,(z+1)^k)$. For a language word this interval must meet one of the windows $[2^a,2^a(1+2^{1-k}))$ for integer $a$. The test rejects a class only when the entire interval misses every such window.
 
-## Kernel proofs for six unresolved prime exponents
+## Kernel proofs for fourteen prime exponents
 
 The fifth-power case is separately proved against the exact registered prime walk using the actual Mathlib binary digit list. The proof first shows that reversing any low block of a palindrome gives its high block of the same length. For palindromes ending in 01 it applies the equal-gap theorem. For those ending in 11 the binary-language suffix condition leaves fifteen possible residues modulo 256. The Lean kernel checks every residue interval for bases of length at least eight, and directly checks the shorter palindromic candidates. The theorem also proves the fifth-power result for every dyadic multiple of a palindrome. [Complete Lean proof](Palindrome.lean)
 
-A second Lean certificate proves the same unbounded palindrome statement at the five prime exponents 13, 17, 31, 61 and 83. It enumerates the compatible nine-bit residues, checks the full numerical power intervals in the kernel, and covers every length using the same reversal lemma. Together with exponent five these are six prime exponents outside the earlier nineteen globally certified cases. [Additional Lean proof and finite certificates](MorePalindromes.lean)
+A second Lean certificate proves the same unbounded palindrome statement at the five prime exponents 13, 17, 31, 61 and 83. It enumerates the compatible nine-bit residues, checks the full numerical power intervals in the kernel, and covers every length using the same reversal lemma. The ten-bit and eleven-bit certificates add 71, 89, 101, 103, 107, 109, 137 and 139. Including exponent five, these fourteen prime exponents all lie outside the earlier nineteen globally certified cases. [Nine-bit Lean proof](MorePalindromes.lean) · [Ten-bit Lean proof](Palindromes10.lean) · [Eleven-bit Lean proof](Palindromes11.lean)
 
 ## Exact verification
 
