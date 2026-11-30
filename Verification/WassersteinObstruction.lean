@@ -21,7 +21,7 @@ private theorem entries (m : ℕ) (b : Bool) (k : ℕ) (hk : k ∈ points m b) :
     simp only [points,List.mem_append,List.mem_map] at hk
     rcases hk with h|⟨j,h,rfl⟩
     · exact ⟨(ih b k h).1.trans (by omega),(ih b k h).2⟩
-    · obtain ⟨lo,par⟩:=ih (!b) j h;cases b <;> simp_all <;> omega
+    · obtain ⟨lo,par⟩:=ih (!b) j h;cases b <;> simp only [Bool.not_false,Bool.not_true,Bool.toNat_false,Bool.toNat_true] at par ⊢ <;> omega
 
 private def total (L : List ℕ) (f : ℕ → ℂ) : ℂ := (L.map f).sum
 private def signedTotal (m : ℕ) (f : ℕ → ℂ) : ℂ :=
@@ -34,7 +34,9 @@ private lemma total_sub (L : List ℕ) (f g : ℕ → ℂ) :
 
 private lemma step (m : ℕ) (g : ℕ → ℂ) :
     signedTotal (m+1) g = signedTotal m (fun k=>g k-g (k+1)) := by
-  simp only [signedTotal,total_sub,total,points,Bool.not_true,Bool.not_false,
+  unfold signedTotal
+  rw [total_sub (points m false) g (fun k=>g (k+1)),total_sub (points m true) g (fun k=>g (k+1))]
+  simp only [total,points,Bool.not_true,Bool.not_false,
     List.map_append,List.map_map,List.sum_append,Function.comp_def]
   ring
 
@@ -71,16 +73,16 @@ private theorem estimate (m : ℕ) (h : ℝ) (hh : 0<h) (f : ℂ → ℂ)
         have tri:=dist_triangle y z (0:ℂ)
         simp only [dist_zero_right] at tri
         linarith
-      have image : MapsTo f (ball z (3*h)) (ball (f z) 3) := by
+      have image : MapsTo f (ball z (3*h)) (closedBall (f z) 3) := by
         intro y hy
         have hy':=hb y (disk hy);have hz':=hb z (inc hz)
-        rw [mem_ball,dist_eq_norm];linarith [norm_sub_le (f y) (f z)]
+        rw [mem_closedBall,dist_eq_norm];linarith [norm_sub_le (f y) (f z)]
       have atH : z+(h:ℂ) ∈ ball z (3*h) := by
         rw [mem_ball,dist_eq_norm];simp only [add_sub_cancel_left,normh];linarith
       have HS:=Complex.dist_le_div_mul_dist_of_mapsTo_ball (hd.mono disk) image atH
       rw [dist_eq_norm,dist_eq_norm,add_sub_cancel_left,normh] at HS
       dsimp [g];rw [norm_sub_rev]
-      exact HS.trans_eq (by field_simp;ring)
+      exact HS.trans_eq (by field_simp <;> ring)
     rw [step]
     have conclusion:=ih g gd gb
     simpa [g,Nat.cast_add,Nat.cast_one,add_mul] using conclusion
@@ -93,10 +95,10 @@ theorem samples (m : ℕ) : ∃ A B : List ℝ,
     (∀ x∈A, ∀ y∈B, 1/(4*((m:ℝ)+1)) ≤ |x-y|) ∧
     (∀ f : ℂ→ℂ, DifferentiableOn ℂ f (ball 0 2) →
       (∀ z∈ball (0:ℂ) 2, ‖f z‖≤1) →
-      ‖(A.map (fun x=>f x)).sum-(B.map (fun y=>f y)).sum‖≤2) := by
+      ‖(A.map (fun (x:ℝ)=>f (x:ℂ))).sum-(B.map (fun (y:ℝ)=>f (y:ℂ))).sum‖≤2) := by
   let h:ℝ:=1/(4*((m:ℝ)+1))
   have hh : 0<h := by dsimp [h];positivity
-  have scale : ((m:ℝ)+1)*4*h=1 := by dsimp [h];field_simp;ring
+  have scale : ((m:ℝ)+1)*4*h=1 := by dsimp [h];field_simp <;> ring
   let coord : ℕ→ℝ := fun k=>(k:ℝ)*h
   let cloud := fun b => (points m b).map coord
   have unit (b : Bool) : ∀ x∈cloud b, x∈Icc (0:ℝ) 1 := by
@@ -114,9 +116,9 @@ theorem samples (m : ℕ) : ∃ A B : List ℝ,
     have ne:i≠j := by simp only [Bool.toNat_true,Bool.toNat_false] at P Q;omega
     change h≤|(i:ℝ)*h-(j:ℝ)*h|
     rcases lt_or_gt_of_ne ne with lt|gt
-    · have ij : (i:ℝ)+1≤j := by exact_mod_cast Nat.succ_le_of_lt lt
+    · have ij : (i:ℝ)+1 ≤ (j:ℝ) := by exact_mod_cast Nat.succ_le_of_lt lt
       exact (by nlinarith [mul_le_mul_of_nonneg_right ij hh.le,neg_le_abs ((i:ℝ)*h-j*h)])
-    · have ji : (j:ℝ)+1≤i := by exact_mod_cast Nat.succ_le_of_lt gt
+    · have ji : (j:ℝ)+1 ≤ (i:ℝ) := by exact_mod_cast Nat.succ_le_of_lt gt
       exact (by nlinarith [mul_le_mul_of_nonneg_right ji hh.le,le_abs_self ((i:ℝ)*h-j*h)])
   · intro f hd hb
     have inc : ball (0:ℂ) (((m:ℝ)+1)*4*h) ⊆ ball 0 2 := ball_subset_ball (by linarith)
