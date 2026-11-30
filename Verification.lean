@@ -1,0 +1,2 @@
+import Conjectures.BinomialFivePrimes
+#print axioms BinomialFixedPoints.reciprocal_lower
