@@ -1,0 +1,10 @@
+import TimedChecks
+namespace Erdos778.Ten
+set_option maxHeartbeats 0
+set_option maxRecDepth 10000
+theorem leaf_30820685316096_1185947844608 : ¬ ForcesFour 8 (decode 30820685316096) (decode 1185947844608) :=
+  checked_timed 30820685316096 1185947844608 1324506994726093842395220415202184825539062393916061938416696155697186290298265664 0xa24a249228a2a228a48a891d75da1d76476891d77f768fddfe4fd5a3fa3f924fe89228958a8fe2fe4fdd755768fddfe4fddffffff3a8fe8fe493fa248a23a2a3f8bf93f75d39da3f77f93f77ffffffffcefe8ffffe4fe2ffffff77fffffff1a8fe8fe493fa248a21a2a3f8bf93f75d19da3f77f93f77ffffffffc6fe8ffffe4fe2ffffff77ffffffffff1bfa3ffff93f8bfffffddffffffffffffffffff 4 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+theorem leaf_26422638804992_6614249635840 : ¬ ForcesFour 10 (decode 26422638804992) (decode 6614249635840) :=
+  checked_timed 26422638804992 6614249635840 1324506994725666906364795987762485752849476614911410655706731026277678308165272000 0xa6aa69aa28a2aa28aa89e7aaa69aa56eaa596628aa8bffe2fff66aa69aa556aa534e28aa8bffe2fff4d156aa51fff47f4e247ffffaa9a6a3ceaa930c8a2aa2fff8bf38c3dbaa9ffffff38c8bfffffcf56aa7fffffce322fffffffd1ffffffaa9a6a946aa91048a2aa2fff8bffc4086aa90bffc2fc4882ffffc11aaa41fff07f12207fffffc1ffffff3c6aa9ffffff3848bfffffff0bfffffff07fffffff 5 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+end Erdos778.Ten
