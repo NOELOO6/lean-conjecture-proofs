@@ -56,3 +56,5 @@ Corneth stated the conjecture in 2020. The prior LeftToSolve computation by samy
 ## Lean formalization
 
 The accompanying `ParentArithmetic.lean` verifies the cost and σ/φ comparison for all eight rows in Lean, including all local prime powers and coprimality tests. The theorem `CornethCounterexample.eliminates` lifts each comparison to an arbitrary positive complementary factor coprime to the old and new local products. The complete computational disproof and both Python verifiers are linked on the [canonical LeftToSolve submission](https://github.com/lefttosolve2/open-math-agents/pull/59938#issuecomment-7278621095).
+
+The theorem `CornethCounterexample.no_boundary_parent` specializes the witness checks to the literal 33,491-digit N and proves that each of the eight exceptional quotients fails the registered `IsRecord` predicate. The kernel verifies the exact numerical division, cofactor and gcd identities for N; the axiom audit reports only propext, Classical.choice and Quot.sound. Strict recordhood of N and the general prime-exchange argument remain to be formalized for the registry root.
