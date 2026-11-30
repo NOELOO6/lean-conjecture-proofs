@@ -4775,7 +4775,7 @@ theorem scan_bounds (l : List ℕ) (x : ℕ) :
       simp only [List.sum_cons]
       omega
 
-theorem scan_nodup (l : List ℕ) (x : ℕ) (hl : ∀ t ∈ l, 0<t) :
+theorem scan_nodup (l : List ℕ) (x : ℕ) (hl : ∀ t ∈ l, 0 < t) :
     (l.scanl (· + ·) x).Nodup := by
   induction l generalizing x with
   | nil => simp
@@ -4787,7 +4787,7 @@ theorem scan_nodup (l : List ℕ) (x : ℕ) (hl : ∀ t ∈ l, 0<t) :
     have ha := hl a List.mem_cons_self
     omega
 
-theorem gaps_pos (r s : ℕ) : ∀ t ∈ gaps r s, 0<t := by
+theorem gaps_pos (r s : ℕ) : ∀ t ∈ gaps r s, 0 < t := by
   intro t ht
   simp [gaps] at ht
   omega
@@ -4830,14 +4830,14 @@ theorem span_le_card_sq {N : ℕ} {A : Finset ℕ} (h : Full N A) : N ≤ A.card
        _ ≤ (A ×ˢ A).card := Finset.card_image_le
        _ = _ := by simp [pow_two]
 
-theorem ends {N : ℕ} {A : Finset ℕ} (hn : 0<N) (ha : Full N A) : 0∈A ∧ N∈A := by
+theorem ends {N : ℕ} {A : Finset ℕ} (hn : 0 < N) (ha : Full N A) : 0∈A ∧ N∈A := by
   obtain ⟨x,hx,hxn⟩ := ha.2 N hn le_rfl
   have he := ha.1 (x+N) hxn
   have : x=0 := by omega
   subst x
   exact ⟨hx,by simpa using hxn⟩
 
-theorem all_gaps {N : ℕ} {A : Finset ℕ} (hn : 0<N) (ha : Full N A) :
+theorem all_gaps {N : ℕ} {A : Finset ℕ} (hn : 0 < N) (ha : Full N A) :
     ∀ d ≤ N, ∃ x∈A, x+d∈A := by
   intro d hd
   by_cases h : d=0
@@ -4845,8 +4845,8 @@ theorem all_gaps {N : ℕ} {A : Finset ℕ} (hn : 0<N) (ha : Full N A) :
     exact ⟨0,(ends hn ha).1,by simpa using (ends hn ha).1⟩
   · exact ha.2 d (by omega) hd
 
-theorem separation {N m : ℕ} (hN : 1000000<N) (hcover : N ≤ m^2) (hsmall : 25*m^2 ≤ 73*N) :
-    1000<m ∧ m^2+3*m < 3*N := by
+theorem separation {N m : ℕ} (hN : 1000000 < N) (hcover : N ≤ m^2) (hsmall : 25*m^2 ≤ 73*N) :
+    1000 < m ∧ m^2+3*m < 3*N := by
   have hsize : 1000 < m := by
     by_contra! hh
     have hp := Nat.pow_le_pow_left hh 2
@@ -5068,13 +5068,13 @@ theorem optimal_rev {L : ℕ} {A : Finset ℕ} (ha : IsOptimal L A) : IsOptimal 
   have he := rev_card ha.1.1.2.2.1
   exact ⟨⟨complete_rev ha.1.1,fun T ht => he ▸ ha.1.2 T ht⟩,fun n hn T ht => he ▸ ha.2 n hn T ht⟩
 
-theorem small_step (l : List ℕ) (x L : ℕ) (h : ∀ a ∈ l, 0<a ∧ a ≤ 7) (he : L ≤ x+l.sum) :
+theorem small_step (l : List ℕ) (x L : ℕ) (h : ∀ a ∈ l, 0 < a ∧ a ≤ 7) (he : L ≤ x+l.sum) :
     L-x ≤ 7*(rev L (l.scanl (·+·) x).toFinset).card := by
   induction l generalizing x with
   | nil => simp at he; omega
   | cons a l ih =>
     have ha := h a List.mem_cons_self
-    have ht : ∀ b ∈ l, 0<b ∧ b ≤ 7 := fun b hb => h b (List.mem_cons_of_mem _ hb)
+    have ht : ∀ b ∈ l, 0 < b ∧ b ≤ 7 := fun b hb => h b (List.mem_cons_of_mem _ hb)
     have hsum : L ≤ x+a+l.sum := by simpa [Nat.add_assoc] using he
     have hind := ih (x+a) ht hsum
     by_cases hx : L ≤ x
@@ -5108,7 +5108,7 @@ theorem uncut_bound {L r s : ℕ} {A : Finset ℕ} (h : IsComplete L A)
   have card : A.card=(marks r s).card := by
     rw [he]; apply rev_card
     intro x hx
-    exact (by simpa using (scan_bounds (gaps r s) 0 x (List.mem_toFinset.mp hx)).2 : x≤(gaps r s).sum) |>.trans hs
+    exact (by simpa using (scan_bounds (gaps r s) 0 x (List.mem_toFinset.mp hx)).2 : x ≤ (gaps r s).sum) |>.trans hs
   rw [eq,card,card_marks,gap_sum]
   exact span_bound r s
 
@@ -5132,7 +5132,7 @@ theorem both_clipped {L r s u v : ℕ} {A : Finset ℕ}
   have hs := reached h.1 hrev
   have hr : 2 ≤ r := by
     by_contra! hsmall
-    have hstep : ∀ a ∈ gaps r s, 0<a ∧ a ≤ 7 := by
+    have hstep : ∀ a ∈ gaps r s, 0 < a ∧ a ≤ 7 := by
       intro a ha
       simp [gaps] at ha
       omega
@@ -5154,7 +5154,7 @@ theorem both_clipped {L r s u v : ℕ} {A : Finset ℕ}
     simp at hh
     omega
   have hrl : 2*r < L := by omega
-  have from_A (k : ℕ) (hk : 0<k) (hk' : k ≤ r) : L-k ∈ marks r s := by
+  have from_A (k : ℕ) (hk : 0 < k) (hk' : k ≤ r) : L-k ∈ marks r s := by
     have ha := lower k hk' (by omega)
     rw [hrev] at ha
     obtain ⟨x,hx,he⟩ := Finset.mem_image.mp ha
