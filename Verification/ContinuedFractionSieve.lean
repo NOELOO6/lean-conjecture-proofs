@@ -963,14 +963,73 @@ theorem each_odd_prime_is_least (p e r T : ℕ) (hp : p.Prime) (hp3 : 3≤p)
     rw [Nat.gcd_eq_right (dvd_trans hkd hdiv)] at hg; omega
 
 
-/-- Odd prime squares likewise occur as exact least denominators in each even
+
+private theorem power_size {p a : ℕ} (hp : 3≤p) (ha : 0<a) : 3≤p^a :=
+  hp.trans (le_self_pow₀ (by omega) (by omega))
+
+private theorem smaller_prime_power_misses {p a b n t : ℕ} (hp : 3≤p) (ha : 0<a) (hab : a<b)
+    (hodd : p^b=2*t+1) (hc : n ≡ 1+p^b*t [MOD (p^b)^2]) :
+    cfLen (n^2) ((p^a)^2) ≠ 2*cfLen n (p^a) := by
+  let j := p^a
+  let q := p^b
+  have hj3 : 3≤j := power_size hp ha
+  have hj : j ∣ q := pow_dvd_pow p hab.le
+  have h1 : n%j=1 := by
+    have h := hc.of_dvd (dvd_trans hj (by simp [pow_two] : q ∣ q^2))
+    have hmul : j ∣ q*t := dvd_mul_of_dvd_left hj t
+    calc n%j=(1+q*t)%j := h
+         _ = 1 := by rw [Nat.add_mod, Nat.mod_eq_zero_of_dvd hmul, Nat.add_zero, Nat.mod_mod, Nat.mod_eq_of_lt (by omega)]
+  have hone (x : ℕ) : cfLen x 1=1 := by rw [step x 1 (by decide),Nat.mod_one,cfLen]
+  have hsmall : cfLen n j=2 := by rw [step n j (by omega),h1,hone]
+  change cfLen (n^2) (j^2) ≠ 2*cfLen n j
+  rw [hsmall]
+  by_cases low : 2*a≤b
+  · have hpow : j^2 ∣ q := by change (p^a)^2 ∣ p^b; rw [←pow_mul]; exact pow_dvd_pow p (by omega)
+    have h := hc.of_dvd (dvd_trans hpow (by simp [pow_two] : q ∣ q^2))
+    have hz := Nat.modEq_zero_iff_dvd.mpr (dvd_mul_of_dvd_left hpow t)
+    have hsingle : n ≡ 1 [MOD j^2] := h.trans (by simpa using (Nat.ModEq.rfl (a:=1)).add hz)
+    have hrem : n^2%(j^2)=1 := Eq.trans (show n^2%(j^2)=1^2%(j^2) from hsingle.pow 2)
+      (by rw [one_pow,Nat.mod_eq_of_lt (by nlinarith)])
+    rw [step (n^2) (j^2) (by positivity),hrem,hone]; decide
+  · let s := p^(b-a)
+    let v := p^(2*a-b)
+    have hs : 3≤s := power_size hp (by omega)
+    have hv : 3≤v := power_size hp (by omega)
+    have hjrep : j=s*v := by dsimp [j,s,v]; rw [← pow_add]; congr 1; omega
+    have hqrep : q=j*s := by dsimp [q,j,s]; rw [← pow_add]; congr 1; omega
+    obtain ⟨x,hx⟩ : ∃ x : ℕ, s=x+3 := ⟨s-3,by omega⟩
+    obtain ⟨y,hy⟩ : ∃ y : ℕ, v=y+3 := ⟨v-3,by omega⟩
+    let w := x^2+6*x+8
+    let z := (y+2)*(w*(y+3)+(y+2))+(y+3)
+    have hZ : z+q=j^2+1 := by dsimp [z,w]; rw [hqrep,hjrep,hx,hy]; ring
+    have hq3 : 3≤q := power_size hp (by omega)
+    have hzlt : z<j^2 := by omega
+    have hpoly : (1+q*t)^2+q = (t^2+1)*q^2+1 := by change q=2*t+1 at hodd; rw [hodd]; ring
+    have hz : n^2+q ≡ 1 [MOD j^2] := by
+      have he := ((hc.pow 2).add_right q).of_dvd (pow_dvd_pow_of_dvd hj 2)
+      apply he.trans
+      change ((1+q*t)^2+q)%(j^2)=1%(j^2)
+      rw [hpoly,Nat.add_mod,Nat.mod_eq_zero_of_dvd (dvd_mul_of_dvd_right (pow_dvd_pow_of_dvd hj 2) _),Nat.zero_add,Nat.mod_mod]
+    have hzr : z+q ≡ 1 [MOD j^2] := by rw [hZ]; simp [Nat.ModEq,Nat.add_mod]
+    have hrem : n^2%(j^2)=z := Eq.trans (show n^2%(j^2)=z%(j^2) from Nat.ModEq.add_right_cancel' q (hz.trans hzr.symm)) (Nat.mod_eq_of_lt hzlt)
+    have t0 := terminal (y+2) (by omega)
+    have t1 := prepend 1 (by decide) t0
+    have t2 := prepend w (by dsimp [w]; omega) t1
+    have t3 := prepend (y+2) (by omega) t2
+    have t4 := prepend 1 (by decide) t3
+    have hchain : cfLen (j^2) z=5 := by
+      convert t4.2.2.2 using 1
+      congr 1 <;> dsimp [w,z] <;> try rw [hjrep,hx,hy] <;> ring
+    rw [step (n^2) (j^2) (by positivity),hrem,hchain]; decide
+
+/-- Every odd prime power of positive exponent occurs as a least denominator in each even
 class modulo a positive power of two. -/
-theorem each_odd_prime_square_is_least (p e r T : ℕ) (hp : p.Prime) (hp3 : 3≤p)
+theorem each_odd_prime_power_is_least (p b e r T : ℕ) (hp : p.Prime) (hp3 : 3≤p) (hb : 0<b)
     (hr : r < 2^(e+1)) (he : Even r) :
     ∃ n : ℕ, T ≤ n ∧ n%(2^(e+1))=r ∧
-      IsLeast {k : ℕ | 1≤k ∧ k≤n ∧ Nat.gcd n k=1 ∧ cfLen (n^2) (k^2)=2*cfLen n k} (p^2) := by
+      IsLeast {k : ℕ | 1≤k ∧ k≤n ∧ Nat.gcd n k=1 ∧ cfLen (n^2) (k^2)=2*cfLen n k} (p^b) := by
   let m : ℕ := 2^(e+1)
-  let S := (Finset.range (p^2)).filter fun k => Odd k ∧ ¬p∣k
+  let S := (Finset.range (p^b)).filter fun k => Odd k ∧ ¬p∣k
   let d := ∏ k ∈ S, k
   have hm : 0<m := pow_pos (by decide) _
   have hd : 0<d := by
@@ -989,16 +1048,16 @@ theorem each_odd_prime_square_is_least (p e r T : ℕ) (hp : p.Prime) (hp3 : 3�
   have hpm : p.Coprime m := (Nat.coprime_of_lt_prime (by decide : 2 ≠ 0) (by omega) hp).pow_right _
   obtain ⟨v,_,hvr,hvd⟩ := crt_above hm hd (hcop2.pow_left _) r 0 0
   have hpo := hp.odd_of_ne_two (by omega)
-  obtain ⟨t,ht⟩ := hpo.pow 2
-  obtain ⟨n,hn,hnp,hnv⟩ := crt_above (pow_pos (pow_pos hp.pos 2) 2) (Nat.mul_pos hm hd)
-    (((hpm.mul_right hpd).pow_left 2).pow_left 2) (1+p^2*t) v (T+p^2+71)
+  obtain ⟨t,ht⟩ := hpo.pow b
+  obtain ⟨n,hn,hnp,hnv⟩ := crt_above (pow_pos (pow_pos hp.pos b) 2) (Nat.mul_pos hm hd)
+    (((hpm.mul_right hpd).pow_left b).pow_left 2) (1+p^b*t) v (T+p^b+71)
   have hc : n ≡ r [MOD m] := (hnv.of_dvd (dvd_mul_right m d)).trans hvr
   have hnmod : n%m=r := Eq.trans (show n%m=r%m from hc) (Nat.mod_eq_of_lt hr)
   have hdn : d ∣ n := Nat.modEq_zero_iff_dvd.mp ((hnv.of_dvd (dvd_mul_left d m)).trans hvd)
   have h2m : 2 ∣ m := by dsimp [m]; rw [pow_succ]; exact dvd_mul_left _ _
   have hn2 : 2 ∣ n := Nat.modEq_zero_iff_dvd.mp
     ((hc.of_dvd h2m).trans (Nat.modEq_zero_iff_dvd.mpr (even_iff_two_dvd.mp he)))
-  refine ⟨n,by omega,hnmod,odd_denominator_family (by omega : p^2=2*t+1) (by nlinarith)
+  refine ⟨n,by omega,hnmod,odd_denominator_family (by omega : p^b=2*t+1) (power_size hp3 hb)
     (by omega) hnp,?_⟩
   intro k hk
   by_contra! small
@@ -1015,37 +1074,30 @@ theorem each_odd_prime_square_is_least (p e r T : ℕ) (hp : p.Prime) (hp3 : 3�
       exact h ⟨k/2,by omega⟩
     have hz := Nat.dvd_gcd hn2 hke
     rw [hg] at hz; omega
-  have exclude (a : ℕ) (ha : 2≤a) (hs : a<p^2) (ho : Odd a) (hpa : ¬p∣a) (hak : a∣k) : False := by
+  have exclude (a : ℕ) (ha : 2≤a) (hs : a<p^b) (ho : Odd a) (hpa : ¬p∣a) (hak : a∣k) : False := by
     have mem : a∈S := Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hs,ho,hpa⟩
     have hdd : a ∣ d := Finset.dvd_prod_of_mem (fun i : ℕ => i) mem
     have hz := Nat.dvd_gcd (dvd_trans hdd hdn) hak
     rw [hg] at hz
     have := Nat.le_of_dvd (by decide : 0<1) hz
     omega
-  by_cases hpk : p∣k
-  · obtain ⟨a,ha⟩ := hpk
-    have ha0 : 0<a := by by_contra! hz; have : a=0 := by omega; simp_all
-    have hat : a<p := Nat.lt_of_mul_lt_mul_left (by simpa [pow_two,ha] using small)
-    by_cases ha1 : a=1
-    · have hkp : k=p := by simpa [ha1] using ha
-      subst k
-      have hmod : n ≡ 1 [MOD p^2] := by
-        have h := hnp.of_dvd (by simp [pow_two] : p^2 ∣ (p^2)^2)
-        simpa [Nat.add_mul_mod_self_left,Nat.ModEq] using h
-      have hsq : n^2%(p^2)=1 := Eq.trans (show n^2%(p^2)=1^2%(p^2) from hmod.pow 2)
-        (by rw [one_pow,Nat.mod_eq_of_lt (by nlinarith)])
-      have hlow : n%p=1 := Eq.trans (show n%p=1%p from hmod.of_dvd (by simp [pow_two]))
-        (Nat.mod_eq_of_lt (by omega))
-      rw [step (n^2) (p^2) (by positivity),step n p hp.pos,hlow,hsq,lone,lone] at hl
-      omega
-    · have hoa : Odd a := by
-        by_contra h
-        have h2a : 2 ∣ a := by by_contra h'; exact h ⟨a/2,by omega⟩
-        have h2k : 2 ∣ k := dvd_trans h2a (ha ▸ dvd_mul_left a p)
-        obtain ⟨v,hv⟩ := hko
-        omega
-      exact exclude a (by omega) (by nlinarith) hoa (fun hh => (Nat.not_le_of_lt hat) (Nat.le_of_dvd ha0 hh))
-        (ha ▸ dvd_mul_left a p)
-  · exact exclude k hk2 small hko hpk (dvd_refl k)
+
+  have only (q : ℕ) (hqp : q.Prime) (hqk : q∣k) : q=p := by
+    by_contra neq
+    have hq2 : q≠2 := by
+      intro h; subst q
+      obtain ⟨v,hv⟩ := hko; omega
+    exact exclude q hqp.two_le (lt_of_le_of_lt (Nat.le_of_dvd (by omega) hqk) small)
+      (hqp.odd_of_ne_two hq2) (fun h => neq ((Nat.prime_dvd_prime_iff_eq hp hqp).mp h).symm) hqk
+  have eqpow := Nat.eq_prime_pow_of_unique_prime_dvd (by omega : k≠0) (fun {q} hq hd => only q hq hd)
+  let a := k.primeFactorsList.length
+  have heq : k=p^a := eqpow
+  have ha : 0<a := by by_contra! h; have h0 : a=0 := by omega; simp [h0] at heq; omega
+  have hab : a<b := by
+    by_contra! h
+    have hh : p^b ≤ p^a := Nat.pow_le_pow_right hp.pos h
+    omega
+  rw [heq] at hl
+  exact smaller_prime_power_misses hp3 ha hab (by omega : p^b=2*t+1) hnp hl
 
 end ContinuedFractionSieve
