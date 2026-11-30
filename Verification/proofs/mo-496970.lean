@@ -27,7 +27,7 @@ theorem metric_test : (type_of% @OMA.S_mo_496970.main) := by
       have h:=below μ ν t
       rw [eq] at h
       have h0 : ‖charFun (μ : Measure ℝ) t - charFun (ν : Measure ℝ) t‖ ≤ 0 := by
-        simpa [gap,div_nonpos_iff_of_pos_right (Real.exp_pos _)] using h
+        simpa using (div_le_iff₀ (Real.exp_pos (2*|t|))).mp h
       exact sub_eq_zero.mp (norm_le_zero_iff.mp h0)
     · rintro rfl; simp [fourierDist]
   · intro μ ν;unfold fourierDist;congr 1;funext t;rw [norm_sub_rev]
@@ -57,4 +57,4 @@ theorem metric_test : (type_of% @OMA.S_mo_496970.main) := by
     simpa [charFun_apply_real,f] using A
 end HolomorphicTests
 
-theorem OMA.solution : (type_of% @OMA.S_mo_496970.main) := HolomorphicTests.metric_test
+theorem OMA.solution : type_of% @OMA.S_mo_496970.main := HolomorphicTests.metric_test
