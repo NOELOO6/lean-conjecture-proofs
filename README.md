@@ -229,6 +229,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | --- | --- | --- |
 | A330996 · Ratio of ordinary to distinct partitions | Enumerative combinatorics | [Proof and Lean reduction to Dong and Ji’s distinct-part log-concavity theorem](solutions/A330996.md) |
 | A353071 · Most clicks on a square Lights Out board | Finite linear algebra | [Proof of all five small-nullity claims with exact integer certificates](solutions/A353071.md) |
+| A072888 · Wybourne’s sum of Schur coefficients | Algebraic combinatorics | [Orthogonal-group proof of the product and all three parity-sector identities](solutions/A072888.md) |
 | A015134 · Cycles of the Fibonacci map | Number theory | [Complete Lean proof of Elliot Nutt’s global lower bound](solutions/A015134.md) |
 | A228945 · Prime differences at highly composite numbers | Number theory | [Independent verification of Eldar’s tabulated counterexample](solutions/A228945.md) |
 | A228943 · Goldbach counts at highly composite numbers | Number theory | [Computational disproof at indices 65 and 66](solutions/A228943.md) |
