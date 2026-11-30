@@ -26,7 +26,9 @@ lemma newton_step (p q : ℝ) (j : ℕ) :
     advance p q (basis p (j+1)) = X*basis p (j+1) +
       ((j+1:ℕ):ℝ[X])*X*(C p+C q*X)*basis p j := by
   induction j with
-  | zero => simp [basis, lambda, advance_factor]; ring
+  | zero =>
+    conv_lhs => rw [basis, advance_factor]
+    simp [basis,lambda]; ring
   | succ j ih =>
     conv_lhs => rw [basis, advance_factor, ih]
     simp only [basis, lambda, Nat.cast_succ, map_add, map_mul, map_one, map_natCast]
@@ -50,6 +52,7 @@ theorem newton_expansion (p q : ℝ) (j : ℕ) :
         C (lower p q (j+1))*basis p j := by
   rw [newton_step]
   simp [basis, lambda, upper, diagWeight, lower]
+  norm_num1
   ring
 
 end
