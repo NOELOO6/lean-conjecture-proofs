@@ -620,5 +620,24 @@
         "proof": "https://github.com/NOELOO6/open-math-agents/blob/f9cf678d7d584c883bfaa6aa6f5e74df061e342e/proofs/oeis-a336344.R1.H2.R2.H2.lean"
       }
     ]
+  },
+  {
+    "id": "oeis-a279141",
+    "status": "Signed proof of a proposed reduction step",
+    "scope": "For Rule 137, the specified cells stay dark at every time in the strip of depths 15 through 31. The deeper strip and the root recurrence remain open. The step follows the reductions of connoranderson and braklouis.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/A279141.md"
+    ],
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/135369"
+    ],
+    "certificates": [
+      {
+        "target": "oeis-a279141.R1.H1.R1.H1",
+        "parent": 135369,
+        "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46369829184",
+        "proof": "https://github.com/NOELOO6/open-math-agents/blob/335be735ec31d46a7ab4832b914c8e78144fe77f/proofs/oeis-a279141.R1.H1.R1.H1.lean"
+      }
+    ]
   }
 ]
