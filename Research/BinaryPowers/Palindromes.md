@@ -16,6 +16,10 @@ If $L<r$, the only possible base is $x=u$. Its binary expansion must be palindro
 $$ z\,2^{L-r}\le x<(z+1)\,2^{L-r}. $$
 The possible powers after scaling out $2^{k(L-r)}$ belong to $[z^k,(z+1)^k)$. For a language word this interval must meet one of the windows $[2^a,2^a(1+2^{1-k}))$ for integer $a$. The test rejects a class only when the entire interval misses every such window.
 
+## Kernel proof at exponent five
+
+The fifth-power case is separately proved against the exact registered prime walk using the actual Mathlib binary digit list. The proof first shows that reversing any low block of a palindrome gives its high block of the same length. For palindromes ending in 01 it applies the equal-gap theorem. For those ending in 11 the binary-language suffix condition leaves fifteen possible residues modulo 256. The Lean kernel checks every residue interval for bases of length at least eight, and directly checks the shorter palindromic candidates. The theorem also proves the fifth-power result for every dyadic multiple of a palindrome. [Complete Lean proof](Palindrome.lean)
+
 ## Exact verification
 
 The C++20 verifier uses $r=\min(t+k-1,48)$. It bounds the powers by repeated squaring with directed integer rounding to 60 leading mantissa bits, retaining the full exponent. It widens the language window when $k-1>30$. Both changes enlarge the candidate sets, so an empty result is conclusive. It prints any overlap for separate checking. The unsigned 64-bit wraparound in the modular exponentiation preserves all the required low bits. Mantissa products use 128-bit unsigned integers, and the stated range fits each shift and exponent.
