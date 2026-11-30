@@ -2,11 +2,16 @@ import Conjectures.CubePathInterval
 
 namespace Conjectures.CubePath
 
-@[ext] structure Triple (α : Type) where
+structure Triple (α : Type) where
   x : α
   y : α
   z : α
   deriving DecidableEq, Repr, Inhabited
+
+theorem Triple.ext {α : Type} {a b : Triple α} (hx : a.x=b.x) (hy : a.y=b.y) (hz : a.z=b.z) : a=b := by
+  cases a
+  cases b
+  simp_all
 
 abbrev Box := Triple Interval
 abbrev Rows := Triple (Triple ℚ)

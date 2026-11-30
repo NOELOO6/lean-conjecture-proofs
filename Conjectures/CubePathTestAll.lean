@@ -1,4 +1,5 @@
 import Conjectures.CubePathCombine
-import Conjectures.CubePathTrace
+import Conjectures.CubePathClassification
 import Conjectures.CubePathClassTrial
+import Conjectures.CubePathCases01
 import Conjectures.CubePathCases00

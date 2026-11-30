@@ -32,5 +32,16 @@ jobs:
         with:
           path: ~/.cache/mathlib
           key: square-factorial-lean4331-full-v1
+      - uses: actions/cache/restore@v4
+        id: cube_cache
+        with:
+          path: .lake/build
+          key: lean4331-cube-build-v2-${{ github.sha }}
+          restore-keys: lean4331-cube-build-v2-
       - name: Check the complete proof
         run: lake build Conjectures.CubePathTestAll
+      - uses: actions/cache/save@v4
+        if: always() && steps.cube_cache.outputs.cache-hit != 'true'
+        with:
+          path: .lake/build
+          key: lean4331-cube-build-v2-${{ github.sha }}
