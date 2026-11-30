@@ -28,7 +28,7 @@ def H2 : Prop := ∀ L d u k n : ℕ,
 def H3 : Prop := worstCost 5=15 ∧ worstCost 4=7 ∧ worstCost 11=65 ∧
   worstCost 9=37 ∧ worstCost 16=124 ∧ worstCost 29=443
 
-private theorem eval6 (rep : H2) (base : worstCost 5=15) (n k : ℕ)
+theorem eval6 (rep : H2) (base : worstCost 5=15) (n k : ℕ)
     (odd : Odd k) (size : n+1=6*k) (dim : nullity n=2) :
     worstCost n = 26*k^2-12*k + 1 := by
   have formula := rep 6 2 20 k n (by decide) odd size dim
@@ -42,7 +42,7 @@ private theorem eval6 (rep : H2) (base : worstCost 5=15) (n k : ℕ)
   push_cast at *
   nlinarith
 
-private theorem eval5 (rep : H2) (base : worstCost 4=7) (n k : ℕ)
+theorem eval5 (rep : H2) (base : worstCost 4=7) (n k : ℕ)
     (odd : Odd k) (size : n+1=5*k) (dim : nullity n=4) :
     worstCost n = 17*k^2-10*k := by
   have formula := rep 5 4 16 k n (by decide) odd size dim
@@ -56,7 +56,7 @@ private theorem eval5 (rep : H2) (base : worstCost 4=7) (n k : ℕ)
   push_cast at *
   nlinarith
 
-private theorem eval12 (rep : H2) (base : worstCost 11=65) (n k : ℕ)
+theorem eval12 (rep : H2) (base : worstCost 11=65) (n k : ℕ)
     (odd : Odd k) (size : n+1=12*k) (dim : nullity n=6) :
     worstCost n = 88*k^2-24*k + 1 := by
   have formula := rep 12 6 112 k n (by decide) odd size dim
@@ -70,7 +70,7 @@ private theorem eval12 (rep : H2) (base : worstCost 11=65) (n k : ℕ)
   push_cast at *
   nlinarith
 
-private theorem eval10 (rep : H2) (base : worstCost 9=37) (n k : ℕ)
+theorem eval10 (rep : H2) (base : worstCost 9=37) (n k : ℕ)
     (odd : Odd k) (size : n+1=10*k) (dim : nullity n=8) :
     worstCost n = 60*k^2-20*k - 3 := by
   have formula := rep 10 8 80 k n (by decide) odd size dim
@@ -85,7 +85,7 @@ private theorem eval10 (rep : H2) (base : worstCost 9=37) (n k : ℕ)
   push_cast at *
   nlinarith
 
-private theorem eval17 (rep : H2) (base : worstCost 16=124) (n k : ℕ)
+theorem eval17 (rep : H2) (base : worstCost 16=124) (n k : ℕ)
     (odd : Odd k) (size : n+1=17*k) (dim : nullity n=8) :
     worstCost n = 161*k^2-34*k - 3 := by
   have formula := rep 17 8 256 k n (by decide) odd size dim
@@ -100,7 +100,7 @@ private theorem eval17 (rep : H2) (base : worstCost 16=124) (n k : ℕ)
   push_cast at *
   nlinarith
 
-private theorem eval30 (rep : H2) (base : worstCost 29=443) (n k : ℕ)
+theorem eval30 (rep : H2) (base : worstCost 29=443) (n k : ℕ)
     (odd : Odd k) (size : n+1=30*k) (dim : nullity n=10) :
     worstCost n = 506*k^2-60*k - 3 := by
   have formula := rep 30 10 788 k n (by decide) odd size dim
