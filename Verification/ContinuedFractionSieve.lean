@@ -1,4 +1,5 @@
 import Mathlib.Data.Nat.ModEq
+import Mathlib.Data.Nat.GCD.BigOperators
 import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Finset.Range
 import Mathlib.Tactic
@@ -691,5 +692,53 @@ theorem multiples_3645 (n : ℕ) (hn : 71 ≤ n) (h : n % 4 = 2) (hd : 3645 ∣ 
   · exact progression_30_mod_32_multiple_135 n hn h h135
   · exact progression_14_mod_32_multiple_1 n hn h (one_dvd _)
   · exact progression_22_mod_32_multiple_1 n hn h (one_dvd _)
+
+/-- No uniform denominator bound can cover even one residue class modulo 2048
+congruent to 2 modulo 4. These numerators actually possess witnesses. -/
+theorem unbounded_witness_denominators (r K T : ℕ) (hr : r < 2048) (he : r%4=2) :
+    ∃ n : ℕ, T ≤ n ∧ n%2048=r ∧ Has n ∧ ∀ k : ℕ, 1 ≤ k → k ≤ n →
+      Nat.gcd n k = 1 → cfLen (n^2) (k^2) = 2*cfLen n k → K < k := by
+  let oddPart := ∏ i ∈ Finset.range (K+1), (2*i+1)
+  let Q := 3645 * oddPart
+  have hp : 0 < Q := Nat.mul_pos (by decide) (Finset.prod_pos (fun i _ => by omega))
+  have hcop : (2048 : ℕ).Coprime Q := by
+    apply Nat.Coprime.mul_right (by decide : (2048 : ℕ).Coprime 3645)
+    apply Nat.coprime_prod_right_iff.mpr
+    intro i _
+    change (2^11).Coprime (2*i+1)
+    exact (Nat.coprime_two_left.mpr ⟨i,by omega⟩).pow_left 11
+  let v := Nat.chineseRemainder hcop r 0
+  let z := (T+71)*(2048*Q)
+  let n := v.val+z
+  have hshift : 2048 ∣ z := dvd_mul_of_dvd_right (dvd_mul_right 2048 Q) (T+71)
+  have hshiftQ : Q ∣ z := dvd_mul_of_dvd_right (dvd_mul_left Q 2048) (T+71)
+  have hQn : Q ∣ n := dvd_add (Nat.modEq_zero_iff_dvd.mp v.property.2) hshiftQ
+  have hres : n ≡ r [MOD 2048] := by
+    simpa [n] using v.property.1.add (Nat.modEq_zero_iff_dvd.mpr hshift)
+  have hmod : n%2048=r := hres.trans (Nat.mod_eq_of_lt hr)
+  have hpar : n%4=2 := by rw [← Nat.mod_mod_of_dvd n (by decide : 4 ∣ 2048),hmod,he]
+  have hlarge : T+71 ≤ n := by
+    have hz : T+71 ≤ z := Nat.le_mul_of_pos_right _ (Nat.mul_pos (by decide) hp)
+    dsimp [n]; omega
+  have hgood := multiples_3645 n (by omega) hpar (dvd_trans (dvd_mul_right 3645 oddPart) hQn)
+  refine ⟨n,by omega,hmod,hgood,?_⟩
+  intro k hk _ hg hl
+  by_contra! small
+  have hone (a : ℕ) : cfLen a 1=1 := by rw [step a 1 (by decide), Nat.mod_one, cfLen]
+  have hk2 : 2 ≤ k := by
+    by_contra! h
+    have hk1 : k=1 := by omega
+    subst k
+    simp [hone] at hl
+  have hodd : k%2=1 := by
+    by_contra! h
+    have hdiv : 2 ∣ Nat.gcd n k := Nat.dvd_gcd (by omega) (by omega)
+    rw [hg] at hdiv; omega
+  have hi : k/2 ∈ Finset.range (K+1) := Finset.mem_range.mpr (by omega)
+  have divides : 2*(k/2)+1 ∣ oddPart := Finset.dvd_prod_of_mem (fun i : ℕ => 2*i+1) hi
+  rw [show 2*(k/2)+1=k by omega] at divides
+  have hkn : k ∣ n := dvd_trans (dvd_trans divides (dvd_mul_left oddPart 3645)) hQn
+  rw [Nat.gcd_eq_right hkn] at hg
+  omega
 
 end ContinuedFractionSieve

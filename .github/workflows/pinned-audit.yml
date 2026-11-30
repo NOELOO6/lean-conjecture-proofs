@@ -25,7 +25,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
-        run: lake exe cache get Mathlib.Data.Finset.Prod Mathlib.Data.Finset.Range Mathlib.Data.Nat.ModEq Mathlib.Tactic
+        run: lake exe cache get Mathlib.Data.Finset.Prod Mathlib.Data.Finset.Range Mathlib.Data.Nat.GCD.BigOperators Mathlib.Data.Nat.ModEq Mathlib.Tactic
       - name: Check ContinuedFractionSieve
         if: always() && !cancelled()
         working-directory: formal-conjectures
