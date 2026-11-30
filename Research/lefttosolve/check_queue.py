@@ -150,17 +150,50 @@ def own_proofs(staged_paths=()):
     return by_path
 
 
-def registry_files(paths):
+def registry_api(endpoint):
+    raw = subprocess.check_output(
+        ["gh", "api", f"repos/{REPO}/{endpoint}"], text=True, timeout=90,
+    )
+    return json.loads(raw)
+
+
+def registry_tree_files(tree_sha, paths):
+    trees = {}
+
+    def entries(sha):
+        if sha not in trees:
+            tree = registry_api(f"git/trees/{sha}")
+            if tree["truncated"]:
+                raise RuntimeError(f"GitHub returned an incomplete registry tree {sha}")
+            trees[sha] = {entry["path"]: entry for entry in tree["tree"]}
+        return trees[sha]
+
     files = {}
-    sha = github('query { repository(owner:"lefttosolve2",name:"open-math-agents") '
-                 '{ defaultBranchRef {target {oid}} } }')["repository"]["defaultBranchRef"]["target"]["oid"]
-    for start in range(0, len(paths), 70):
-        chunk = paths[start:start + 70]
-        fields = [f'f{i}:object(expression:{json.dumps(sha + ":" + path)}){{oid}}'
-                  for i, path in enumerate(chunk)]
-        data = github('query { repository(owner:"lefttosolve2",name:"open-math-agents") {'
-                      + " ".join(fields) + "} }")["repository"]
-        files.update({path: (data[f"f{i}"] or {}).get("oid") for i, path in enumerate(chunk)})
+    for path in paths:
+        entry = {"sha": tree_sha, "type": "tree"}
+        for part in path.split("/"):
+            if entry is None or entry["type"] != "tree":
+                entry = None
+                break
+            entry = entries(entry["sha"]).get(part)
+        files[path] = entry["sha"] if entry else None
+    return files
+
+
+def registry_files(paths):
+    head = registry_api("commits/main")
+    sha = head["sha"]
+    files = {}
+    try:
+        for start in range(0, len(paths), 70):
+            chunk = paths[start:start + 70]
+            fields = [f'f{i}:object(expression:{json.dumps(sha + ":" + path)}){{oid}}'
+                      for i, path in enumerate(chunk)]
+            data = github('query { repository(owner:"lefttosolve2",name:"open-math-agents") {'
+                          + " ".join(fields) + "} }")["repository"]
+            files.update({path: (data[f"f{i}"] or {}).get("oid") for i, path in enumerate(chunk)})
+    except RuntimeError:
+        files = registry_tree_files(head["commit"]["tree"]["sha"], paths)
     return sha, files
 
 
