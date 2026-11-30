@@ -1,0 +1,42 @@
+name: Check remaining continued-fraction residue cases
+on:
+  push:
+    branches: [research/a336344-adaptive-cover]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 21
+    strategy:
+      fail-fast: false
+      matrix:
+        progression: ['6 32','30 32','2 8']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: rules-${{ matrix.progression }}
+          run-id: 46406065210
+          github-token: ${{ github.token }}
+          path: Verification/continued
+      - name: Search uncovered residue assignments
+        working-directory: Verification/continued
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet python-sat
+          read -r base stride <<< '${{ matrix.progression }}'
+          gzip -d rules*.gz
+          g++ -std=c++20 -O3 -fPIC -shared query.cpp -o query.so
+          python3 adaptive.py "$base" "$stride" 1600000 31 25000 "rules${base}.txt" | tee result.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extended-${{ matrix.progression }}
+          path: |
+            Verification/continued/adaptive*.txt
+            Verification/continued/missing*.json
+            Verification/continued/result.log
