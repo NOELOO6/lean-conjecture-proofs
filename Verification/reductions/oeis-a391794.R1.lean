@@ -81,6 +81,7 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a391794.main := by
     obtain ⟨B,_,hc,hd,hp⟩ := H
     have pos : 0 < (n:ℝ) := by exact_mod_cast (by omega : 0<n)
     have e := comb a b ha hb n hn
+    change |2*a n-(b n-b (n-1))| ≤ 2*|b n-2*b (n-1)+b (n-2)|+16*(ordPart n+1) at e
     have er : |2*(a n:ℝ)-((b n:ℝ)-b (n-1))| ≤
         2*|(b n:ℝ)-2*b (n-1)+b (n-2)|+16*((ordPart n:ℝ)+1) := by exact_mod_cast e
     apply numeric B (Real.sqrt_pos.2 pos) hK er
