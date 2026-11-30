@@ -1,5 +1,17 @@
 [
   {
+    "id": "arxiv-2410.19186.R1.H1",
+    "parentPR": 152154,
+    "parentBlob": "c39fa0451fa948502d361e0a4513c02d7e36a9b0",
+    "proof": "https://github.com/NOELOO6/open-math-agents/blob/742b888b1c29eab20036cacdbfb36ecceb0447ce/proofs/arxiv-2410.19186.R1.H1.lean",
+    "proofBlob": "75770c9c90acf655aaaadda87296ed1c0e678e1e",
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46420816792",
+    "dependencies": {
+      "statements/arxiv-2410.19186.lean": "f656c5736d2b9e57102ec0f9fc74135adf9dbde1",
+      "reductions/arxiv-2410.19186.R1.lean": "c39fa0451fa948502d361e0a4513c02d7e36a9b0"
+    }
+  },
+  {
     "id": "mo-103359.R1.H2",
     "parentPR": 142329,
     "parentBlob": "2cf94e19f12bc2d0d6e027f0378d65c264d8460c",
