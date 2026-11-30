@@ -92,6 +92,18 @@
     "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46358922240"
   },
   {
+    "id": "mo-425311.R1.H2",
+    "parentPR": 149893,
+    "parentBlob": "a1762d1256c1c8df8905d3a7e0692b108d85b7ef",
+    "proof": "https://github.com/NOELOO6/open-math-agents/blob/509a82a30c891cb618f87ff49f73ee977402ed0f/proofs/mo-425311.R1.H2.lean",
+    "proofBlob": "372471efdffa7af833ca16aa8feee66e967ac5b3",
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46402599920",
+    "dependencies": {
+      "statements/mo-425311.lean": "969440570bbf0afbc4f751aeb6380c6957388e79",
+      "reductions/mo-425311.R1.lean": "a1762d1256c1c8df8905d3a7e0692b108d85b7ef"
+    }
+  },
+  {
     "id": "mo-435254",
     "parentPR": 142198,
     "parentBlob": "2b4dd7aa7813c6ca92ca8ea0df75d720a23c0a52",

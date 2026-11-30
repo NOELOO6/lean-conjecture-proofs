@@ -34,6 +34,10 @@ The exact signed proof is attached to the proposed statement. [Upstream statemen
 
 A391794 has two checked submissions waiting on successive prerequisites. The queue recognizes the signed reduction after statement #119358 merges, then the signed H1 proof after the matching reduction merges. [Staged files and checks](Research/lefttosolve/staged-submissions.json)
 
+## MO425311 · Lattice dominoes
+
+The signed H2 proof is queued for submission when the registered reduction matches its checked source. Keevash and Lim proved the full mathematical theorem. [Reduction #149893](https://github.com/lefttosolve2/open-math-agents/pull/149893) · [Signed step proof](https://github.com/NOELOO6/open-math-agents/blob/509a82a30c891cb618f87ff49f73ee977402ed0f/proofs/mo-425311.R1.H2.lean) · [Checker receipt](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46402599920)
+
 ## A343419 · Directed difference sets
 
 The consecutive-term bound holds through $n=42$. General bounds place the exponential growth rate between $\sqrt{2}$ and $\sqrt{3}$ in the liminf and limsup senses. [Proofs and exact counts](solutions/A343419.md) · [Registered problem](https://lefttosolve.com/p/oeis-a343419)
@@ -60,7 +64,9 @@ One marked determinant evaluates the tableau-weighted sum over all self-conjugat
 
 ## MO482878 · A rectangular sum of symplectic Schur dimensions
 
-The Weyl dimension sum over all partitions in a rectangle has the conjectured product value for every pair of positive dimensions. [Explanation and Lean proof](solutions/MO482878.md) · [Upstream submission](https://github.com/lefttosolve2/open-math-agents/pull/141585)
+The Weyl dimension sum over all partitions in a rectangle has the conjectured product value for every pair of positive dimensions. [Explanation and Lean proof](solutions/MO482878.md) · [General statement and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/141585)
+
+LeftToSolve registered the sixteen cases $1\le n,k\le4$ on November 30. The earlier solver, zarnab222-dev, has already submitted a proof of those cases. The general proof is checked against the all-sizes statement in #141585. [Registered finite statement](https://github.com/lefttosolve2/open-math-agents/pull/104965) · [Finite proof PR](https://github.com/lefttosolve2/open-math-agents/pull/105027)
 
 ## MO382503 · A test for double-Schur content-product expansions
 
@@ -272,7 +278,7 @@ At the 10:58 Warsaw check, 41 full-proof pull requests from NOELOO6 had merged. 
 | [A391925](https://oeis.org/A391925) | [Explanation and proof](solutions/A391925.md) | [Statement #69172](https://github.com/lefttosolve2/open-math-agents/pull/69172) · open |
 | [A392211](https://oeis.org/A392211) | [Explanation and proof](solutions/A392211.md) | [Proof #42492](https://github.com/lefttosolve2/open-math-agents/pull/42492) · merged |
 | [A393870](https://oeis.org/A393870) | [Explanation and proof](solutions/A393870.md) | [Statement #69839](https://github.com/lefttosolve2/open-math-agents/pull/69839) · open |
-| [A395160](https://oeis.org/A395160) | [Explanation and proof](solutions/A395160.md) | [Statement #78718](https://github.com/lefttosolve2/open-math-agents/pull/78718) · open |
+| [A395160](https://oeis.org/A395160) | [Explanation and proof](solutions/A395160.md) | [First proof by nijv](https://github.com/lefttosolve2/open-math-agents/pull/100160) · [Our independent proof](https://github.com/lefttosolve2/open-math-agents/pull/101649) |
 | [A395348](https://oeis.org/A395348) | [Explanation and proof](solutions/A395348.md) | [Statement #58651](https://github.com/lefttosolve2/open-math-agents/pull/58651) · open |
 | [A395349](https://oeis.org/A395349) | [Explanation and proof](solutions/A395348.md) | [Proof #59897](https://github.com/lefttosolve2/open-math-agents/pull/59897) · open |
 | [A396563](https://oeis.org/A396563) | [Explanation and proof](solutions/A396563.md) | [Statement #68480](https://github.com/lefttosolve2/open-math-agents/pull/68480) · open |
