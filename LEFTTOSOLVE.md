@@ -15,6 +15,10 @@ The two latest standalone filings cover Hanna’s digit conjecture and Zaman’s
 
 The earlier submission snapshot covers 99 registered OEIS entries from 28–29 November. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).
 
+## A233332 · A power-of-two congruence for rhombus coronas
+
+Pairing rhombus configurations by a half-turn leaves exactly $n-2$ exceptional cores modulo $2^{n-3}$. The count holds for every allowed central angle. [Explanation and Lean proof](solutions/A233332.md) · [Upstream submission](https://github.com/lefttosolve2/open-math-agents/pull/120400#issuecomment-7269476708)
+
 ## MO335398 · An annihilator for a weighted one-row Schur series
 
 The proposed operator fails at degree one. The corrected operator follows from the Newton recurrence and diagonal conjugation, for arbitrary formal weights. [Explanation and Lean proof](solutions/MO335398.md) · [Upstream submission](https://github.com/lefttosolve2/open-math-agents/pull/139265)

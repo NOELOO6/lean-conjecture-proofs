@@ -202,6 +202,14 @@
     "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46351751428"
   },
   {
+    "id": "oeis-a233332",
+    "parentPR": 120400,
+    "parentBlob": "0e5023ce9d5c80c171f0aede8b939d483156db22",
+    "proof": "https://github.com/NOELOO6/open-math-agents/blob/5a97c797f1e2e2b9b7fbc386733e676af7a4e35a/proofs/oeis-a233332.lean",
+    "proofBlob": "a728b8dbd017af383e0ea1ee429be3c87c570d15",
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46360485866"
+  },
+  {
     "id": "oeis-a285766",
     "parentPR": 102602,
     "parentBlob": "25e9b20b8c0e1d87c396179018a295579bff1901",

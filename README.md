@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **210 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **211 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 LeftToSolve tracks first-solve credit and pull requests separately. The submission index links every numbered entry to its published result, registry status and available proof PR. [Submission index](LEFTTOSOLVE.md)
 
@@ -216,6 +216,7 @@ LeftToSolve tracks first-solve credit and pull requests separately. The submissi
 | #208 | MO472583 · Six segments through the eight corners of a cube | Discrete geometry | Proof | [Read solution](solutions/MO472583.md) |
 | #209 | MO418405 · Schur coefficients of a negative-binomial product | Enumerative combinatorics | Proof | [Read solution](solutions/MO418405.md) |
 | #210 | MO335398 · An annihilator for a weighted one-row Schur series | Enumerative combinatorics | Disproof and corrected formula | [Read solution](solutions/MO335398.md) |
+| #211 | A233332 · A power-of-two congruence for rhombus coronas | Discrete geometry | Proof | [Read solution](solutions/A233332.md) |
 
 ## Mathematical fields
 
@@ -226,7 +227,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Number theory | 62 |
 | Enumerative combinatorics | 68 |
 | Graph theory | 17 |
-| Discrete geometry | 12 |
+| Discrete geometry | 13 |
 | Analysis | 10 |
 | Combinatorics on words | 10 |
 | Algebra | 11 |
@@ -234,7 +235,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 6 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **210** |
+| **Total** | **211** |
 
 ## Related work
 
