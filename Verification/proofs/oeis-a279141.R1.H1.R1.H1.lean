@@ -2,15 +2,14 @@ import OMAReductions.R_oeis_a279141_R1_H1_R1
 import Mathlib
 
 /-!
-The moving frame argument follows the registered reduction by i-kacba and its
+The moving frame argument follows the registered reduction by connoranderson and its
 finite-depth split by braklouis. Here a frame contains all 32 columns at
 depths 0 through 31, using reflection across the horizontal axis. The first
 66 frames certify a transient of length 34 followed by a period of 32.
 -/
 namespace Rule137Front
 open OMA.S_oeis_a279141
-set_option maxRecDepth 8192
-set_option maxHeartbeats 3400000
+
 
 private def edgePhase (t : ℕ) : ℕ := if t < 34 then t else 34+(t-34)%32
 private def edgeFrames : Array ℕ := #[
@@ -88,6 +87,8 @@ private def edgeUpdate (s : ℕ) (u y : ℤ) : Bool :=
   (137 : ℕ).testBit ((edgeRow s (u-1) y).toNat + 2*((edgeRow s (u-2) y).toNat +
     (edgeRow s u y).toNat + (edgeRow s (u-1) (y+1)).toNat +
     (edgeRow s (u-1) (y-1)).toNat))
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 4200000 in
 private theorem edge_transition (s : Fin 66) (u y : ℤ) (hu : u ≤ 31) :
     edgeUpdate s u y = edgeRow (if s.val=65 then 34 else s.val+1) u y := by
   by_cases inner : 0 ≤ u ∧ -32 ≤ y ∧ y ≤ 32
@@ -130,6 +131,8 @@ theorem edge_live (t : ℕ) (u y : ℤ) (hu : u ≤ 31) :
 private def eligible (t u : ℕ) : Bool :=
   decide (24 ≤ t ∧ u + 3 ≤ t ∧ 15 ≤ u ∧ ((t:ℤ)-u+8*t+1)%24=0)
 
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1800000 in
 private theorem dark_table (t : Fin 130) (u : Fin 32) :
     eligible t u = true → edgeRow (edgePhase t) u 1 = false := by
   have checked : ∀ q : Fin 130, ∀ j : Fin 32,
