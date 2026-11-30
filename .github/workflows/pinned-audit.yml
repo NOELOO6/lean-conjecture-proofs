@@ -1,0 +1,50 @@
+name: Audit standalone LeftToSolve proof
+on:
+  push:
+    branches: [research/rosen-registry-reduction]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: e21a5096bd32c3a57f6aa2ce96ce910b1bbba64a
+          path: oma
+          sparse-checkout: |
+            data
+            tools
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal-conjectures
+          persist-credentials: false
+      - name: Prepare the certified input
+        run: |
+          mkdir -p oma/reductions oma/statements
+          cp Verification/statements/*.lean oma/statements/
+          cp Verification/reductions/*.lean oma/reductions/
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the pinned Mathlib objects
+        working-directory: formal-conjectures
+        run: lake exe cache get Mathlib
+      - name: Run the upstream checker and axiom audit
+        working-directory: oma
+        run: |
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          for statement in statements/*.lean; do
+            tools/check.sh "$statement"
+          done
+          for proof in reductions/*.lean; do
+            tools/check.sh "$proof"
+          done
