@@ -1,4 +1,4 @@
-name: Verify catalogue at 078a95f90
+name: Verify catalogue at 14e6f3476
 on:
   push:
     branches: [research/lefttosolve-audit-nov29]
@@ -10,7 +10,7 @@ concurrency:
 jobs:
   lean:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 85
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,4 +33,7 @@ jobs:
           path: ~/.cache/mathlib
           key: square-factorial-lean4331-full-v1
       - name: Check the complete proof
-        run: LEAN_NUM_THREADS=2 lake build
+        run: |
+          export LEAN_NUM_THREADS=1
+          awk '/^import Conjectures[.]/ {print $2}' Conjectures.lean | xargs -r -n 6 lake build
+          lake build

@@ -159,7 +159,7 @@ At the 10:58 Warsaw check, 41 full-proof pull requests from NOELOO6 had merged. 
 | [A357638](https://oeis.org/A357638) | [Explanation and proof](solutions/A357638.md) | [Proof #47190](https://github.com/lefttosolve2/open-math-agents/pull/47190) · merged |
 | [A358976](https://oeis.org/A358976) | [Explanation and proof](solutions/A358976.md) | [Statement #74877](https://github.com/lefttosolve2/open-math-agents/pull/74877) · open |
 | [A358977](https://oeis.org/A358977) | [Explanation and proof](solutions/A358976.md) | [Statement #74880](https://github.com/lefttosolve2/open-math-agents/pull/74880) · open |
-| [A359416](https://oeis.org/A359416) | [Explanation and proof](solutions/A359416.md) | [Statement #74083](https://github.com/lefttosolve2/open-math-agents/pull/74083) · open |
+| [A359416](https://oeis.org/A359416) | [Explanation and proof](solutions/A359416.md) | [Proof #93547](https://github.com/lefttosolve2/open-math-agents/pull/93547) · merged |
 | [A360374](https://oeis.org/A360374) | [Explanation and proof](solutions/A332938.md) | [Proof #79833](https://github.com/lefttosolve2/open-math-agents/pull/79833) · open |
 | [A366271](https://oeis.org/A366271) | [Explanation and proof](solutions/A366271.md) | [Proof #43528](https://github.com/lefttosolve2/open-math-agents/pull/43528) · merged |
 | [A368593](https://oeis.org/A368593) | [Explanation and proof](solutions/A368593.md) | [Statement #70215](https://github.com/lefttosolve2/open-math-agents/pull/70215) · open |
