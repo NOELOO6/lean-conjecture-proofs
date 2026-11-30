@@ -39,6 +39,7 @@ theorem delannoy (n : ℕ) : ∑ k ∈ Finset.range (n+1), n.choose k * (n+k).ch
       have le := Nat.le_of_lt_succ (Finset.mem_range.mp hk)
       rw [Polynomial.coeff_X_add_one_pow, Polynomial.coeff_X_add_C_pow,
         Nat.sub_sub_self le, Nat.choose_symm le]
+      simp only [Nat.cast_id]
       ring
 
 theorem apery_mod_eight (n : ℕ) :
@@ -49,7 +50,7 @@ theorem apery_mod_eight (n : ℕ) :
     obtain ⟨v, ev⟩ := central_product_even n k hk
     have eq : S k = 2 * (v : ZMod 8) := by
       dsimp [S]
-      exact_mod_cast ev
+      simpa only [Nat.cast_mul, Nat.cast_ofNat] using congrArg (fun z : ℕ => (z : ZMod 8)) ev
     rw [eq]
     exact (by decide : ∀ z : ZMod 8, (2*z)^2=2*(2*z)) _
   have changeSum : ∑ k ∈ Finset.range (n+1), (S k)^2 =
@@ -61,7 +62,8 @@ theorem apery_mod_eight (n : ℕ) :
   have de : (∑ k ∈ Finset.range (n+1), S k) =
       ∑ k ∈ Finset.range (n+1), (n.choose k : ZMod 8)^2 * 2^k := by
     dsimp [S]
-    exact_mod_cast delannoy n
+    simpa only [Nat.cast_sum, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat] using
+      congrArg (fun z : ℕ => (z : ZMod 8)) (delannoy n)
   have trunc : 2*(∑ k ∈ Finset.range (n+1), (n.choose k : ZMod 8)^2 * 2^k) =
       2 + 4*(n : ZMod 8)^2 := by
     cases n with
@@ -72,7 +74,7 @@ theorem apery_mod_eight (n : ℕ) :
       have zero (i : ℕ) : 2 * (((j+1).choose (i+1+1) : ZMod 8)^2 * 2^(i+1+1))=0 := by
         rw [pow_succ, pow_succ]
         calc _ = (8 : ZMod 8) * (((j+1).choose (i+1+1) : ZMod 8)^2 * 2^i) := by ring
-             _ = 0 := by norm_num
+             _ = 0 := by rw [show (8 : ZMod 8)=0 by decide, zero_mul]
       simp only [zero, Finset.sum_const_zero, Nat.choose_one_right, Nat.choose_zero_right,
         Nat.cast_one, pow_one, pow_zero, one_pow, mul_one, zero_add]
       ring

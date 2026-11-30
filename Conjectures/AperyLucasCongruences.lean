@@ -85,6 +85,7 @@ theorem first_mod_three (n : ℕ) : seq 3 1 n = (5 : ZMod 3)^n := by
   interval_cases a <;> decide
 
 theorem second_mod_five (n : ℕ) : seq 5 0 n = (3 : ZMod 5)^n := by
+  letI : Fact (Nat.Prime 5) := ⟨by decide⟩
   apply power_from_digits
   intro a ha
   interval_cases a <;> decide
