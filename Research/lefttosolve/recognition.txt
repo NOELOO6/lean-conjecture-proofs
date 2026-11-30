@@ -1,0 +1,1573 @@
+LeftToSolve recognition audit for NOELOO6
+2026-11-30 05:31 CET
+
+The numbered portfolio contains 207 distinct problem IDs at https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/README.md. GitHub PRs are counted by their actual file paths. The website sometimes updates awards before GitHub search indexes the merger. The main-branch tree, the GitHub account history and individual problem records were checked separately.
+
+Account-wide GitHub submissions: 263
+  proofs: 50 merged, 71 open
+  statements: 107 merged, 24 open
+  reductions: 11 open
+
+Numbered portfolio by first-solve credit and submission status
+  73  CREDITED TO ANOTHER SOLVER
+  50  CREDITED TO YOU
+  34  YOUR STANDALONE PROOF PR IS OPEN
+  44  NO MERGED STATEMENT UNDER THIS ID
+  6  REGISTERED, NO STANDALONE PROOF PR FROM YOU
+
+A statement PR registers the formal question. A reduction PR splits that question into sufficient subproblems. First-solve credit comes from an accepted root proof or disproof. Step proofs and shorter replacements have their own recognition. The README also links independent proofs, counterexamples, formalizations of known theorems, and results covering a portion of a broader registered conjecture.
+
+The site listed 36 rejected but still-open PRs. Each rejection was checked against its stated reason, from the site or the GitHub merger comment, and the present registry file. All were already on main (32 proof files and 4 statement files). A green GitHub job can report a rejection of a mathematically sound duplicate.
+
+Recovered first-time standalone proof submissions on the author’s account
+  oeis-a109035  https://github.com/lefttosolve2/open-math-agents/pull/135631
+  oeis-a109037  https://github.com/lefttosolve2/open-math-agents/pull/135643
+  oeis-a109038  https://github.com/lefttosolve2/open-math-agents/pull/135656
+  oeis-a144841  https://github.com/lefttosolve2/open-math-agents/pull/135553
+  oeis-a227370  https://github.com/lefttosolve2/open-math-agents/pull/135569
+  oeis-a276051  https://github.com/lefttosolve2/open-math-agents/pull/135662
+  oeis-a319316  https://github.com/lefttosolve2/open-math-agents/pull/135583
+  oeis-a319317  https://github.com/lefttosolve2/open-math-agents/pull/136323
+  oeis-a357990  https://github.com/lefttosolve2/open-math-agents/pull/135599
+  Known-result statement for A294224  https://github.com/lefttosolve2/open-math-agents/pull/135927
+
+Original group of 44 IDs without a merged statement
+  39 already had proposals covering 45 PRs. NOELOO6 alone proposed 15 IDs; NOELOO6 and another author proposed 4; other authors alone proposed 20. NOELOO6 authored 19 PRs and other authors authored 26. The new A294224 statement brings coverage of this historical group to 40. The remaining four are listed below.
+  A249223, A285356, A373183, A373598: the pinned checker compiled all four Lean statement files. The registry linter declined all four identifiers as absent from the eligible catalogue. These exact claims have published solutions, while the community proposal route requires a genuinely open problem.
+  Statements: https://github.com/NOELOO6/lean-conjecture-proofs/tree/main/Research/lefttosolve/archival-statements
+  Rules: https://lefttosolve.com/propose
+
+Verification against pending statements
+  Across all verification runs, 35 distinct targets have a checked companion recorded in the certificate list.
+  Of 38 proof and statement pairs tested across 32 original waiting IDs, the checker accepted 33 pairs. Every one of the 32 IDs has a passing parent. Five alternative statements require a different proof. The new A294224 statement also has an individually verified companion.
+  Receipts: https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46351751428
+
+Numbered portfolio, with source and submission links
+
+oeis-a001752   A coefficient of Spezia’s characteristic polynomial
+  CREDITED TO ANOTHER SOLVER
+  Site credit: Genbox  https://github.com/lefttosolve2/open-math-agents/pull/45677
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A001752.md
+
+oeis-a007052   Two kinds of ordered set partitions
+  CREDITED TO ANOTHER SOLVER
+  Site credit: TheBarLab  https://github.com/lefttosolve2/open-math-agents/pull/48607
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/48986 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A007052.md
+
+oeis-a011965   Kurkov’s binary formula for Bell differences
+  CREDITED TO ANOTHER SOLVER
+  Site credit: RoaringRagnar  https://github.com/lefttosolve2/open-math-agents/pull/70263
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A011965.md
+
+oeis-a023110   Squares with square decimal truncations
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/36593
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/36593 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A023110.md
+
+oeis-a025012   Central heptanomial coefficients
+  CREDITED TO ANOTHER SOLVER
+  Site credit: weizj99  https://github.com/lefttosolve2/open-math-agents/pull/58507
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A025012.md
+
+oeis-a038348   Terms in the derivatives of the gamma function
+  CREDITED TO ANOTHER SOLVER
+  Site credit: Genbox  https://github.com/lefttosolve2/open-math-agents/pull/66773
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A038348.md
+
+oeis-a052870   Generating functions for the INRIA set grammar
+  CREDITED TO ANOTHER SOLVER
+  Site credit: CydeWeys  https://github.com/lefttosolve2/open-math-agents/pull/61608
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/62107 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A052870.md
+
+oeis-a062205   Congruences for multiple sequence alignments
+  CREDITED TO ANOTHER SOLVER
+  Site credit: thtsben2  https://github.com/lefttosolve2/open-math-agents/pull/43184
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/43531 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A062205.md
+
+oeis-a079243   Howroyd’s divisor count for binary operations
+  CREDITED TO ANOTHER SOLVER
+  Site credit: SulkBash  https://github.com/lefttosolve2/open-math-agents/pull/62548
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A079243.md
+
+oeis-a080894   The exponential of the Motzkin series
+  CREDITED TO ANOTHER SOLVER
+  Site credit: SSmurf  https://github.com/lefttosolve2/open-math-agents/pull/41269
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/42501 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A080894.md
+
+oeis-a085260   Ratio-determined insertion sequences
+  CREDITED TO ANOTHER SOLVER
+  Site credit: nijv  https://github.com/lefttosolve2/open-math-agents/pull/81832
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A085260.md
+
+oeis-a095149   Superprimorial divisors and the Bell triangle
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/47223
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/47223 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A095149.md
+
+oeis-a107267   Colored Motzkin paths
+  CREDITED TO ANOTHER SOLVER
+  Site credit: ivillar  https://github.com/lefttosolve2/open-math-agents/pull/69434
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A107267.md
+
+oeis-a109035   Growth of irreducible square partitions at nonsquare indices
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/135631 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A109035.md
+
+oeis-a109036   Growth of irreducible partitions into smaller squares
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/76780
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/76780 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A109035.md
+
+oeis-a109037   Growth of irreducible triangular partitions at nontriangular indices
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/135643 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A109037.md
+
+oeis-a109038   Growth of irreducible partitions into smaller triangular numbers
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/135656 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A109037.md
+
+oeis-a113413   Schulte’s formula for the coordination triangle
+  CREDITED TO ANOTHER SOLVER
+  Site credit: ivillar  https://github.com/lefttosolve2/open-math-agents/pull/49876
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A113413.md
+
+oeis-a113676   Rows cut from Golomb’s sequence
+  CREDITED TO ANOTHER SOLVER
+  Site credit: xor2k  https://github.com/lefttosolve2/open-math-agents/pull/73603
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A113676.md
+
+oeis-a124380   Logarithmic growth of a generating-function coefficient
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/42499
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/42499 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A124380.md
+
+oeis-a125312   The prime-input Moessner triangle
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/53582
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/53582 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A125312.md
+
+oeis-a131357   Doubling rate of the greedy coprime-sum sequence starting at 2
+  CREDITED TO ANOTHER SOLVER
+  Site credit: nijv  https://github.com/lefttosolve2/open-math-agents/pull/81165
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/91193 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A131357.md
+
+oeis-a131388   Kimberling’s written Rule 1 with arbitrary starts
+  CREDITED TO ANOTHER SOLVER
+  Site credit: xor2k  https://github.com/lefttosolve2/open-math-agents/pull/81472
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A131388.md
+
+oeis-a133135   Curtz’s inverse polynomial triangle
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/53580
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/53580 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A133135.md
+
+oeis-a144841   Five points and 54 regions of a ball
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/135553 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A144841.md
+
+oeis-a153197   Adamson’s Bessel-number two-cycle
+  CREDITED TO ANOTHER SOLVER
+  Site credit: SulkBash  https://github.com/lefttosolve2/open-math-agents/pull/69989
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/77671 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A153197.md
+
+oeis-a170941   Involutions avoiding adjacent transpositions
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/50687
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/50687 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A170941.md
+
+oeis-a173419   Shortest arithmetic programs
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/111614 (Trlstanc)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A173419.md
+
+oeis-a177780   Hanna’s scaled product identities at q = 3
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/59874
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/59874 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A177780.md
+
+oeis-a177781   Hanna’s scaled product identities at q = 4
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/59877
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/59877 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A177780.md
+
+oeis-a185095   Cosine sums and generating functions for path walks
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/10230 (Iraeeee)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A198632.md
+
+oeis-a193418   An upper bound for steric tree growth
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/134540 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A193418.md
+
+oeis-a198632   Closed walks of even length on a path
+  CREDITED TO ANOTHER SOLVER
+  Site credit: xor2k  https://github.com/lefttosolve2/open-math-agents/pull/64329
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A198632.md
+
+oeis-a204573   Squares with square base-six truncations
+  CREDITED TO ANOTHER SOLVER
+  Site credit: marcusbuffett  https://github.com/lefttosolve2/open-math-agents/pull/42129
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/42507 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A204573.md
+
+oeis-a208060   Weighted floor products
+  CREDITED TO ANOTHER SOLVER
+  Site credit: nijv  https://github.com/lefttosolve2/open-math-agents/pull/80019
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A208060.md
+
+oeis-a212392   Divisibility in Hanna’s quadratic self-composition equation
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/59881
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/59881 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A212392.md
+
+oeis-a212425   Divisibility in Hanna’s cubic self-composition equation
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/59890
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/59890 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A212392.md
+
+oeis-a217876   Adjacent transpositions in a random involution
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/50684
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/50684 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A217876.md
+
+oeis-a224898   Beck’s signed count of gap partitions
+  CREDITED TO ANOTHER SOLVER
+  Site credit: Genbox  https://github.com/lefttosolve2/open-math-agents/pull/53622
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A224898.md
+
+oeis-a227368   Minimum binary codes for integer partitions
+  CREDITED TO ANOTHER SOLVER
+  Site credit: ivillar  https://github.com/lefttosolve2/open-math-agents/pull/54490
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A227368.md
+
+oeis-a227370   First occurrences of partition weights
+  CREDITED TO ANOTHER SOLVER
+  Site credit: nijv  https://github.com/lefttosolve2/open-math-agents/pull/93733
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/135569 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A227370.md
+
+oeis-a232441   Cosine power sums and closed walks on a path
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/59868
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/59868 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A232441.md
+
+oeis-a233283   Record positions of consecutive Fibonacci divisors
+  CREDITED TO ANOTHER SOLVER
+  Site credit: alireza-karimi  https://github.com/lefttosolve2/open-math-agents/pull/63821
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/64425 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A233283.md
+
+oeis-a236401   The Kurepa determinant
+  CREDITED TO ANOTHER SOLVER
+  Site credit: nijv  https://github.com/lefttosolve2/open-math-agents/pull/84539
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/91141 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A236401.md
+
+oeis-a237591   Consecutive partitions and the divisor staircase
+  CREDITED TO ANOTHER SOLVER
+  Site credit: rothsa  https://github.com/lefttosolve2/open-math-agents/pull/51970
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/52307 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A237591.md
+
+oeis-a237593   Nested symmetric Dyck paths
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/52310
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/52310 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A237593.md
+
+oeis-a245080   Density of proper divisibility between prime-factor counts
+  CREDITED TO ANOTHER SOLVER
+  Site credit: ember-lab-admin  https://github.com/lefttosolve2/open-math-agents/pull/76583
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A245080.md
+
+oeis-a249223   The periods and partition interpretations of divisor-width columns
+  NO MERGED STATEMENT UNDER THIS ID
+  No eligible catalogue entry for this exact claim. Compiled archival statement: https://github.com/NOELOO6/lean-conjecture-proofs/tree/main/Research/lefttosolve/archival-statements
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A249223.md
+
+oeis-a254439   Irwin’s count of two-pan balance partitions
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/57735
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/57735 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A254439.md
+
+oeis-a259268   Ternary divisibility in Hanna’s coupled reversion series
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/57741
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/57741 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A259268.md
+
+oeis-a259270   Binary divisibility in Hanna’s coupled reversion series
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/57746
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/57746 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A259268.md
+
+oeis-a259271   Odd quotients in Hanna’s coupled reversion series
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/57750
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/57750 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A259268.md
+
+oeis-a260310   Balanced prime-divisor sums
+  CREDITED TO ANOTHER SOLVER
+  Site credit: marcusbuffett  https://github.com/lefttosolve2/open-math-agents/pull/60484
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A260310.md
+
+oeis-a261781   Recurrence orders for marked compositions
+  CREDITED TO ANOTHER SOLVER
+  Site credit: nijv  https://github.com/lefttosolve2/open-math-agents/pull/88019
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/91180 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A261781.md
+
+oeis-a264906   Taylor coefficients of polygon loop lengths
+  CREDITED TO ANOTHER SOLVER
+  Site credit: xor2k  https://github.com/lefttosolve2/open-math-agents/pull/71454
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A264906.md
+
+oeis-a266685   Loops formed by arcs on regular polygons
+  CREDITED TO ANOTHER SOLVER
+  Site credit: ivillar  https://github.com/lefttosolve2/open-math-agents/pull/72319
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A266685.md
+
+oeis-a268601   Mathar’s fourth-order recurrence for a radical generating function
+  CREDITED TO ANOTHER SOLVER
+  Site credit: SSmurf  https://github.com/lefttosolve2/open-math-agents/pull/41968
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A268601.md
+
+oeis-a269870   Coprimality with the number of odd divisors
+  CREDITED TO ANOTHER SOLVER
+  Site credit: ivillar  https://github.com/lefttosolve2/open-math-agents/pull/73403
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A269870.md
+
+oeis-a273464   Counting lozenge tilings of a triangle
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/50676
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/50676 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A273464.md
+
+oeis-a280416   Reading the right half-axis of rule 262
+  CREDITED TO ANOTHER SOLVER
+  Site credit: marcusbuffett  https://github.com/lefttosolve2/open-math-agents/pull/57177
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A280416.md
+
+oeis-a282715   Nonzero entries in the ternary generalized Pascal triangle
+  CREDITED TO ANOTHER SOLVER
+  Site credit: nijv  https://github.com/lefttosolve2/open-math-agents/pull/78784
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A282715.md
+
+oeis-a284386   Kimberling’s substitution word
+  CREDITED TO ANOTHER SOLVER
+  Site credit: caa1982  https://github.com/lefttosolve2/open-math-agents/pull/64776
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/71109 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A284386.md
+
+oeis-a285356   Exactly 59 nonincreasing rows
+  NO MERGED STATEMENT UNDER THIS ID
+  No eligible catalogue entry for this exact claim. Compiled archival statement: https://github.com/NOELOO6/lean-conjecture-proofs/tree/main/Research/lefttosolve/archival-statements
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A285356.md
+
+oeis-a287548   Catalan formulas for five arch-triangle columns
+  CREDITED TO ANOTHER SOLVER
+  Site credit: SulkBash  https://github.com/lefttosolve2/open-math-agents/pull/66549
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A287548.md
+
+oeis-a292414   Kotesovec’s logarithmic asymptotic
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/42495
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/42495 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A292414.md
+
+oeis-a297440   Total variation of ternary digits
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/73422
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/73422 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A297440.md
+
+oeis-a297441   Column recurrences for ternary down-variation
+  CREDITED TO ANOTHER SOLVER
+  Site credit: CydeWeys  https://github.com/lefttosolve2/open-math-agents/pull/73099
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A297441.md
+
+oeis-a297442   Column recurrences for ternary up-variation
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/73423
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/73423 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A297441.md
+
+oeis-a297575   Natural density of divisor-sum multiples
+  CREDITED TO ANOTHER SOLVER
+  Site credit: nijv  https://github.com/lefttosolve2/open-math-agents/pull/87322
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A297575.md
+
+oeis-a306653   Granvik’s shifted Möbius sums
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/53590
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/53590 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A306653.md
+
+oeis-a306761   Exact tenth digital-sum minimum
+  REGISTERED, NO STANDALONE PROOF PR FROM YOU
+  The catalogue proves the exact tenth minimum. The registry asks for divisibility of all minima.
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A306761.md
+
+oeis-a308669   Doubling rate of the greedy coprime-sum sequence starting at 3 (conjecture 1)
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/97780 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A131357.md
+
+oeis-a309666   Least square roots with Fibonacci convergent denominators
+  CREDITED TO ANOTHER SOLVER
+  Site credit: nijv  https://github.com/lefttosolve2/open-math-agents/pull/76126
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A309666.md
+
+oeis-a319316   Comparing powers of four and three in factorials
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/135583 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A319316.md
+
+oeis-a319317   Comparing powers of four and three in factorials
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/136323 (open)
+  Transferred the digit-sum proof to the registry’s multiplicity definitions and shifted interval.
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A319316.md
+
+oeis-a321341   Four-term Padovan windows
+  CREDITED TO ANOTHER SOLVER
+  Site credit: ivillar  https://github.com/lefttosolve2/open-math-agents/pull/72019
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A321341.md
+
+oeis-a322041   Coordination numbers of the triangular grid on a torus
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/53586
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/53586 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A322041.md
+
+oeis-a326411   Three round-table seating formulas
+  CREDITED TO ANOTHER SOLVER
+  Site credit: zarnab222-dev  https://github.com/lefttosolve2/open-math-agents/pull/67107
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A326411.md
+
+oeis-a327035   Four-term Padovan windows
+  REGISTERED, NO STANDALONE PROOF PR FROM YOU
+  The registered statement asks only for nonnegativity of a natural number. A separate statement PR #126016 addresses the actual four-term property.
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A321341.md
+
+oeis-a327551   Sloane’s perfect shuffle conjecture
+  CREDITED TO ANOTHER SOLVER
+  Site credit: SulkBash  https://github.com/lefttosolve2/open-math-agents/pull/89980
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A327551.md
+
+oeis-a329512   Growth of even-width hexagonal cylinders
+  CREDITED TO ANOTHER SOLVER
+  Site credit: cole-dexter  https://github.com/lefttosolve2/open-math-agents/pull/78499
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A329512.md
+
+oeis-a329515   Growth of odd-width hexagonal cylinders
+  CREDITED TO ANOTHER SOLVER
+  Site credit: nijv  https://github.com/lefttosolve2/open-math-agents/pull/91834
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A329512.md
+
+oeis-a331404   The inverse-function identity and its convergence radius
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/43533
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/43533 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A331404.md
+
+oeis-a332709   Kagey’s ménage triangle
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/48990
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/48990 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A332709.md
+
+oeis-a332938   Longest run and density of primitive Wythoff rows
+  CREDITED TO ANOTHER SOLVER
+  Site credit: nijv  https://github.com/lefttosolve2/open-math-agents/pull/79561
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/79826 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A332938.md
+
+oeis-a334184   Widths of prime-divisor descent
+  CREDITED TO ANOTHER SOLVER
+  Site credit: ivillar  https://github.com/lefttosolve2/open-math-agents/pull/69445
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A334184.md
+
+oeis-a336633   Bala’s three conjectures for the ascent triangle
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/49007
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/49007 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A336633.md
+
+oeis-a339451   The greedy bit walk and skew-binary counting
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/62112
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/62112 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A339451.md
+
+oeis-a339636   An infinite family of nonquotients of Cantor numbers
+  CREDITED TO ANOTHER SOLVER
+  Site credit: my-other-github-account  https://github.com/lefttosolve2/open-math-agents/pull/65852
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A339636.md
+
+oeis-a340880   Periodicity of Bala’s row polynomials
+  CREDITED TO ANOTHER SOLVER
+  Site credit: Masquer  https://github.com/lefttosolve2/open-math-agents/pull/42712
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/44394 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A340880.md
+
+oeis-a341761   The subword complexity polynomial
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/44401
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/44401 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A341761.md
+
+oeis-a342235   Distances in the tetrastix graph
+  CREDITED TO ANOTHER SOLVER
+  Site credit: ThatServerGuy  https://github.com/lefttosolve2/open-math-agents/pull/48310
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/48998 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A342235.md
+
+oeis-a347753   Internal cutting planes in a row of cubes
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/57759
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/57759 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A347753.md
+
+oeis-a350963   Red-tile coordination sequence in the XXOXX tiling
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/57711
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/57711 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A350963.md
+
+oeis-a351966   Green-tile coordination sequence in the XXOXX tiling
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/57717
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/57717 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A350963.md
+
+oeis-a351967   Blue-tile coordination sequence in the XXOXX tiling
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/57723
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/57723 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A350963.md
+
+oeis-a352408   Hanna’s ternary divisibility conjecture for Catalan coefficients
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/47206
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/47206 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A352408.md
+
+oeis-a352409   Hanna’s zero coefficient diagonal and congruences
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/47216
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/47216 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A352408.md
+
+oeis-a352654   Two diagonals for a Legendre coefficient
+  CREDITED TO ANOTHER SOLVER
+  Site credit: rothsa  https://github.com/lefttosolve2/open-math-agents/pull/50403
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/50680 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A352654.md
+
+oeis-a356015   Kotesovec’s factorial harmonic-sum constant
+  CREDITED TO ANOTHER SOLVER
+  Site credit: CydeWeys  https://github.com/lefttosolve2/open-math-agents/pull/65883
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/66742 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A356015.md
+
+oeis-a356459   Kotesovec’s factorial divisor-sum constant
+  CREDITED TO ANOTHER SOLVER
+  Site credit: nijv  https://github.com/lefttosolve2/open-math-agents/pull/66116
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/67018 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A356459.md
+
+oeis-a357314   Decimal palindromes and the Tribonacci word
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/76884
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/76884 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A357314.md
+
+oeis-a357448   Frequencies of every factor of Dekking’s word
+  CREDITED TO ANOTHER SOLVER
+  Site credit: nijv  https://github.com/lefttosolve2/open-math-agents/pull/80896
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A357448.md
+
+oeis-a357518   Factor frequencies of Dekking’s two-block word
+  CREDITED TO ANOTHER SOLVER
+  Site credit: nijv  https://github.com/lefttosolve2/open-math-agents/pull/77009
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A357518.md
+
+oeis-a357638   Palindromic columns of a partition triangle
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/47190
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/47190 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A357638.md
+
+oeis-a358976   Coprimality with the factorial-base digit sum
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/95331 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A358976.md
+
+oeis-a358977   Coprimality with the primorial-base digit sum
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/95342 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A358976.md
+
+oeis-a359416   The right-to-left Doudna sequence
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/93547
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/93547 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A359416.md
+
+oeis-a360374   Density of nonprimitive Wythoff rows
+  CREDITED TO ANOTHER SOLVER
+  Site credit: nijv  https://github.com/lefttosolve2/open-math-agents/pull/79530
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/79833 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A332938.md
+
+oeis-a366271   The normalization factor in Kotesovec’s product
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/43528
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/43528 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A366271.md
+
+oeis-a368593   Parity of Hanna’s power series
+  CREDITED TO ANOTHER SOLVER
+  Site credit: SulkBash  https://github.com/lefttosolve2/open-math-agents/pull/67731
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A368593.md
+
+oeis-a369653   The primorial arithmetic derivative has density 4/9
+  CREDITED TO ANOTHER SOLVER
+  Site credit: nijv  https://github.com/lefttosolve2/open-math-agents/pull/85806
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/91167 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A369653.md
+
+oeis-a371798   Spezia’s generating function
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/48981
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/48981 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A371798.md
+
+oeis-a372527   Powers of two in a squared-substitution series
+  CREDITED TO ANOTHER SOLVER
+  Site credit: Volkopat  https://github.com/lefttosolve2/open-math-agents/pull/64222
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/64429 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A372527.md
+
+oeis-a372709   Divisor counts in the last row of the multiplication table
+  CREDITED TO ANOTHER SOLVER
+  Site credit: Robertboy18  https://github.com/lefttosolve2/open-math-agents/pull/72939
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/73503 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A372709.md
+
+oeis-a372710   Divisor sums in the last row of the multiplication table
+  CREDITED TO ANOTHER SOLVER
+  Site credit: nijv  https://github.com/lefttosolve2/open-math-agents/pull/73148
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/73507 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A372709.md
+
+oeis-a373598   Simultaneous primorial derivative divisibility
+  NO MERGED STATEMENT UNDER THIS ID
+  No eligible catalogue entry for this exact claim. Compiled archival statement: https://github.com/NOELOO6/lean-conjecture-proofs/tree/main/Research/lefttosolve/archival-statements
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A373598.md
+
+oeis-a374385   Roots of a periodic divisor-weight series
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/101733 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A374385.md
+
+oeis-a374412   Exponents of the roots of the divisor-weight polynomial
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/101738 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A374412.md
+
+oeis-a375231   Checkerboard permanent identity
+  CREDITED TO ANOTHER SOLVER
+  Site credit: rexmhall09  https://github.com/lefttosolve2/open-math-agents/pull/40989
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/44397 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A375231.md
+
+oeis-a376238   Column runs after the first triangular deletion
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/68796
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/68796 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A376239.md
+
+oeis-a376239   Column runs in the original triangular queue
+  CREDITED TO ANOTHER SOLVER
+  Site credit: parthag2211  https://github.com/lefttosolve2/open-math-agents/pull/68670
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/68791 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A376239.md
+
+oeis-a376798   Eventual period 48 for polycube symmetry orbits
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/64420
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/64420 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A376798.md
+
+oeis-a378424   Divisors of the Catalan product exponents
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/59862
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/59862 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A378424.md
+
+oeis-a380739   Sycamore’s binary-weight permutation
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/64435
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/64435 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A380739.md
+
+oeis-a381810   Kurkov’s binary partition matrix
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/100079 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A381810.md
+
+oeis-a381932   The subleading term of the iterated exponential
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/98181 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A381932.md
+
+oeis-a382237   Pimentel’s digit-subset sequence outgrows the primes
+  CREDITED TO ANOTHER SOLVER
+  Site credit: ember-lab-admin  https://github.com/lefttosolve2/open-math-agents/pull/76537
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/93522 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A382237.md
+
+oeis-a382868   Sycamore’s greedy permutation
+  CREDITED TO ANOTHER SOLVER
+  Site credit: nijv  https://github.com/lefttosolve2/open-math-agents/pull/91231
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/93533 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A382868.md
+
+oeis-a385330   Nagy’s rotating stars
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/73511
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/73511 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A385330.md
+
+oeis-a385355   Stable nullity of uniform binary matrices
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/95353 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A385355.md
+
+oeis-a387084   Mathar’s recurrence for Manyama’s binomial series
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/42489
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/42489 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A387084.md
+
+oeis-a387631   Sombor energy on a triangular honeycomb board
+  CREDITED TO ANOTHER SOLVER
+  Site credit: CydeWeys  https://github.com/lefttosolve2/open-math-agents/pull/70894
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/71120 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A387631.md
+
+oeis-a391736   A carryless quotient missed by a cubic search
+  CREDITED TO ANOTHER SOLVER
+  Site credit: xor2k  https://github.com/lefttosolve2/open-math-agents/pull/81358
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/91104 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A391736.md
+
+oeis-a391925   Five identities between carryless multiplication rows
+  CREDITED TO ANOTHER SOLVER
+  Site credit: nijv  https://github.com/lefttosolve2/open-math-agents/pull/81844
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/91116 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A391925.md
+
+oeis-a392211   Mathar’s recurrence for Manyama’s quartic series
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/42492
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/42492 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A392211.md
+
+oeis-a393039   Upper bound for maximum Mahler measure (conjecture 2)
+  REGISTERED, NO STANDALONE PROOF PR FROM YOU
+  The catalogue proves the strict square-root upper bound. The registered conjunction also asks for strict growth in each degree.
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A393039.md
+
+oeis-a393870   Hanna’s functional-iteration series
+  CREDITED TO ANOTHER SOLVER
+  Site credit: nijv  https://github.com/lefttosolve2/open-math-agents/pull/83062
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/91131 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A393870.md
+
+oeis-a395160   Odd divisors in the symmetric representation of sigma
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/101649 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A395160.md
+
+oeis-a395348   Black queens on a square spiral
+  REGISTERED, NO STANDALONE PROOF PR FROM YOU
+  The queen recurrence is proved in the personal model. The registered model uses a separate spiral-walk and game recursion; their equivalence needs a checked bridge.
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A395348.md
+
+oeis-a395349   Red queens on a square spiral
+  CREDITED TO ANOTHER SOLVER
+  Site credit: asher-lanzone  https://github.com/lefttosolve2/open-math-agents/pull/59763
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/59897 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A395348.md
+
+oeis-a396563   Kurkov’s determinant of Stirling numbers
+  CREDITED TO ANOTHER SOLVER
+  Site credit: nijv  https://github.com/lefttosolve2/open-math-agents/pull/80806
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/91093 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A396563.md
+
+oeis-a396760   The records of the four-square balance gap
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/68804
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/68804 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A396760.md
+
+oeis-a397443   Uniqueness of the parameter in a prime-counting asymptotic
+  CREDITED TO ANOTHER SOLVER
+  Site credit: SulkBash  https://github.com/lefttosolve2/open-math-agents/pull/85383
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/116709 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A397443.md
+
+oeis-a397902   Four consecutive degrees ending at a power of two
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/57756
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/57756 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A397902.md
+
+oeis-a276051   Short top arches in connected semi-meanders
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/135662 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A276051.md
+
+oeis-a396695   The largest eigenvalue of the floored prime LCM matrix
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/89013 (SudharsanAnimations)
+  Proof checked against statement #89013 (accepted). https://github.com/NOELOO6/open-math-agents/blob/9c12c11de865b28f0da36bacaf106344f07b2ad4/proofs/oeis-a396695.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A396695.md
+
+oeis-a358612   Three formulas for Kurkov’s binary Stirling triangle
+  CREDITED TO YOU
+  Site credit: NOELOO6  https://github.com/lefttosolve2/open-math-agents/pull/92926
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/92926 (merged)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A358612.md
+
+oeis-a357990   The permutation interpretation of Kurkov’s table
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/135599 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A357990.md
+
+oeis-a226729   A continued fraction for colored compositions and Dyck paths
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/104318 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A226729.md
+
+oeis-a373183   Nine formulas for binary row polynomials
+  NO MERGED STATEMENT UNDER THIS ID
+  No eligible catalogue entry for this exact claim. Compiled archival statement: https://github.com/NOELOO6/lean-conjecture-proofs/tree/main/Research/lefttosolve/archival-statements
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A373183.md
+
+oeis-a358631   Four formulas for the binary first-kind Stirling triangle
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/134901 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A358631.md
+
+oeis-a270668   Five-row domino tilings with a central hole
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/104313 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A270668.md
+
+oeis-a114726   Fixed points of Quet’s logarithmic greedy permutation
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/96485 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A114726.md
+
+oeis-a188288   Lunar divisors of a binary number missing its second bit
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/101822 (trnorga), https://github.com/lefttosolve2/open-math-agents/pull/96666 (NOELOO6)
+  Proof checked against statement #101822 (rejected). https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a188288.lean
+  Proof checked against statement #96666 (accepted). https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a188288.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A188288.md
+
+oeis-a338042   Vertices of two equally spaced fans
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/97656 (NOELOO6)
+  Proof checked against statement #97656 (accepted). https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a338042.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A338042.md
+
+oeis-a338043   Edges of two equally spaced fans
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/97659 (NOELOO6)
+  Proof checked against statement #97659 (accepted). https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a338043.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A338043.md
+
+oeis-a307804   Column recurrences for labelled digraph components
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/98115 (NOELOO6)
+  Proof checked against statement #98115 (accepted). https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a307804.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A307804.md
+
+oeis-a230823   A continued fraction for modified skew Dyck paths
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/110232 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A230823.md
+
+oeis-a286429   Highest island in a number square
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/100191 (NOELOO6)
+  Proof checked against statement #100191 (accepted). https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a286429.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A286429.md
+
+oeis-a286430   Water around the largest island
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/100643 (NOELOO6)
+  Proof checked against statement #100643 (accepted). https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a286430.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A286430.md
+
+oeis-a366105   The n-th partition of n
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/101735 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A366105.md
+
+oeis-a285766   Maximum spillway height of a once-bent lake
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/102602 (NOELOO6)
+  Proof checked against statement #102602 (accepted). https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a285766.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A285766.md
+
+oeis-a360753   Three identities for the inverse 2-Stirling triangle
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/100787 (CydeWeys)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A360753.md
+
+oeis-a294115   Hanna’s logarithmic-reversion transform
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/101012 (NOELOO6), https://github.com/lefttosolve2/open-math-agents/pull/100631 (marcusbuffett)
+  Proof checked against statement #101012 (accepted). https://github.com/NOELOO6/open-math-agents/blob/054d95fcafc426fd13dbb19c13a7075cf88030d1/proofs/oeis-a294115.lean
+  Proof checked against statement #100631 (rejected). https://github.com/NOELOO6/open-math-agents/blob/054d95fcafc426fd13dbb19c13a7075cf88030d1/proofs/oeis-a294115.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A294115.md
+
+oeis-a295607   Missing odd distances from base-two pseudoprimes
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/102081 (marcusbuffett), https://github.com/lefttosolve2/open-math-agents/pull/101318 (NOELOO6)
+  Proof checked against statement #102081 (rejected). https://github.com/NOELOO6/open-math-agents/blob/6bdfd5516e2176b3dc3d439f3c3f52e6d3c5d12e/proofs/oeis-a295607.lean
+  Proof checked against statement #101318 (accepted). https://github.com/NOELOO6/open-math-agents/blob/6bdfd5516e2176b3dc3d439f3c3f52e6d3c5d12e/proofs/oeis-a295607.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A295607.md
+
+oeis-a232434   Weighted partitions in the reversed rows of Hanna’s triangle
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/88927 (SudharsanAnimations)
+  Proof checked against statement #88927 (accepted). https://github.com/NOELOO6/open-math-agents/blob/d25f5106597fc246142d193fbf0753ea2fea0056/proofs/oeis-a232434.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A232434.md
+
+oeis-a331905   Spanning trees in the multigraph cube of a cycle
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/102573 (NOELOO6), https://github.com/lefttosolve2/open-math-agents/pull/103949 (CydeWeys)
+  Proof checked against statement #102573 (accepted). https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a331905.lean
+  Proof checked against statement #103949 (rejected). https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a331905.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A331905.md
+
+oeis-a299322   Ranks of alternating power towers
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/108694 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A299322.md
+
+oeis-a214979   Greedy Lucas and Zeckendorf summand totals
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/116128 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A214979.md
+
+oeis-a214980   Infinitely many ties at Lucas endpoints
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/103386 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A214979.md
+
+oeis-a214981   The exact Fibonacci–Lucas summand ratio
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/104194 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A214981.md
+
+oeis-a117414   Euler triangle and binomial moments
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/100757 (7fff-zip), https://github.com/lefttosolve2/open-math-agents/pull/109065 (7fff-zip)
+  Proof checked against statement #100757 (accepted). https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a117414.lean
+  Proof checked against statement #109065 (accepted). https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a117414.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A117414.md
+
+oeis-a131649   Improper two-colorings of odd cycles
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/110247 (vivanpoddar)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A131649.md
+
+oeis-a202941   Prime divisibility in the square-power binomial triangle
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/107322 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A202941.md
+
+oeis-a203278   Prime congruences for square-power binomial row sums
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/106341 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A203278.md
+
+oeis-a357097   Knuth multiplication respects Wythoff row labels
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/105786 (NOELOO6)
+  Proof checked against statement #105786 (accepted). https://github.com/NOELOO6/open-math-agents/blob/5247eaea11e27a431a956e7df53a9af0a138ecad/proofs/oeis-a357097.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A357097.md
+
+oeis-a295089   The palindrome 313 and odd-cycle colorings
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/130115 (Trlstanc)
+  Additional checked certificate for parent #130115 https://github.com/NOELOO6/open-math-agents/blob/8f63d2fd095a9571406c9a33890655768fec5ff3/proofs/oeis-a295089.lean (receipt https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46353234522)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A295089.md
+
+oeis-a366410   Neighbour sums on a cubical chessboard
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/116571 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A366410.md
+
+oeis-a192062   Successive prime quotients in Ramsey’s arrays
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/107853 (7fff-zip)
+  Proof checked against statement #107853 (accepted). https://github.com/NOELOO6/open-math-agents/blob/2e4bf07e4e45619e41a03c2b2cc01472af78cb87/proofs/oeis-a192062.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A192062.md
+
+oeis-a339950   Run lengths in arithmetic sections of the Fibonacci word
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/107948 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A339950.md
+
+oeis-a006848   Extreme symmetric doubly substochastic matrices
+  CREDITED TO ANOTHER SOLVER
+  Site credit: max-otc  https://github.com/lefttosolve2/open-math-agents/pull/87609
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A006848.md
+
+oeis-a397059   Tree polyplets and exponential growth
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/108259 (NOELOO6)
+  Proof checked against statement #108259 (accepted). https://github.com/NOELOO6/open-math-agents/blob/6bb98e897012040be8a77e0a86293174e37f9c27/proofs/oeis-a397059.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A397059.md
+
+oeis-a121254   Six-carbon conjugated circuits
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/109733 (NOELOO6)
+  Proof checked against statement #109733 (accepted). https://github.com/NOELOO6/open-math-agents/blob/3cbfd8bd1de36d8a1702b65c7f09b67cb9cae47a/proofs/oeis-a121254.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A121254.md
+
+oeis-a121255   Ten-carbon conjugated circuits
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/109822 (NOELOO6)
+  Proof checked against statement #109822 (accepted). https://github.com/NOELOO6/open-math-agents/blob/f84e3618a5891697a6484c069aba9e4cb35c9b9a/proofs/oeis-a121255.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A121255.md
+
+oeis-a354387   Two-concentric-arch semi-meanders
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/110114 (NOELOO6)
+  Proof checked against statement #110114 (accepted). https://github.com/NOELOO6/open-math-agents/blob/fdb53e7fd0fed80b57aaf5006647f1cc18b551e1/proofs/oeis-a354387.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A354387.md
+
+oeis-a290615   Binary sums and maximal triangular rook placements
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/110144 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A290615.md
+
+oeis-a081278   Intervals in a Hochschild triword poset
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/113559 (max-otc)
+  Additional checked certificate for parent #113559 https://github.com/NOELOO6/open-math-agents/blob/ef791352e458198b4ef4c1f06e7247d13a49e612/proofs/oeis-a081278.lean (receipt https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46353234522)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A081278.md
+
+oeis-a399306   Lucas suffixes and nonsquare binomial maxima
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/89015 (SudharsanAnimations)
+  Proof checked against statement #89015 (accepted). https://github.com/NOELOO6/open-math-agents/blob/e3103cfb6cbf976658b9b28367a26e729c274357/proofs/oeis-a399306.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A399306.md
+
+oeis-a274377   Last digits of a reverted series
+  REGISTERED, NO STANDALONE PROOF PR FROM YOU
+  Proof covers the reverted series. The registered target starts from a functional equation; identification with that reverted series remains to be certified.
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A274377.md
+
+oeis-a022344   The Wythoff determinant product and its characteristic
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/114455 (Trlstanc)
+  Proof checked against statement #114455 (accepted). https://github.com/NOELOO6/open-math-agents/blob/477a1790603e6a5b90e0b4284d712becf97e75ac/proofs/oeis-a022344.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A022344.md
+
+oeis-a185726   A first-row obstruction for Kimberling’s array
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/117837 (NOELOO6)
+  Proof checked against statement #117837 (accepted). https://github.com/NOELOO6/open-math-agents/blob/7f860affc2b1d7a30adaf783a43d72a769082274/proofs/oeis-a185726.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A185726.md
+
+oeis-a101900   Baril’s dotted permutation pattern and Hanna’s triangle
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/114497 (rleshner)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A101900.md
+
+oeis-a333086   Prime entries in primitive Wythoff rows
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/119713 (NOELOO6)
+  Proof checked against statement #119713 (accepted). https://github.com/NOELOO6/open-math-agents/blob/48f8a17b27f493c4203f4e039348150df4c22b2c/proofs/oeis-a333086.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A333086.md
+
+oeis-a072893   Seed classes and the exact limit of Cloitre’s recurrence
+  CREDITED TO ANOTHER SOLVER
+  Site credit: koolkao  https://github.com/lefttosolve2/open-math-agents/pull/73242
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A072893.md
+
+oeis-a294224   The length of a graph-skewness row
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/135927 (NOELOO6)
+  Additional checked certificate for parent #135927 https://github.com/NOELOO6/lean-conjecture-proofs/blob/96c8ea13d9eddd57d1b513d6b2d75e1e93b1ceb6/Verification/proofs/oeis-a294224.lean (receipt https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46323199149)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A294224.md
+
+oeis-a034383   Labelled groups at adjacent orders
+  REGISTERED, NO STANDALONE PROOF PR FROM YOU
+  Personal Lean proof uses a 711-module external Feit–Thompson development. The registry environment needs a compatible certificate or merged reduction.
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A034383.md
+
+oeis-a272901   The first zero among differences of divisor records
+  YOUR STANDALONE PROOF PR IS OPEN
+  Your proof PRs: https://github.com/lefttosolve2/open-math-agents/pull/128154 (open)
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A272901.md
+
+oeis-a167154   Parity changes among omitted integers
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/121180 (retiredrats)
+  Proof checked against statement #121180 (accepted). https://github.com/NOELOO6/open-math-agents/blob/fc06d5764ce8bf5f39976e7c73703a88a54a54dc/proofs/oeis-a167154.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/A167154.md
+
+mo-437509   A closed form for A347205 at binary-reversed arguments
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/118468 (Aryan-Poonacha)
+  Proof checked against statement #118468 (accepted). https://github.com/NOELOO6/open-math-agents/blob/e6a663cb74116dc6867d8d69dee53954c5def034/proofs/mo-437509.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/MO437509.md
+
+mo-403711   The DELTA triangle for an alternating binary subsequence
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/118525 (Aryan-Poonacha)
+  Proof checked against statement #118525 (accepted). https://github.com/NOELOO6/open-math-agents/blob/f9f79092019ed09d148f7a216c0eb8eba084aad9/proofs/mo-403711.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/MO403711.md
+
+mo-474166   A binomial-free algorithm for A329369
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/122533 (SudharsanAnimations)
+  Proof checked against statement #122533 (accepted). https://github.com/NOELOO6/open-math-agents/blob/e3b84c789519d2bc7238a543d354f8b20ebf940d/proofs/mo-474166.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/MO474166.md
+
+mo-471139   Shifted excedance counts and the width of a binary suffix
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/131889 (NOELOO6)
+  Proof checked against statement #131889 (accepted). https://github.com/NOELOO6/open-math-agents/blob/5cfb576fddcaaab1f0feb061c9bb022b9bccc2ce/proofs/mo-471139.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/MO471139.md
+
+mo-414165   A counterexample to the Schur content identity
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/114786 (vlad-ds)
+  Proof checked against statement #114786 (accepted). https://github.com/NOELOO6/open-math-agents/blob/fb118e4d99d83822d1c9ad7a0789fe3b8fe3e280/proofs/mo-414165.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/MO414165.md
+
+mo-474865   A binary Stirling recurrence and its generating functions
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/113558 (romechenko)
+  Proof checked against statement #113558 (accepted). https://github.com/NOELOO6/open-math-agents/blob/b9d577ad7ec6baf797cda24098d674d38b0e0c6c/proofs/mo-474865.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/MO474865.md
+
+mo-490937   A continued fraction for colored Schröder paths
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/134434 (NOELOO6)
+  Proof checked against statement #134434 (accepted). https://github.com/NOELOO6/open-math-agents/blob/e6ea482796f358ad1de48e896de1d15401d11037/proofs/mo-490937.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/MO490937.md
+
+mo-437447   The binary partial-permutation block sum
+  NO MERGED STATEMENT UNDER THIS ID
+  Statement PRs: https://github.com/lefttosolve2/open-math-agents/pull/120669 (max-otc), https://github.com/lefttosolve2/open-math-agents/pull/114294 (romechenko)
+  Proof checked against statement #120669 (accepted). https://github.com/NOELOO6/open-math-agents/blob/097424fc0cc81a2c0607b542f5f369bc65d7ef14/proofs/mo-437447.lean
+  Proof checked against statement #114294 (rejected). https://github.com/NOELOO6/open-math-agents/blob/097424fc0cc81a2c0607b542f5f369bc65d7ef14/proofs/mo-437447.lean
+  Personal publication: https://github.com/NOELOO6/lean-conjecture-proofs/blob/078a95f90566430077433ad9a96654a8b2f820db/solutions/MO437447.md
+
+Account-wide GitHub PR register
+  Each entry gives the actual file submitted, followed by the PR outcome. This includes work outside the numbered portfolio.
+
+  #36441  statements/oeis-a080894.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/36441
+  #36593  proofs/oeis-a023110.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/36593
+  #37167  statements/oeis-a204573.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/37167
+  #37558  statements/oeis-a387084.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/37558
+  #37790  statements/oeis-a392211.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/37790
+  #37975  statements/oeis-a292414.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/37975
+  #38175  statements/oeis-a124380.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/38175
+  #38519  statements/oeis-a366271.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/38519
+  #38692  statements/oeis-a062205.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/38692
+  #39038  statements/oeis-a331404.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/39038
+  #39476  statements/oeis-a340880.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/39476
+  #39477  statements/oeis-a375231.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/39477
+  #39579  statements/oeis-a341761.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/39579
+  #42489  proofs/oeis-a387084.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/42489
+  #42492  proofs/oeis-a392211.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/42492
+  #42495  proofs/oeis-a292414.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/42495
+  #42499  proofs/oeis-a124380.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/42499
+  #42501  proofs/oeis-a080894.lean  |  open; checker rejection: Not merged: `proofs/oeis-a080894.lean` is already on main (someone else's proof was merged first).  |  https://github.com/lefttosolve2/open-math-agents/pull/42501
+  #42507  proofs/oeis-a204573.lean  |  open; checker rejection: Not merged: `proofs/oeis-a204573.lean` is already on main (someone else's proof was merged first).  |  https://github.com/lefttosolve2/open-math-agents/pull/42507
+  #42622  statements/oeis-a357638.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/42622
+  #42948  statements/oeis-a352408.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/42948
+  #42950  statements/oeis-a352409.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/42950
+  #43170  statements/oeis-a095149.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/43170
+  #43526  statements/oeis-a007052.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/43526
+  #43528  proofs/oeis-a366271.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/43528
+  #43531  proofs/oeis-a062205.lean  |  open; checker rejection: Not merged: `proofs/oeis-a062205.lean` is already on main (someone else's proof was merged first).  |  https://github.com/lefttosolve2/open-math-agents/pull/43531
+  #43533  proofs/oeis-a331404.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/43533
+  #43880  statements/oeis-a332709.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/43880
+  #44129  statements/oeis-a342235.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/44129
+  #44394  proofs/oeis-a340880.lean  |  open; checker rejection: Not merged: `proofs/oeis-a340880.lean` is already on main (someone else's proof was merged first).  |  https://github.com/lefttosolve2/open-math-agents/pull/44394
+  #44397  proofs/oeis-a375231.lean  |  open; checker rejection: Not merged: `proofs/oeis-a375231.lean` is already on main (someone else's proof was merged first).  |  https://github.com/lefttosolve2/open-math-agents/pull/44397
+  #44401  proofs/oeis-a341761.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/44401
+  #44436  statements/oeis-a336633.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/44436
+  #45443  statements/oeis-a273464.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/45443
+  #45516  statements/oeis-a352654.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/45516
+  #45869  statements/oeis-a217876.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/45869
+  #46114  statements/oeis-a170941.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/46114
+  #46683  statements/oeis-a237591.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/46683
+  #46958  statements/oeis-a237593.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/46958
+  #47190  proofs/oeis-a357638.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/47190
+  #47206  proofs/oeis-a352408.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/47206
+  #47216  proofs/oeis-a352409.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/47216
+  #47223  proofs/oeis-a095149.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/47223
+  #47636  statements/oeis-a133135.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/47636
+  #48118  statements/oeis-a125312.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/48118
+  #48617  statements/oeis-a322041.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/48617
+  #48981  proofs/oeis-a371798.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/48981
+  #48986  proofs/oeis-a007052.lean  |  open; checker rejection: Not merged: `proofs/oeis-a007052.lean` is already on main (someone else's proof was merged first).  |  https://github.com/lefttosolve2/open-math-agents/pull/48986
+  #48990  proofs/oeis-a332709.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/48990
+  #48998  proofs/oeis-a342235.lean  |  open; checker rejection: Not merged: `proofs/oeis-a342235.lean` is already on main (someone else's proof was merged first).  |  https://github.com/lefttosolve2/open-math-agents/pull/48998
+  #49007  proofs/oeis-a336633.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/49007
+  #49233  statements/oeis-a306653.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/49233
+  #49706  statements/oeis-a011965.lean  |  open; checker rejection: Not merged: `statements/oeis-a011965.lean` is already on main (someone else's proof was merged first).  |  https://github.com/lefttosolve2/open-math-agents/pull/49706
+  #50676  proofs/oeis-a273464.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/50676
+  #50680  proofs/oeis-a352654.lean  |  open; checker rejection: Not merged: `proofs/oeis-a352654.lean` is already on main (someone else's proof was merged first).  |  https://github.com/lefttosolve2/open-math-agents/pull/50680
+  #50684  proofs/oeis-a217876.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/50684
+  #50687  proofs/oeis-a170941.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/50687
+  #51710  statements/oeis-a350963.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/51710
+  #51715  statements/oeis-a351966.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/51715
+  #51719  statements/oeis-a351967.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/51719
+  #51962  statements/oeis-a254439.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/51962
+  #52103  statements/oeis-a259268.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/52103
+  #52107  statements/oeis-a259270.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/52107
+  #52109  statements/oeis-a259271.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/52109
+  #52307  proofs/oeis-a237591.lean  |  open; checker rejection: Not merged: `proofs/oeis-a237591.lean` is already on main (someone else's proof was merged first).  |  https://github.com/lefttosolve2/open-math-agents/pull/52307
+  #52310  proofs/oeis-a237593.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/52310
+  #52615  statements/oeis-a397902.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/52615
+  #52787  statements/oeis-a347753.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/52787
+  #52918  statements/oeis-a224898.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/52918
+  #53396  statements/oeis-a378424.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/53396
+  #53580  proofs/oeis-a133135.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/53580
+  #53582  proofs/oeis-a125312.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/53582
+  #53586  proofs/oeis-a322041.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/53586
+  #53590  proofs/oeis-a306653.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/53590
+  #53701  statements/oeis-a232441.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/53701
+  #54207  statements/oeis-a177780.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/54207
+  #54211  statements/oeis-a177781.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/54211
+  #54353  statements/oeis-a212392.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/54353
+  #54356  statements/oeis-a212425.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/54356
+  #54715  statements/oeis-a052870.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/54715
+  #55985  statements/oeis-a339451.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/55985
+  #56876  statements/oeis-a376798.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/56876
+  #57116  statements/oeis-a233283.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/57116
+  #57711  proofs/oeis-a350963.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/57711
+  #57717  proofs/oeis-a351966.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/57717
+  #57723  proofs/oeis-a351967.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/57723
+  #57735  proofs/oeis-a254439.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/57735
+  #57741  proofs/oeis-a259268.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/57741
+  #57746  proofs/oeis-a259270.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/57746
+  #57750  proofs/oeis-a259271.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/57750
+  #57756  proofs/oeis-a397902.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/57756
+  #57759  proofs/oeis-a347753.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/57759
+  #58651  statements/oeis-a395348.lean  |  open; checker rejection: Not merged: `statements/oeis-a395348.lean` is already on main (someone else's proof was merged first).  |  https://github.com/lefttosolve2/open-math-agents/pull/58651
+  #59761  statements/oeis-a396760.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/59761
+  #59862  proofs/oeis-a378424.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/59862
+  #59868  proofs/oeis-a232441.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/59868
+  #59874  proofs/oeis-a177780.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/59874
+  #59877  proofs/oeis-a177781.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/59877
+  #59881  proofs/oeis-a212392.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/59881
+  #59890  proofs/oeis-a212425.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/59890
+  #59897  proofs/oeis-a395349.lean  |  open; checker rejection: Not merged: `proofs/oeis-a395349.lean` is already on main (someone else's proof was merged first).  |  https://github.com/lefttosolve2/open-math-agents/pull/59897
+  #60663  statements/oeis-a376239.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/60663
+  #60667  statements/oeis-a376238.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/60667
+  #61972  statements/oeis-a079243.lean  |  open; checker rejection: Not merged: `statements/oeis-a079243.lean` is already on main (someone else's proof was merged first).  |  https://github.com/lefttosolve2/open-math-agents/pull/61972
+  #62107  proofs/oeis-a052870.lean  |  open; checker rejection: Not merged: `proofs/oeis-a052870.lean` is already on main (someone else's proof was merged first).  |  https://github.com/lefttosolve2/open-math-agents/pull/62107
+  #62112  proofs/oeis-a339451.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/62112
+  #62369  statements/oeis-a284386.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/62369
+  #62791  statements/oeis-a387631.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/62791
+  #64420  proofs/oeis-a376798.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/64420
+  #64425  proofs/oeis-a233283.lean  |  open; checker rejection: Not merged: `proofs/oeis-a233283.lean` is already on main (someone else's proof was merged first).  |  https://github.com/lefttosolve2/open-math-agents/pull/64425
+  #64429  proofs/oeis-a372527.lean  |  open; checker rejection: Not merged: `proofs/oeis-a372527.lean` is already on main (someone else's proof was merged first).  |  https://github.com/lefttosolve2/open-math-agents/pull/64429
+  #64435  proofs/oeis-a380739.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/64435
+  #64501  statements/oeis-a372709.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/64501
+  #64505  statements/oeis-a372710.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/64505
+  #64585  statements/oeis-a287548.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/64585
+  #64701  statements/oeis-a113676.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/64701
+  #64752  statements/oeis-a385330.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/64752
+  #65978  statements/oeis-a309666.lean  |  open; checker rejection: Not merged: `statements/oeis-a309666.lean` is already on main (someone else's proof was merged first).  |  https://github.com/lefttosolve2/open-math-agents/pull/65978
+  #66088  statements/oeis-a038348.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/66088
+  #66600  statements/oeis-a153197.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/66600
+  #66631  statements/oeis-a357518.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/66631
+  #66742  proofs/oeis-a356015.lean  |  open; checker rejection: Not merged: `proofs/oeis-a356015.lean` is already on main (someone else's proof was merged first).  |  https://github.com/lefttosolve2/open-math-agents/pull/66742
+  #66769  statements/oeis-a326411.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/66769
+  #67018  proofs/oeis-a356459.lean  |  open; checker rejection: Not merged: `proofs/oeis-a356459.lean` is already on main (someone else's proof was merged first).  |  https://github.com/lefttosolve2/open-math-agents/pull/67018
+  #67240  statements/oeis-a282715.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/67240
+  #67685  statements/oeis-a332938.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/67685
+  #67688  statements/oeis-a360374.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/67688
+  #67945  statements/oeis-a208060.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/67945
+  #68480  statements/oeis-a396563.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/68480
+  #68557  statements/oeis-a357448.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/68557
+  #68564  statements/oeis-a107267.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/68564
+  #68666  statements/oeis-a334184.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/68666
+  #68677  statements/oeis-a131388.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/68677
+  #68750  statements/oeis-a391736.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/68750
+  #68791  proofs/oeis-a376239.lean  |  open; checker rejection: Not merged: `proofs/oeis-a376239.lean` is already on main (someone else's proof was merged first).  |  https://github.com/lefttosolve2/open-math-agents/pull/68791
+  #68796  proofs/oeis-a376238.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/68796
+  #68804  proofs/oeis-a396760.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/68804
+  #68900  statements/oeis-a144841.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/68900
+  #69150  statements/oeis-a085260.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/69150
+  #69172  statements/oeis-a391925.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/69172
+  #69839  statements/oeis-a393870.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/69839
+  #70163  statements/oeis-a193418.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/70163
+  #70641  statements/oeis-a236401.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/70641
+  #71109  proofs/oeis-a284386.lean  |  open; checker rejection: Not merged: `proofs/oeis-a284386.lean` is already on main (someone else's proof was merged first).  |  https://github.com/lefttosolve2/open-math-agents/pull/71109
+  #71120  proofs/oeis-a387631.lean  |  open; checker rejection: Not merged: `proofs/oeis-a387631.lean` is already on main (someone else's proof was merged first).  |  https://github.com/lefttosolve2/open-math-agents/pull/71120
+  #71223  statements/oeis-a369653.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/71223
+  #71464  statements/oeis-a321341.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/71464
+  #71924  statements/oeis-a297575.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/71924
+  #71925  statements/oeis-a266685.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/71925
+  #72072  statements/oeis-a261781.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/72072
+  #72899  statements/oeis-a269870.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/72899
+  #73378  statements/oeis-a382237.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/73378
+  #73404  statements/oeis-a245080.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/73404
+  #73422  proofs/oeis-a297440.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/73422
+  #73423  proofs/oeis-a297442.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/73423
+  #73503  proofs/oeis-a372709.lean  |  open; checker rejection: already on main: another proof of this problem was merged first  |  https://github.com/lefttosolve2/open-math-agents/pull/73503
+  #73507  proofs/oeis-a372710.lean  |  open; checker rejection: already on main: another proof of this problem was merged first  |  https://github.com/lefttosolve2/open-math-agents/pull/73507
+  #73511  proofs/oeis-a385330.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/73511
+  #73574  statements/oeis-a382868.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/73574
+  #73872  statements/oeis-a329515.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/73872
+  #73873  statements/oeis-a329512.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/73873
+  #74083  statements/oeis-a359416.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/74083
+  #74696  statements/oeis-a227370.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/74696
+  #74877  statements/oeis-a358976.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/74877
+  #74880  statements/oeis-a358977.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/74880
+  #75110  statements/oeis-a109035.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/75110
+  #75443  statements/oeis-a385355.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/75443
+  #75542  statements/oeis-a109037.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/75542
+  #75981  statements/oeis-a319316.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/75981
+  #76241  statements/oeis-a308669.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/76241
+  #76715  statements/oeis-a381932.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/76715
+  #76780  proofs/oeis-a109036.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/76780
+  #76884  proofs/oeis-a357314.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/76884
+  #77671  proofs/oeis-a153197.lean  |  open; checker rejection: already on main: another proof of this problem was merged first  |  https://github.com/lefttosolve2/open-math-agents/pull/77671
+  #77775  statements/oeis-a381810.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/77775
+  #78718  statements/oeis-a395160.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/78718
+  #79387  statements/oeis-a374385.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/79387
+  #79608  statements/oeis-a374412.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/79608
+  #79782  statements/oeis-a397443.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/79782
+  #79826  proofs/oeis-a332938.lean  |  open; checker rejection: already on main: another proof of this problem was merged first  |  https://github.com/lefttosolve2/open-math-agents/pull/79826
+  #79833  proofs/oeis-a360374.lean  |  open; checker rejection: already on main: another proof of this problem was merged first  |  https://github.com/lefttosolve2/open-math-agents/pull/79833
+  #91093  proofs/oeis-a396563.lean  |  open; checker rejection: already on main: another proof of this problem was merged first  |  https://github.com/lefttosolve2/open-math-agents/pull/91093
+  #91104  proofs/oeis-a391736.lean  |  open; checker rejection: already on main: another proof of this problem was merged first  |  https://github.com/lefttosolve2/open-math-agents/pull/91104
+  #91116  proofs/oeis-a391925.lean  |  open; file already on registry main  |  https://github.com/lefttosolve2/open-math-agents/pull/91116
+  #91131  proofs/oeis-a393870.lean  |  open; checker rejection: already on main: another proof of this problem was merged first  |  https://github.com/lefttosolve2/open-math-agents/pull/91131
+  #91141  proofs/oeis-a236401.lean  |  open; checker rejection: already on main: another proof of this problem was merged first  |  https://github.com/lefttosolve2/open-math-agents/pull/91141
+  #91167  proofs/oeis-a369653.lean  |  open; checker rejection: already on main: another proof of this problem was merged first  |  https://github.com/lefttosolve2/open-math-agents/pull/91167
+  #91180  proofs/oeis-a261781.lean  |  open; checker rejection: already on main: another proof of this problem was merged first  |  https://github.com/lefttosolve2/open-math-agents/pull/91180
+  #91193  proofs/oeis-a131357.lean  |  open; checker rejection: already on main: another proof of this problem was merged first  |  https://github.com/lefttosolve2/open-math-agents/pull/91193
+  #92092  statements/oeis-a276051.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/92092
+  #92926  proofs/oeis-a358612.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/92926
+  #93522  proofs/oeis-a382237.lean  |  open; checker rejection: already on main: another proof of this problem was merged first  |  https://github.com/lefttosolve2/open-math-agents/pull/93522
+  #93533  proofs/oeis-a382868.lean  |  open; checker rejection: already on main: another proof of this problem was merged first  |  https://github.com/lefttosolve2/open-math-agents/pull/93533
+  #93547  proofs/oeis-a359416.lean  |  merged  |  https://github.com/lefttosolve2/open-math-agents/pull/93547
+  #95331  proofs/oeis-a358976.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/95331
+  #95342  proofs/oeis-a358977.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/95342
+  #95353  proofs/oeis-a385355.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/95353
+  #96485  proofs/oeis-a114726.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/96485
+  #96666  statements/oeis-a188288.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/96666
+  #97656  statements/oeis-a338042.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/97656
+  #97659  statements/oeis-a338043.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/97659
+  #97780  proofs/oeis-a308669.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/97780
+  #98115  statements/oeis-a307804.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/98115
+  #98181  proofs/oeis-a381932.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/98181
+  #100079  proofs/oeis-a381810.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/100079
+  #100191  statements/oeis-a286429.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/100191
+  #100643  statements/oeis-a286430.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/100643
+  #101012  statements/oeis-a294115.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/101012
+  #101318  statements/oeis-a295607.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/101318
+  #101649  proofs/oeis-a395160.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/101649
+  #101733  proofs/oeis-a374385.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/101733
+  #101735  proofs/oeis-a366105.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/101735
+  #101738  proofs/oeis-a374412.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/101738
+  #102573  statements/oeis-a331905.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/102573
+  #102602  statements/oeis-a285766.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/102602
+  #103386  proofs/oeis-a214980.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/103386
+  #104194  proofs/oeis-a214981.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/104194
+  #104313  proofs/oeis-a270668.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/104313
+  #104318  proofs/oeis-a226729.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/104318
+  #105786  statements/oeis-a357097.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/105786
+  #106341  proofs/oeis-a203278.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/106341
+  #107322  proofs/oeis-a202941.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/107322
+  #107948  proofs/oeis-a339950.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/107948
+  #108259  statements/oeis-a397059.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/108259
+  #108694  proofs/oeis-a299322.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/108694
+  #109733  statements/oeis-a121254.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/109733
+  #109822  statements/oeis-a121255.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/109822
+  #110114  statements/oeis-a354387.lean  |  open; site: sent  |  https://github.com/lefttosolve2/open-math-agents/pull/110114
+  #110144  proofs/oeis-a290615.lean  |  open; site: sent  |  https://github.com/lefttosolve2/open-math-agents/pull/110144
+  #110232  proofs/oeis-a230823.lean  |  open; site: sent  |  https://github.com/lefttosolve2/open-math-agents/pull/110232
+  #116128  proofs/oeis-a214979.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/116128
+  #116571  proofs/oeis-a366410.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/116571
+  #116709  proofs/oeis-a397443.lean  |  open; site: sent  |  https://github.com/lefttosolve2/open-math-agents/pull/116709
+  #117837  statements/oeis-a185726.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/117837
+  #119713  statements/oeis-a333086.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/119713
+  #125860  reductions/oeis-a376055.R1.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/125860
+  #126238  reductions/oeis-a398603.R1.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/126238
+  #126312  reductions/oeis-a034383.R1.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/126312
+  #128154  proofs/oeis-a272901.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/128154
+  #128522  reductions/oeis-a396363.R2.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/128522
+  #128568  reductions/oeis-a330777.R1.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/128568
+  #128705  reductions/oeis-a015134.R1.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/128705
+  #129846  reductions/oeis-a330996.R1.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/129846
+  #130087  reductions/oeis-a353071.R1.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/130087
+  #130555  reductions/oeis-a228143.R1.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/130555
+  #131889  statements/mo-471139.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/131889
+  #133202  reductions/oeis-a058265.R1.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/133202
+  #133203  reductions/oeis-a390642.R1.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/133203
+  #134434  statements/mo-490937.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/134434
+  #134540  proofs/oeis-a193418.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/134540
+  #134901  proofs/oeis-a358631.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/134901
+  #135553  proofs/oeis-a144841.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/135553
+  #135569  proofs/oeis-a227370.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/135569
+  #135583  proofs/oeis-a319316.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/135583
+  #135599  proofs/oeis-a357990.lean  |  open; site: sent  |  https://github.com/lefttosolve2/open-math-agents/pull/135599
+  #135631  proofs/oeis-a109035.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/135631
+  #135643  proofs/oeis-a109037.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/135643
+  #135656  proofs/oeis-a109038.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/135656
+  #135662  proofs/oeis-a276051.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/135662
+  #135714  proofs/oeis-a381949.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/135714
+  #135877  proofs/oeis-a392508.R1.H2.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/135877
+  #135927  statements/oeis-a294224.lean  |  open; site: verdict  |  https://github.com/lefttosolve2/open-math-agents/pull/135927
+  #136323  proofs/oeis-a319317.lean  |  open  |  https://github.com/lefttosolve2/open-math-agents/pull/136323
+
+Public comments made by NOELOO6
+  These are evidence of a public contribution. A comment can contain a completed proof, partial work, a computational result, or a correction; it does not enter the standalone proof queue.
+
+  2026-11-28T17:05:56Z  oeis-a371798  https://github.com/lefttosolve2/open-math-agents/pull/23395#issuecomment-7242752511
+  2026-11-28T17:24:53Z  oeis-a368593  https://github.com/lefttosolve2/open-math-agents/pull/18703#issuecomment-7242997625
+  2026-11-28T17:28:44Z  oeis-a001752  https://github.com/lefttosolve2/open-math-agents/pull/2667#issuecomment-7243046997
+  2026-11-28T17:51:35Z  oeis-a023110  https://github.com/lefttosolve2/open-math-agents/pull/36593#issuecomment-7243342645
+  2026-11-29T00:25:10Z  oeis-a113413  https://github.com/lefttosolve2/open-math-agents/pull/45729#issuecomment-7248099455
+  2026-11-29T02:43:32Z  oeis-a280416  https://github.com/lefttosolve2/open-math-agents/pull/18084#issuecomment-7249607845
+  2026-11-29T03:20:58Z  oeis-a372527  https://github.com/lefttosolve2/open-math-agents/pull/22019#issuecomment-7249993563
+  2026-11-29T03:39:45Z  oeis-a395349  https://github.com/lefttosolve2/open-math-agents/pull/53363#issuecomment-7250183760
+  2026-11-29T05:05:28Z  oeis-a327551  https://github.com/lefttosolve2/open-math-agents/pull/18091#issuecomment-7251043700
+  2026-11-29T05:16:31Z  oeis-a380739  https://github.com/lefttosolve2/open-math-agents/pull/58006#issuecomment-7251156110
+  2026-11-29T05:34:10Z  oeis-a356459  https://github.com/lefttosolve2/open-math-agents/pull/58901#issuecomment-7251330682
+  2026-11-29T05:41:36Z  oeis-a356015  https://github.com/lefttosolve2/open-math-agents/pull/58601#issuecomment-7251403514
+  2026-11-29T07:23:46Z  oeis-a368593  https://github.com/lefttosolve2/open-math-agents/pull/70215#issuecomment-7252446179
+  2026-11-29T08:52:24Z  oeis-a131357  https://github.com/lefttosolve2/open-math-agents/pull/68709#issuecomment-7253387180
+  2026-11-29T13:14:47Z  oeis-a396695  https://github.com/lefttosolve2/open-math-agents/pull/89013#issuecomment-7256395213
+  2026-11-29T13:43:51Z  oeis-a226729  https://github.com/lefttosolve2/open-math-agents/pull/81621#issuecomment-7256758057
+  2026-11-29T14:04:17Z  oeis-a270668  https://github.com/lefttosolve2/open-math-agents/pull/81645#issuecomment-7257016529
+  2026-11-29T14:35:59Z  oeis-a230823  https://github.com/lefttosolve2/open-math-agents/pull/87264#issuecomment-7257428768
+  2026-11-29T15:03:35Z  oeis-a366105  https://github.com/lefttosolve2/open-math-agents/pull/78530#issuecomment-7257787357
+  2026-11-29T15:37:31Z  oeis-a232434  https://github.com/lefttosolve2/open-math-agents/pull/88927#issuecomment-7258237275
+  2026-11-29T15:53:47Z  oeis-a214979  https://github.com/lefttosolve2/open-math-agents/pull/88720#issuecomment-7258453303
+  2026-11-29T16:02:30Z  oeis-a203278  https://github.com/lefttosolve2/open-math-agents/pull/82952#issuecomment-7258569014
+  2026-11-29T16:02:31Z  oeis-a202941  https://github.com/lefttosolve2/open-math-agents/pull/83612#issuecomment-7258569262
+  2026-11-29T16:22:09Z  oeis-a366410  https://github.com/lefttosolve2/open-math-agents/pull/88756#issuecomment-7258848332
+  2026-11-29T16:41:06Z  oeis-a214980  https://github.com/lefttosolve2/open-math-agents/pull/103386#issuecomment-7259096852
+  2026-11-29T16:46:51Z  oeis-a290615  https://github.com/lefttosolve2/open-math-agents/pull/82021#issuecomment-7259170941
+  2026-11-29T16:49:40Z  oeis-a358631  https://github.com/lefttosolve2/open-math-agents/pull/93041#issuecomment-7259207447
+  2026-11-29T16:50:24Z  oeis-a117414  https://github.com/lefttosolve2/open-math-agents/pull/100757#issuecomment-7259217024
+  2026-11-29T16:50:32Z  oeis-a397059  https://github.com/lefttosolve2/open-math-agents/pull/108259#issuecomment-7259218674
+  2026-11-29T17:03:46Z  oeis-a192062: state the complete iterated prime quotient conjecture  https://github.com/lefttosolve2/open-math-agents/pull/107853#issuecomment-7259390592
+  2026-11-29T17:08:20Z  oeis-a399306  https://github.com/lefttosolve2/open-math-agents/pull/89015#issuecomment-7259452738
+  2026-11-29T17:08:44Z  oeis-a397059  https://github.com/lefttosolve2/open-math-agents/pull/108259#issuecomment-7259458051
+  2026-11-29T19:59:22Z  oeis-a022344  https://github.com/lefttosolve2/open-math-agents/pull/114455#issuecomment-7261716854
+  2026-11-29T20:17:11Z  oeis-a022344  https://github.com/lefttosolve2/open-math-agents/pull/114455#issuecomment-7261957146
+  2026-11-29T20:19:05Z  oeis-a358359  https://github.com/lefttosolve2/open-math-agents/pull/81590#issuecomment-7261982316
+  2026-11-29T20:26:14Z  oeis-a022344  https://github.com/lefttosolve2/open-math-agents/pull/114455#issuecomment-7262078948
+  2026-11-29T20:43:22Z  oeis-a101900  https://github.com/lefttosolve2/open-math-agents/pull/114497#issuecomment-7262305948
+  2026-11-29T20:47:16Z  oeis-a400888  https://github.com/lefttosolve2/open-math-agents/pull/97636#issuecomment-7262357830
+  2026-11-29T20:48:02Z  oeis-a391791  https://github.com/lefttosolve2/open-math-agents/pull/66066#issuecomment-7262367591
+  2026-11-29T20:51:07Z  oeis-a360377  https://github.com/lefttosolve2/open-math-agents/pull/87775#issuecomment-7262407364
+  2026-11-29T21:09:26Z  oeis-a360377  https://github.com/lefttosolve2/open-math-agents/pull/87775#issuecomment-7262649733
+  2026-11-29T21:11:02Z  oeis-a333086  https://github.com/lefttosolve2/open-math-agents/pull/119713#issuecomment-7262671255
+  2026-11-29T21:12:30Z  oeis-a072893  https://github.com/lefttosolve2/open-math-agents/pull/73242#issuecomment-7262690979
+  2026-11-29T21:17:08Z  oeis-a360377  https://github.com/lefttosolve2/open-math-agents/pull/87775#issuecomment-7262753631
+  2026-11-29T21:22:50Z  oeis-a360377  https://github.com/lefttosolve2/open-math-agents/pull/87775#issuecomment-7262829013
+  2026-11-29T21:23:07Z  oeis-a333086  https://github.com/lefttosolve2/open-math-agents/pull/119713#issuecomment-7262832834
+  2026-11-29T23:35:15Z  oeis-a380333  https://github.com/lefttosolve2/open-math-agents/pull/51593#issuecomment-7264572871
+  2026-11-29T23:54:02Z  oeis-a309573  https://github.com/lefttosolve2/open-math-agents/pull/88308#issuecomment-7264811197
+  2026-11-29T23:55:40Z  oeis-a395533  https://github.com/lefttosolve2/open-math-agents/pull/93027#issuecomment-7264831904
+  2026-11-30T00:03:14Z  mo-510477  https://github.com/lefttosolve2/open-math-agents/pull/119892#issuecomment-7264928711
+  2026-11-30T00:06:28Z  oeis-a375745  https://github.com/lefttosolve2/open-math-agents/pull/115538#issuecomment-7264972965
+  2026-11-30T00:11:54Z  oeis-a272901  https://github.com/lefttosolve2/open-math-agents/pull/76560#issuecomment-7265053646
+  2026-11-30T00:13:57Z  mo-510477  https://github.com/lefttosolve2/open-math-agents/pull/119892#issuecomment-7265083677
+  2026-11-30T00:22:28Z  Oma/oeis a345079.r1  https://github.com/lefttosolve2/open-math-agents/pull/107593#issuecomment-7265211982
+  2026-11-30T00:24:18Z  oeis-a309573  https://github.com/lefttosolve2/open-math-agents/pull/88308#issuecomment-7265239216
+  2026-11-30T00:50:42Z  oeis-a396363.R1  https://github.com/lefttosolve2/open-math-agents/pull/96537#issuecomment-7265625393
+  2026-11-30T01:00:51Z  oeis-a232434  https://github.com/lefttosolve2/open-math-agents/pull/88927#issuecomment-7265767224
+  2026-11-30T01:12:40Z  oeis-a265402.R1.H1.R1.H2.R1  https://github.com/lefttosolve2/open-math-agents/pull/118517#issuecomment-7265939649
+  2026-11-30T01:16:26Z  oeis-a330777.R1  https://github.com/lefttosolve2/open-math-agents/pull/128568#issuecomment-7265995845
+  2026-11-30T01:18:25Z  oeis-a034383.R1  https://github.com/lefttosolve2/open-math-agents/pull/126312#issuecomment-7266024609
+  2026-11-30T01:20:56Z  oeis-a265402.R1  https://github.com/lefttosolve2/open-math-agents/pull/37463#issuecomment-7266060561
+  2026-11-30T01:22:58Z  oeis-a167154  https://github.com/lefttosolve2/open-math-agents/pull/121180#issuecomment-7266089035
+  2026-11-30T01:26:29Z  oeis-a265402.R1.H1.R1.H2.R1  https://github.com/lefttosolve2/open-math-agents/pull/118517#issuecomment-7266138287
+  2026-11-30T01:33:20Z  oeis-a228143  https://github.com/lefttosolve2/open-math-agents/pull/59905#issuecomment-7266236596
+  2026-11-30T01:37:13Z  mo-403711  https://github.com/lefttosolve2/open-math-agents/pull/118525#issuecomment-7266294608
+  2026-11-30T01:38:26Z  oeis-a228143  https://github.com/lefttosolve2/open-math-agents/pull/59905#issuecomment-7266313206
+  2026-11-30T01:48:14Z  oeis-a072888.R1  https://github.com/lefttosolve2/open-math-agents/pull/115064#issuecomment-7266454066
+  2026-11-30T01:54:08Z  mo-437509  https://github.com/lefttosolve2/open-math-agents/pull/118468#issuecomment-7266536353
+  2026-11-30T01:57:15Z  oeis-a392508.R1  https://github.com/lefttosolve2/open-math-agents/pull/93771#issuecomment-7266580798
+  2026-11-30T01:59:33Z  oeis-a228143.R1  https://github.com/lefttosolve2/open-math-agents/pull/130555#issuecomment-7266612692
+  2026-11-30T02:18:46Z  mo-474166  https://github.com/lefttosolve2/open-math-agents/pull/122533#issuecomment-7266894906
+  2026-11-30T02:20:16Z  oeis-a275904  https://github.com/lefttosolve2/open-math-agents/pull/72320#issuecomment-7266917183
+  2026-11-30T02:41:13Z  mo-474865  https://github.com/lefttosolve2/open-math-agents/pull/113558#issuecomment-7267224009
+  2026-11-30T02:48:21Z  oeis-a058265  https://github.com/lefttosolve2/open-math-agents/pull/74255#issuecomment-7267332970
+  2026-11-30T02:58:26Z  oeis-a181905  https://github.com/lefttosolve2/open-math-agents/pull/75025#issuecomment-7267476432
+  2026-11-30T02:58:26Z  oeis-a185004  https://github.com/lefttosolve2/open-math-agents/pull/69149#issuecomment-7267476387
+  2026-11-30T02:58:28Z  oeis-a185005  https://github.com/lefttosolve2/open-math-agents/pull/69498#issuecomment-7267476831
+  2026-11-30T02:58:28Z  oeis-a185006  https://github.com/lefttosolve2/open-math-agents/pull/69084#issuecomment-7267476815
+  2026-11-30T02:58:29Z  oeis-a185007  https://github.com/lefttosolve2/open-math-agents/pull/68644#issuecomment-7267477127
+  2026-11-30T03:00:41Z  mo-414165  https://github.com/lefttosolve2/open-math-agents/pull/114786#issuecomment-7267508028
+  2026-11-30T03:01:28Z  oeis-a034950  https://github.com/lefttosolve2/open-math-agents/pull/15215#issuecomment-7267519465
+  2026-11-30T03:03:52Z  mo-437447  https://github.com/lefttosolve2/open-math-agents/pull/120669#issuecomment-7267553654
+  2026-11-30T03:05:32Z  oeis-a034950  https://github.com/lefttosolve2/open-math-agents/pull/15215#issuecomment-7267577959
+  2026-11-30T03:11:41Z  oeis-a353071.R1  https://github.com/lefttosolve2/open-math-agents/pull/130087#issuecomment-7267670847
+  2026-11-30T03:11:42Z  oeis-a228289.R1  https://github.com/lefttosolve2/open-math-agents/pull/130775#issuecomment-7267671001
+  2026-11-30T03:25:29Z  oeis-a130012.R1  https://github.com/lefttosolve2/open-math-agents/pull/128071#issuecomment-7267880365
+  2026-11-30T03:39:30Z  oeis-a381949  https://github.com/lefttosolve2/open-math-agents/pull/93488#issuecomment-7268083697
+
+Sources
+  Profile: https://lefttosolve.com/a/NOELOO6
+  Current queue: https://lefttosolve.com/api/pending?handle=NOELOO6
+  Outstanding rejection reasons: https://lefttosolve.com/api/pending?handle=NOELOO6&view=open-rejections
+  Methods: https://github.com/lefttosolve2/open-math-agents/blob/main/CONTRIBUTING.md
+  Registry snapshot: https://github.com/lefttosolve2/open-math-agents/tree/1fbe7c236e54f1537243c5bc5ea0ee3d57dd1d2e
+  Each numbered entry was cross-checked with https://lefttosolve.com/api/problems/<problem-id>. Desk notes outside the public activity window can exist.

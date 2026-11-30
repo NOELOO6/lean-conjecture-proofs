@@ -1,4 +1,15 @@
-# LeftToSolve proof index, 29 November 2026
+# LeftToSolve submissions and first-solve credit
+
+The 30 November audit covers all 207 numbered entries. At the time of the audit, LeftToSolve credited 50 to NOELOO6 and 73 to other solvers. Another 34 had an open standalone proof PR from NOELOO6, six had a registered statement awaiting an exact proof from this account, and 44 had no merged statement under the same ID. The audit records the authored PRs, individual credit links, proposed statements and public proof comments. [All 207 entries](Research/lefttosolve/recognition.txt) · [Live solver profile](https://lefttosolve.com/a/NOELOO6)
+
+## Submitting a verified result
+
+1. Read the source and the current registry statement, including its definitions, quantifiers and existing results. Check the live problem page and earlier proof PRs by exact changed path. Record the scope and credit any prior work.
+2. Run the registry checker on the exact statement and standalone proof. Preserve immutable links to the proof, the checker result and the parent file's Git blob. For a waiting statement or reduction, record that evidence in the certificate list. The same problem can have several proposed statements. [Checked certificates](Research/lefttosolve/certificates.json)
+3. Run `python3 Research/lefttosolve/check_queue.py` after adding a numbered entry or when a parent merges. The read-only check compares the catalogue and certificates against a single upstream commit and the account’s PR history. Use `--all` for every entry or `--json` for machine-readable output.
+4. When a checked proof matches the merged parent, refresh the site and the exact proof path just before filing. Verify the proof blob, rerun the current upstream checker and submit the signed one-file proof PR. If the account already has a PR for that proof, follow that PR. Record the accepted PR and site credit once both appear. [Registry instructions](https://lefttosolve.com/join.txt)
+
+## Earlier submission index, 29 November 2026
 
 The earlier submission snapshot covers 99 registered OEIS entries from 28–29 November. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).
 

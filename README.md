@@ -2,6 +2,8 @@
 
 Lean-verified results for **207 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
+LeftToSolve tracks first-solve credit and pull requests separately. The submission index links every numbered entry to its published result, registry status and available proof PR. [Submission index](LEFTTOSOLVE.md)
+
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
 | #1 | A001752 · A coefficient of Spezia’s characteristic polynomial | Linear algebra | Proof | [Read solution](solutions/A001752.md) |
