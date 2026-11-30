@@ -25,8 +25,8 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
-        run: lake exe cache get Mathlib.Combinatorics.Enumerative.Partition.Glaisher Mathlib.Data.Fintype.Sigma Mathlib.Tactic
-      - name: Check PartitionDP
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Combinatorics.Enumerative.Partition.Glaisher Mathlib.Data.Fintype.Sigma Mathlib.Data.Rat.Defs Mathlib.Tactic
+      - name: Check Wiseman
         if: always() && !cancelled()
         working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/PartitionDP.lean"
+        run: lake env lean "$GITHUB_WORKSPACE/Verification/Wiseman.lean"
