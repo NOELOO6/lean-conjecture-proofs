@@ -51,7 +51,8 @@ for k,p in enumerate(ps,1):
  t=1;pt=p
  while pt<=cap:t+=1;pt*=p
  fs=[];power=p
- for a in range(1,2*t):
+ max_exponent = 1 if k >= 2 and ps[k-2]**2 >= cap else 2*t-1
+ for a in range(1,max_exponent+1):
   fs.append((power//p,(p*power-1)//(p-1),power//p*(p-1)));power*=p
  new=[]
  for _,_,mult,lo,hi,last in prev:
