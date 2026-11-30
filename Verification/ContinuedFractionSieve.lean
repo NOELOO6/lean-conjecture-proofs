@@ -1094,7 +1094,11 @@ theorem each_odd_prime_power_is_least (p b e r T : ℕ) (hp : p.Prime) (hp3 : 3�
   have eqpow := Nat.eq_prime_pow_of_unique_prime_dvd (by omega : k≠0) (fun {q} hq hd => only q hq hd)
   let a := k.primeFactorsList.length
   have heq : k=p^a := eqpow
-  have ha : 0<a := by by_contra! h; have h0 : a=0 := by omega; simp [h0] at heq; omega
+  have ha : 0<a := by
+    by_contra! h
+    have h0 : a=0 := by omega
+    rw [h0,pow_zero] at heq
+    omega
   have hab : a<b := by
     by_contra! h
     have hh : p^b ≤ p^a := Nat.pow_le_pow_right hp.pos h
