@@ -256,7 +256,6 @@ private lemma seq_fresh (n : ℕ) : ¬ Earlier seq n (seq n) := by
 private lemma seq_valid : Valid seq := by
   refine ⟨?_, ?_, ?_⟩
   · intro n hn
-    change seq n = digitSum (seq (seq n))
     by_cases h : n ≤ 9
     · simpa only [seq_small h] using hn
     · have := seq_strict (n := n) (by omega)
