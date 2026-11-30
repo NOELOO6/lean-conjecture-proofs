@@ -812,6 +812,7 @@ def exclusionOK (f : List (ℕ × ℕ) × List (ℕ × ℕ)) : Bool :=
   factorsOK f.1 && factorsOK f.2 &&
     decide ((factored f.2).1 < (factored f.1).1 ∧ (factored f.1).2 < (factored f.2).2)
 
+set_option maxRecDepth 8192 in
 theorem exclusions_ok : exclusions.all exclusionOK = true := by decide +kernel
 
 def excludedNumbers : List ℕ := exclusions.map fun a => (factored a.1).1

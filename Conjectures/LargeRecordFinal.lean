@@ -7,6 +7,7 @@ def nthRecord (n : ℕ) : ℕ := Nat.nth Record (n-1)
 
 private def sample (i : ℕ) := prefixNumbers.getD i 0
 
+set_option maxRecDepth 8192 in
 private theorem ranks_checked : (List.range 152).all (fun i =>
     decide (sample i ≤ 60540480 ∧ sample i ∈ prefixNumbers ∧
        (prefixNumbers.toFinset.filter (· < sample i)).card=i)) = true := by decide +kernel
@@ -30,6 +31,7 @@ theorem prefix_rank (i : ℕ) (hi : i<152) : Nat.nth Record i = sample i := by
 
 private def jump (i : ℕ) : ℕ := if prefixNumbers.contains (sample (i+1)-sample i) then 1 else 2
 
+set_option maxRecDepth 8192 in
 private theorem initial_checked : (List.range 150).all (fun i =>
     decide (0<jump i ∧ i+jump i<152 ∧
       sample (i+jump i)-sample i ≤ 60540480 ∧

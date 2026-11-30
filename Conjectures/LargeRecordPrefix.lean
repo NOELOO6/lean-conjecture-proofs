@@ -218,8 +218,10 @@ theorem prefix_record_row {n : ℕ} (hn : Record n) (hb : n≤60540480) :
   have chk := verify_values (prefix_rep hn hb) hn.1 (Or.inr hb) prefix_checked
   exact Table.record_mem hn (CertifiedTable.correct prefixData_ok) chk
 
+set_option maxRecDepth 8192 in
 private theorem roster : (prefixData.table.rows.map Prod.fst).toFinset = prefixNumbers.toFinset := by decide +kernel
 
+set_option maxRecDepth 8192 in
 private theorem order_checked : prefixData.table.rows.all (fun a =>
     decide (a.1≤60540480) && prefixData.table.rows.all (fun b =>
       decide (a.1≤b.1 → a.2≤b.2))) = true := by decide +kernel
