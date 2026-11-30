@@ -48,6 +48,30 @@ jobs:
           tools/check.sh proofs/oeis-a101900.lean /tmp/oeis-a101900.json || result=$?
           jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a101900.json | head -110
           exit "$result"
+      - name: Verify oeis-a295607
+        if: always() && !cancelled()
+        working-directory: oma
+        run: |
+          mkdir -p statements reductions proofs
+          cp ../Verification/statements/oeis-a295607.lean statements/oeis-a295607.lean
+          cp ../Verification/proofs/oeis-a295607.lean proofs/oeis-a295607.lean
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          result=0
+          tools/check.sh proofs/oeis-a295607.lean /tmp/oeis-a295607.json || result=$?
+          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a295607.json | head -110
+          exit "$result"
+      - name: Verify oeis-a294115
+        if: always() && !cancelled()
+        working-directory: oma
+        run: |
+          mkdir -p statements reductions proofs
+          cp ../Verification/statements/oeis-a294115.lean statements/oeis-a294115.lean
+          cp ../Verification/proofs/oeis-a294115.lean proofs/oeis-a294115.lean
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          result=0
+          tools/check.sh proofs/oeis-a294115.lean /tmp/oeis-a294115.json || result=$?
+          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a294115.json | head -110
+          exit "$result"
       - name: Retain complete checker verdicts
         if: always()
         uses: actions/upload-artifact@v4

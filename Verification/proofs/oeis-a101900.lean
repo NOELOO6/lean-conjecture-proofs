@@ -864,8 +864,8 @@ private theorem preserved {n : ℕ} (p : Equiv.Perm (Fin n)) : avoids (word p) �
     rw [hx,hy] at inv ⊢
     rcases h (p.symm x) (p.symm y) (by simpa [Fin.lt_def,x,y] using ij) inv with
       ⟨z,byz,bzx,before⟩|⟨z,axz,after,before⟩
-    · exact Or.inl ⟨(p z).val,by simpa [Fin.lt_def,x] using before,by simpa [Fin.lt_def,position] using byz,by simpa [Fin.lt_def,position] using bzx⟩
-    · exact Or.inr ⟨(p z).val,by simpa [Fin.lt_def,x] using after,by simpa [Fin.lt_def,y] using before,by simpa [Fin.lt_def,position] using axz⟩
+    · exact Or.inl ⟨(p z).val,by simpa [Fin.lt_def,x] using before,by rw [position,Equiv.symm_apply_apply];exact byz,by rw [position,Equiv.symm_apply_apply];exact bzx⟩
+    · exact Or.inr ⟨(p z).val,by simpa [Fin.lt_def,x] using after,by simpa [Fin.lt_def,y] using before,by rw [position,Equiv.symm_apply_apply];exact axz⟩
 
 private abbrev Words (n : ℕ) := {l : List ℕ // l ∈ (List.range n).permutations}
 private theorem word_valid {n : ℕ} (p : Equiv.Perm (Fin n)) : word p ∈ (List.range n).permutations := by
@@ -929,7 +929,7 @@ private theorem triangles (n : ℕ) : ∀ k, hanna n k=triangle n k := by
         rw [hanna,triangle]
         simp only [Nat.succ_ne_zero, dite_false, ite_false, Nat.succ_le_succ_iff,Nat.succ_sub_succ_eq_sub,Nat.add_sub_cancel]
         split_ifs with h
-        · simp only [Nat.sub_zero]
+        · simp only [Nat.sub_zero,show n+1-(k+1)+1=n-k+1 by omega]
           apply congrArg (fun f : Fin (n-k+1) → ℤ => ∑ j, f j)
           funext j
           rw [ih (n-k) (by omega), ih (j.val+k) (by have := j.isLt;omega)]
