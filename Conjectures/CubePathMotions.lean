@@ -21,7 +21,7 @@ def MotionStep.onQuad (g : MotionStep) (v : Quad) : Quad :=
   ⟨g.move v.a,g.move v.b,g.move v.c,g.move v.d⟩
 
 lemma step_vertex (g : MotionStep) (i : Fin 8) : vertex (g.vertexMap i)=g.move (vertex i) := by
-  cases g <;> fin_cases i <;> norm_num [vertex,MotionStep.vertexMap,MotionStep.move]
+  cases g <;> fin_cases i <;> norm_num [vertex,MotionStep.vertexMap,MotionStep.move] <;> rfl
 
 lemma step_gram (g : MotionStep) (v : Quad) : gram (g.onQuad v).rows=gram v.rows := by
   cases g <;> apply Triple.ext <;> apply Triple.ext <;>
