@@ -44,7 +44,10 @@ private lemma depth_one {n : ℕ} (hn : 2 ≤ n) (w : Bool) :
     have lt : o<j := by change 0 < j.val; have := (origin j).not.mpr hj; omega
     simp only [adj,dif_pos lt,graph]
     have same : (⟨(o,j),lt⟩ : Edge n) = edge hn ↔ j=v := by simp [edge,o,v,Subtype.ext_iff]
-    rw [same]
+    change (if (⟨(o,j),lt⟩ : Edge n) = edge hn then w else false) = _
+    by_cases eqv : j=v
+    · exact (if_pos (same.mpr eqv)).trans (if_pos eqv).symm
+    · exact (if_neg (same.not.mpr eqv)).trans (if_neg eqv).symm
   have level (j : Fin n) : walkLevel (graph hn w) 1 j =
       if j=v then (if w then 1 else 0) else 0 := by
     rw [walkLevel]
