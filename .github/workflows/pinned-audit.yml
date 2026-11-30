@@ -36,20 +36,32 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib
-      - name: Verify mo-143115
+      - name: Verify mo-382934
         if: always() && !cancelled()
         working-directory: oma
         run: |
           mkdir -p statements reductions proofs
-          cp ../Verification/statements/mo-143115.lean statements/mo-143115.lean
-          cp ../Verification/proofs/mo-143115.lean proofs/mo-143115.lean
+          cp ../Verification/statements/mo-382934.lean statements/mo-382934.lean
+          cp ../Verification/proofs/mo-382934.lean proofs/mo-382934.lean
           export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
           cat > /tmp/math-log-init <<'MATHLOG'
           trap 'if [[ -n "${SUB:-}" ]]; then printf "%s\n" "${LOG:-}" > /tmp/lean-compiler.txt; fi' EXIT
           MATHLOG
           result=0
-          BASH_ENV=/tmp/math-log-init tools/check.sh proofs/mo-143115.lean /tmp/mo-143115.json || result=$?
-          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/mo-143115.json | head -110
+          BASH_ENV=/tmp/math-log-init tools/check.sh proofs/mo-382934.lean /tmp/mo-382934.json || result=$?
+          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/mo-382934.json | head -110
+          exit "$result"
+      - name: Verify proposed statement mo-382934
+        if: always() && !cancelled()
+        working-directory: oma
+        run: |
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          cat > /tmp/math-log-init <<'MATHLOG'
+          trap 'if [[ -n "${SUB:-}" ]]; then printf "%s\n" "${LOG:-}" > /tmp/lean-compiler.txt; fi' EXIT
+          MATHLOG
+          result=0
+          tools/check.sh statements/mo-382934.lean /tmp/mo-382934-parent.json || result=$?
+          jq -c '{file,verdict,reason}' /tmp/mo-382934-parent.json
           exit "$result"
       - name: Retain complete checker verdicts
         if: always()
