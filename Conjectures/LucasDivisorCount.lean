@@ -29,7 +29,6 @@ def lucas : ℕ → ℕ
 /-- The terms of A330777: `k ≥ 1` with as many divisors as `Lucas(k)`. -/
 def terms : Set ℕ := {k | 1 ≤ k ∧ (Nat.divisors k).card = (Nat.divisors (lucas k)).card}
 
-/-- OEIS A330777 conjecture: every term `k ≥ 2` is of the form `2^j * p` with `p` prime. -/
 end OMA.S_oeis_a330777
 
 namespace LucasDivisorCount
@@ -67,8 +66,8 @@ private theorem binet (n : ℕ) : (lucas n : ℝ) = φ^n+ψ^n := by
   | one => simpa [lucas] using Real.goldenRatio_add_goldenConj.symm
   | more n ih jh =>
     change ((lucas (n+1)+lucas n : ℕ) : ℝ) = _
-    rw [Nat.cast_add, jh, ih, pow_add, pow_add, Real.goldenRatio_sq, Real.goldenConj_sq,
-      pow_succ, pow_succ]
+    rw [Nat.cast_add, jh, ih, pow_add φ n 2, pow_add ψ n 2, Real.goldenRatio_sq,
+      Real.goldenConj_sq, pow_succ φ n, pow_succ ψ n]
     ring
 
 private theorem odd_product (a r : ℕ) (ha : Odd a) :
@@ -113,7 +112,8 @@ private theorem no_product {a b m : ℕ} (ha : Odd a) (a3 : 3 ≤ a)
   · rcases left.eq_or_lt with h|h
     · rw [h] at lo; omega
     · have := rise m1 h;omega
-  · rcases (show a+b≤m by omega).eq_or_lt with h|h
+  · have bound : a + b ≤ m := by omega
+    rcases bound.eq_or_lt with h|h
     · rw [h] at hi;omega
     · have := rise (by omega : 1≤a+b) h;omega
 
@@ -147,7 +147,7 @@ theorem odd_composite {n : ℕ} (h : Odd n) (n2 : 2 ≤ n) (np : ¬ n.Prime) :
       rw [←ed] at fact
       rcases le_total a d with u|u
       · exact no_product oa a3 d3 u (by omega) fact
-      · exact no_product od d3 a3 u (by omega) (by simpa [mul_comm] using fact)
+      · exact no_product (m := n) od d3 a3 u (by omega) (by simpa [mul_comm] using fact)
   have extra_mem : lucas n/lucas a ∈ (lucas n).divisors :=
     Nat.mem_divisors.mpr ⟨Nat.div_dvd_of_dvd la,lz⟩
   have lt := Finset.card_lt_card (Finset.ssubset_iff_of_subset sub |>.mpr ⟨_,extra_mem,extra⟩)
