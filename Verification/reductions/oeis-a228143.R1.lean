@@ -194,12 +194,25 @@ theorem main : H1 → H2 → H3 → H4 → type_of% @OMA.S_oeis_a228143.main := 
   have cast : ((hankel apery' ((p-1)/2) : ℤ) : K) = H.det := by
     unfold hankel
     rw [Int.cast_det]
-    rfl
+    apply congrArg Matrix.det
+    ext i j
+    simp [H]
   rw [cast]
   rcases (show (p%40=13 ∨ p%40=17 ∨ p%40=33 ∨ p%40=37) ∨
       (p%40=11 ∨ p%40=19) by
-    obtain ⟨v,hv⟩ := podd
-    omega) with ns | sq
+    have div : p/10 = 4*(p/40)+(p%40)/10 := by
+      conv_lhs => rw [← Nat.div_add_mod p 40]
+      rw [show 40*(p/40)=10*(4*(p/40)) by ring, Nat.mul_add_div (by decide : 0 < 10)]
+    have floor : (p%40/10)%2=1 := by omega
+    have odd : (p%40)%2=1 := by
+      rw [Nat.mod_mod_of_dvd _ (by decide : 2 ∣ 40)]
+      exact Nat.odd_iff.mp podd
+    have five : (p%40)%5≠0 := by
+      rwa [Nat.mod_mod_of_dvd _ (by decide : 5 ∣ 40)]
+    have table : ∀ t : Fin 40, t.val%2=1 → t.val%5≠0 → (t.val/10)%2=1 →
+        t.val≠31 → t.val≠39 →
+        (t.val=13 ∨ t.val=17 ∨ t.val=33 ∨ t.val=37) ∨ (t.val=11 ∨ t.val=19) := by decide
+    exact table ⟨p%40,Nat.mod_lt _ (by decide)⟩ odd five floor h31 h39) with ns | sq
   · obtain ⟨G, hG, hanti⟩ := symmetry p ns
     apply AperyHankel.anti_isometry_singular _ two H G hG hanti
     exact Nat.odd_iff.mpr (by dsimp [d]; omega)
