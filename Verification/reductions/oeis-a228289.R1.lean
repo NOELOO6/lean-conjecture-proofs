@@ -123,7 +123,7 @@ theorem centered_clf {p : ℕ} (hp : p.Prime) (odd : p≠2) :
   have hv (i j : Fin p) (h : p ≤ i.val+j.val) : (M.map f) i j=0 := by
     change (((fun n : ℕ => if n%2=0 then (2:ℤ)^n*(n.choose (n/2):ℤ)^2 else 0) (i.val+j.val):ℤ):ZMod (p^2))=0
     apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr
-    norm_cast
+    rw [Nat.cast_pow]
     exact clf_high hp _ h (by have := i.isLt; have := j.isLt; omega)
   have hd (i j : Fin p) (h : i.val+j.val+1=p) :
       (M.map f) i j = ((fun n : ℕ => if n%2=0 then (2:ℤ)^n*(n.choose (n/2):ℤ)^2 else 0) (p-1):ZMod (p^2)) := by
@@ -140,7 +140,8 @@ theorem centered_clf {p : ℕ} (hp : p.Prime) (odd : p≠2) :
   rw [idx,pow_mul,show (-1:ZMod (p^2))^p= -1 by
     exact (Odd.neg_one_pow ((Nat.odd_iff.mpr po)))] at hdet
   have res := (ZMod.intCast_eq_intCast_iff M.det ((-1)^((p-1)/2)) (p^2)).mp (by simpa [f] using hdet)
-  exact_mod_cast res
+  change M.det ≡ (-1)^((p-1)/2) [ZMOD (p:ℤ)^2]
+  simpa only [Nat.cast_pow] using res
 
 
 def H1 : Prop := ∀ p : ℕ, p.Prime → p%3=1 →
@@ -173,7 +174,7 @@ theorem main : H1 → H2 → H3 → H4 → type_of% @OMA.S_oeis_a228289.main := 
     apply Int.modEq_zero_iff_dvd.mpr
     by_cases h : p=2
     · subst p
-      have val : a 2=12 := by norm_num [a,hankelDet,Matrix.det_fin_two,domb,Finset.sum_range_succ]
+      have val : a 2=12 := by norm_num [a,hankelDet,Matrix.det_fin_two,domb,Finset.sum_range_succ,Nat.choose]
       rw [val]; decide
     · have large : 5≤p := by have := hp.two_le; omega
       let e : Fin p := ⟨p-1,by omega⟩
