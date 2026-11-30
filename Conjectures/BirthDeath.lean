@@ -258,25 +258,28 @@ theorem expected_time (n : ℕ) (c : ℝ) (hn : 0<n) (hc : 0<c) (hc1 : c<1)
 end BirthDeathMean
 namespace BirthDeathMean
 open OMA.S_mo_259331 Finset
-private noncomputable def mass (n : ℕ) (c : ℝ) (k : ℕ) :=
+/-- Stationary mass of state k for the binomial birth–death chain. -/
+noncomputable def binomialMass (n : ℕ) (c : ℝ) (k : ℕ) :=
   (1-c)^k*c^(n-k)*(n.choose k:ℝ)
 private lemma balance (n k : ℕ) (c : ℝ) (hk:k<n) :
-    mass n c k*up n c k = mass n c (k+1)*down n c (k+1) := by
+    binomialMass n c k*up n c k = binomialMass n c (k+1)*down n c (k+1) := by
   have H := Nat.choose_succ_right_eq n k
   have eq : (n.choose (k+1):ℝ)*((k:ℝ)+1)=(n.choose k:ℝ)*((n:ℝ)-k) := by
     have Q := congrArg (fun x:ℕ=>(x:ℝ)) H
     push_cast [Nat.cast_sub hk.le] at Q;exact Q
   have np : (n:ℝ)≠0 := by exact_mod_cast Nat.ne_of_gt (show 0<n by omega)
-  unfold mass up down
+  unfold binomialMass up down
   rw [show n-k=(n-(k+1))+1 by omega,pow_succ c,pow_succ (1-c)]
   push_cast
   field_simp
   linear_combination -(1-c)^k*(1-c)*c^(n-(k+1))*c*eq
 
-/-- Even from state one the mean grows exponentially with n for fixed c. -/
-theorem from_one (n : ℕ) (c : ℝ) (hn : 0<n) (hc : 0<c) (hc1 : c<1) :
-    mean n c 1=(1-c^n)/((1-c)*c^n) := by
-  let p:=mass n c;let F:=mean n c
+/-- The upward flow at a cut equals the stationary probability above that cut. -/
+theorem cut_identity (n : ℕ) (c : ℝ) (hn : 0 < n) (hc : 0 < c)
+    (m : ℕ) (hm : m ≤ n) :
+    (∑ j ∈ range (m + 1), binomialMass n c j) +
+      binomialMass n c m * up n c m * (mean n c (m + 1) - mean n c m) = 1 := by
+  let p:=binomialMass n c;let F:=mean n c
   let J:=fun j=>p j*up n c j*(F (j+1)-F j)
   have flow (k:ℕ) (hk:0<k) (kn:k≤n) : J (k-1)-J k=p k := by
     have eq:=poisson n c hn hc k hk kn
@@ -287,9 +290,9 @@ theorem from_one (n : ℕ) (c : ℝ) (hn : 0<n) (hc : 0<c) (hc1 : c<1) :
     dsimp only [J,p];rw [show k-1+1=k by omega,bal]
     by_cases top:k=n
     · have Z : up n c k=0 := by subst k;simp [up,ne_of_gt (show 0<(n:ℝ) by positivity)]
-      rw [Z] at eq ⊢;linear_combination -(mass n c k)*eq
+      rw [Z] at eq ⊢;linear_combination -(binomialMass n c k)*eq
     · rw [min_eq_left (by omega)] at eq
-      linear_combination -(mass n c k)*eq
+      linear_combination -(binomialMass n c k)*eq
   have telesc (m:ℕ) (hm:m≤n) : (∑ j ∈ range m,p (j+1))=J 0-J m := by
     induction m with
     | zero => simp
@@ -298,13 +301,56 @@ theorem from_one (n : ℕ) (c : ℝ) (hn : 0<n) (hc : 0<c) (hc1 : c<1) :
       have H:=flow (m+1) (by omega) hm
       simp only [Nat.add_one_sub_one] at H;linarith
   have allmass : (∑ k ∈ range (n+1),p k)=1 := by
-    simpa [p,mass] using (add_pow (1-c) c n).symm
+    simpa [p,binomialMass] using (add_pow (1-c) c n).symm
   rw [sum_range_succ',telesc n (le_refl n)] at allmass
   have Z : up n c n=0 := by simp [up,ne_of_gt (show 0<(n:ℝ) by positivity)]
-  have F0 : F 0=0 := by simp [F,mean]
-  simp only [J,p,mass,Z,F0] at allmass
-  simp [up] at allmass
-  apply (eq_div_iff (mul_ne_zero (by linarith) (pow_ne_zero n hc.ne'))).2
-  change F 1*((1-c)*c^n)=_
+  have leftPrefix := telesc m hm
+  change (∑ j ∈ range (m + 1), p j) + J m = 1
+  rw [sum_range_succ', leftPrefix]
+  have Jn : J n = 0 := by simp [J,Z]
+  rw [Jn, sub_zero] at allmass
   linarith only [allmass]
+
+/-- Even from state one the mean grows exponentially with n for fixed c. -/
+theorem from_one (n : ℕ) (c : ℝ) (hn : 0<n) (hc : 0<c) (hc1 : c<1) :
+    mean n c 1=(1-c^n)/((1-c)*c^n) := by
+  have h := cut_identity n c hn hc 0 (Nat.zero_le n)
+  simp [binomialMass, up, show mean n c 0 = 0 by simp [mean]] at h
+  apply (eq_div_iff (mul_ne_zero (by linarith) (pow_ne_zero n hc.ne'))).2
+  linarith only [h]
+
+/-- A finite sum for the mean hitting time at every starting state.
+Each term is a binomial upper-tail probability divided by the stationary upward flow. -/
+theorem mean_closed_form (n : ℕ) (c : ℝ) (hn : 0 < n) (hc : 0 < c) (hc1 : c < 1)
+    (k : ℕ) (hk : k ≤ n) :
+    mean n c k = ∑ j ∈ range k,
+      (1 - ∑ i ∈ range (j + 1), binomialMass n c i) / (binomialMass n c j * up n c j) := by
+  induction k with
+  | zero => simp [mean]
+  | succ k ih =>
+    have hkn : k < n := by omega
+    have hmass : 0 < binomialMass n c k := by
+      have choose : 0 < (n.choose k : ℝ) := by exact_mod_cast Nat.choose_pos hkn.le
+      unfold binomialMass
+      exact mul_pos (mul_pos (pow_pos (by linarith) _) (pow_pos hc _)) choose
+    have hratio : (k : ℝ) / n < 1 :=
+      (div_lt_one (by exact_mod_cast hn)).2 (by exact_mod_cast hkn)
+    have hup : 0 < up n c k := mul_pos (sub_pos.mpr hratio) (sub_pos.mpr hc1)
+    have flow := cut_identity n c hn hc k hkn.le
+    have increment : mean n c (k+1) - mean n c k =
+        (1 - ∑ i ∈ range (k+1), binomialMass n c i) / (binomialMass n c k * up n c k) := by
+      apply (eq_div_iff (mul_pos hmass hup).ne').2
+      linarith only [flow]
+    rw [sum_range_succ, ← ih hkn.le, ← increment]
+    ring
+
+/-- Summing the survival probabilities gives the explicit finite expression. -/
+theorem survival_sum_closed_form (n : ℕ) (c : ℝ) (hn : 0 < n) (hc : 0 < c)
+    (hc1 : c < 1) (k : ℕ) (hk : k ≤ n) :
+    HasSum (fun t => survival n c t k)
+      (∑ j ∈ range k, (1 - ∑ i ∈ range (j + 1), binomialMass n c i) /
+        (binomialMass n c j * up n c j)) := by
+  rw [← mean_closed_form n c hn hc hc1 k hk]
+  exact expected_time n c hn hc hc1 k hk
+
 end BirthDeathMean
