@@ -183,7 +183,7 @@ theorem power_lift (p : ℕ) (z : ℤ) (hz : (p:ℤ) ∣ z-1) :
     induction i with
     | zero => simp
     | succ i ih =>
-      rw [pow_succ,ih,Nat.cast_succ]
+      rw [pow_succ (1+t*(k:ℤ)) i,ih,Nat.cast_succ]
       linear_combination (norm := ring) (i:ZMod (p^2))*(k:ℤ)^2*t2
   rw [zform,expand]
   change 1+(t*t)*(k:ℤ)=1
@@ -195,7 +195,8 @@ theorem clf_high {p : ℕ} (hp : p.Prime) (n : ℕ) (h1 : p≤n) (h2 : n≤2*p-2
     (p:ℤ)^2 ∣ centeredCLF n := by
   unfold centeredCLF
   split_ifs with h
-  · have d := hp.dvd_choose (a:=n/2) (b:=n) (by omega) (by omega) h1
+  · have pos := hp.pos
+    have d := hp.dvd_choose (a:=n/2) (b:=n) (by omega) (by omega) h1
     have dz : (p:ℤ) ∣ (n.choose (n/2):ℤ) := by exact_mod_cast d
     exact dvd_mul_of_dvd_right (pow_dvd_pow_of_dvd dz 2) _
   · exact dvd_zero _
@@ -227,10 +228,12 @@ theorem centered_clf {p : ℕ} (hp : p.Prime) (odd : p≠2) :
     change ((centeredCLF (i.val+j.val):ℤ):ZMod (p^2))=_
     rw [show i.val+j.val=p-1 by omega]
   have hdet := anti_det p (M.map f) _ hv hd
-  rw [power_lift p _ zd,mul_one,←RingHom.map_det] at hdet
+  rw [power_lift p _ zd,mul_one] at hdet
+  have hmap : f M.det=(M.map f).det := f.map_det M
+  rw [←hmap] at hdet
   have idx : p.choose 2=p*((p-1)/2) := by
     rw [Nat.choose_two_right,show p-1=2*((p-1)/2) by omega]
-    omega
+    rw [←Nat.mul_assoc,Nat.mul_comm p 2,Nat.mul_assoc,Nat.mul_div_cancel_left _ (by decide : 0<2)]
   rw [idx,pow_mul,show (-1:ZMod (p^2))^p= -1 by
     exact (Odd.neg_one_pow ((Nat.odd_iff.mpr po)))] at hdet
   have res := (ZMod.intCast_eq_intCast_iff M.det ((-1)^((p-1)/2)) (p^2)).mp (by simpa [f] using hdet)

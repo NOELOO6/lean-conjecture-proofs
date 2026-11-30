@@ -52,7 +52,7 @@ theorem ct_blocks (k l : ℕ) :
     ct (block posX^k * block posY^l) = ((2*k).choose k : ℤ)*((2*l).choose l : ℤ) := by
   rw [block_pow,block_pow,show mon (k • (-posX))*(mon posX+1)^(2*k)*
       (mon (l • (-posY))*(mon posY+1)^(2*l)) =
-      (mon (k • (-posX))*mon (l • (-posY))))*(mon posX+1)^(2*k)*(mon posY+1)^(2*l) by ring,
+      (mon (k • (-posX))*mon (l • (-posY)))*(mon posX+1)^(2*k)*(mon posY+1)^(2*l) by ring,
       mon_mul,ct_two]
   rw [sum_eq_single k]
   · rw [sum_eq_single l]
@@ -134,4 +134,5 @@ theorem moment_center (n : ℕ) :
 
 #print axioms moment_shift
 #print axioms moment_center
+end
 end HankelMoments
