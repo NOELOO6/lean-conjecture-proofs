@@ -1,2 +1,2 @@
-import Conjectures.CubePathLinear
-import Conjectures.CubePathSample
+import Conjectures.CubePathOrders
+import Conjectures.CubePathSpecial

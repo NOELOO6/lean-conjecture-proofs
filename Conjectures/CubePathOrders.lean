@@ -57,25 +57,18 @@ noncomputable def boolCorner (v : Fin 3 → Bool) : Point :=
   (WithLp.equiv 2 (Fin 3 → ℝ)).symm (fun i => if v i then 1 else 0)
 
 lemma all_vertices (v : Fin 3 → Bool) : ∃ i : Fin 8, epoint (vertex i)=boolCorner v := by
-  rcases Bool.eq_false_or_eq_true (v 0) with h₀|h₀ <;>
-    rcases Bool.eq_false_or_eq_true (v 1) with h₁|h₁ <;>
-      rcases Bool.eq_false_or_eq_true (v 2) with h₂|h₂
-  all_goals first
-    | (exact ⟨0,by ext i; fin_cases i <;> simp [epoint,vertex,boolCorner,*]⟩)
-    | (exact ⟨1,by ext i; fin_cases i <;> simp [epoint,vertex,boolCorner,*]⟩)
-    | (exact ⟨2,by ext i; fin_cases i <;> simp [epoint,vertex,boolCorner,*]⟩)
-    | (exact ⟨3,by ext i; fin_cases i <;> simp [epoint,vertex,boolCorner,*]⟩)
-    | (exact ⟨4,by ext i; fin_cases i <;> simp [epoint,vertex,boolCorner,*]⟩)
-    | (exact ⟨5,by ext i; fin_cases i <;> simp [epoint,vertex,boolCorner,*]⟩)
-    | (exact ⟨6,by ext i; fin_cases i <;> simp [epoint,vertex,boolCorner,*]⟩)
-    | (exact ⟨7,by ext i; fin_cases i <;> simp [epoint,vertex,boolCorner,*]⟩)
+  refine ⟨if v 2 then (if v 1 then (if v 0 then 7 else 6) else (if v 0 then 5 else 4))
+    else (if v 1 then (if v 0 then 3 else 2) else (if v 0 then 1 else 0)),?_⟩
+  ext i
+  fin_cases i <;> cases h₀ : v 0 <;> cases h₁ : v 1 <;> cases h₂ : v 2 <;>
+    simp [epoint,vertex,boolCorner,h₀,h₁,h₂]
 
 lemma vertex_distinct : Function.Injective (fun i => epoint (vertex i)) := by
   intro i j h
   have hx := congrArg (fun v : Point => v 0) h
   have hy := congrArg (fun v : Point => v 1) h
   have hz := congrArg (fun v : Point => v 2) h
-  fin_cases i <;> fin_cases j <;> first | rfl | norm_num [epoint,vertex] at hx hy hz
+  fin_cases i <;> fin_cases j <;> first | rfl | norm_num [epoint,vertex] at *
 
 lemma vertex_in_image (i : Fin 8) : epoint (vertex i) ∈ Finset.univ.image boolCorner := by
   classical
@@ -97,7 +90,7 @@ lemma covered_order (a b c d e f g h : Fin 8)
       List.mem_cons,List.mem_singleton,List.not_mem_nil,or_false,l,or_assoc] using hi
   have allFin : l.toFinset=Finset.univ := Finset.eq_univ_of_forall (by simpa using every)
   have n : l.Nodup := by
-    apply Multiset.toFinset_card_eq_card_iff_nodup.mp (m := (l : Multiset (Fin 8)))
+    apply (Multiset.toFinset_card_eq_card_iff_nodup (m := (l : Multiset (Fin 8)))).mp
     change l.toFinset.card=l.length
     rw [allFin]
     decide
