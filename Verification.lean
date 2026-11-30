@@ -193,10 +193,84 @@ theorem speed_of_odd_multiple {m n : ℕ} (hm : 1 < m) (ho : Odd m) (h5 : 5 ∣ 
     have L := tower_linear_lower hm (2+t)
     have hnle : n ≤ m := by omega
     have hmul := Nat.mul_le_mul_left t hnle
+    have index : 2+t+1=3+t := by omega
+    rw [index] at A
     rw [hsum]
-    convert_to padicValNat 2 (m-1) + (3+t)*n ≤ padicValNat 5 (gap m ((2+t)+1)) using 2 <;> try omega
     nlinarith
   refine ⟨3, fun b hb => ?_⟩
   rw [min_eq_left (hmin _ (by omega)), min_eq_left (hmin _ hb), hgrow]
+
+def finiteSeed (n : ℕ) : ℕ × ℕ :=
+  (#[(0,0), (0,0), (0,0), (55,0), (5,0), (95,1), (95,0), (385,0), (95,0), (1535,0), (1535,1), (6145,0), (9215,0), (57345,0), (57345,0), (98305,1), (4095,0), (393215,0), (393215,0), (1572865,0), (262145,1), (6291455,0), (6291455,0), (58720255,0), (6291455,0), (100663295,2), (100663295,0), (402653185,0), (67108865,0), (1610612735,0), (1610612735,1), (6442450945,0), (402653185,0), (60129542145,0), (60129542145,0), (103079215105,1), (17179869185,0), (412316860415,0), (412316860415,0), (1649267441665,0), (412316860415,1), (6597069766655,0), (6597069766655,0), (61572651155455,0), (4398046511105,0), (105553116266495,1), (105553116266495,0), (422212465065985,0), (17592186044415,0), (1688849860263935,0), (1688849860263935,2), (6755399441055745,0), (10133099161583615,0), (63050394783186945,0), (63050394783186945,0), (108086391056891905,1), (63050394783186945,0), (432345564227567615,0), (432345564227567615,0), (1729382256910270465,0), (288230376151711745,1), (6917529027641081855,0), (6917529027641081855,0), (64563604257983430655,0)] : Array (ℕ × ℕ))[n]?.getD (0,0)
+
+def excludesSquares (K q : ℕ) : Prop :=
+  ∀ j ∈ Finset.Icc 1 ((K^2+1)/q),
+    (((j*q-1).sqrt)^2 ≠ j*q-1 ∨ K < (j*q-1).sqrt) ∧
+    (((j*q+1).sqrt)^2 ≠ j*q+1 ∨ K < (j*q+1).sqrt)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem finite_certificate : ∀ index : Fin 64, 3 ≤ index.val →
+    let n := index.val
+    let K := (finiteSeed n).1
+    let z := (finiteSeed n).2
+    3 ≤ K ∧ K % 2 = 1 ∧ K % 5 = 0 ∧ K % 25 ≠ 0 ∧
+    5^z ∣ n ∧ ¬ 5^(z+1) ∣ n ∧
+    2^(n+1) ∣ (K^n)^2-1 ∧ ¬ 2^(n+2) ∣ (K^n)^2-1 ∧
+    excludesSquares K (5^(n-z)) := by
+  unfold excludesSquares finiteSeed
+  decide +kernel
+
+theorem val_eq_exact {p a z : ℕ} [Fact p.Prime] (ha : a ≠ 0) (lo : p^z ∣ a)
+    (hi : ¬ p^(z+1) ∣ a) : padicValNat p a = z := by
+  have h1 := (padicValNat_dvd_iff_le ha).mp lo
+  have h2 : ¬ z+1 ≤ padicValNat p a := fun h => hi ((padicValNat_dvd_iff_le ha).mpr h)
+  omega
+
+theorem val_square_sub {k : ℕ} (hk : 1 < k) :
+    padicValNat 2 (k^2-1) = padicValNat 2 (k+1)+padicValNat 2 (k-1) := by
+  letI : Fact (Nat.Prime 2) := ⟨by decide⟩
+  have e1 : k-1+1 = k := by omega
+  have e2 : k^2-1 = (k+1)*(k-1) := by
+    have e3 : (k+1)*(k-1)+1=k^2 := by
+      nlinarith [congrArg (fun i : ℕ => (k+1)*i) e1]
+    omega
+  rw [e2, padicValNat.mul (by omega) (by omega)]
+
+theorem divide_square_side {k n : ℕ} (hk : 1 < k)
+    (h : n ≤ padicValNat 5 (k^4-1)) : 5^n ∣ k^2-1 ∨ 5^n ∣ k^2+1 := by
+  letI : Fact (Nat.Prime 5) := ⟨by decide⟩
+  have hs : 1 < k^2 := Nat.one_lt_pow (by decide) hk
+  have e1 : k^2-1+1 = k^2 := by omega
+  have e2 : (k^2-1)*(k^2+1)+1 = k^4 := by
+    nlinarith [congrArg (fun v : ℕ => v*(k^2+1)) e1]
+  have hprod : k^4-1 = (k^2-1)*(k^2+1) := by omega
+  rw [hprod, padicValNat.mul (by omega) (by omega)] at h
+  by_cases hh : 5 ∣ k^2-1
+  · have hn : ¬ 5 ∣ k^2+1 := by omega
+    rw [padicValNat.eq_zero_of_not_dvd hn, add_zero] at h
+    exact Or.inl ((padicValNat_dvd_iff_le (by omega)).mpr h)
+  · rw [padicValNat.eq_zero_of_not_dvd hh, zero_add] at h
+    exact Or.inr ((padicValNat_dvd_iff_le (by omega)).mpr h)
+
+theorem no_square_from_cert {k K q : ℕ} (hk : 1 < k) (hK : k ≤ K) (hq : 0 < q)
+    (hd : q ∣ k^2-1 ∨ q ∣ k^2+1) (hcert : excludesSquares K q) : False := by
+  have hk2 : 1 < k^2 := Nat.one_lt_pow (by decide) hk
+  have hmon : k^2 ≤ K^2 := Nat.pow_le_pow_left hK 2
+  rcases hd with ⟨j,hj⟩ | ⟨j,hj⟩
+  · have hj' : j*q=k^2-1 := by simpa [Nat.mul_comm] using hj.symm
+    have hpos : 0 < j := by by_contra! hz; have : j=0 := by omega; simp [this] at hj'; omega
+    have hbound : j ≤ (K^2+1)/q := (Nat.le_div_iff_mul_le hq).mpr (by omega)
+    have htest := (hcert j (Finset.mem_Icc.mpr ⟨hpos,hbound⟩)).2
+    have eq : j*q+1=k^2 := by omega
+    simp [eq, Nat.sqrt_eq'] at htest
+    omega
+  · have hj' : j*q=k^2+1 := by simpa [Nat.mul_comm] using hj.symm
+    have hpos : 0 < j := by by_contra! hz; have : j=0 := by omega; simp [this] at hj'
+    have hbound : j ≤ (K^2+1)/q := (Nat.le_div_iff_mul_le hq).mpr (by omega)
+    have htest := (hcert j (Finset.mem_Icc.mpr ⟨hpos,hbound⟩)).1
+    have eq : j*q-1=k^2 := by omega
+    simp [eq, Nat.sqrt_eq'] at htest
+    omega
 
 end TetrationSpeed
