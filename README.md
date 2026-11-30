@@ -228,6 +228,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Open problem | Mathematical field | Verified result |
 | --- | --- | --- |
 | A330996 · Ratio of ordinary to distinct partitions | Enumerative combinatorics | [Proof of the full ratio conjecture using distinct-part log-concavity](solutions/A330996.md) |
+| A353071 · Most clicks on a square Lights Out board | Finite linear algebra | [Proof of all five small-nullity claims with exact integer certificates](solutions/A353071.md) |
 | A015134 · Cycles of the Fibonacci map | Number theory | [Complete Lean proof of Elliot Nutt’s global lower bound](solutions/A015134.md) |
 | A228945 · Prime differences at highly composite numbers | Number theory | [Independent verification of Eldar’s tabulated counterexample](solutions/A228945.md) |
 | A228943 · Goldbach counts at highly composite numbers | Number theory | [Computational disproof at indices 65 and 66](solutions/A228943.md) |
