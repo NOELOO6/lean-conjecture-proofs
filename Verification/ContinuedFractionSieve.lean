@@ -1019,7 +1019,9 @@ private theorem smaller_prime_power_misses {p a b n t : ℕ} (hp : 3≤p) (ha : 
     have t4 := prepend 1 (by decide) t3
     have hchain : cfLen (j^2) z=5 := by
       convert t4.2.2.2 using 1
-      congr 1 <;> dsimp [w,z] <;> try rw [hjrep,hx,hy] <;> ring
+      congr 1
+      · dsimp [w,z]; rw [hjrep,hx,hy]; ring
+      · dsimp [w,z]; ring
     rw [step (n^2) (j^2) (by positivity),hrem,hchain]; decide
 
 /-- Every odd prime power of positive exponent occurs as a least denominator in each even
