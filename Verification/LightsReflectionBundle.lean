@@ -185,7 +185,7 @@ theorem fold_wall (L k : ℕ) (pos : 0<L) : fold L (L*k)=0 ∨ fold L (L*k)=L :=
   · left;rw [show L*k=s*(2*L) by rw [hs];ring];simp [fold]
   · right
     rw [show L*k=L+s*(2*L) by rw [hs];ring]
-    simp [fold,Nat.mod_eq_of_lt (show L<2*L by omega)]
+    simp [fold,Nat.mod_eq_of_lt (show L<2*L by omega)] <;> omega
 
 /-- At an interior point, the two images are the two neighboring indices.
 At a wall they coincide, and the two contributions cancel in characteristic two. -/
@@ -292,5 +292,55 @@ theorem reflected_silent {m n k : ℕ} (size : n+1=(m+1)*k) (a : Board m)
   rcases ex with ⟨x1,x2⟩|⟨x1,x2⟩ <;> rcases ey with ⟨y1,y2⟩|⟨y1,y2⟩ <;>
     rw [x1,x2,y1,y2] <;> simpa only [add_comm,add_left_comm,add_assoc] using z
 
-#print axioms reflected_silent
+theorem reflect_injective {m n : ℕ} (h : m ≤ n) : Function.Injective (reflect (m:=m) n) := by
+  intro a b eq
+  funext uv
+  obtain ⟨u,v⟩:=uv
+  let i:Fin n:=⟨u.val,lt_of_lt_of_le u.isLt h⟩
+  let j:Fin n:=⟨v.val,lt_of_lt_of_le v.isLt h⟩
+  have e:=congrFun eq (i,j)
+  change val a (fold (m+1) (u.val+1)) (fold (m+1) (v.val+1)) =
+    val b (fold (m+1) (u.val+1)) (fold (m+1) (v.val+1)) at e
+  simpa only [fold_first (Nat.succ_le_succ (Nat.le_of_lt u.isLt)) (by omega),
+    fold_first (Nat.succ_le_succ (Nat.le_of_lt v.isLt)) (by omega),val_in] using e
+
+abbrev Null (n : ℕ) := (toggleMatrix n).toLin'.ker
+
+def reflectNull {m n k : ℕ} (size : n+1=(m+1)*k) (a : Null m) : Null n :=
+  ⟨reflect n a.val,reflected_silent size a.val a.property⟩
+
+theorem reflect_bijective {m n k : ℕ} (size : n+1=(m+1)*k)
+    (dims : Module.finrank F (Null m)=Module.finrank F (Null n)) :
+    Function.Bijective (reflectNull size) := by
+  classical
+  letI := Fintype.ofFinite (Null m)
+  letI := Fintype.ofFinite (Null n)
+  apply (Fintype.bijective_iff_injective_and_card _).mpr
+  constructor
+  · have hk : 1 ≤ k := by by_contra! hz;have : k=0 := by omega; simp [this] at size
+    have h := Nat.mul_le_mul_left (m+1) hk
+    have bound : m+1 ≤ (m+1)*k := by simpa using h
+    have small : m ≤ n := by omega
+    intro a b eq
+    exact Subtype.ext (reflect_injective small (congrArg Subtype.val eq))
+  · rw [← Nat.card_eq_fintype_card,← Nat.card_eq_fintype_card,Module.natCard_eq_pow_finrank,
+      Module.natCard_eq_pow_finrank,dims]
+
+theorem fold_tile {L r : ℕ} (q : ℕ) (h : r ≤ L) (pos : 0 < L) :
+    (Even q ∧ fold L (L*q+r)=r) ∨ (Odd q ∧ fold L (L*q+r)=L-r) := by
+  rcases Nat.even_or_odd q with ⟨t,e⟩|⟨t,e⟩
+  · left
+    refine ⟨⟨t,e⟩,?_⟩
+    rw [show L*q+r=r+t*(2*L) by rw [e];ring]
+    simpa [fold] using fold_first h pos
+  · right
+    refine ⟨⟨t,e⟩,?_⟩
+    rw [show L*q+r=L+r+t*(2*L) by rw [e];ring]
+    by_cases last : r=L
+    · subst r
+      simp [fold,←two_mul]
+    · simp [fold,Nat.mod_eq_of_lt (show L+r < 2*L by omega)] <;> omega
+
+#print axioms reflect_bijective
+#print axioms fold_tile
 end LightsReflection
