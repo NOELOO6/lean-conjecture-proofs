@@ -1,0 +1,31 @@
+name: Search consecutive oblong square tilings
+on:
+  push:
+    branches: [research/oblong-square-tilings]
+permissions:
+  contents: read
+jobs:
+  tilings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        dimensions: ['24 40,60','24 24,68','39 34,142','39 58,134','39 86,118','24 36,40,48']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip -q install ortools
+      - name: Find a coordinate certificate
+        run: |
+          python Verification/oblongs/pack.py ${{ matrix.dimensions }} 560
+      - uses: actions/upload-artifact@v4
+        with:
+          name: square-tilings-${{ strategy.job-index }}
+          path: witness-*.json
+          if-no-files-found: ignore
