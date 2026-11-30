@@ -78,3 +78,4 @@ import Conjectures.CoronaCounting
 import Conjectures.ZonalFormula
 import Conjectures.DoubleSchurExponential
 import Conjectures.SymplecticWalkProduct
+import Conjectures.SelfSchurFormula
