@@ -42,7 +42,7 @@ private lemma ji {f : ℝ→ℝ} {a b : ℝ} (F : Jet f 1 a b) :
   · filter_upwards [F.near,near] with x hf hx using hf.inv hx
 
 /-- Sum over vertices of (twice the subtree order minus one) squared. -/
-private def energy : Forest→ℕ
+def energy : Forest→ℕ
   | .nil=>0
   | .cons k s => (2*count k+1)^2+energy k+energy s
 
@@ -58,7 +58,7 @@ private lemma forestJet (f : Forest) : Jet (branchSum f) (width f:ℝ)
     have result:=ja (jm jx (ji D)) S
     convert result using 1 <;> simp only [branchSum,width,count,energy,Nat.cast_add,Nat.cast_mul,Nat.cast_pow,Nat.cast_two,Nat.cast_one] <;> ring
 
-private lemma exact_moment (f : Forest) (hf : 0<width f) :
+theorem exact_moment (f : Forest) (hf : 0<width f) :
     (width f:ℝ)*secondMoment f=2*(count f:ℝ)+2*(energy f:ℝ) := by
   have nz : (width f:ℝ)≠0 := by exact_mod_cast Nat.ne_of_gt hf
   have J:=jm (jc (1/(width f:ℝ))) (jm jx (forestJet f))
@@ -81,6 +81,57 @@ private lemma path_energy (m : ℕ) : 3*(energy (path m):ℝ)=4*(m:ℝ)^3-m := b
   | succ m ih =>
     simp only [path,energy,path_count,Nat.cast_add,Nat.cast_mul,Nat.cast_pow,Nat.cast_zero,Nat.cast_one,Nat.cast_two]
     linarith only [ih,show 3*(2*(m:ℝ)+1)^2+4*(m:ℝ)^3-m=4*((m:ℝ)+1)^3-((m:ℝ)+1) by ring]
+
+private def extra : Forest → ℕ
+  | .nil => 0
+  | .cons k s => count k + extra s
+private lemma count_split (f : Forest) : count f = width f + extra f := by
+  induction f with
+  | nil => rfl
+  | cons k s K S => simp only [count,width,extra];omega
+
+/-- A forest with q non-root vertices beyond the first level has at most this
+much energy in excess of the unit contribution of each first-level vertex. -/
+private lemma degree_energy (f : Forest) :
+    3*(energy f:ℝ) ≤ 3*(width f:ℝ)+4*(extra f:ℝ)^3+12*(extra f:ℝ)^2+11*(extra f:ℝ) := by
+  induction f with
+  | nil => simp [energy,extra,width]
+  | cons k s K S =>
+    simp only [energy,extra,width,Nat.cast_add,Nat.cast_mul,Nat.cast_pow,Nat.cast_one,Nat.cast_two]
+    have positive : 0 ≤ 12*(count k:ℝ)*(extra s:ℝ)*((count k:ℝ)+(extra s:ℝ)+2) := by positivity
+    nlinarith [bound k]
+
+/-- Sharp upper bound for fixed edge count and fixed starting degree. -/
+theorem fixed_degree (f : Forest) (hf : 0 < width f) :
+    let q : ℝ := (count f:ℝ) - (width f:ℝ)
+    (width f:ℝ)*secondMoment f ≤ 2*(count f:ℝ)+2*(width f:ℝ)+(2/3)*(4*q^3+12*q^2+11*q) := by
+  dsimp only
+  have q : (count f:ℝ)-(width f:ℝ)=(extra f:ℝ) := by
+    have h:=count_split f
+    exact_mod_cast (show (count f:ℤ)-(width f:ℤ)=(extra f:ℤ) by omega)
+  rw [q,exact_moment f hf]
+  linarith only [degree_energy f]
+
+def leaves : ℕ → Forest
+  | 0 => .nil
+  | n+1 => .cons .nil (leaves n)
+def broom (q l : ℕ) : Forest := .cons (path q) (leaves l)
+private lemma leaf_data (l : ℕ) : width (leaves l)=l ∧ count (leaves l)=l ∧ energy (leaves l)=l := by
+  induction l with
+  | zero => decide
+  | succ l ih => simp [leaves,width,count,energy,ih.1,ih.2.1,ih.2.2];omega
+
+/-- A path and l additional leaves attain the bound at degree l+1, for every q. -/
+theorem broom_attains (q l : ℕ) : width (broom q l)=l+1 ∧ count (broom q l)=q+l+1 ∧
+    (width (broom q l):ℝ)*secondMoment (broom q l) =
+      2*(count (broom q l):ℝ)+2*(width (broom q l):ℝ)+(2/3)*(4*(q:ℝ)^3+12*(q:ℝ)^2+11*(q:ℝ)) := by
+  have L:=leaf_data l
+  have W : width (broom q l)=l+1 := by simp [broom,width,L.1,Nat.add_comm]
+  have C : count (broom q l)=q+l+1 := by simp [broom,count,L.2.1,path_count];omega
+  refine ⟨W,C,?_⟩
+  rw [exact_moment _ (by omega),W]
+  simp only [broom,energy,path_count,L.2.2,Nat.cast_add,Nat.cast_mul,Nat.cast_pow,Nat.cast_two,Nat.cast_one]
+  linarith only [path_energy q,show 3*(2*(q:ℝ)+1)^2+4*(q:ℝ)^3-q=3+4*(q:ℝ)^3+12*(q:ℝ)^2+11*(q:ℝ) by ring]
 
 theorem solved : type_of% @OMA.S_mo_435603.main := by
   constructor
