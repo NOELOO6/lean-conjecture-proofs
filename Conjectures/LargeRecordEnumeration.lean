@@ -98,8 +98,9 @@ def trialPrime (p : ℕ) : Bool :=
       decide (d < 2 ∨ p.sqrt < d ∨ p % d ≠ 0)
 
 theorem trialPrime_sound {p : ℕ} (h : trialPrime p = true) : p.Prime := by
-  obtain ⟨hp,checks⟩ := Bool.and_eq_true.mp h
-  refine Nat.prime_def_le_sqrt.mpr ⟨of_decide_eq_true hp,?_⟩
+  simp only [trialPrime, Bool.and_eq_true, decide_eq_true_eq] at h
+  obtain ⟨hp,checks⟩ := h
+  refine Nat.prime_def_le_sqrt.mpr ⟨hp,?_⟩
   intro d hd hu hm
   have base := List.all_eq_true.mp checks (d/64) (List.mem_range.mpr (by omega))
   have part := of_decide_eq_true (List.all_eq_true.mp base (d%64) (List.mem_range.mpr (by omega)))

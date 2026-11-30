@@ -11,7 +11,7 @@ of a surviving candidate with a smaller integer having more divisors.
 namespace Conjectures.LargeRecords
 
 def tailSlots : List (ℕ × ℕ) := [(2,7),(3,5),(5,3),(7,3),(11,3),(17,1),(19,1),(23,1)]
-def prefixSlots : List (ℕ × ℕ) := [(2,25),(3,16),(5,11),(7,9),(11,7),(13,6),(17,6),(19,6),(23,5),(29,5),(31,5),(37,4),(41,4),(43,4)]
+def prefixSlots : List (ℕ × ℕ) := [(43,4),(41,4),(37,4),(31,5),(29,5),(23,5),(19,6),(17,6),(13,6),(11,7),(7,9),(5,11),(3,16),(2,25)]
 
 def tailData : CertifiedTable :=
   (.node 1884960 288 [(2,5),(3,2),(5,1),(7,1),(11,1),(17,1)]
