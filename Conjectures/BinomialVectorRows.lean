@@ -49,7 +49,8 @@ lemma rows_correct (a : ℕ → ℕ) (ha : ∀ m k, a (2^m*(2*k+1)) =
     (v3 old : ℕ → ℕ) (A b : ℕ) (hv : ∀ i,i≤A → v3 (i+1)=a (2^i*b))
     (j : ℕ) (hj : j≤A) : (rows v3 old A).2.1 (j+1) = a (2^j*(2*b+1)) := by
   rw [(rows_valid v3 old A).2 _ (by omega) (by omega),Nat.add_sub_cancel,ha]
-  exact kernel_congr (fun i hi => hv i (by omega))
+  simpa only [kernel,Nat.zero_add] using (kernel_congr (m:=j) (x:=fun i => v3 (i+1))
+    (y:=fun i => a (2^i*b)) (fun i hi => hv i (by omega)))
 
 lemma rows_output (v3 old : ℕ → ℕ) (A : ℕ) (hA : 0<A) :
     (∑ s ∈ Icc 1 (A+1), (rows v3 old A).1 s) + A*(rows v3 old A).1 2 =
