@@ -235,7 +235,7 @@ theorem complete_rev {L : ℕ} {A : Finset ℕ} (hc : IsComplete L A) : IsComple
   refine ⟨Finset.mem_image.mpr ⟨L,hL,by simp⟩,Finset.mem_image.mpr ⟨0,hz,by simp⟩,?_,?_⟩
   · intro t ht
     obtain ⟨x,_,rfl⟩ := Finset.mem_image.mp ht
-    exact Nat.sub_le .. 
+    exact Nat.sub_le ..
   · intro d h
     obtain ⟨a,ha,b,hb,hab⟩ := hd d h
     have := hbd a ha

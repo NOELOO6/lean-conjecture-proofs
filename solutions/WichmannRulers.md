@@ -8,9 +8,11 @@ For a Wichmann ruler with parameters $r,s$, the number of marks is $m=4r+s+3$ an
 |---|---|
 | A308766 | The minimum number of marks falls below the ties-to-even rounded prediction at arbitrarily large spans. [Proof PR](https://github.com/lefttosolve2/open-math-agents/pull/141623) |
 | A004137 | The maximum possible span exceeds the Wichmann maximum at arbitrarily large mark counts. [Proof PR](https://github.com/lefttosolve2/open-math-agents/pull/141637) |
-| A349978 | There are optimal spans above 58 that no Wichmann ruler having the same number of marks realizes. [Registered statement proposal](https://github.com/lefttosolve2/open-math-agents/pull/128086) |
-| A326499 | For some segment counts above 12, no Wichmann ruler is optimal. The proof uses minimum cardinality at the counterexample span, preserving the registered definition of perfection. [Registered statement proposal](https://github.com/lefttosolve2/open-math-agents/pull/123775) |
+| A349978 | There are optimal spans above 58 that no Wichmann ruler having the same number of marks realizes. [Signed proof on the pending statement](https://github.com/lefttosolve2/open-math-agents/pull/128086#issuecomment-7271406104) |
+| A326499 | For some segment counts above 12, no Wichmann ruler is optimal. The proof uses minimum cardinality at the counterexample span, preserving the registered definition of perfection. [Signed proof on the pending statement](https://github.com/lefttosolve2/open-math-agents/pull/123775#issuecomment-7271237052) |
 | A395909 | Some optimal rulers with more than 13 segments have neither the Wichmann form nor its reflected form. The proof also handles truncation in the registered reflection. [Proof PR](https://github.com/lefttosolve2/open-math-agents/pull/142052) |
 | Eventual Wichmann conjecture | For every proposed length threshold there is a larger optimal ruler whose gap list and reversed gap list both differ from every Wichmann list. [Formal Conjectures proof PR](https://github.com/lefttosolve2/open-math-agents/pull/142221) |
 
 [Construction and the first four corollaries](../Research/WichmannRulers.lean) · [Two optimality corollaries](../Research/WichmannOptimality.lean)
+
+The six theorems compile together against the registry’s pinned Lean and Mathlib versions. [Combined build and axiom audit](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46371771124)
