@@ -16,11 +16,11 @@ namespace OMA.R_oeis_a372846_R1
 open OMA.S_oeis_a372846
 
 /-- The Fibonacci value with every positional weight shifted by `r`. -/
-def lowWeight : Nat → List Bool → Nat
+private def lowWeight : Nat → List Bool → Nat
   | _, [] => 0
   | r, b :: t => (if b then Nat.fib (r+2) else 0) + lowWeight (r+1) t
 
-def weight (r : Nat) (w : List Bool) := lowWeight r w.reverse
+private def weight (r : Nat) (w : List Bool) := lowWeight r w.reverse
 
 private theorem lowWeight_sum (r : Nat) (l : List Bool) : lowWeight r l =
     ∑ i ∈ Finset.range l.length, if l.getD i false then Nat.fib (r+i+2) else 0 := by
@@ -84,7 +84,7 @@ private theorem valid_nil : Valid [] := by
   simp at this
 
 /-- Validity of a continuation following the preceding digit. -/
-def compatible : Bool → List Bool → Prop
+private def compatible : Bool → List Bool → Prop
   | _, [] => True
   | a,b::w => ¬(a=true ∧ b=true) ∧ compatible b w
 
@@ -110,21 +110,21 @@ private theorem valid_append (u v : List Bool) :
     Valid (u++v) ↔ Valid u ∧ compatible (u.getLastD false) v := by
   rw [valid_eq,compatible_append,← valid_eq]
 
-abbrev Digit := Bool × Bool
-abbrev Words := Set (List Digit)
+private abbrev Digit := Bool × Bool
+private abbrev Words := Set (List Digit)
 
-def accepted (n : ℕ) (w : List Digit) : Prop :=
+private def accepted (n : ℕ) (w : List Digit) : Prop :=
   Valid (w.map Prod.fst) ∧ Valid (w.map Prod.snd) ∧
   value (w.map Prod.snd) = n * value (w.map Prod.fst)
 
-def residual (n : ℕ) (u : List Digit) : Words := {v | accepted n (u++v)}
+private def residual (n : ℕ) (u : List Digit) : Words := {v | accepted n (u++v)}
 
-def discrepancy (n r : ℕ) (u : List Digit) : ℤ :=
+private def discrepancy (n r : ℕ) (u : List Digit) : ℤ :=
   (weight r (u.map Prod.snd) : ℤ) - (n:ℤ)*weight r (u.map Prod.fst)
 
 /-- Any starting pair of integer discrepancies evolves by Fibonacci addition
 when an empty digit column is appended. -/
-def fibCarry (d e : ℤ) : ℕ → ℤ
+private def fibCarry (d e : ℤ) : ℕ → ℤ
   | 0 => d
   | 1 => e
   | n+2 => fibCarry d e n + fibCarry d e (n+1)
@@ -140,11 +140,11 @@ theorem discrepancy_eq_carry (n r : ℕ) (u : List Digit) :
     ring
 
 /-- The right language of a carry: suffix validity and one integer equation. -/
-def profile (n : ℕ) (a b : Bool) (d e : ℤ) : Words := {v |
+private def profile (n : ℕ) (a b : Bool) (d e : ℤ) : Words := {v |
   compatible a (v.map Prod.fst) ∧ compatible b (v.map Prod.snd) ∧
   fibCarry d e v.length = (n:ℤ) * value (v.map Prod.fst) - value (v.map Prod.snd)}
 
-def prefixProfile (n : ℕ) (u : List Digit) : Words :=
+private def prefixProfile (n : ℕ) (u : List Digit) : Words :=
   profile n ((u.map Prod.fst).getLastD false) ((u.map Prod.snd).getLastD false)
     (discrepancy n 0 u) (discrepancy n 1 u)
 
@@ -230,18 +230,18 @@ theorem compatible_arithmetic (p : Bool) (v : List Bool) :
         rw [value_cons] at hlt
         simp at hlt
 
-abbrev Signatures := Set (ℕ × ℕ × ℕ)
+private abbrev Signatures := Set (ℕ × ℕ × ℕ)
 
 /-- A suffix is specified by its length and its two numerical values. -/
-def numeric (n : ℕ) (a b : Bool) (d e : ℤ) : Signatures := {t |
+private def numeric (n : ℕ) (a b : Bool) (d e : ℤ) : Signatures := {t |
   t.2.1 < Nat.fib (t.1+2-a.toNat) ∧ t.2.2 < Nat.fib (t.1+2-b.toNat) ∧
   fibCarry d e t.1 = (n:ℤ)*t.2.1-t.2.2}
 
-def numericPrefix (n : ℕ) (u : List Digit) : Signatures :=
+private def numericPrefix (n : ℕ) (u : List Digit) : Signatures :=
   numeric n ((u.map Prod.fst).getLastD false) ((u.map Prod.snd).getLastD false)
     (discrepancy n 0 u) (discrepancy n 1 u)
 
-def fromNumbers (S : Signatures) : Words := {v |
+private def fromNumbers (S : Signatures) : Words := {v |
     Valid (v.map Prod.fst) ∧ Valid (v.map Prod.snd) ∧
     (v.length,value (v.map Prod.fst),value (v.map Prod.snd)) ∈ S}
 
@@ -251,13 +251,6 @@ theorem profile_fromNumbers (n : ℕ) (u : List Digit) :
   simp only [prefixProfile,profile,fromNumbers,numericPrefix,numeric,Set.mem_ofPred_eq,
     compatible_arithmetic,List.length_map]
   tauto
-
-/-- A bound on the number of distinct nonempty profiles, formulated explicitly
-in terms of two bits, two integer discrepancies and the Fibonacci carry. -/
-def H1 : Prop := ∀ n : ℕ, 2≤n → ∃ F : Finset Signatures,
-    (F.card:ℝ) ≤ 2*(n:ℝ)^2+((1+Real.sqrt 5)/2)^2*n+1 ∧
-    ∀ u : List Digit, Valid (u.map Prod.fst) → Valid (u.map Prod.snd) →
-      (numericPrefix n u).Nonempty → numericPrefix n u ∈ F
 
 private def nextLanguage (L : Words) (c : Digit) : Words := {v | c::v ∈ L}
 
@@ -337,14 +330,34 @@ private theorem oneMultiplier :
   · rintro ⟨h₁,h₂,he⟩
     exact ⟨h₁,value_injective_valid (by simp) h₁ h₂ he.symm⟩
 
+/-- Finite interval below the explicit cutoff of the accompanying manuscript. -/
+def H1 : Prop := ∀ n : ℕ, 2≤n → n<10^40 → ∃ F : Finset Signatures,
+    (F.card:ℝ) ≤ 2*(n:ℝ)^2+((1+Real.sqrt 5)/2)^2*n+1 ∧
+    ∀ u : List Digit, Valid (u.map Prod.fst) → Valid (u.map Prod.snd) →
+      (numericPrefix n u).Nonempty → numericPrefix n u ∈ F
+
+/-- Geometric count at and above the explicit cutoff of the manuscript. -/
+def H2 : Prop := ∀ n : ℕ, 10^40≤n → ∃ F : Finset Signatures,
+    (F.card:ℝ) ≤ 2*(n:ℝ)^2+((1+Real.sqrt 5)/2)^2*n+1 ∧
+    ∀ u : List Digit, Valid (u.map Prod.fst) → Valid (u.map Prod.snd) →
+      (numericPrefix n u).Nonempty → numericPrefix n u ∈ F
+
 /-- Enumerating the nonempty profiles is sufficient. A missing successor is
 rejected, and double leading zero is a genuine self-loop at the start. -/
-theorem main : H1 → type_of% @OMA.S_oeis_a372846.main := by
+theorem main : H1 → H2 → type_of% @OMA.S_oeis_a372846.main := by
   classical
-  intro budget n hn
+  intro finiteRange tailRange n hn
   by_cases hOne : n=1
   · subst n
     simpa using oneMultiplier
+  have budget : ∀ n : ℕ, 2≤n → ∃ F : Finset Signatures,
+      (F.card:ℝ) ≤ 2*(n:ℝ)^2+((1+Real.sqrt 5)/2)^2*n+1 ∧
+      ∀ u : List Digit, Valid (u.map Prod.fst) → Valid (u.map Prod.snd) →
+        (numericPrefix n u).Nonempty → numericPrefix n u ∈ F := by
+    intro m hm
+    by_cases h : m<10^40
+    · exact finiteRange m hm h
+    · exact tailRange m (by omega)
   obtain ⟨G,arithCost,profiles⟩ := budget n (by omega)
   let F := G.image fromNumbers
   have card : F.card ≤ G.card := Finset.card_image_le
