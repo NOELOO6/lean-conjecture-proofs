@@ -362,9 +362,9 @@ private theorem check_next (s : Bool) (k : ℕ) (a b : Array ℕ) (old : RowCorr
     rw [edge,old i hi]
     by_cases large : k+1 ≤ i
     · rw [if_pos large]
-      have rec := cap_increment s k (i-(k+1))
-      rw [Nat.sub_add_cancel large] at rec
-      rw [rec]
+      have countStep := cap_increment s k (i-(k+1))
+      rw [Nat.sub_add_cancel large] at countStep
+      rw [countStep]
       congr 1
       cases s with
       | true => exact old _ (by omega)
@@ -1295,31 +1295,51 @@ theorem positive_tail_nondecreasing (q : ℕ → ℕ) (pos : ∀ n,0 < q n)
   have impossible (j : ℕ) : q (n+j)+j ≤ q n := by
     induction j with
     | zero => simp
-    | succ j ih => have := down j; omega
+    | succ j ih =>
+      change q (n+(j+1))+(j+1) ≤ q n
+      rw [←Nat.add_assoc]
+      have := down j
+      omega
   have := impossible (q n+1)
   omega
+
+/-- The integer partition identities and finite data turn tail log-concavity
+into the rational inequality. -/
+theorem of_partition_data (P Q : ℕ → ℕ) (qpositive : ∀ n, 0 < Q n)
+    (doubling : ∀ j, P (j+1) ≤ 2*P j)
+    (conv : ∀ n, P n = ∑ j ∈ Finset.range (n/2+1), P j*Q (n-2*j))
+    (logc : ∀ n ≥ 33, Q (n-1)*Q (n+1) ≤ (Q n)^2)
+    (small : ∀ n, 5 < n → n < 91 → P n*Q (n+1) ≤ P (n+1)*Q n)
+    (mid : ∀ m, 2 ≤ m → m ≤ 32 → m ≠ 3 → 12*Q m ≤ 11*Q (m+1))
+    (endpoint : 11*Q 92 ≤ 12*Q 91)
+    (head : Q 0=1 ∧ Q 1=1 ∧ Q 2=1 ∧ Q 3=2 ∧ Q 4=2 ∧ Q 5=3 ∧ Q 6=4) :
+    ∀ n, 5 < n → (P n:ℚ)/Q n ≤ (P (n+1):ℚ)/Q (n+1) := by
+  let p (n : ℕ) : ℚ := P n
+  let q (n : ℕ) : ℚ := Q n
+  have hp (n : ℕ) : 0 ≤ p n := Nat.cast_nonneg _
+  have hq (n : ℕ) : 0 < q n := by exact_mod_cast qpositive n
+  have lc (n : ℕ) (hn : 33 ≤ n) : q (n-1)*q (n+1) ≤ q n^2 := by
+    simp only [q]; exact_mod_cast logc n hn
+  refine compare p q hp hq ?_ ?_ lc ?_ ?_ ?_ ?_ ?_
+  · intro j; simp only [p]; exact_mod_cast doubling j
+  · intro n; simp only [p,q]; exact_mod_cast conv n
+  · intro n hn; simp only [q]
+    exact_mod_cast positive_tail_nondecreasing Q qpositive lc n (by omega)
+  · simp only [q]; exact_mod_cast endpoint
+  · intro m hm hi ne; simp only [q]; exact_mod_cast mid m hm hi ne
+  · simp only [q]; exact_mod_cast head
+  · intro n lo hi
+    rw [div_le_div_iff₀ (hq _) (hq _)]
+    simp only [p,q]; exact_mod_cast small n lo hi
 
 /-- Dong and Ji proved the remaining hypothesis in their theorem on the
 log-concavity of the distinct-part partition function. -/
 theorem wiseman_of_logconcavity
     (logc : ∀ n ≥ 33, distinct (n-1)*distinct (n+1) ≤ (distinct n)^2) :
     ∀ n, 5 < n → (ordinary n:ℚ)/distinct n ≤ (ordinary (n+1):ℚ)/distinct (n+1) := by
-  let p (n : ℕ) : ℚ := ordinary n
-  let q (n : ℕ) : ℚ := distinct n
-  have qpos (n : ℕ) : 0 < q n := by dsimp [q]; exact_mod_cast distinct_positive n
-  have lc (n : ℕ) (hn : 33 ≤ n) : q (n-1)*q (n+1) ≤ q n^2 := by dsimp [q]; exact_mod_cast logc n hn
   obtain ⟨small,mid,endpoint,head⟩ := finite_partition_data
-  apply compare p q (fun _ => by dsimp [p]; positivity) qpos _ _ lc _ _ _ _ _
-  · intro j; dsimp [p]; exact_mod_cast ordinary_doubling j
-  · intro n; dsimp [p,q]; exact_mod_cast ordinary_convolution n
-  · intro n hn; dsimp [q]
-    exact_mod_cast positive_tail_nondecreasing distinct distinct_positive lc n (by omega)
-  · dsimp [q]; exact_mod_cast endpoint
-  · intro m hm hi ne; dsimp [q]; exact_mod_cast mid m hm hi ne
-  · dsimp [q]; exact_mod_cast head
-  · intro n lo hi
-    rw [div_le_div_iff₀ (qpos _) (qpos _)]
-    dsimp [p,q]; exact_mod_cast small n lo hi
+  exact of_partition_data ordinary distinct distinct_positive ordinary_doubling
+    ordinary_convolution logc small mid endpoint head
 
 #print axioms wiseman_of_logconcavity
 end PartitionRatio
