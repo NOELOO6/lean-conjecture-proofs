@@ -21,6 +21,12 @@ def denominator (n : ℕ) : ℚ :=
 def repair (n : ℕ) : ℕ :=
   if denominator n = 0 then 1 else ((numerator n : ℚ) / denominator n).den
 
+def totientInverse (k : ℕ) : ℤ :=
+  ∑ d ∈ k.divisors, ArithmeticFunction.moebius d * (d : ℤ)
+
+def originalSum (n : ℕ) : ℚ :=
+  ((∑ y ∈ Icc 1 n, ∑ x ∈ Icc 1 n, totientInverse (Int.gcd (curve x y) (n:ℤ)) : ℤ) : ℚ) / n
+
 def lookup (n : ℕ) : ℤ :=
   match n with
   | 0 => 1
@@ -179,6 +185,49 @@ theorem denominator_power (a : ℕ) : denominator (19^(a+1)) = 0 := by
   rw [pow_succ, hsum]
   simp
 
+theorem literal_weight (z : ℤ) :
+    totientInverse (Int.gcd z 361) = if (19:ℤ) ∣ z then -18 else 1 := by
+  let k := Int.gcd z 361
+  have hd : k ∣ 361 := Nat.gcd_dvd_right z.natAbs 361
+  have hmem : k ∈ ({1,19,361}:Finset ℕ) := by
+    rw [← show (361:ℕ).divisors = {1,19,361} by decide +kernel]
+    exact Nat.mem_divisors.mpr ⟨hd, by decide⟩
+  have hz : (19:ℤ) ∣ z ↔ 19 ∣ k := by
+    change (19:ℤ) ∣ z ↔ 19 ∣ Nat.gcd z.natAbs 361
+    rw [Nat.dvd_gcd_iff]
+    have h19 : (19:ℕ) ∣ 361 := by decide
+    simpa [h19] using (@Int.natAbs_dvd_natAbs 19 z).symm
+  change totientInverse k = _
+  simp only [hz]
+  simp only [mem_insert, mem_singleton] at hmem
+  rcases hmem with h | h | h <;> rw [h] <;> decide +kernel
+
+theorem shifted_sum (f : ℕ → ℤ) (n : ℕ) :
+    ∑ i ∈ Icc 1 n, f i = ∑ i ∈ range n, f (1+i) := by
+  have he : Icc 1 n = Ico 1 (n+1) := by ext i; simp
+  rw [he, sum_Ico_eq_sum_range]
+  simp [Nat.add_comm]
+
+theorem literal_zero : originalSum 361 = 0 := by
+  have hw (x y : ℕ) : totientInverse (Int.gcd (curve x y) 361) = residueWeight x y :=
+    literal_weight (curve x y)
+  have hy (y : ℕ) :
+      ∑ x ∈ range 361, residueWeight (1+x) (1+y) =
+      (19:ℤ) * ∑ x ∈ range 19, residueWeight (1+x) (1+y) := by
+    apply periodic_sum (fun x => residueWeight (1+x) (1+y)) 19 _ 19
+    intro k
+    simpa only [← Nat.add_assoc] using modulus_x (1+k) (1+y)
+  have hp (y : ℕ) : ∑ x ∈ range 19, residueWeight (1+x) (1+(y+19)) =
+      ∑ x ∈ range 19, residueWeight (1+x) (1+y) := by
+    simp_rw [← Nat.add_assoc, modulus_y]
+  have hsmall : ∑ y ∈ range 19, ∑ x ∈ range 19, residueWeight (1+x) (1+y) = 0 := by decide +kernel
+  unfold originalSum
+  change ((∑ y ∈ Icc 1 361, ∑ x ∈ Icc 1 361, totientInverse (Int.gcd (curve x y) 361) : ℤ) : ℚ) / 361 = 0
+  simp only [hw, shifted_sum]
+  simp_rw [hy]
+  rw [← mul_sum, periodic_sum (fun y => ∑ x ∈ range 19, residueWeight (1+x) (1+y)) 19 hp 19, hsmall]
+  norm_num
+
 theorem denominator361 : denominator 361 = 0 := denominator_power 1
 
 def accum (f : ℕ → ℤ) : ℕ → ℤ
@@ -220,7 +269,7 @@ theorem sparse_eq (n : ℕ) (hn : n ≤ 360) : squared n = sparseSquare n := by
   rw [← Finset.sum_filter]
   have sets : (range (n+1)) ∩ supportList.toFinset = supportList.toFinset.filter (· ≤ n) := by
     ext i
-    simp [and_comm, Nat.lt_succ_iff]
+    simp [and_comm]
   rw [sets]
   apply sum_congr rfl
   intro i hi
@@ -247,10 +296,10 @@ theorem values : numerator 361 = -19 ∧ numerator 4 = 2 ∧ numerator 9 = -2 �
     fast_eq _ (by decide : 8 ≤ 360), fast_eq _ (by decide : 35 ≤ 360)]
   decide +kernel
 
-theorem main : numerator 361 = -19 ∧ denominator 361 = 0 ∧
-    ¬ ∃ r : ℚ, r * denominator 361 = numerator 361 := by
-  refine ⟨values.1, denominator361, ?_⟩
-  rw [denominator361, values.1]
+theorem main : numerator 361 = -19 ∧ originalSum 361 = 0 ∧
+    ¬ ∃ r : ℚ, r * originalSum 361 = numerator 361 := by
+  refine ⟨values.1, literal_zero, ?_⟩
+  rw [literal_zero, values.1]
   norm_num
 
 end

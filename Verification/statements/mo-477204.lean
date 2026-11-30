@@ -20,8 +20,14 @@ def denominator (n : ℕ) : ℚ :=
 def repair (n : ℕ) : ℕ :=
   if denominator n = 0 then 1 else ((numerator n : ℚ) / denominator n).den
 
-theorem main : (numerator 361 = -19 ∧ denominator 361 = 0 ∧
-    ¬ ∃ r : ℚ, r * denominator 361 = numerator 361) ∧
+def totientInverse (k : ℕ) : ℤ :=
+  ∑ d ∈ k.divisors, ArithmeticFunction.moebius d * (d : ℤ)
+
+def originalSum (n : ℕ) : ℚ :=
+  ((∑ y ∈ Icc 1 n, ∑ x ∈ Icc 1 n, totientInverse (Int.gcd (curve x y) (n:ℤ)) : ℤ) : ℚ) / n
+
+theorem main : (numerator 361 = -19 ∧ originalSum 361 = 0 ∧
+    ¬ ∃ r : ℚ, r * originalSum 361 = numerator 361) ∧
     ∀ a : ℕ, denominator (19^(a+1)) = 0 := by
   sorry
 
