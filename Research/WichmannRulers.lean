@@ -4956,7 +4956,7 @@ theorem all_gaps {N : ℕ} {A : Finset ℕ} (hn : 0<N) (ha : Full N A) :
   · exact ha.2 d (by omega) hd
 
 theorem separation {N m : ℕ} (hN : 1000000<N) (hcover : N ≤ m^2) (hsmall : 25*m^2 ≤ 73*N) :
-    1000<m ∧ m^2+3*m < 3*N := by
+    1000 < m ∧ m^2+3*m < 3*N := by
   have hsize : 1000 < m := by
     by_contra! hh
     have hp := Nat.pow_le_pow_left hh 2
