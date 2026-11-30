@@ -632,6 +632,12 @@ private lemma endpoints {n : ℕ} (e : E n) :
   fin_cases k <;> simp [edgeEndpoints,distanceStep,Fin.val_add,Fin.val_ofNat,Fin.val_one,
     Nat.add_mod_mod,Nat.add_assoc]
 
+@[simp] private lemma toFin_two (n : ℕ) : (ZMod.finEquiv (n+1)).symm 2=(2:V n) := by
+  exact map_natCast (ZMod.finEquiv (n+1)).symm 2
+
+@[simp] private lemma toFin_three (n : ℕ) : (ZMod.finEquiv (n+1)).symm 3=(3:V n) := by
+  exact map_natCast (ZMod.finEquiv (n+1)).symm 3
+
 private lemma pair_label {n : ℕ} (v : V n) (d : Fin 6) :
     edgePair (n+1) (label v d)=s(v,step v d) := by
   rw [edgePair,endpoints,Sym2.eq_iff]
@@ -881,7 +887,7 @@ private theorem counts (n : ℕ) : OMA.S_oeis_a331905.a (n+1)=Original331905.tre
     · rintro ⟨ha,hr⟩;refine ⟨?_,hr⟩;exact (congrArg d zero_ident).trans (by simpa [Original331905.allowed] using ha (0:ZMod (n+1)))
     · rintro ⟨hz,hr⟩;refine ⟨?_,hr⟩;intro i
       by_cases hi : i=0
-      · subst i;simp only [Original331905.allowed,if_pos rfl,mem_singleton];exact (congrArg d zero_ident).symm.trans hz
+      · subst i;simpa [Original331905.allowed] using (congrArg d zero_ident).symm.trans hz
       · simp [Original331905.allowed,hi]
   symm
   apply card_bij (fun d _ => takeEdges d)
