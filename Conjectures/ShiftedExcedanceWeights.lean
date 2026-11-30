@@ -23,7 +23,7 @@ lemma weight_diagonal (m n : ℕ) (hn : 0<n) : weight m n (n:ℤ)=0 := by
 /-- The source recurrence and the row-polynomial convention agree on the removed diagonal. -/
 theorem weight_agrees (m n : ℕ) (k : ℤ) : (weight m n k : ℚ) = W m n k := by
   cases m with
-  | zero => simp [weight]
+  | zero => simp [weight,W]
   | succ m =>
     cases n with
     | zero => simp [weight,W]
@@ -35,7 +35,6 @@ theorem weight_agrees (m n : ℕ) (k : ℤ) : (weight m n k : ℚ) = W m n k := 
         · rw [if_pos h,if_pos (by omega)]
           push_cast
           rw [weight_agrees (m+1) n k,weight_agrees (m+1) n (k-1),weight_agrees m (n+1) k]
-          ring
         · rw [if_neg h,if_neg (by omega)];rfl
 termination_by m+n
 
