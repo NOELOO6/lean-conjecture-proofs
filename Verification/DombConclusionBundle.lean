@@ -591,9 +591,16 @@ private theorem left_identity (x y : ℚ) (hx : x≠0) (hx1 : x-1≠0) (hy : y+1
       x^3-mid x*lb x y+low x*lb (x-1) y*lb x y := by
   simp only [ls,leftCert,lb,mid,low]
   rw [show 2*(x-(y+1))-1=2*(x-y)-3 by ring,show 2*(x-1-y)-1=2*(x-y)-3 by ring]
-  field_simp (disch := first | assumption | positivity | norm_num | intro he; linarith)
-  ring_nf at o p hx1 hy ⊢
-  field_simp (disch := first | assumption | positivity | norm_num | intro he; linarith) <;> ring
+  let a:=2*(x-y)-1
+  let b:=2*(x-y)-3
+  change _ / (_*a) * (_ / (_*b)) - _ / (_*a) =
+    _ - _ * (_ / (_*a)) + _ * (_ / (_*b)) * (_ / (_*a))
+  have ab : a*b≠0 := mul_ne_zero o p
+  have ba : b*a≠0 := mul_ne_zero p o
+  field_simp [hx,hx1,hy,show a≠0 from o,show b≠0 from p,ab,ba]
+  dsimp [a,b]
+  ring
+
 
 set_option maxHeartbeats 1000000 in
 private theorem right_identity (x y : ℚ) (p : x+y≠0) (q : x+y-1≠0)
@@ -691,6 +698,7 @@ private theorem rat_choose (n k : ℕ) (h : k≤n) :
     (n.choose k:ℚ)=fac n/(fac k*fac (n-k)) := by
   apply (eq_div_iff (mul_ne_zero (fac_ne _) (fac_ne _))).mpr
   rw [← mul_assoc]
+  unfold fac
   exact_mod_cast Nat.choose_mul_factorial_mul_factorial h
 
 private theorem left_value (n k : ℕ) (h : k≤n) :
@@ -734,7 +742,7 @@ namespace HankelPrime
 open Finset
 
 private def atom (n k i : ℕ) :=
-  if i≤3*k then n.choose i*k.choose (3*k-i) else 0
+  if i ≤ 3*k then n.choose i*k.choose (3*k-i) else 0
 
 private theorem sum_atom (n k : ℕ) : ∑ i ∈ range (n+1), atom n k i=(n+k).choose (3*k) := by
   have vand : ∑ i ∈ range (3*k+1),atom n k i=(n+k).choose (3*k) := by
@@ -746,35 +754,35 @@ private theorem sum_atom (n k : ℕ) : ∑ i ∈ range (n+1), atom n k i=(n+k).c
   by_cases small : n≤3*k
   · apply sum_subset (range_mono (by omega))
     intro i _ hi
-    have lt : n<i := by simpa [mem_range] using hi
+    have lt : n < i := by simpa [mem_range] using hi
     simp [atom,Nat.choose_eq_zero_of_lt lt]
   · symm
     apply sum_subset (range_mono (by omega))
     intro i _ hi
-    have lt : 3*k<i := by simpa [mem_range] using hi
-    simp [atom,show ¬i≤3*k by omega]
+    have lt : 3*k < i := by simpa [mem_range] using hi
+    simp [atom,show ¬i ≤ 3*k by omega]
 
-private theorem factor_term (n k i : ℕ) (hi : i≤n) (hk : 2*k≤n) :
+private theorem factor_term (n k i : ℕ) (hi : i ≤ n) (hk : 2*k≤n) :
     n.choose i*4^(n-i)*rogersTerm i k=
       (4^(n-2*k)*((2*k).choose k^2*(3*k).choose k))*atom n k i := by
-  by_cases a : 2*k≤i
-  · by_cases b : i≤3*k
+  by_cases a : 2*k ≤ i
+  · by_cases b : i ≤ 3*k
     · simp only [rogersTerm,if_pos (And.intro a b),atom,if_pos b]
       have sym : k.choose (3*k-i)=k.choose (i-2*k) := by
         rw [show 3*k-i=k-(i-2*k) by omega,Nat.choose_symm (by omega)]
       rw [sym,show n-2*k=(n-i)+(i-2*k) by omega,pow_add]
       ring
     · simp [rogersTerm,atom,b]
-  · have b : i≤3*k := by omega
-    simp [rogersTerm,atom,a,b,Nat.choose_eq_zero_of_lt (show k<3*k-i by omega)]
+  · have b : i ≤ 3*k := by omega
+    simp [rogersTerm,atom,a,b,Nat.choose_eq_zero_of_lt (show k < 3*k-i by omega)]
 
 theorem sum_centered (n : ℕ) : (∑ i ∈ range (n+1), n.choose i*4^(n-i)*centeredDomb i) =
     ∑ k ∈ range (n/2+1),4^(n-2*k)*((2*k).choose k^2*(3*k).choose k)*((n+k).choose (3*k)) := by
-  have pad (i : ℕ) (hi : i≤n) : centeredDomb i=∑ k ∈ range (n/2+1),rogersTerm i k := by
+  have pad (i : ℕ) (hi : i ≤ n) : centeredDomb i=∑ k ∈ range (n/2+1),rogersTerm i k := by
     apply sum_subset (range_mono (by omega))
     intro k _ hk
     simp only [mem_range] at hk
-    simp [rogersTerm,show ¬2*k≤i by omega]
+    simp [rogersTerm,show ¬2*k ≤ i by omega]
   calc
     _ = ∑ i ∈ range (n+1), ∑ k ∈ range (n/2+1), n.choose i*4^(n-i)*rogersTerm i k := by
       apply sum_congr rfl
