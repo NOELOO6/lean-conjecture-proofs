@@ -91,4 +91,37 @@ structure Enclosure where
   have hb:=hy.1
   omega
 
+
+
+def brackets : List (ℕ × ℕ × ℕ) := [(2,65536,5297),
+    (3,27,11),
+    (3,7625597484987,316371496058),
+    (4,256,80),
+    (5,3125,758),
+    (6,46656,9163),
+    (7,823543,135607),
+    (8,16777216,2376341),
+    (9,387420489,48122413),
+    (10,10000000000,1105747502),
+    (11,285311670611,28422708555),
+    (12,8916100448256,808072924335),
+    (13,302875106592253,25176178504163),
+    (14,11112006825558016,852979371086831),
+    (15,437893890380859375,31222775265851433),
+    (16,18446744073709551616,1227922129080763866)]
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 800000 in
+theorem computed_bounds : ∀ r ∈ brackets,
+    separated (powerBounds r.2.2 r.2.2) (powerBounds r.1 r.2.1) = true ∧
+    separated (powerBounds r.1 r.2.1) (powerBounds (r.2.2+1) (r.2.2+1)) = true := by
+  decide +kernel
+
+theorem endpoints : ∀ r ∈ brackets, r.2.2^r.2.2+16777212 < r.1^r.2.1 ∧
+    r.1^r.2.1+16777212 < (r.2.2+1)^(r.2.2+1) := by
+  intro r hr
+  have checks:=computed_bounds r hr
+  exact ⟨gap_of_separated (valid_power _ _) (valid_power _ _) checks.1,
+    gap_of_separated (valid_power _ _) (valid_power _ _) checks.2⟩
+
 end TetrationDistance
