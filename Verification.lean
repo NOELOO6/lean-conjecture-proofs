@@ -64,8 +64,9 @@ structure Enclosure where
     · subst e; simpa using valid_exact 1
     · have h := ih (e/2) (by omega)
       have he : e=e/2+e/2 := by omega
-      nth_rw 3 [he]
-      rw [pow_add]
+      have hp : a^e=a^(e/2)*a^(e/2) := by
+        conv_lhs => rw [he,pow_add]
+      rw [hp]
       exact valid_times h h
     · have h := ih (e/2) (by omega)
       have he : a^e=(a^(e/2)*a^(e/2))*a := by
