@@ -747,4 +747,123 @@ theorem unbounded_witness_denominators (e r K T : ℕ) (hr : r < 2^(e+2)) (he : 
   rw [Nat.gcd_eq_right hkn] at hg
   omega
 
+/-- A concrete numerator in the residual class 2 modulo 2048. -/
+def primorialExample : ℕ := 2172193004618132387223691882440328035750633829545356356924474142833874028988516538485574099668932252666143573668229033908684410000547369334423764052146230815583296446009269769308367326872695326013111975090667651427083083769539917693597328141732718386641631493391421299871387216976648675161959211003712662552385191736220656278787453967276848592251708648757914278615390557751879182604822302657351811976063472406708567747162953177573824516081160183278695340683505216354395001668666605197823880094911812092310618293397655709010526925851763306543969014636070023403617587824349304778460434679342213372065320704246968772896252013458734693252183456023158786217613581101413578067721646522193515447656495250368448052055707928056878929329751976057069568275401868743007169220182361301856907372079225686639816826138714707133529055731528165398466544597559216646468920742678387302064003407127802559355283554764735692951215101741967428161268286558067101126615788659142394470220213523798646071662699881971123827496755498813626319544537511554183655365494369773836104101820026348815563899198610748693741636711998628554676353186774006196429222773113758005134187643613088508278455229547872641762810201942567721958309646212381352455089427294681865117456562444393236098830107727324336889905710137950162967785457322548323959010894787771871184107345896229995783753503898665491872135876292209635824544419294525227002846775448750601683138925310649194146498590083414910470561920941621496679303765635565630240473724687430256059086897221828971008542254606174105868671565497111920271161148072629199825504524630249769213488976230386454469727368297723055807365070723083217566294306291361862095128534140081082112319365579200596717443139078552111066984897338599761046215210030900712493877250
+
+private theorem count_step {a b r l : ℕ} (hb : 0<b) (hr : a%b=r)
+    (h : cfLen b r=l) : cfLen a b=l+1 := by rw [step _ _ hb,hr,h]
+
+private theorem primorial_len_4099_1 : cfLen primorialExample 4099 = 6 := by
+  apply count_step (r := 24) (l := 5) (by decide) (by decide +kernel)
+  apply count_step (r := 19) (l := 4) (by decide) (by decide +kernel)
+  apply count_step (r := 5) (l := 3) (by decide) (by decide +kernel)
+  apply count_step (r := 4) (l := 2) (by decide) (by decide +kernel)
+  apply count_step (r := 1) (l := 1) (by decide) (by decide +kernel)
+  apply count_step (r := 0) (l := 0) (by decide) (by decide +kernel)
+  rw [cfLen]
+
+private theorem primorial_len_4099_2 : cfLen (primorialExample^2) (4099^2) = 15 := by
+  apply count_step (r := 11141658) (l := 14) (by decide) (by decide +kernel)
+  apply count_step (r := 5660143) (l := 13) (by decide) (by decide +kernel)
+  apply count_step (r := 5481515) (l := 12) (by decide) (by decide +kernel)
+  apply count_step (r := 178628) (l := 11) (by decide) (by decide +kernel)
+  apply count_step (r := 122675) (l := 10) (by decide) (by decide +kernel)
+  apply count_step (r := 55953) (l := 9) (by decide) (by decide +kernel)
+  apply count_step (r := 10769) (l := 8) (by decide) (by decide +kernel)
+  apply count_step (r := 2108) (l := 7) (by decide) (by decide +kernel)
+  apply count_step (r := 229) (l := 6) (by decide) (by decide +kernel)
+  apply count_step (r := 47) (l := 5) (by decide) (by decide +kernel)
+  apply count_step (r := 41) (l := 4) (by decide) (by decide +kernel)
+  apply count_step (r := 6) (l := 3) (by decide) (by decide +kernel)
+  apply count_step (r := 5) (l := 2) (by decide) (by decide +kernel)
+  apply count_step (r := 1) (l := 1) (by decide) (by decide +kernel)
+  apply count_step (r := 0) (l := 0) (by decide) (by decide +kernel)
+  rw [cfLen]
+
+private theorem primorial_len_4111_1 : cfLen primorialExample 4111 = 7 := by
+  apply count_step (r := 592) (l := 6) (by decide) (by decide +kernel)
+  apply count_step (r := 559) (l := 5) (by decide) (by decide +kernel)
+  apply count_step (r := 33) (l := 4) (by decide) (by decide +kernel)
+  apply count_step (r := 31) (l := 3) (by decide) (by decide +kernel)
+  apply count_step (r := 2) (l := 2) (by decide) (by decide +kernel)
+  apply count_step (r := 1) (l := 1) (by decide) (by decide +kernel)
+  apply count_step (r := 0) (l := 0) (by decide) (by decide +kernel)
+  rw [cfLen]
+
+private theorem primorial_len_4111_2 : cfLen (primorialExample^2) (4111^2) = 17 := by
+  apply count_step (r := 10418303) (l := 16) (by decide) (by decide +kernel)
+  apply count_step (r := 6482018) (l := 15) (by decide) (by decide +kernel)
+  apply count_step (r := 3936285) (l := 14) (by decide) (by decide +kernel)
+  apply count_step (r := 2545733) (l := 13) (by decide) (by decide +kernel)
+  apply count_step (r := 1390552) (l := 12) (by decide) (by decide +kernel)
+  apply count_step (r := 1155181) (l := 11) (by decide) (by decide +kernel)
+  apply count_step (r := 235371) (l := 10) (by decide) (by decide +kernel)
+  apply count_step (r := 213697) (l := 9) (by decide) (by decide +kernel)
+  apply count_step (r := 21674) (l := 8) (by decide) (by decide +kernel)
+  apply count_step (r := 18631) (l := 7) (by decide) (by decide +kernel)
+  apply count_step (r := 3043) (l := 6) (by decide) (by decide +kernel)
+  apply count_step (r := 373) (l := 5) (by decide) (by decide +kernel)
+  apply count_step (r := 59) (l := 4) (by decide) (by decide +kernel)
+  apply count_step (r := 19) (l := 3) (by decide) (by decide +kernel)
+  apply count_step (r := 2) (l := 2) (by decide) (by decide +kernel)
+  apply count_step (r := 1) (l := 1) (by decide) (by decide +kernel)
+  apply count_step (r := 0) (l := 0) (by decide) (by decide +kernel)
+  rw [cfLen]
+
+private theorem primorial_len_4127_1 : cfLen primorialExample 4127 = 9 := by
+  apply count_step (r := 2020) (l := 8) (by decide) (by decide +kernel)
+  apply count_step (r := 87) (l := 7) (by decide) (by decide +kernel)
+  apply count_step (r := 19) (l := 6) (by decide) (by decide +kernel)
+  apply count_step (r := 11) (l := 5) (by decide) (by decide +kernel)
+  apply count_step (r := 8) (l := 4) (by decide) (by decide +kernel)
+  apply count_step (r := 3) (l := 3) (by decide) (by decide +kernel)
+  apply count_step (r := 2) (l := 2) (by decide) (by decide +kernel)
+  apply count_step (r := 1) (l := 1) (by decide) (by decide +kernel)
+  apply count_step (r := 0) (l := 0) (by decide) (by decide +kernel)
+  rw [cfLen]
+
+private theorem primorial_len_4127_2 : cfLen (primorialExample^2) (4127^2) = 18 := by
+  apply count_step (r := 12615036) (l := 17) (by decide) (by decide +kernel)
+  apply count_step (r := 4417093) (l := 16) (by decide) (by decide +kernel)
+  apply count_step (r := 3780850) (l := 15) (by decide) (by decide +kernel)
+  apply count_step (r := 636243) (l := 14) (by decide) (by decide +kernel)
+  apply count_step (r := 599635) (l := 13) (by decide) (by decide +kernel)
+  apply count_step (r := 36608) (l := 12) (by decide) (by decide +kernel)
+  apply count_step (r := 13907) (l := 11) (by decide) (by decide +kernel)
+  apply count_step (r := 8794) (l := 10) (by decide) (by decide +kernel)
+  apply count_step (r := 5113) (l := 9) (by decide) (by decide +kernel)
+  apply count_step (r := 3681) (l := 8) (by decide) (by decide +kernel)
+  apply count_step (r := 1432) (l := 7) (by decide) (by decide +kernel)
+  apply count_step (r := 817) (l := 6) (by decide) (by decide +kernel)
+  apply count_step (r := 615) (l := 5) (by decide) (by decide +kernel)
+  apply count_step (r := 202) (l := 4) (by decide) (by decide +kernel)
+  apply count_step (r := 9) (l := 3) (by decide) (by decide +kernel)
+  apply count_step (r := 4) (l := 2) (by decide) (by decide +kernel)
+  apply count_step (r := 1) (l := 1) (by decide) (by decide +kernel)
+  apply count_step (r := 0) (l := 0) (by decide) (by decide +kernel)
+  rw [cfLen]
+
+set_option maxRecDepth 24000 in
+set_option maxHeartbeats 2000000 in
+/-- This 1,756-digit numerator has least witness denominator 4127. -/
+theorem least_witness_primorial_example :
+    IsLeast {k : ℕ | 1 ≤ k ∧ k ≤ primorialExample ∧ Nat.gcd primorialExample k=1 ∧
+        cfLen (primorialExample^2) (k^2) = 2*cfLen primorialExample k} 4127 := by
+  constructor
+  · refine ⟨by decide,by decide +kernel,by decide +kernel,?_⟩
+    rw [primorial_len_4127_2,primorial_len_4127_1]
+  · intro k hk
+    by_contra! small
+    have candidates : (List.range 4127).all (fun j => decide
+        (Nat.gcd primorialExample j ≠ 1 ∨ j=1 ∨ j=4099 ∨ j=4111)) = true := by decide +kernel
+    have hj := List.all_eq_true.mp candidates k (List.mem_range.mpr small)
+    simp only [decide_eq_true_eq] at hj
+    rcases hk with ⟨_,_,hg,hl⟩
+    rcases hj with h | rfl | rfl | rfl
+    · exact h hg
+    · have h1 (a : ℕ) : cfLen a 1=1 := by rw [step a 1 (by decide),Nat.mod_one,cfLen]
+      simp [h1] at hl
+    · rw [primorial_len_4099_1,primorial_len_4099_2] at hl; omega
+    · rw [primorial_len_4111_1,primorial_len_4111_2] at hl; omega
+
 end ContinuedFractionSieve
