@@ -2,6 +2,7 @@ import Conjectures.LargeRecordData
 
 namespace Conjectures.LargeRecords
 
+set_option maxHeartbeats 5000000 in
 private theorem missing_small_prime {n : ℕ} (hn : 0<n) (hb : n≤60540480) :
     ∃ p : ℕ, p.Prime ∧ p≠2 ∧ ¬p∣n ∧ p≤23 := by
   by_cases h3 : 3∣n
@@ -35,8 +36,7 @@ private theorem missing_small_prime {n : ℕ} (hn : 0<n) (hb : n≤60540480) :
   have prod255255 : 255255 ∣ n := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide : Nat.Coprime 15015 17) prod15015 h17
   have prod4849845 : 4849845 ∣ n := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide : Nat.Coprime 255255 19) prod255255 h19
   have prod111546435 : 111546435 ∣ n := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide : Nat.Coprime 4849845 23) prod4849845 h23
-  have := Nat.le_of_dvd hn prod111546435
-  omega
+  exact False.elim ((Nat.not_le_of_gt (by decide : 60540480 < 111546435)) ((Nat.le_of_dvd hn prod111546435).trans hb))
 
 theorem prefix_rep {n : ℕ} (hn : Record n) (hb : n≤60540480) : Values prefixSlots n (tau n) := by
   obtain ⟨p,hp,hp2,miss,hple⟩ := missing_small_prime hn.1 hb
