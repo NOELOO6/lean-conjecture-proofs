@@ -6,7 +6,7 @@ Standalone filings include Hanna’s digit conjecture and Zaman’s black-queen 
 
 The registry accepted 20 of our 22 checked shorter-proof submissions through existing PRs. It awards these records separately from the first solve. Each comparison includes the two source hashes, official lengths and available checker or merger evidence. [Shorter-proof register](Research/lefttosolve/shorter-proofs.json)
 
-A further 48 problem IDs have published work outside the numbered catalogue. The register names the precise result for each and links its supporting evidence, including partial Lean proofs and independently reproduced counterexamples. [Supplementary results](Research/lefttosolve/supplementary.json)
+A further 50 problem IDs have published work outside the numbered catalogue. The register names the precise result for each and links its supporting evidence, including partial Lean proofs and independently reproduced counterexamples. [Supplementary results](Research/lefttosolve/supplementary.json)
 
 ## Submitting a verified result
 

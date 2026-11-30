@@ -664,5 +664,15 @@
     ],
     "discussions": [],
     "certificates": []
+  },
+  {
+    "id": "mo-209029",
+    "status": "Written proof that every positive magnitude occurs",
+    "scope": "For each positive h, a consecutive signed difference equals h or −h. The argument extends the ascent count of Andreas Floros using Fedor Petrov’s value-surjectivity result. An auxiliary permutation shows why this count leaves the order of visits unresolved. Whether both signs occur for every h remains open.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/MO209029.md"
+    ],
+    "discussions": [],
+    "certificates": []
   }
 ]
