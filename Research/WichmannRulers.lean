@@ -5106,7 +5106,7 @@ theorem refute (h : ∀ L : ℕ, ∃ N > L, ∃ A : Finset ℕ,
     refine ⟨A.card^2,?_⟩
     rintro L ⟨R,hc,hr⟩
     simpa [←hc] using RulerBasics.span_le_card_sq (full_of_sparse hr)
-  have hL : N≤sSup T := le_csSup hb hN
+  have hL : N ≤ sSup T := le_csSup hb hN
   have he : A.card-1+1=A.card := by omega
   have hopt : IsOptimalRulerLength (A.card-1) (sSup T) := by
     rw [IsOptimalRulerLength,he]
