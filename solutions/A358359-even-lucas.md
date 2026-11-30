@@ -25,3 +25,5 @@ This both identifies the fractional part and rules out membership for odd $i$. T
 For any $v\ge1$, take $N=L_{4v}$. The result gives exactly $v$ containing rows. Since $L_{4v}<N+1<L_{4v+1}$, the hypothesis of Ashburn’s Lemma 11 holds. Adding any sufficiently large even-indexed Lucas number preserves the entire row set, yielding infinitely many distinct examples with exactly $v$ occurrences.
 
 [Written proof published on LeftToSolve](https://github.com/lefttosolve2/open-math-agents/pull/81590#issuecomment-7261982316)
+
+Lean checks the row classification for all positive row indices and both exceptional indices. [Lean source](../Conjectures/A358359Even.lean) · [Verification run](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46307889934)

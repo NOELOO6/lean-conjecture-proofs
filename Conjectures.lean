@@ -50,3 +50,20 @@ import Conjectures.LucasOddCriterion
 import Conjectures.InverseDerivativeDigits
 import Conjectures.A022344
 import Conjectures.KimberlingRow
+import Conjectures.DottedEFinal
+import Conjectures.KimberlingPrefix
+import Conjectures.A358359Even
+import Conjectures.A333086
+import Conjectures.CloitreCycles
+import Conjectures.AdjacentPrimeFree
+import Conjectures.WythoffPrimeRepresentation
+import Conjectures.GraphSkewness
+import Conjectures.GreedyObstruction
+import Conjectures.PrimeGapDebt
+
+import Conjectures.LargeRecordFinal
+import Conjectures.A167154
+import Conjectures.CypressComplete
+import Conjectures.DeltaSequence
+import Conjectures.BinomialVectorFinal
+import Conjectures.ShiftedExcedanceRecursion

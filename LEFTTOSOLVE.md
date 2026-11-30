@@ -2,6 +2,30 @@
 
 The earlier submission snapshot covers 99 registered OEIS entries from 28–29 November. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).
 
+## MO471139 · Shifted excedance counts
+
+The bounded-suffix formula holds for every index. An unrestricted shift can give 17 where the correct value is 7. Both results are in the signed certificate, linked from the new statement PR. [Explanation and Lean proof](solutions/MO471139.md) · [Statement and proof submission](https://github.com/lefttosolve2/open-math-agents/pull/131889)
+
+## MO474166 · A binomial-free algorithm for A329369
+
+The vector algorithm computes every term of the original recurrence. The signed proof passed the pinned checker and is attached to the proposed statement. [Explanation and Lean proof](solutions/MO474166.md) · [Submission on PR #122533](https://github.com/lefttosolve2/open-math-agents/pull/122533#issuecomment-7266894906)
+
+## MO403711 · The triangle for an alternating binary subsequence
+
+The signed proof verifies the proposed triangle and gives its generalization to all real parameters. It passed the pinned checker and is attached to the proposed statement. [Explanation and Lean proof](solutions/MO403711.md) · [Submission on PR #118525](https://github.com/lefttosolve2/open-math-agents/pull/118525#issuecomment-7266294608)
+
+## MO437509 · A closed form for A347205
+
+The signed proof covers the binary formula for every positive index and every nonnegative parameter. It passed the pinned checker and is attached to the proposed statement, pending its review. [Explanation and Lean proof](solutions/MO437509.md) · [Submission on PR #118468](https://github.com/lefttosolve2/open-math-agents/pull/118468#issuecomment-7266536353)
+
+## A167154 · Parity changes among omitted integers
+
+Consecutive omissions differ by two or three, so their parities change exactly at gaps of three. The signed proof includes existence and lexicographic minimality of the sequence and passed the pinned checker. It is attached to the proposed statement. [Explanation and Lean proof](solutions/A167154.md) · [Submission on PR #121180](https://github.com/lefttosolve2/open-math-agents/pull/121180#issuecomment-7266089035)
+
+## A272901 · The first zero among differences of divisor records
+
+The first zero occurs at index 151. The proof certifies the first 150 witnesses and excludes every positive separation by the 151st record, 56,548,800. The standalone theorem passed the pinned checker. [Explanation and Lean proof](solutions/A272901.md) · [Proof PR #128154](https://github.com/lefttosolve2/open-math-agents/pull/128154)
+
 ## Research pass of 29 November
 
 The following solutions passed the pinned LeftToSolve checker in full. For a translation under review, its discussion or pull request links to the signed proof.
@@ -29,6 +53,22 @@ The following solutions passed the pinned LeftToSolve checker in full. For a tra
 | A397059 · Tree polyplets and exponential growth | Enumerative combinatorics | [Explanation and disproof](solutions/A397059.md) | [Signed disproof in #108259](https://github.com/lefttosolve2/open-math-agents/pull/108259#issuecomment-7259218674) |
 | A290615 · Binary sums and maximal triangular rook placements | Enumerative combinatorics | [Explanation and proof](solutions/A290615.md) | [Proof PR #110144](https://github.com/lefttosolve2/open-math-agents/pull/110144) |
 | A399306 · Lucas suffixes and nonsquare binomial maxima | Number theory | [Explanation and proof](solutions/A399306.md) | [Statement and signed proof #89015](https://github.com/lefttosolve2/open-math-agents/pull/89015#issuecomment-7259452738) |
+
+## MO 510477 · Waiting for a new prime gap
+
+The proposed waiting-time bound contradicts a density estimate for the integers with even prime-factor sum. The checker accepted the complete disproof. The author's inversion-only statistic remains open. [Explanation and Lean proof](solutions/MO510477.md) · [Statement and submission discussion](https://github.com/lefttosolve2/open-math-agents/pull/119892)
+
+## A376055 · Greedy sums of unit fractions
+
+The upstream checker accepted a reduction to divisibility by powers of two at odd primes and proper prime powers. The general conjecture remains open. [Mathematical explanation and Lean proof](solutions/A376055.md) · [Reduction PR #125860](https://github.com/lefttosolve2/open-math-agents/pull/125860)
+
+## Cloitre’s parity recurrence
+
+For the recurrence printed in A072893, seeds in three residue classes modulo seven reach 1, and the sequence has asymptotic ratio $7/3$. The earlier accepted proof used a gap counterexample. [Explanation and complete Lean proof](solutions/A072893.md) · [Supplement to the accepted disproof](https://github.com/lefttosolve2/open-math-agents/pull/73242#issuecomment-7262690979)
+
+## Independent geometric proof
+
+Baril’s dotted permutation problem A101900 also has a proof by a bijection and an involution on marked permutations. Robert Leshner published the earlier insertion-history proof. [Mathematical explanation and Lean proof](solutions/A101900.md) · [Supplementary submission](https://github.com/lefttosolve2/open-math-agents/pull/114497#issuecomment-7262305948)
 
 ## Earlier submission snapshot
 
@@ -138,6 +178,8 @@ At the 10:58 Warsaw check, 41 full-proof pull requests from NOELOO6 had merged. 
 
 ## Scope and companion results
 
+- A333086 has a primitive row with no prime entries. [Written proof](solutions/A333086.md) · [Signed disproof](https://github.com/lefttosolve2/open-math-agents/pull/119713#issuecomment-7262671255)
+- A360377 has a positive lower density of primitive Wythoff rows in which every term is composite. [Written density proof](solutions/A360377-density.md) · [LeftToSolve discussion](https://github.com/lefttosolve2/open-math-agents/pull/87775#issuecomment-7262407364)
 - For A358359 the rows containing $L_{2e}$ are exactly the even indices up to $e$ for $e\ge2$. [Single-Lucas-number classification](solutions/A358359-even-lucas.md) · [Written proof on LeftToSolve](https://github.com/lefttosolve2/open-math-agents/pull/81590#issuecomment-7261982316)
 
 

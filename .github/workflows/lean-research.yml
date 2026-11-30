@@ -1,0 +1,36 @@
+name: Verify catalogue at fcb85abe9
+on:
+  push:
+    branches: [research/lefttosolve-audit-nov29]
+permissions:
+  contents: read
+concurrency:
+  group: lefttosolve-catalogue-audit
+  cancel-in-progress: true
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: ~/.cache/mathlib
+          key: square-factorial-lean4331-full-v1
+      - name: Fetch the mathlib objects
+        run: lake exe cache get Mathlib
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: ~/.cache/mathlib
+          key: square-factorial-lean4331-full-v1
+      - name: Check the complete proof
+        run: LEAN_NUM_THREADS=2 lake build

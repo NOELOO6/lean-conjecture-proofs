@@ -16,7 +16,7 @@ The source states no restriction on q relative to m. Its numerical example uses
 q<2^m. The version with that additional suffix hypothesis is treated in the proof file.
 -/
 
-namespace OMA.S_mo_471139
+namespace Conjectures.ShiftedExcedance
 open Finset
 
 /-- Exact excedance-set definition of OEIS A329369. -/
@@ -49,8 +49,4 @@ def proposal (s g t m q : ℕ) : ℚ :=
   ∑ i ∈ range (s+1), rowSum s (s-i) t m q / (i.factorial:ℚ) *
     ∑ j ∈ range (i+1), ((s-j+1:ℕ):ℚ)^g*(i.choose j:ℚ)*(-1:ℚ)^j
 
-theorem main : ∀ (m q s g t : ℕ), 0<s → 0<g →
-    shifted m q (block s g t) = proposal s g t m q := by
-  sorry
-
-end OMA.S_mo_471139
+end Conjectures.ShiftedExcedance

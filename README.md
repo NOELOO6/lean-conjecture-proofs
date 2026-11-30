@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **192 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **203 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Lean-verified results for **192 OEIS problems**. Each solution includes the math
 | #20 | A124380 · Logarithmic growth of a generating-function coefficient | Analysis | Proof | [Read solution](solutions/A124380.md) |
 | #21 | A125312 · The prime-input Moessner triangle | Number theory | Disproof | [Read solution](solutions/A125312.md) |
 | #22 | A131357 · Doubling rate of the greedy coprime-sum sequence starting at 2 | Number theory | Proof | [Read solution](solutions/A131357.md) |
-| #23 | A131388 · Permutation conjecture for arbitrary starts in Kimberling’s Rule 1 | Discrete dynamics | Disproof | [Read solution](solutions/A131388.md) |
+| #23 | A131388 · Kimberling’s written Rule 1 with arbitrary starts | Discrete dynamics | Disproof | [Read solution](solutions/A131388.md) |
 | #24 | A133135 · Curtz’s inverse polynomial triangle | Algebra | Proof and disproof | [Read solution](solutions/A133135.md) |
 | #25 | A144841 · Five points and 54 regions of a ball | Discrete geometry | Disproof | [Read solution](solutions/A144841.md) |
 | #26 | A153197 · Adamson’s Bessel-number two-cycle | Enumerative combinatorics | Proof | [Read solution](solutions/A153197.md) |
@@ -196,6 +196,17 @@ Lean-verified results for **192 OEIS problems**. Each solution includes the math
 | #190 | A274377 · Last digits of a reverted series | Number theory | Proof via series reversion | [Read solution](solutions/A274377.md) |
 | #191 | A022344 · The Wythoff determinant product and its characteristic | Number theory | Proof | [Read solution](solutions/A022344.md) |
 | #192 | A185726 · A first-row obstruction for Kimberling’s array | Enumerative combinatorics | Disproof of the proposed numerator and recurrence together | [Read solution](solutions/A185726.md) |
+| #193 | A101900 · Baril’s dotted permutation pattern and Hanna’s triangle | Enumerative combinatorics | Proof (independent) | [Read solution](solutions/A101900.md) |
+| #194 | A333086 · Prime entries in primitive Wythoff rows | Number theory | Disproof of row infinitude | [Read solution](solutions/A333086.md) |
+| #195 | A072893 · Seed classes and the exact limit of Cloitre’s recurrence | Discrete dynamics | Proof of the exact formula and disproof of all three claims | [Read solution](solutions/A072893.md) |
+| #196 | A294224 · The length of a graph-skewness row | Graph theory | Formalization of a known result | [Read solution](solutions/A294224.md) |
+| #197 | A034383 · Labelled groups at adjacent orders | Algebra | Complete Lean proof | [Read solution](solutions/A034383.md) |
+| #198 | A272901 · The first zero among differences of divisor records | Number theory | Proof | [Read solution](solutions/A272901.md) |
+| #199 | A167154 · Parity changes among omitted integers | Discrete dynamics | Proof | [Read solution](solutions/A167154.md) |
+| #200 | MO437509 · A closed form for A347205 at binary-reversed arguments | Enumerative combinatorics | Proof | [Read solution](solutions/MO437509.md) |
+| #201 | MO403711 · The DELTA triangle for an alternating binary subsequence | Enumerative combinatorics | Proof | [Read solution](solutions/MO403711.md) |
+| #202 | MO474166 · A binomial-free algorithm for A329369 | Enumerative combinatorics | Proof | [Read solution](solutions/MO474166.md) |
+| #203 | MO471139 · Shifted excedance counts and the width of a binary suffix | Enumerative combinatorics | Proof for bounded suffixes and disproof without the bound | [Read solution](solutions/MO471139.md) |
 
 ## Mathematical fields
 
@@ -203,20 +214,33 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 
 | Mathematical field | Problems |
 | --- | ---: |
-| Number theory | 60 |
-| Enumerative combinatorics | 58 |
-| Graph theory | 16 |
+| Number theory | 62 |
+| Enumerative combinatorics | 63 |
+| Graph theory | 17 |
 | Discrete geometry | 11 |
 | Analysis | 10 |
 | Combinatorics on words | 10 |
-| Algebra | 9 |
-| Discrete dynamics | 6 |
+| Algebra | 10 |
+| Discrete dynamics | 8 |
 | Linear algebra | 6 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **192** |
+| **Total** | **203** |
 
 ## Related work
+
+| Open problem | Mathematical field | Verified result |
+| --- | --- | --- |
+| A330996 · Ratio of ordinary to distinct partitions | Enumerative combinatorics | [Proof and Lean reduction to Dong and Ji’s distinct-part log-concavity theorem](solutions/A330996.md) |
+| A353071 · Most clicks on a square Lights Out board | Finite linear algebra | [Proof of all five small-nullity claims with exact integer certificates](solutions/A353071.md) |
+| A072888 · Wybourne’s sum of Schur coefficients | Algebraic combinatorics | [Orthogonal-group proof of the product and all three parity-sector identities](solutions/A072888.md) |
+| A015134 · Cycles of the Fibonacci map | Number theory | [Complete Lean proof of Elliot Nutt’s global lower bound](solutions/A015134.md) |
+| A228945 · Prime differences at highly composite numbers | Number theory | [Independent verification of Eldar’s tabulated counterexample](solutions/A228945.md) |
+| A228943 · Goldbach counts at highly composite numbers | Number theory | [Computational disproof at indices 65 and 66](solutions/A228943.md) |
+| A380333 · A prime on the negative vertical axis | Number theory | [Independent verification of the previously reported disproof](solutions/A380333.md) |
+| A376055 · Greedy sums of unit fractions | Number theory | [Reduction to two divisibility questions at prime powers](solutions/A376055.md) |
+| MO 510477 · Waiting for a new prime gap | Number theory | [Disproof of the proposed waiting-time bound](solutions/MO510477.md) |
+| A400888 · Surjectivity of corrected Stern-vector contents | Combinatorics on words | [All values outside one residue class modulo 333330](solutions/A400888.md) |
 
 The odd perfect number problem has a formal reduction in A345005. The wild-number project has exact results for specific graph orders. Both general questions remain open. [A345005 reduction](solutions/A345005.md) · [Wild-number results](solutions/wild-numbers.md)
 
@@ -229,4 +253,4 @@ lake exe cache get
 LEAN_NUM_THREADS=1 MIMALLOC_PURGE_DELAY=0 lake build
 ```
 
-The full catalogue built successfully at commit `9e3d699`, covering entries #1–#183. [Lean build log](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46287679373) · [LeftToSolve submission history](LEFTTOSOLVE.md)
+The full catalogue built successfully at commit `c27a4cc`, covering entries #1–#192. Later entries link to their own verification runs. [Full Lean build log](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46307669937) · [LeftToSolve submission history](LEFTTOSOLVE.md)
