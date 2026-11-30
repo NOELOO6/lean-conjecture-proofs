@@ -477,7 +477,7 @@ variable {d w : ℕ}
 private theorem card_pairs (d : ℕ) : Nat.card (PairIndex d) = d.choose 2 := by
   classical
   rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
-  simpa using Finset.card_product_filter_lt (Finset.univ : Finset (Fin d))
+  simpa using Finset.card_product_filter_lt (s := (Finset.univ : Finset (Fin d)))
 
 private theorem card_bits (d : ℕ) : Nat.card (Bits d) = 2^d := by
   rw [Nat.card_fun]
@@ -492,7 +492,7 @@ private theorem labels_bound (d w : ℕ) :
   let β := Fin (2^(d+w))
   let e : Carrier d w ≃ β :=
     Classical.choice (Fintype.card_eq.mp (by
-      simpa only [←Nat.card_eq_fintype_card,Nat.card_fin] using card_carrier d w))
+      simpa only [←Nat.card_eq_fintype_card,β,Nat.card_fin] using card_carrier d w))
   let A (c : Parameters d w) : Group β := @Equiv.group _ _ e.symm (law c)
   let cls (c : Parameters d w) : IsoClass β := Quotient.mk _ (A c)
   have chooseIso (c : Parameters d w) :
@@ -511,7 +511,7 @@ private theorem labels_bound (d w : ℕ) :
     intro a b h
     have eqc : cls a = cls b := congrArg Prod.fst h
     letI : Group β := (cls b).out
-    apply recover a b (f a) (f b) _ (mul_f b) (f b).injective
+    refine recover a b (f a) (f b) ?_ (mul_f b) (f b).injective ?_ ?_
     · intro x y
       change f a _ = (cls b).out.mul _ _
       rw [←eqc]

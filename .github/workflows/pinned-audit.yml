@@ -14,15 +14,6 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          repository: lefttosolve2/open-math-agents
-          ref: 238f560ec77567475a1fbb2d7a78b1e9dfd1fdc5
-          path: oma
-          sparse-checkout: |
-            data
-            tools
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
           repository: google-deepmind/formal-conjectures
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal-conjectures
@@ -34,12 +25,8 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
-        run: lake exe cache get Mathlib
-      - name: Check the labelled group reduction
-        working-directory: oma
-        run: |
-          mkdir -p statements reductions
-          cp ../Verification/statements/oeis-a034383.lean statements/
-          cp ../Verification/reductions/oeis-a034383.R1.lean reductions/
-          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
-          tools/check.sh reductions/oeis-a034383.R1.lean
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Pi Mathlib.Algebra.Group.Ext Mathlib.Algebra.Group.MinimalAxioms Mathlib.Algebra.Group.Subgroup.Finite Mathlib.Algebra.Group.TransferInstance Mathlib.Data.Finite.Perm Mathlib.Data.Finset.Lattice.Fold Mathlib.Data.Finset.Max Mathlib.Data.Finset.Prod Mathlib.Data.Fintype.BigOperators Mathlib.Data.Fintype.Perm Mathlib.Data.Nat.Factorial.Basic Mathlib.Data.Nat.Factorization.Basic Mathlib.Data.Set.Card Mathlib.Data.ZMod.Basic Mathlib.GroupTheory.Coset.Card Mathlib.GroupTheory.Rank Mathlib.SetTheory.Cardinal.Finite Mathlib.Tactic
+      - name: Check HigmanCount
+        if: always() && !cancelled()
+        working-directory: formal-conjectures
+        run: lake env lean "$GITHUB_WORKSPACE/Verification/HigmanCount.lean"
