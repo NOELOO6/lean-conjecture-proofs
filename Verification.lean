@@ -48,24 +48,30 @@ structure Enclosure where
       _ ≤ ((x.upper*y.upper/p+1)*p)*(2^x.scale*2^y.scale) := Nat.mul_le_mul_right _ hquot
       _ = _ := by ring
 
- def powerBounds (a : ℕ) (e : ℕ) : Enclosure :=
-  if h : e=0 then exactValue 1 else
-    let half := powerBounds a (e/2)
-    let sq := times half half
-    if e%2=0 then sq else times sq (exactValue a)
- termination_by e
- decreasing_by omega
+ def powerBoundsAux (a : ℕ) : ℕ → ℕ → Enclosure
+  | 0, _ => exactValue 1
+  | fuel+1, e =>
+    if e=0 then exactValue 1 else
+      let half := powerBoundsAux a fuel (e/2)
+      let sq := times half half
+      if e%2=0 then sq else times sq (exactValue a)
 
- theorem valid_power (a e : ℕ) : (powerBounds a e).valid (a^e) := by
-  induction e using Nat.strong_induction_on with
-  | h e ih =>
-    rw [powerBounds]
+ def powerBounds (a e : ℕ) : Enclosure := powerBoundsAux a 68 e
+
+ theorem valid_power_aux (a fuel e : ℕ) (size : e < 2^fuel) : (powerBoundsAux a fuel e).valid (a^e) := by
+  induction fuel generalizing e with
+  | zero =>
+    simp only [pow_zero] at size
+    have : e=0 := by omega
+    subst e; simpa [powerBoundsAux] using valid_exact 1
+  | succ fuel ih =>
+    rw [pow_succ] at size
+    rw [powerBoundsAux]
     split_ifs with hz hr
     · subst e; simpa using valid_exact 1
     · have h := ih (e/2) (by omega)
       have he : e=e/2+e/2 := by omega
-      have hp : a^e=a^(e/2)*a^(e/2) := by
-        conv_lhs => rw [he,pow_add]
+      have hp : a^e=a^(e/2)*a^(e/2) := by conv_lhs => rw [he,pow_add]
       rw [hp]
       exact valid_times h h
     · have h := ih (e/2) (by omega)
@@ -73,6 +79,9 @@ structure Enclosure where
         conv_lhs => rw [show e=e/2+e/2+1 by omega,pow_succ,pow_add]
       rw [he]
       exact valid_times (valid_times h h) (valid_exact a)
+
+ theorem valid_power (a e : ℕ) (size : e<2^68) : (powerBounds a e).valid (a^e) :=
+  valid_power_aux a 68 e size
 
  def separated (x y : Enclosure) : Bool :=
   decide (x.scale ≤ y.scale ∧ x.upper+16777212 < y.lower*2^(min 192 (y.scale-x.scale)))
@@ -120,8 +129,10 @@ theorem computed_bounds : ∀ r ∈ brackets,
 theorem endpoints : ∀ r ∈ brackets, r.2.2^r.2.2+16777212 < r.1^r.2.1 ∧
     r.1^r.2.1+16777212 < (r.2.2+1)^(r.2.2+1) := by
   intro r hr
+  have sizes : ∀ s ∈ brackets, s.2.1<2^68 ∧ s.2.2+1<2^68 := by decide +kernel
+  have sz:=sizes r hr
   have checks:=computed_bounds r hr
-  exact ⟨gap_of_separated (valid_power _ _) (valid_power _ _) checks.1,
-    gap_of_separated (valid_power _ _) (valid_power _ _) checks.2⟩
+  exact ⟨gap_of_separated (valid_power _ _ (by omega)) (valid_power _ _ sz.1) checks.1,
+    gap_of_separated (valid_power _ _ sz.1) (valid_power _ _ sz.2) checks.2⟩
 
 end TetrationDistance
