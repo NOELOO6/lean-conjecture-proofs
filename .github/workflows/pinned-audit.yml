@@ -14,6 +14,15 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
+          repository: lefttosolve2/open-math-agents
+          ref: 238f560ec77567475a1fbb2d7a78b1e9dfd1fdc5
+          path: oma
+          sparse-checkout: |
+            data
+            tools
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
           repository: google-deepmind/formal-conjectures
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal-conjectures
@@ -25,12 +34,12 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
-        run: lake exe cache get Mathlib.Algebra.CharP.Two Mathlib.Algebra.MonoidAlgebra.Module Mathlib.Algebra.Polynomial.AlgebraMap Mathlib.Data.Nat.Dist Mathlib.Data.ZMod.Basic Mathlib.FieldTheory.Finite.Basic Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.LinearAlgebra.Matrix.Block Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.LinearAlgebra.Matrix.ToLin Mathlib.RingTheory.AdjoinRoot Mathlib.RingTheory.Ideal.Quotient.Operations Mathlib.Tactic
-      - name: Check LightsNullityBundle
-        if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/LightsNullityBundle.lean"
-      - name: Check HankelMoments
-        if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/HankelMoments.lean"
+        run: lake exe cache get Mathlib
+      - name: Check the Domb and CLF determinant reduction
+        working-directory: oma
+        run: |
+          mkdir -p statements reductions
+          cp ../Verification/statements/oeis-a228289.lean statements/
+          cp ../Verification/reductions/oeis-a228289.R1.lean reductions/
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          tools/check.sh reductions/oeis-a228289.R1.lean
