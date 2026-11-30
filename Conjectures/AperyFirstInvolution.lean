@@ -60,7 +60,8 @@ theorem first_involution {p : ℕ} [CharP K p] (hp : 5 < p) :
   by_cases hi : i<p
   · simpa using solution_coeff_unique (b:=(-11:K)) (a:=(-3:K)) (z:=(1:K)) (by norm_num)
       fsol gsol cz i hi
-  · rw [coeff_eq_zero_of_natDegree_lt (lt_of_le_of_lt hd (by omega)),
-      coeff_eq_zero_of_natDegree_lt (by omega : (trunc (K:=K) p).natDegree<i)]
+  · have fi : (trunc (K:=K) p).natDegree < i := by omega
+    have gi : (reciprocal (p-1) (-1:K) (trunc p)).natDegree < i := by omega
+    rw [coeff_eq_zero_of_natDegree_lt gi, coeff_eq_zero_of_natDegree_lt fi]
 
 end AperyODE
