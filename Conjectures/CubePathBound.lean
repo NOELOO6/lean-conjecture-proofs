@@ -2,12 +2,12 @@ import Conjectures.CubePathBox
 
 namespace Conjectures.CubePath
 
-def feasible (b : Box) : Bool := decide (0≤b.x.hi ∧ 0≤b.y.hi ∧ 0≤b.z.hi ∧
+def feasible (b : Box) : Bool := decide (0≤ b.x.hi ∧ 0≤ b.y.hi ∧ 0≤ b.z.hi ∧
     b.x.lo≤11*b.y.hi ∧ b.y.lo≤11*b.z.hi)
 structure Small (s t u : ℝ) : Prop where
-  hs : 0≤s
-  ht : 0≤t
-  hu : 0≤u
+  hs : 0≤ s
+  ht : 0≤ t
+  hu : 0≤ u
   cs : s≤11
   ct : t≤11
 
@@ -19,7 +19,7 @@ lemma feasible_of {b : Box} {s t u : ℝ} (h : BoxHolds b (coords s t u)) (k : S
   change b.z.Holds u at hz
   apply decide_eq_true
   have v := mul_nonneg k.ht k.hu
-  have w : 0≤s*t*u := mul_nonneg (mul_nonneg k.hs k.ht) k.hu
+  have w : 0≤ s*t*u := mul_nonneg (mul_nonneg k.hs k.ht) k.hu
   have c₁ : s*t*u≤11*t*u := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right k.cs k.ht) k.hu
   have c₂ := mul_le_mul_of_nonneg_right k.ct k.hu
   refine ⟨?_,?_,?_,?_,?_⟩
@@ -43,7 +43,7 @@ def halfLower (r : Rows) (b : Box) : ℚ :=
   let n₃ := normLower r ⟨st,t,single 1⟩
   (1+s.lo)*n₁+(1+t.lo)*n₂+max ((1+u.lo)*n₃) (n₃+normLower r ⟨p,q,u⟩)
 
-lemma ratio_pos_lo (a b : Interval) (cap : ℚ) (ha : 0≤a.lo) : 0≤(ratioI a b cap).lo := by
+lemma ratio_pos_lo (a b : Interval) (cap : ℚ) (ha : 0≤ a.lo) : 0≤ (ratioI a b cap).lo := by
   unfold ratioI; split_ifs <;> first | positivity | exact le_rfl
 
 lemma halfLower_le {b : Box} {s t u : ℝ} (h : BoxHolds b (coords s t u)) (k : Small s t u)
@@ -54,9 +54,9 @@ lemma halfLower_le {b : Box} {s t u : ℝ} (h : BoxHolds b (coords s t u)) (k : 
   let S := ratioI p q 11
   let T := ratioI q U 11
   let ST := meetI (ratioI p U 121) (mulPosI S T)
-  have p0 : 0≤p.lo := le_max_left .. 
-  have q0 : 0≤q.lo := le_max_left ..
-  have U0 : 0≤U.lo := le_max_left ..
+  have p0 : 0≤ p.lo := le_max_left .. 
+  have q0 : 0≤ q.lo := le_max_left ..
+  have U0 : 0≤ U.lo := le_max_left ..
   have hp : p.Holds (s*t*u) := holds_positive h.1 (mul_nonneg (mul_nonneg k.hs k.ht) k.hu)
   have hq : q.Holds (t*u) := holds_positive h.2.1 (mul_nonneg k.ht k.hu)
   have hu : U.Holds u := holds_positive h.2.2 k.hu
@@ -73,9 +73,9 @@ lemma halfLower_le {b : Box} {s t u : ℝ} (h : BoxHolds b (coords s t u)) (k : 
   have h₃ := normLower_le h3box r
   have h₄ := normLower_le htip r
   rw [norm_tip _ _ _ _ k.hu] at h₄
-  have loS : (S.lo:ℝ)≤s := hs.1
-  have loT : (T.lo:ℝ)≤t := ht.1
-  have loU : (U.lo:ℝ)≤u := hu.1
+  have loS : (S.lo:ℝ)≤ s := hs.1
+  have loT : (T.lo:ℝ)≤ t := ht.1
+  have loU : (U.lo:ℝ)≤ u := hu.1
   unfold halfLower halfCost
   change (((1+S.lo)*normLower r axisBox+(1+T.lo)*normLower r ⟨S,single 1,single 0⟩+
     max ((1+U.lo)*normLower r ⟨ST,T,single 1⟩)

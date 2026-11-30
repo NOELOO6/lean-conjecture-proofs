@@ -40,18 +40,19 @@ lemma holds_image {b : Box} {p : Triple ℝ} (h : BoxHolds b p) (m : Triple Aff)
 def sqLength (rows : Rows) (v : Triple ℝ) :=
   (linear rows.x v)^2+(linear rows.y v)^2+(linear rows.z v)^2
 noncomputable def length3 (rows : Rows) (v : Triple ℝ) := Real.sqrt (sqLength rows v)
-lemma sqLength_nonneg (rows : Rows) (v : Triple ℝ) : 0≤sqLength rows v := by unfold sqLength; positivity
-lemma length3_nonneg (rows : Rows) (v : Triple ℝ) : 0≤length3 rows v := Real.sqrt_nonneg _
+lemma sqLength_nonneg (rows : Rows) (v : Triple ℝ) : 0≤ sqLength rows v := by unfold sqLength; positivity
+lemma length3_nonneg (rows : Rows) (v : Triple ℝ) : 0≤ length3 rows v := Real.sqrt_nonneg _
 lemma length3_sq (rows : Rows) (v : Triple ℝ) : (length3 rows v)^2=sqLength rows v :=
   Real.sq_sqrt (sqLength_nonneg ..)
 
 def normLower (rows : Rows) (b : Box) : ℚ :=
   rootLo (sqMin (linearI rows.x b) + sqMin (linearI rows.y b) + sqMin (linearI rows.z b))
-lemma normLower_nonneg (rows : Rows) (b : Box) : 0≤normLower rows b := rootLo_nonneg _
+lemma normLower_nonneg (rows : Rows) (b : Box) : 0≤ normLower rows b := rootLo_nonneg _
 lemma normLower_le {b : Box} {p : Triple ℝ} (hb : BoxHolds b p) (rows : Rows) :
     (normLower rows b:ℝ) ≤ length3 rows p := by
-  apply rootLo_le _ (length3_nonneg ..)
+  apply rootLo_le (q := sqMin (linearI rows.x b) + sqMin (linearI rows.y b) + sqMin (linearI rows.z b))
   · unfold sqMin; positivity
+  · exact length3_nonneg ..
   · rw [length3_sq]
     push_cast
     exact add_le_add (add_le_add (sqMin_le (holds_linear hb _)) (sqMin_le (holds_linear hb _)))
@@ -63,7 +64,7 @@ def axisBox : Box := ⟨single 1,single 0,single 0⟩
 lemma axis_holds : BoxHolds axisBox axis := by norm_num [BoxHolds,axisBox,axis,Interval.Holds,single]
 noncomputable def halfCost (r : Rows) (s t u : ℝ) :=
   (1+s)*length3 r axis+(1+t)*length3 r ⟨s,1,0⟩+(1+u)*length3 r ⟨s*t,t,1⟩
-lemma norm_tip (r : Rows) (s t u : ℝ) (hu : 0≤u) :
+lemma norm_tip (r : Rows) (s t u : ℝ) (hu : 0≤ u) :
     length3 r (coords s t u)=u*length3 r ⟨s*t,t,1⟩ := by
   apply (sq_eq_sq₀ (length3_nonneg ..) (mul_nonneg hu (length3_nonneg ..))).mp
   rw [mul_pow,length3_sq,length3_sq]
