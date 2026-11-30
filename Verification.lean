@@ -1,0 +1,2 @@
+import Conjectures.LucasDivisorCount
+#print axioms LucasDivisorCount.odd_composite
