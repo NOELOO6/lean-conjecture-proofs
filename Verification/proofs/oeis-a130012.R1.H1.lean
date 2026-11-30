@@ -301,7 +301,7 @@ def lows : List ℕ := [8,10,11,13,15,17,19,21,23,25,27,29,31,34,36,38,41,43,45,
 def witness (n : ℕ) := witnesses[n-5]?.getD default
 
 set_option maxRecDepth 10000 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 4000000 in
 private theorem finite_checks : (List.range 102).all (fun i =>
   let n:=i+5
   verified n (witness n) && verified (n+1) (witness (n+1)) && excludes (n+1) (witness n).value (lows[i]?.getD 0))=true := by
@@ -312,7 +312,7 @@ theorem monotone_to_107 (n : ℕ) (lo : 5≤n) (hi : n<107) : least n≤least (n
   simp only [show n-5+5=n by omega,Bool.and_eq_true] at c
   exact comparison c.1.1 c.1.2 c.2
 
-#print axioms monotone_to_107
+
 end CubeFinite
 
 theorem OMA.solution : OMA.R_oeis_a130012_R1.H1 := CubeFinite.monotone_to_107

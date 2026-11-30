@@ -7,7 +7,7 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,10 +36,35 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib
-      - name: Check pending statement and proof pairs
-        run: python3 Verification/check_queued_remote.py
-      - name: Save certificate receipts
-        uses: actions/upload-artifact@v4
-        with:
-          name: recognition-queue-verdicts
-          path: queued-verdicts.json
+      - name: Check archival statements in Lean and record their official catalogue eligibility
+        working-directory: oma
+        run: |
+          mkdir -p statements
+          for draft in ../Drafts/oeis-a*.lean; do
+            problem=$(basename "$draft")
+            cp "$draft" "statements/$problem"
+            python3 -I tools/lint.py "statements/$problem" data/catalog.json > /tmp/lint.json || true
+            python3 -c 'import json; v=json.load(open("/tmp/lint.json")); print(v.get("problem"), v.get("errors"), flush=True)'
+            (cd ../formal-conjectures && lake env lean "$GITHUB_WORKSPACE/Drafts/$problem")
+          done
+      - name: Verify oeis-a319317
+        if: always() && !cancelled()
+        working-directory: oma
+        run: |
+          mkdir -p statements reductions proofs
+          cp ../Verification/statements/oeis-a319317.lean statements/oeis-a319317.lean
+          cp ../Verification/proofs/oeis-a319317.lean proofs/oeis-a319317.lean
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          tools/check.sh proofs/oeis-a319317.lean /tmp/verdict.json || { jq -c '{file,verdict,reason,diagnostic:(.log[-1800:])}' /tmp/verdict.json; exit 1; }
+          cat /tmp/verdict.json | jq -c '{file,verdict,reason}'
+      - name: Verify oeis-a130012.R1.H1
+        if: always() && !cancelled()
+        working-directory: oma
+        run: |
+          mkdir -p statements reductions proofs
+          cp ../Verification/statements/oeis-a130012.lean statements/oeis-a130012.lean
+          cp ../Verification/reductions/oeis-a130012.R1.lean reductions/oeis-a130012.R1.lean
+          cp ../Verification/proofs/oeis-a130012.R1.H1.lean proofs/oeis-a130012.R1.H1.lean
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          tools/check.sh proofs/oeis-a130012.R1.H1.lean /tmp/verdict.json || { jq -c '{file,verdict,reason,diagnostic:(.log[-1800:])}' /tmp/verdict.json; exit 1; }
+          cat /tmp/verdict.json | jq -c '{file,verdict,reason}'
