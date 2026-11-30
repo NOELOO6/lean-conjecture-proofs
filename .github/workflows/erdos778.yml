@@ -1,0 +1,20 @@
+name: Check the ordinary Erdős clique game on ten vertices
+on: [push]
+permissions:
+  contents: read
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 34
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and calibrate
+        run: |
+          g++ -std=c++20 -O3 -march=native Research/erdos778/comparison.cpp -o explore
+          for n in 3 4 5 6 7; do ./explore "$n" 8; done
+      - name: Search the ordinary game on K10
+        run: ./explore 10 1440 | tee k10.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ordinary-K10-outcome
+          path: k10.log
