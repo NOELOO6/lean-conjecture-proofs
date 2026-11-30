@@ -612,9 +612,11 @@ private lemma inv_block (r k : ℕ) : (T_inv (r+1) (k+1):ℚ)=Stab r k := by
       · simp [hj,T_shifted,ih j j.isLt]
       · have z : Stab j k=0:=coord_high _ _ (by omega)
         simp [hj,z]
-    simp only [Fin.val_zero,Nat.not_succ_le_zero,ite_false,Int.cast_zero,zero_add]
+    have zeroTerm : ((if k+1≤(0:Fin (r+1)).val then T (r+1) (0:Fin (r+1)).val *
+        T_inv (0:Fin (r+1)).val (k+1) else 0:ℤ):ℚ)=0 := by
+      rw [if_neg (show ¬k+1≤(0:Fin (r+1)).val by change ¬k+1≤0;omega),Int.cast_zero]
+    rw [zeroTerm,zero_add]
     simp_rw [one]
-    simp only [if_neg (show ¬k+1≤0 by omega),Int.cast_zero,zero_add]
     rw [←Fin.sum_univ_eq_sum_range,if_neg diag] at orig;linarith
 
 private noncomputable def atCoeff (p : P) (x : ℚ) (i : ℕ) := (taylor x p).coeff i
@@ -755,7 +757,10 @@ private lemma signed_D (r k : ℕ) : (A354795 (r+1) (k+1):ℚ)=Dtab r k := by
       cases r with
       | zero =>
         obtain rfl : k=0 := by omega
-        rw [show A354795 2 1 = -1 by decide,D_coeff]
+        have a : t 0 0=1 := by rw [t] <;> norm_num
+        have b : t 1 0=0 := by rw [t] <;> norm_num
+        have c : t 2 1=1 := by rw [t] <;> norm_num [a,b]
+        rw [show A354795 2 1 = -1 by norm_num [A354795,c],D_coeff]
         norm_num [rise,atCoeff]
       | succ n =>
         cases k with
