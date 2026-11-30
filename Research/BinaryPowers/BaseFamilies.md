@@ -17,3 +17,7 @@ a contradiction. Taking $v=0$ proves the Mersenne family. The odd part $x=1$ is 
 For $x=B+1$, $B=2^s$ and $s\ge2$, it suffices to consider odd $k\ge5$ because the cube case is known. The congruence above gives $k\le s$. Removing the trailing one from $x^k$ leaves a word divisible exactly by $2^{s-1}$ whose odd part exceeds one. Its trailing zeros occur in blocks of $k$, so $k\mid s-1$. At the other end, the expansion gives
 $$B^k+kB^{k-1}\le(B+1)^k<B^k+(k+1)B^{k-1}.$$
 Indeed, $B\ge2^k$ bounds the tail after the linear binomial term by strictly less than $B^{k-1}$. The top two set bits therefore differ in position by $s-\lfloor\log_2k\rfloor$. Every word with at least two set bits has its top two positions a multiple of $k$ apart. Hence $k\mid \lfloor\log_2k\rfloor-1$, impossible because this integer lies strictly between zero and $k$.
+
+## The second set bit of every odd base
+
+Suppose $x>1$ is odd, $s=v_2(x-1)$, and $k>1$ is odd. If $x^k$ is a language word, then $k\mid s-1$. Indeed, $x^k-1=(x-1)(1+x+\cdots+x^{k-1})$ and the second factor is odd and greater than one. After removing the final one digit, the language word $(x^k-1)/2$ has exactly $s-1$ trailing zeros and an odd part larger than one. Those zeros occur in blocks of $k$. In particular, for $x\equiv1\pmod4$ the only possible exponents are divisors of the positive integer $s-1$; all even exponents were already excluded. The conclusion holds for every dyadic multiple of $x$. [Lean proof](BottomGap.lean)
