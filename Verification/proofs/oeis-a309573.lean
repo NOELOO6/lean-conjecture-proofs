@@ -86,12 +86,6 @@ private theorem checked_prefix (r : ℕ) (hr : r ≤ 661) :
     have h := List.all_eq_true.mp run_certificate r (List.mem_range.mpr (by omega))
     exact of_decide_eq_true h
 
-private theorem length_moves (r : ℕ) :
-    (moves r).length = ∑ i ∈ Finset.range r, (i/2+1) := by
-  induction r with
-  | zero => simp [moves]
-  | succ r ih => simp [moves_succ, ih, Finset.sum_range_succ]
-
 private theorem length_pairs (t : ℕ) : (moves (2*t)).length = t*(t+1) := by
   induction t with
   | zero => rfl
@@ -102,6 +96,7 @@ private theorem length_pairs (t : ℕ) : (moves (2*t)).length = t*(t+1) := by
     rw [h, Nat.mul_div_cancel_left _ (by decide : 0 < 2)]
     ring
 
+set_option maxRecDepth 8000 in
 private theorem circle_sum : a 165 = 993168 := by
   have len : (moves 661).length = (2*165+1)^2 := by
     change (moves (2*330+1)).length = _
@@ -109,22 +104,26 @@ private theorem circle_sum : a 165 = 993168 := by
     decide
   have g := fold_score 165 (moves 661) (expected 0)
   rw [checked_prefix 661 le_rfl, len] at g
-  change 993168 = 0 + ∑ k ∈ Finset.range ((2*165+1)^2),
-    weight 165 (0+k) (0+((moves 661).take k).sum) at g
-  rw [a, Finset.sum_filter]
-  rw [g, Nat.zero_add]
-  apply Finset.sum_congr rfl
-  intro k hk
-  rw [pos_on_walk k 661 (by rw [len]; exact (Finset.mem_range.mp hk).le)]
-  simp [weight]
+  have last : (expected 661).total = 993168 := by decide
+  have start : expected 0 = ⟨0,0,0⟩ := by decide
+  rw [last, start] at g
+  simp only [Nat.zero_add, zero_add] at g
+  calc
+    a 165 = ∑ k ∈ Finset.range ((2*165+1)^2), weight 165 k ((moves 661).take k).sum := by
+      rw [a, Finset.sum_filter]
+      apply Finset.sum_congr rfl
+      intro k hk
+      rw [pos_on_walk k 661 (by rw [len]; exact (Finset.mem_range.mp hk).le)]
+      rfl
+    _ = 993168 := g.symm
 
 end Spiral309573
 
 set_option maxRecDepth 4000 in
 theorem OMA.disproof : ¬ (type_of% @OMA.S_oeis_a309573.main) := by
   intro h
-  have witness : OMA.S_oeis_a309573.A277699 876 = 993168 := by decide
-  have different : OMA.S_oeis_a309573.A277699 165 = 52601 := by decide
+  have witness : OMA.S_oeis_a309573.A277699 876 = 993168 := by decide +kernel
+  have different : OMA.S_oeis_a309573.A277699 165 = 52601 := by decide +kernel
   have equality := (h 165 (by decide)).mp ⟨876, by decide, witness.trans Spiral309573.circle_sum.symm⟩
   rw [Spiral309573.circle_sum, different] at equality
   norm_num at equality
