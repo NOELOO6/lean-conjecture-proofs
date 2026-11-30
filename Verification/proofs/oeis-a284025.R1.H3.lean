@@ -295,7 +295,7 @@ lemma gridVal_step_ok (t i j : ℕ) (ht : t < 32) (hij : i+j ≤ t+1) (hji : j �
   have steps : StepAt t := by
     interval_cases t <;> first | exact gridStep0 | exact gridStep1 | exact gridStep2 | exact gridStep3 | exact gridStep4 | exact gridStep5 | exact gridStep6 | exact gridStep7 | exact gridStep8 | exact gridStep9 | exact gridStep10 | exact gridStep11 | exact gridStep12 | exact gridStep13 | exact gridStep14 | exact gridStep15 | exact gridStep16 | exact gridStep17 | exact gridStep18 | exact gridStep19 | exact gridStep20 | exact gridStep21 | exact gridStep22 | exact gridStep23 | exact gridStep24 | exact gridStep25 | exact gridStep26 | exact gridStep27 | exact gridStep28 | exact gridStep29 | exact gridStep30 | exact gridStep31
   have hi : i<t+2 := by omega
-  have hj : j<min i (t+1-i)+1 := by omega
+  have hj : j < min i (t+1-i)+1 := by omega
   exact steps ⟨i,hi⟩ ⟨j,hj⟩
 
 lemma natAbs_sub_one (k : ℕ) :
