@@ -36,7 +36,8 @@ lemma general_degree (p : ℝ) (n h : ℕ) : (generalRow p n h).natDegree ≤ n 
     intro j _
     have hw : (generalWeight p j).natDegree ≤ 1 := by
       unfold generalWeight
-      split <;> apply natDegree_add_le_of_degree_le <;> first | exact (natDegree_C_mul_le ..).trans (by simp) | simp
+      split <;> apply natDegree_add_le_of_degree_le
+      all_goals first | exact (natDegree_C_mul_le ..).trans (by simp) | (rw [natDegree_C]; decide)
     exact (natDegree_mul_le ..).trans (by have := ih (j+1); omega)
 
 /-- The explicit triangle generalization requested in the original question. -/

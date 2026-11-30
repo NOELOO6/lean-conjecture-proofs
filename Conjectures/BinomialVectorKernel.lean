@@ -19,8 +19,8 @@ lemma kernel_succ (x : ℕ → ℕ) (m h : ℕ) :
   simp only [F,Nat.choose_zero_right,Nat.add_zero,one_mul] at hh
   unfold kernel
   rw [sum_range_succ' (n:=m+1)]
-  simp only [Nat.choose_succ_succ, Nat.choose_zero_right, Nat.add_zero,one_mul,
-    add_mul, Finset.sum_add_distrib]
+  have hpas (i : ℕ) : (m+1+1).choose (i+1) = (m+1).choose i + (m+1).choose (i+1) := Nat.choose_succ_succ ..
+  simp only [hpas, Nat.choose_zero_right, Nat.add_zero,one_mul,add_mul,Finset.sum_add_distrib]
   unfold kernel at hh
   simp only [show ∀ i, h+1+i=h+(i+1) by omega]
   omega
@@ -36,15 +36,15 @@ lemma aggregate_two (v : ℕ → ℕ) : aggregate v 2 = v 1+2*v 2 := by simp [ag
 
 lemma aggregate_succ (v : ℕ → ℕ) (k : ℕ) (hk : 2 ≤ k) :
     aggregate v (k+1) = aggregate v k + v 2 + v (k+1) := by
-  simp only [aggregate, ←Ico_succ_right_eq_Icc]
-  rw [sum_Ico_succ_top (by omega : 3≤k+1)]
+  simp only [aggregate]
+  rw [sum_Icc_succ_top (by omega : 3≤k+1)]
   ring
 
 lemma inner_update (v3 : ℕ → ℕ) (st : (ℕ → ℕ) × (ℕ → ℕ) × (ℕ → ℕ)) (j k : ℕ)
     (hk : 2≤k) (hj : k+1≤j) :
     (jStep v3 st j).1 (k+1) = aggregate st.2.2 k := by
   simp [jStep,aggregate,show k+1≠1 by omega,show k+1≠2 by omega,show 3≤k+1 by omega,hj,
-    Ico_succ_right_eq_Icc]
+    Nat.Ico_succ_right,show k≠0 by omega]
 
 /-- At inner iteration j the first k slots encode the transform of a sliding input window. -/
 theorem inner_invariant (v3 : ℕ → ℕ) (st : (ℕ → ℕ) × (ℕ → ℕ) × (ℕ → ℕ)) (j : ℕ)
@@ -58,7 +58,7 @@ theorem inner_invariant (v3 : ℕ → ℕ) (st : (ℕ → ℕ) × (ℕ → ℕ) 
     intro _
     rw [aggregate_two]
     simp only [jStep, if_true, show (2:ℕ)≠1 by decide, if_false, Nat.reduceSub, kernel_one]
-    congr 1 <;> congr 1 <;> omega
+    rw [show j-2+1+1=j by omega,show j-2+1=j-1 by omega]
   | succ k hk ih =>
     intro hjk
     rw [aggregate_succ _ k hk, ih (by omega), inner_update _ _ _ _ hk hjk,
