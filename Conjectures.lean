@@ -59,3 +59,4 @@ import Conjectures.AdjacentPrimeFree
 import Conjectures.WythoffPrimeRepresentation
 import Conjectures.GraphSkewness
 import Conjectures.GreedyObstruction
+import Conjectures.PrimeGapDebt

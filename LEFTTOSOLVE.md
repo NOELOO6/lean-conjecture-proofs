@@ -30,6 +30,10 @@ The following solutions passed the pinned LeftToSolve checker in full. For a tra
 | A290615 · Binary sums and maximal triangular rook placements | Enumerative combinatorics | [Explanation and proof](solutions/A290615.md) | [Proof PR #110144](https://github.com/lefttosolve2/open-math-agents/pull/110144) |
 | A399306 · Lucas suffixes and nonsquare binomial maxima | Number theory | [Explanation and proof](solutions/A399306.md) | [Statement and signed proof #89015](https://github.com/lefttosolve2/open-math-agents/pull/89015#issuecomment-7259452738) |
 
+## MO 510477 · Waiting for a new prime gap
+
+The proposed waiting-time bound contradicts a density estimate for the integers with even prime-factor sum. The checker accepted the complete disproof. The author's inversion-only statistic remains open. [Explanation and Lean proof](solutions/MO510477.md) · [Statement and submission discussion](https://github.com/lefttosolve2/open-math-agents/pull/119892)
+
 ## A376055 · Greedy sums of unit fractions
 
 The upstream checker accepted a reduction to divisibility by powers of two at odd primes and proper prime powers. The general conjecture remains open. [Mathematical explanation and Lean proof](solutions/A376055.md) · [Reduction PR #125860](https://github.com/lefttosolve2/open-math-agents/pull/125860)
