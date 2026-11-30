@@ -25,8 +25,8 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
-        run: lake exe cache get Mathlib.Algebra.Group.Even Mathlib.Data.Finset.Card Mathlib.Data.Finset.Range Mathlib.Data.Int.Basic Mathlib.Data.List.FinRange Mathlib.Tactic
-      - name: Check QuadraticPermutations
+        run: lake exe cache get Mathlib
+      - name: Check DiscriminantPermutations
         if: always() && !cancelled()
         working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/QuadraticPermutations.lean"
+        run: lake env lean "$GITHUB_WORKSPACE/Verification/DiscriminantPermutations.lean"
