@@ -26,7 +26,7 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib.Algebra.CharP.Two Mathlib.Algebra.Polynomial.Degree.Operations Mathlib.Data.Nat.Init Mathlib.Data.ZMod.Basic Mathlib.RingTheory.AdjoinRoot Mathlib.RingTheory.Coprime.Basic Mathlib.Tactic
-      - name: Check LightsProofBundle
+      - name: Check LightsTableBundle
         if: always() && !cancelled()
         working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/LightsProofBundle.lean"
+        run: lake env lean "$GITHUB_WORKSPACE/Verification/LightsTableBundle.lean"
