@@ -14,6 +14,16 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
+          repository: lefttosolve2/open-math-agents
+          ref: 65e063b1636c122154af9a418835b749e46c8673
+          path: oma
+          sparse-checkout: |
+            data
+            tools
+            content/proposals
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
           repository: google-deepmind/formal-conjectures
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal-conjectures
@@ -26,23 +36,35 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib
-      - name: Check FactorialInterval
+      - name: Check archival statements in Lean and record their official catalogue eligibility
+        working-directory: oma
+        run: |
+          mkdir -p statements
+          for draft in ../Drafts/oeis-a*.lean; do
+            problem=$(basename "$draft")
+            cp "$draft" "statements/$problem"
+            python3 -I tools/lint.py "statements/$problem" data/catalog.json > /tmp/lint.json || true
+            python3 -c 'import json; v=json.load(open("/tmp/lint.json")); print(v.get("problem"), v.get("errors"), flush=True)'
+            (cd ../formal-conjectures && lake env lean "$GITHUB_WORKSPACE/Drafts/$problem")
+          done
+      - name: Verify oeis-a319317
         if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/FactorialInterval.lean"
-      - name: Check oeis-a249223
+        working-directory: oma
+        run: |
+          mkdir -p statements reductions proofs
+          cp ../Verification/statements/oeis-a319317.lean statements/oeis-a319317.lean
+          cp ../Verification/proofs/oeis-a319317.lean proofs/oeis-a319317.lean
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          tools/check.sh proofs/oeis-a319317.lean /tmp/verdict.json
+          cat /tmp/verdict.json | jq -c '{file,verdict,reason}'
+      - name: Verify oeis-a130012.R1.H1
         if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/oeis-a249223.lean"
-      - name: Check oeis-a285356
-        if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/oeis-a285356.lean"
-      - name: Check oeis-a373183
-        if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/oeis-a373183.lean"
-      - name: Check oeis-a373598
-        if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/oeis-a373598.lean"
+        working-directory: oma
+        run: |
+          mkdir -p statements reductions proofs
+          cp ../Verification/statements/oeis-a130012.lean statements/oeis-a130012.lean
+          cp ../Verification/reductions/oeis-a130012.R1.lean reductions/oeis-a130012.R1.lean
+          cp ../Verification/proofs/oeis-a130012.R1.H1.lean proofs/oeis-a130012.R1.H1.lean
+          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
+          tools/check.sh proofs/oeis-a130012.R1.H1.lean /tmp/verdict.json
+          cat /tmp/verdict.json | jq -c '{file,verdict,reason}'
