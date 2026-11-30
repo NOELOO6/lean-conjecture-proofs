@@ -13,13 +13,13 @@ theorem base_succ (n : ℕ) : base (n+1) = base n+(n+1) := by
   unfold base
   rw [show (n+1)*(n+1+1)=n*(n+1)+(n+1)*2 by ring,Nat.add_mul_div_right _ _ (by decide : 0 < 2)]
 theorem base_mono : Monotone base := monotone_nat_of_le_succ fun n => by rw [base_succ];omega
-theorem base_ge (n : ℕ) : n≤base n := by
+theorem base_ge (n : ℕ) : n ≤ base n := by
   induction n with
   | zero => decide
   | succ n ih => rw [base_succ];omega
-theorem position_bounds (r c : ℕ) : base (r+c)≤position r c ∧ position r c < base (r+c+1) := by
+theorem position_bounds (r c : ℕ) : base (r+c) ≤ position r c ∧ position r c < base (r+c+1) := by
   rw [base_succ]
-  change base (r+c)≤base (r+c)+_ ∧ base (r+c)+_ < _
+  change base (r+c) ≤ base (r+c)+_ ∧ base (r+c)+_ < _
   split <;> omega
 theorem before {i j r c : ℕ} (lt : i+j < r+c) : position i j < position r c :=
   (position_bounds i j).2.trans_le ((base_mono lt).trans (position_bounds r c).1)
@@ -77,11 +77,11 @@ theorem prime_gap (N d : ℕ) : ∃ a b : ℕ, N < a ∧ a.Prime ∧ a+d < b ∧
   classical
   obtain ⟨p,hp,hp'⟩ := Nat.exists_infinite_primes (N+1)
   let L := (p+d+3).factorial
-  have hL : p+d+3≤L := Nat.self_le_factorial _
-  have nop (w : ℕ) (h1 : L+2≤w) (h2 : w≤L+d+2) : ¬w.Prime := by
+  have hL : p+d+3 ≤ L := Nat.self_le_factorial _
+  have nop (w : ℕ) (h1 : L+2 ≤ w) (h2 : w ≤ L+d+2) : ¬w.Prime := by
     let t := w-L
-    have ht : 2≤t := by dsimp [t];omega
-    have hle : t≤p+d+3 := by dsimp [t];omega
+    have ht : 2 ≤ t := by dsimp [t];omega
+    have hle : t ≤ p+d+3 := by dsimp [t];omega
     have dvd : t ∣ L := Nat.dvd_factorial (by omega) hle
     have eq : w=L+t := by dsimp [t];omega
     have divw : t∣w := eq ▸ dvd_add dvd (dvd_refl t)
@@ -91,7 +91,7 @@ theorem prime_gap (N d : ℕ) : ∃ a b : ℕ, N < a ∧ a.Prime ∧ a+d < b ∧
   have pm : p∈ps := mem_filter.mpr ⟨mem_range.mpr (by omega),hp'⟩
   let a := ps.max' ⟨p,pm⟩
   have ha : a∈ps := max'_mem _ _
-  have pa : p≤a := le_max' _ _ pm
+  have pa : p ≤ a := le_max' _ _ pm
   obtain ⟨la,ap⟩ := mem_filter.mp ha
   have al : a < L+2 := mem_range.mp la
   have ex : ∃ x : ℕ, L+d+2 < x ∧ x.Prime := by
@@ -105,13 +105,13 @@ theorem prime_gap (N d : ℕ) : ∃ a b : ℕ, N < a ∧ a.Prime ∧ a+d < b ∧
   by_cases hsmall : u < L+2
   · have hm : u∈ps := mem_filter.mpr ⟨mem_range.mpr hsmall,hup⟩
     exact (Nat.not_le_of_lt hu) (le_max' _ _ hm)
-  by_cases hmid : u≤L+d+2
+  by_cases hmid : u ≤ L+d+2
   · exact nop u (by omega) hmid hup
   · exact (Nat.not_le_of_lt hub) (Nat.find_min' ex ⟨by omega,hup⟩)
 
 /-- Distinct prefix sums admit arbitrarily large prime-row, composite-column choices. -/
-theorem shifted_candidate (R C N : ℕ) (h : R≠C) : ∃ m : ℕ,
-    N < m ∧ (R+m).Prime ∧ 2≤C+m ∧ ¬(C+m).Prime := by
+theorem shifted_candidate (R C N : ℕ) (h : R ≠ C) : ∃ m : ℕ,
+    N < m ∧ (R+m).Prime ∧ 2 ≤ C+m ∧ ¬(C+m).Prime := by
   obtain ⟨a,b,lo,pa,gap,pb,hole⟩ := prime_gap (N+R+C+3) (R+C+1)
   by_cases e : R < C
   · refine ⟨a-R,by omega,?_,by omega,hole _ (by omega) (by omega)⟩
@@ -124,7 +124,7 @@ def col (A : ArrayFn) (r c : ℕ) := (range r).sum (fun i => A i c)
 
 /-- At any cell, values from preceding positions are bounded. -/
 theorem bound_past (A : ArrayFn) (r c : ℕ) : ∃ N, ∀ i j,
-    position i j < position r c → A i j≤N := by
+    position i j < position r c → A i j ≤ N := by
   let f := range (position r c+1)
   refine ⟨(f ×ˢ f).sup (fun z => A z.1 z.2),?_⟩
   intro i j lt
@@ -157,7 +157,7 @@ theorem extend_at (A : ArrayFn) (r c : ℕ) :
       let m := C+2*(N+2)
       refine ⟨m,by dsimp [m];omega,fun i j lt => ?_,by omega,fun _ => ?_⟩
       · have := hN i j lt;dsimp [m];omega
-      · change 2≤C+m ∧ ¬(C+m).Prime
+      · change 2 ≤ C+m ∧ ¬(C+m).Prime
         have h : C+m=2*(C+N+2) := by dsimp [m];ring
         rw [h]
         exact ⟨by omega,by simp [Nat.prime_mul_iff]⟩
@@ -190,15 +190,15 @@ theorem row_prime {A : ArrayFn} {t r c : ℕ} (all : Past A t)
   have cur := (all _ _ past).1
   have hp0 : position r 0 < t := (before (show r+0 < r+(c+1) by omega)).trans past
   have first := (all _ _ hp0).1
-  have low : A r 0≤row A r (c+1) :=
+  have low : A r 0 ≤ row A r (c+1) :=
     single_le_sum (f:=A r) (fun _ _ => Nat.zero_le _) (mem_range.mpr (by omega : 0 < c+1))
-  have diff : A r 0≠A r (c+1) := by
+  have diff : A r 0 ≠ A r (c+1) := by
     intro e
     obtain ⟨_,h⟩ := distinct all hp0 past e;omega
   rw [row_succ];omega
 
 theorem odd_column {A : ArrayFn} {t r c : ℕ} (all : Past A t)
-    (past : position r c < t) (odd : A r c%2=1) : c≤1 := by
+    (past : position r c < t) (odd : A r c%2=1) : c ≤ 1 := by
   by_contra! h
   obtain ⟨j,rfl⟩ : ∃ j,c=j+2 := ⟨c-2,by omega⟩
   have prev : position r (j+1) < t := (before (show r+(j+1) < r+(j+2) by omega)).trans past
@@ -220,14 +220,14 @@ theorem unique_odd {A : ArrayFn} {t r j k : ℕ} (all : Past A t)
   omega
 
 theorem lower_sum (xs : Finset ℕ) (pos : ∀ x∈xs, 0 < x) :
-    xs.card*(xs.card+1)≤2*∑ x ∈ xs,x := by
+    xs.card*(xs.card+1) ≤ 2*∑ x ∈ xs,x := by
   induction xs using Finset.strongInductionOn
   rename_i s ih
   by_cases emp : s.Nonempty
   · let m := s.max' emp
     have hm : m∈s := max'_mem _ _
     have sub : s ⊆ Icc 1 m := fun x hx => mem_Icc.mpr ⟨pos x hx,le_max' _ _ hx⟩
-    have le : s.card≤m := by simpa using card_le_card sub
+    have le : s.card ≤ m := by simpa using card_le_card sub
     have old := ih (s.erase m) (erase_ssubset hm) (fun x hx => pos x (mem_of_mem_erase hx))
     have cards : (s.erase m).card+1=s.card := card_erase_add_one hm
     have sums := sum_erase_add (s:=s) (fun x : ℕ => x) hm
@@ -236,7 +236,7 @@ theorem lower_sum (xs : Finset ℕ) (pos : ∀ x∈xs, 0 < x) :
   · rw [not_nonempty_iff_eq_empty.mp emp];simp
 
 theorem col_lower {A : ArrayFn} {r c t : ℕ} (all : Past A t)
-    (prior : ∀ i < r, position i c < t) : r*(r+1)≤2*col A r c := by
+    (prior : ∀ i < r, position i c < t) : r*(r+1) ≤ 2*col A r c := by
   let f := fun i => A i c
   have inj : Set.InjOn f (range r) := by
     intro i hi j hj he
@@ -259,17 +259,17 @@ theorem odd_eq_rep {A : ArrayFn} {t i j : ℕ} (all : Past A t) (past : position
   interval_cases j
   · simp [oddRep,odd]
   · have z : position i 0 < t := (before (show i + 0  <  i + 1 by omega)).trans past
-    have ne : A i 0%2≠1 := fun eq => by have := unique_odd all z past eq odd;omega
+    have ne : A i 0%2 ≠ 1 := fun eq => by have := unique_odd all z past eq odd;omega
     simp [oddRep,ne]
 
 private def start (C : ℕ) := if C%3=0 then 3 else if C%3=1 then 5 else 1
 
-theorem cheap {r t : ℕ} (big : 2≤r) (all : Past arr t) (incl : position r 0≤t) :
+theorem cheap {r t : ℕ} (big : 2 ≤ r) (all : Past arr t) (incl : position r 0 ≤ t) :
     arr r 0 ≤ 6*r+5 := by
   classical
   let C := col arr r 0
   let val := fun j => start C+6*j
-  have sd : 1≤start C ∧ start C≤5 ∧ start C%2=1 ∧ (C+start C)%3=0 := by
+  have sd : 1 ≤ start C ∧ start C ≤ 5 ∧ start C%2=1 ∧ (C+start C)%3=0 := by
     unfold start
     split
     · omega
@@ -279,12 +279,12 @@ theorem cheap {r t : ℕ} (big : 2≤r) (all : Past arr t) (incl : position r 0�
   have bs : B.card=r+1 := by
     change ((range (r+1)).image val).card=_
     rw [card_image_of_injective _ (by intro i j h;dsimp [val] at h;omega),card_range]
-  have ss : S.card≤r := by simpa [S] using (card_image_le (s:=range r) (f:=oddRep arr))
+  have ss : S.card ≤ r := by simpa [S] using (card_image_le (s:=range r) (f:=oddRep arr))
   obtain ⟨m,hm,hn⟩ := exists_mem_notMem_of_card_lt_card (s:=S) (t:=B) (by omega)
   obtain ⟨j,hj,rfl⟩ := mem_image.mp hm
   have jlt := mem_range.mp hj
   have odd : val j%2=1 := by dsimp [val];omega
-  have fm : ∀ i k, position i k < position r 0 → arr i k≠val j := by
+  have fm : ∀ i k, position i k < position r 0 → arr i k ≠ val j := by
     intro i k hl e
     have ilt : i < r := by
       by_contra! inge
@@ -298,14 +298,14 @@ theorem cheap {r t : ℕ} (big : 2≤r) (all : Past arr t) (incl : position r 0�
     exact hn (mem_image.mpr ⟨i,mem_range.mpr ilt,got.symm.trans e⟩)
   have p0 (i : ℕ) (hi : i < r) : position i 0 < t := (before (by omega : i+0 < r+0)).trans_le incl
   have low := col_lower all p0
-  change r*(r+1)≤2*C at low
-  have C3 : 3≤C := by nlinarith
+  change r*(r+1) ≤ 2*C at low
+  have C3 : 3 ≤ C := by nlinarith
   have dvd : 3 ∣ C+val j := Nat.dvd_of_mod_eq_zero (by dsimp [val];omega)
   have composite : ¬(C+val j).Prime := by
     intro hp
     rcases (Nat.dvd_prime hp).mp dvd with e|e <;> dsimp [val] at * <;> omega
   have cand : Eligible arr r 0 (val j) :=
-    ⟨by dsimp [val];omega,fm,by omega,fun _ => ⟨by change 2≤C+val j; dsimp [val];omega,composite⟩⟩
+    ⟨by dsimp [val];omega,fm,by omega,fun _ => ⟨by change 2 ≤ C+val j; dsimp [val];omega,composite⟩⟩
   rw [greedy_eq]
   exact (Nat.sInf_le cand).trans (by dsimp [val];omega)
 
@@ -324,7 +324,7 @@ theorem rank (i : Fin 21) : position (coord i).1 (coord i).2 = i := by
 abbrev cand (i : ℕ) (x : ℕ) : Prop :=
   0 < x ∧ (∀ j : Fin i, raw j ≠ x) ∧
   (0 < (coord i).2 → (row tab (coord i).1 (coord i).2+x).Prime) ∧
-  (0 < (coord i).1 → 2≤col tab (coord i).1 (coord i).2+x ∧ ¬(col tab (coord i).1 (coord i).2+x).Prime)
+  (0 < (coord i).1 → 2 ≤ col tab (coord i).1 (coord i).2+x ∧ ¬(col tab (coord i).1 (coord i).2+x).Prime)
 
 theorem eligible (i : Fin 21) (x : ℕ) :
     Eligible tab (coord i).1 (coord i).2 x ↔ cand i x := by
@@ -361,17 +361,17 @@ theorem agrees (r c : ℕ) (h : position r c < 21) : arr r c=tab r c := by
     have hx := (ec _).mpr (verify i).1
     have least := greedy_at ⟨_,hx⟩
     have ub := least.2 hx
-    have lb : raw i≤arr r c := by
+    have lb : raw i ≤ arr r c := by
       by_contra! lt
       exact (verify i).2 ⟨_,lt⟩ ((ec _).mp least.1)
     change arr r c=raw (position r c)
     rw [he]
     exact le_antisymm ub lb
 
-theorem small_separate : ∀ r : Fin 5, 0 < r.val → tab r 0≠col tab r 1 := by
+theorem small_separate : ∀ r : Fin 5, 0 < r.val → tab r 0 ≠ col tab r 1 := by
   decide +kernel
 
-theorem small_col {r : ℕ} (pos : 0 < r) (h : r < 5) : arr r 0≠col arr r 1 := by
+theorem small_col {r : ℕ} (pos : 0 < r) (h : r < 5) : arr r 0 ≠ col arr r 1 := by
   have sz (i j : ℕ) (lt : i+j < 6) : position i j < 21 :=
     (position_bounds i j).2.trans_le ((base_mono lt).trans_eq (by decide : base 6=21))
   rw [agrees _ _ (sz _ _ (by omega))]
@@ -381,14 +381,14 @@ theorem small_col {r : ℕ} (pos : 0 < r) (h : r < 5) : arr r 0≠col arr r 1 :=
   exact small_separate ⟨r,h⟩ pos
 theorem first_five : col arr 5 1=75 := by
   have eq : col arr 5 1=col tab 5 1 := Finset.sum_congr rfl (fun i hi => agrees i 1
-    ((position_bounds i 1).2.trans_le ((base_mono (by have := Finset.mem_range.mp hi;omega : i+1+1≤6)).trans_eq (by decide : base 6=21))))
+    ((position_bounds i 1).2.trans_le ((base_mono (by have := Finset.mem_range.mp hi;omega : i+1+1 ≤ 6)).trans_eq (by decide : base 6=21))))
   rw [eq];decide +kernel
 end PrimeArray.Prefix
 
 namespace PrimeArray
 open OMA.S_oeis_a117351
 theorem separate {r c : ℕ} (all : Past arr (position r c)) (hr : 0 < r) (hc : 0 < c) :
-    row arr r c≠col arr r c := by
+    row arr r c ≠ col arr r c := by
   by_cases c1 : c=1
   · subst c
     have er : row arr r 1=arr r 0 := by simp [row]
@@ -397,7 +397,7 @@ theorem separate {r c : ℕ} (all : Past arr (position r c)) (hr : 0 < r) (hc : 
     · exact Prefix.small_col hr small
     have cheapBound := cheap (r:=r) (by omega) all ((before (by omega : r+0 < r+1)).le)
     by_cases mid : r < 12
-    · have mono : col arr 5 1≤col arr r 1 :=
+    · have mono : col arr 5 1 ≤ col arr r 1 :=
         Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (by omega)) (by intros;omega)
       rw [Prefix.first_five] at mono
       omega
@@ -415,7 +415,7 @@ theorem separate {r c : ℕ} (all : Past arr (position r c)) (hr : 0 < r) (hc : 
   by_cases r1 : r=1
   · subst r
     have prev0 : position 0 (j+2) < position 1 (j+2) := before (by omega)
-    have even : arr 0 (j+2)%2≠1 := fun odd => by have := odd_column all prev0 odd;omega
+    have even : arr 0 (j+2)%2 ≠ 1 := fun odd => by have := odd_column all prev0 odd;omega
     intro eq
     rw [eq] at ho
     exact even (by simpa [col] using ho)
@@ -493,14 +493,14 @@ theorem represented_class (p : ℕ) (hp : p.Prime) : ∃ a : Fin p,
   choose v pv rv absent using miss
   let K := max p ((univ : Finset (Fin p)).sup v)
   have vk (a : Fin p) : v a ≤ K := (le_sup (f:=v) (mem_univ a)).trans (le_max_right ..)
-  have pk : p≤K := le_max_left ..
+  have pk : p ≤ K := le_max_left ..
   obtain ⟨r,hr,large⟩ := tall K
   let C := col arr r 0
   have low := col_lower (A:=arr) (r:=r) (c:=0) (t:=position r 0)
     (fun a b _ => admissible a b) (fun i hi => before (by omega))
-  change r*(r+1)≤2*C at low
-  have rle : r≤C := by
-    have rr : 1≤r := by omega
+  change r*(r+1) ≤ 2*C at low
+  have rle : r ≤ C := by
+    have rr : 1 ≤ r := by omega
     nlinarith [Nat.mul_le_mul_left r rr]
   let a : Fin p := ⟨(p-C%p)%p,Nat.mod_lt _ hp.pos⟩
   have dv : p ∣ C+v a := by
@@ -515,7 +515,7 @@ theorem represented_class (p : ℕ) (hp : p.Prime) : ∃ a : Fin p,
     intro q
     rcases (Nat.dvd_prime q).mp dv with e|e <;> have := hp.two_le <;> omega
   have cand : Eligible arr r 0 (v a) :=
-    ⟨pv a,fun i j _ => absent a i j,by omega,fun _ => ⟨by change 2≤C+v a;have := hp.two_le;omega,nonprime⟩⟩
+    ⟨pv a,fun i j _ => absent a i j,by omega,fun _ => ⟨by change 2 ≤ C+v a;have := hp.two_le;omega,nonprime⟩⟩
   have le := (least r 0).2 cand
   have := vk a
   omega
@@ -524,8 +524,8 @@ end PrimeArray
 namespace PrimeArray
 open OMA.S_oeis_a117351 Finset Filter
 
-theorem shifted_primes {m : ℕ} (hm : 0 < m) (absent : ∀ i j,arr i j≠m) :
-    ∃ R, ∀ r≥R, (col arr r 0+m).Prime ∧ 3≤col arr r 0 := by
+theorem shifted_primes {m : ℕ} (hm : 0 < m) (absent : ∀ i j,arr i j ≠ m) :
+    ∃ R, ∀ r ≥ R, (col arr r 0+m).Prime ∧ 3 ≤ col arr r 0 := by
   have inj : Function.Injective (fun i => arr i 0) := by
     intro i j h
     exact congrArg Prod.fst (injective (a₁:=(i,0)) (a₂:=(j,0)) h)
@@ -534,17 +534,17 @@ theorem shifted_primes {m : ℕ} (hm : 0 < m) (absent : ∀ i j,arr i j≠m) :
   have big : m < arr r 0 := hK r (by omega)
   have low := col_lower (A:=arr) (r:=r) (c:=0) (t:=position r 0)
     (fun a b _ => admissible a b) (fun i hi => before (by omega))
-  have C3 : 3≤col arr r 0 := by
-    have : 3≤r := by omega
+  have C3 : 3 ≤ col arr r 0 := by
+    have : 3 ≤ r := by omega
     nlinarith
   refine ⟨?_,C3⟩
   by_contra nonprime
   have cand : Eligible arr r 0 m :=
-    ⟨hm,fun i j _ => absent i j,by omega,fun _ => ⟨by change 2≤col arr r 0+m;omega,nonprime⟩⟩
+    ⟨hm,fun i j _ => absent i j,by omega,fun _ => ⟨by change 2 ≤ col arr r 0+m;omega,nonprime⟩⟩
   exact big.not_ge ((least r 0).2 cand)
 
-theorem small_if_odd_col {r : ℕ} (oddC : col arr r 0%2=1) (C3 : 3≤col arr r 0) :
-    arr r 0≤2*r+1 := by
+theorem small_if_odd_col {r : ℕ} (oddC : col arr r 0%2=1) (C3 : 3 ≤ col arr r 0) :
+    arr r 0 ≤ 2*r+1 := by
   classical
   let val := fun j : ℕ => 2*j+1
   let S := (range r).image (oddRep arr)
@@ -552,12 +552,12 @@ theorem small_if_odd_col {r : ℕ} (oddC : col arr r 0%2=1) (C3 : 3≤col arr r 
   have bs : B.card=r+1 := by
     change ((range (r+1)).image val).card=_
     rw [card_image_of_injective _ (by intro i j h;dsimp [val] at h;omega),card_range]
-  have ss : S.card≤r := by simpa [S] using (card_image_le (s:=range r) (f:=oddRep arr))
+  have ss : S.card ≤ r := by simpa [S] using (card_image_le (s:=range r) (f:=oddRep arr))
   obtain ⟨m,hm,hn⟩ := exists_mem_notMem_of_card_lt_card (s:=S) (t:=B) (by omega)
   obtain ⟨j,hj,rfl⟩ := mem_image.mp hm
   have jlt := mem_range.mp hj
   have odd : val j%2=1 := by dsimp [val];omega
-  have fm : ∀ i k, position i k < position r 0 → arr i k≠val j := by
+  have fm : ∀ i k, position i k < position r 0 → arr i k ≠ val j := by
     intro i k hl e
     have ilt : i < r := by
       by_contra! inge
@@ -574,11 +574,11 @@ theorem small_if_odd_col {r : ℕ} (oddC : col arr r 0%2=1) (C3 : 3≤col arr r 
     intro hp
     rcases hp.eq_two_or_odd with h|h <;> omega
   have cand : Eligible arr r 0 (val j) := ⟨by dsimp [val];omega,fm,by omega,
-    fun _ => ⟨by change 2≤col arr r 0+val j;omega,nc⟩⟩
+    fun _ => ⟨by change 2 ≤ col arr r 0+val j;omega,nc⟩⟩
   exact ((least r 0).2 cand).trans (by dsimp [val];omega)
 
 theorem no_even_tail (R : ℕ)
-    (tail : ∀ r≥R, arr r 0%2=0 ∧ arr r 0≤2*r+1) : False := by
+    (tail : ∀ r ≥ R, arr r 0%2=0 ∧ arr r 0 ≤ 2*r+1) : False := by
   classical
   let extra := fun j : ℕ => arr 0 (j+2)
   let L := (range (R+2)).sup extra + 1
@@ -593,7 +593,7 @@ theorem no_even_tail (R : ℕ)
       have ub := le_sup (f:=extra) (mem_range.mpr jlt)
       change arr 0 (i-L+2) ≤ (range (R+2)).sup extra at ub
       have past : Past arr (position 0 (i-L+2)+1) := fun a b _ => admissible a b
-      have even : arr 0 (i-L+2)%2≠1 := fun odd => by
+      have even : arr 0 (i-L+2)%2 ≠ 1 := fun odd => by
         have := odd_column past (Nat.lt_succ_self _) odd
         omega
       simp only [g,cell,if_neg h]
@@ -657,7 +657,7 @@ theorem count (s : Finset Nat.Primes) (a : (p : Nat.Primes) → Fin p.val)
     ((range N).filter missing).card ≤ (N / period s + 1) * allowed s := by
   classical
   let S := (range N).filter missing
-  let B (p : s) := {z : Fin p.val.val // z≠a p.val}
+  let B (p : s) := {z : Fin p.val.val // z ≠ a p.val}
   let f (x : S) : Fin (N/period s + 1) × ((p : s) → B p) :=
     (⟨x.val/period s,Nat.lt_succ_of_le (Nat.div_le_div_right (mem_range.mp (mem_filter.mp x.property).1).le)⟩,
      fun p => ⟨⟨x.val%p.val.val,Nat.mod_lt _ p.val.prop.pos⟩,fun e =>
@@ -695,11 +695,11 @@ theorem harmonic_bound (s : Finset Nat.Primes) :
   | empty => simp [allowed,period]
   | @insert a s ha ih =>
     let U := ∑ p ∈ s, (1:ℝ)/(p.val:ℝ)
-    have hU : 0≤U := sum_nonneg (fun p _ => by positivity)
+    have hU : 0 ≤ U := sum_nonneg (fun p _ => by positivity)
     have hpos : 0 < (a.val:ℝ) := by exact_mod_cast a.prop.pos
     have sub : ((a.val-1:ℕ):ℝ)=(a.val:ℝ)-1 := by
       rw [Nat.cast_sub a.prop.one_lt.le,Nat.cast_one]
-    have scalar : (1+((1:ℝ)/a.val+U))*((a.val:ℝ)-1)≤(a.val:ℝ)*(1+U) := by
+    have scalar : (1+((1:ℝ)/a.val+U))*((a.val:ℝ)-1) ≤ (a.val:ℝ)*(1+U) := by
       field_simp
       nlinarith [mul_nonneg hU hpos.le]
     have side := mul_le_mul_of_nonneg_right scalar (Nat.cast_nonneg (α:=ℝ) (allowed s))
@@ -707,7 +707,7 @@ theorem harmonic_bound (s : Finset Nat.Primes) :
     rw [show allowed (insert a s)=(a.val-1)*allowed s by simp [allowed,ha],
         show period (insert a s)=a.val*period s by simp [period,ha],sum_insert ha,
         Nat.cast_mul,Nat.cast_mul,sub]
-    change (1+(1/(a.val:ℝ)+U))*(((a.val:ℝ)-1)*_)≤_
+    change (1+(1/(a.val:ℝ)+U))*(((a.val:ℝ)-1)*_) ≤ _
     rw [←mul_assoc]
     exact side.trans (by simpa only [mul_assoc,U] using scaled)
 
@@ -717,18 +717,18 @@ theorem thin_period (k : ℕ) : ∃ s : Finset Nat.Primes, 2*k*allowed s ≤ per
     by_contra! bounded
     exact Nat.Primes.not_summable_one_div (summable_of_sum_le (fun p => by positivity) bounded)
   have bound := harmonic_bound s
-  have hs' : (2*(k:ℝ))≤1+∑ p ∈ s,(1:ℝ)/p.val := by linarith
+  have hs' : (2*(k:ℝ)) ≤ 1+∑ p ∈ s,(1:ℝ)/p.val := by linarith
   have result := (mul_le_mul_of_nonneg_right hs' (Nat.cast_nonneg (α:=ℝ) (allowed s))).trans bound
   exact ⟨s,by exact_mod_cast result⟩
 
 theorem zero_density (a : (p : Nat.Primes) → Fin p.val) (missing : ℕ → Prop)
     [DecidablePred missing] (avoid : ∀ x, missing x → ∀ p : Nat.Primes, x%p.val ≠ (a p).val)
-    (k : ℕ) : ∃ N, ∀ n≥N, k*((range n).filter missing).card≤n := by
+    (k : ℕ) : ∃ N, ∀ n ≥ N, k*((range n).filter missing).card ≤ n := by
   obtain ⟨s,hs⟩ := thin_period k
   refine ⟨period s,fun n hn => ?_⟩
   let q := n/period s
   have pos : 0 < period s := prod_pos (fun p _ => p.prop.pos)
-  have one : 1≤q := (Nat.le_div_iff_mul_le pos).mpr (by simpa using hn)
+  have one : 1 ≤ q := (Nat.le_div_iff_mul_le pos).mpr (by simpa using hn)
   have base := count s a missing avoid n
   calc k*((range n).filter missing).card
     _ ≤ k*((q+1)*allowed s) := Nat.mul_le_mul_left _ base
@@ -748,9 +748,9 @@ theorem OMA.solution : OMA.R_oeis_a117351_R1.H2 := by
     have := hp.eq_two_or_odd
     change PrimeArray.col PrimeArray.arr r 0 % 2 = 0
     omega
-  · let missing := fun m : ℕ => 0<m ∧ ∀ r c, PrimeArray.arr r c≠m
+  · let missing := fun m : ℕ => 0 < m ∧ ∀ r c, PrimeArray.arr r c ≠ m
     choose a ha using (fun p : Nat.Primes => PrimeArray.represented_class p.val p.prop)
-    have avoid (x : ℕ) (hx : missing x) (p : Nat.Primes) : x%p.val≠(a p).val := by
+    have avoid (x : ℕ) (hx : missing x) (p : Nat.Primes) : x%p.val ≠ (a p).val := by
       intro eq
       obtain ⟨r,c,he⟩ := ha p x hx.1 eq
       exact hx.2 r c he
