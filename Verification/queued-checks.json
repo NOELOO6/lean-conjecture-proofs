@@ -1,306 +1,191 @@
 [
   {
-    "id": "oeis-a396695",
-    "parent": 89013,
-    "statementBlob": "f5a9f29c2e607c3c07b8726fbce371e31c90c0c1",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/765b584502ef4f350928e69a0d8583509d9117f8/statements/oeis-a396695.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/9c12c11de865b28f0da36bacaf106344f07b2ad4/proofs/oeis-a396695.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/9c12c11de865b28f0da36bacaf106344f07b2ad4/proofs/oeis-a396695.lean"
+    "id": "oeis-a227370",
+    "parent": 135569,
+    "statementBlob": "693d2687400570c33b268c8b12e46bab446d41de",
+    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6e9f936f1dbfff0097d86260813345d5b853df09/statements/oeis-a227370.lean",
+    "proofURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/b60687930dc394b2cc8e0c0e5248c7d4c252ef1d/proofs/oeis-a227370.lean",
+    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/b60687930dc394b2cc8e0c0e5248c7d4c252ef1d/proofs/oeis-a227370.lean",
+    "expectedProof": "f6ab7b47bc1c1bd52f3ca050909334f0a022a35e"
   },
   {
-    "id": "oeis-a188288",
-    "parent": 101822,
-    "statementBlob": "d9b86028889ebead560e78b076af88b8bbd257a1",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/1ab83f1956fe6c941fbee0925c2f1a47db844ae0/statements/oeis-a188288.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a188288.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a188288.lean"
+    "id": "oeis-a382868",
+    "parent": 93533,
+    "statementBlob": "2cb5cbbc30164b419934c4b989effb610a1d44f4",
+    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6e9f936f1dbfff0097d86260813345d5b853df09/statements/oeis-a382868.lean",
+    "proofURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/2ad0c1c904efd087e4c2fc8273d0d660cb7c998f/proofs/oeis-a382868.lean",
+    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/2ad0c1c904efd087e4c2fc8273d0d660cb7c998f/proofs/oeis-a382868.lean",
+    "expectedProof": "a15b831d27e7b8ee09ca4d0edea0a64e41248b94"
   },
   {
-    "id": "oeis-a188288",
-    "parent": 96666,
-    "statementBlob": "973912f7e1b6a25b3e2753ca213d6f73e2d4bd31",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6badc7f433ed85a9bd657c7d71d42aa68a469e20/statements/oeis-a188288.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a188288.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a188288.lean"
+    "id": "oeis-a131357",
+    "parent": 91193,
+    "statementBlob": "d9c8c33222defb0a05b4c5f7b8e83a82f3cbda48",
+    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6e9f936f1dbfff0097d86260813345d5b853df09/statements/oeis-a131357.lean",
+    "proofURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/b8c44510283092ba409763ffc2ac2bb5877897c8/proofs/oeis-a131357.lean",
+    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/b8c44510283092ba409763ffc2ac2bb5877897c8/proofs/oeis-a131357.lean",
+    "expectedProof": "aa36f9fb0ca601363d4b384dbe1d7da8d7bc89ee"
   },
   {
-    "id": "oeis-a338042",
-    "parent": 97656,
-    "statementBlob": "eb60617120689a187782967b985e2e8d587a931c",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/905d105f943b2268559dacd256bf8c7f6e4dd47b/statements/oeis-a338042.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a338042.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a338042.lean"
+    "id": "oeis-a261781",
+    "parent": 91180,
+    "statementBlob": "947f6c7f1fcc430f061cb8533a2ff68a0a7e2bf8",
+    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6e9f936f1dbfff0097d86260813345d5b853df09/statements/oeis-a261781.lean",
+    "proofURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb7543376b043ae1d64150dab448138824ae42/proofs/oeis-a261781.lean",
+    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/e4cb7543376b043ae1d64150dab448138824ae42/proofs/oeis-a261781.lean",
+    "expectedProof": "ab48ae7d992cb2e1eecec0a92cd0de5a39912b6a"
   },
   {
-    "id": "oeis-a338043",
-    "parent": 97659,
-    "statementBlob": "630a11d4d96f5379422991462f7564b833006d66",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/b01dc5b1ff4fe13bca65d89445d0dd63b94dad95/statements/oeis-a338043.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a338043.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a338043.lean"
+    "id": "oeis-a369653",
+    "parent": 91167,
+    "statementBlob": "33dacad4806746a576e163dcf12af32443b126ef",
+    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6e9f936f1dbfff0097d86260813345d5b853df09/statements/oeis-a369653.lean",
+    "proofURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/c462686ed2d44359917ee3e9a5a7d4327c5ed080/proofs/oeis-a369653.lean",
+    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/c462686ed2d44359917ee3e9a5a7d4327c5ed080/proofs/oeis-a369653.lean",
+    "expectedProof": "2fe43a32d2ee6bb046878e0983bdd4f40e5d8af8"
   },
   {
-    "id": "oeis-a307804",
-    "parent": 98115,
-    "statementBlob": "868be6940bc1703678f3f9acdfbef2446686dfbf",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/88061aaacd782c358484e046bbc249c20be22285/statements/oeis-a307804.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a307804.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a307804.lean"
+    "id": "oeis-a236401",
+    "parent": 91141,
+    "statementBlob": "3dade2faaec86cd1a468f7173f306b5c36ef3038",
+    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6e9f936f1dbfff0097d86260813345d5b853df09/statements/oeis-a236401.lean",
+    "proofURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/4c65b764ec8c2ea90b124ad5f74112751a8d16a5/proofs/oeis-a236401.lean",
+    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/4c65b764ec8c2ea90b124ad5f74112751a8d16a5/proofs/oeis-a236401.lean",
+    "expectedProof": "b44364b6746bcb2df943091663d3533ac2cc8082"
   },
   {
-    "id": "oeis-a286429",
-    "parent": 100191,
-    "statementBlob": "a081339a9151a2f7616053e5df4f03199dd23dfa",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/009e9f80592e35efa85d222de2ba1565beeac8ae/statements/oeis-a286429.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a286429.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a286429.lean"
+    "id": "oeis-a393870",
+    "parent": 91131,
+    "statementBlob": "4ff43117e713d4375190e91bd985bac7e234deba",
+    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6e9f936f1dbfff0097d86260813345d5b853df09/statements/oeis-a393870.lean",
+    "proofURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/331a890c3b0d205526ab8f98d21c4dade01ff45b/proofs/oeis-a393870.lean",
+    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/331a890c3b0d205526ab8f98d21c4dade01ff45b/proofs/oeis-a393870.lean",
+    "expectedProof": "0fea45888e9cc9d2e2e772297bbd0f720e398508"
   },
   {
-    "id": "oeis-a286430",
-    "parent": 100643,
-    "statementBlob": "106fd03b34dcd361e09a854b6b403e4472058425",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/69f884789ae7584e449d56477352242276300bb0/statements/oeis-a286430.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a286430.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a286430.lean"
+    "id": "oeis-a396563",
+    "parent": 91093,
+    "statementBlob": "7777190bfc974dc5cd55af9fdad7f16de373fc32",
+    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6e9f936f1dbfff0097d86260813345d5b853df09/statements/oeis-a396563.lean",
+    "proofURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/53875ef421e737dd0a9f408e4a8fc5bc9c97932d/proofs/oeis-a396563.lean",
+    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/53875ef421e737dd0a9f408e4a8fc5bc9c97932d/proofs/oeis-a396563.lean",
+    "expectedProof": "1c5ebdb481f813c166663c9e63eb88d852afbed4"
   },
   {
-    "id": "oeis-a285766",
-    "parent": 102602,
-    "statementBlob": "25e9b20b8c0e1d87c396179018a295579bff1901",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/1eeb56e77bca57919554450a3d35e93e872add82/statements/oeis-a285766.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a285766.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a285766.lean"
+    "id": "oeis-a360374",
+    "parent": 79833,
+    "statementBlob": "928b9782d688a124eea1b0a190811d766c27445a",
+    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6e9f936f1dbfff0097d86260813345d5b853df09/statements/oeis-a360374.lean",
+    "proofURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/16880b9e7893e4dc8ded7de9b8ba58200311c113/proofs/oeis-a360374.lean",
+    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/16880b9e7893e4dc8ded7de9b8ba58200311c113/proofs/oeis-a360374.lean",
+    "expectedProof": "0863bc6c8c6947627f87ff4b4be309689f91fb51"
   },
   {
-    "id": "oeis-a294115",
-    "parent": 101012,
-    "statementBlob": "da6e2c31574eb0eaa99984d9dbbfaa30361cc3da",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/9512b8c4c370500bee08878f01218ea362ee51f9/statements/oeis-a294115.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/054d95fcafc426fd13dbb19c13a7075cf88030d1/proofs/oeis-a294115.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/054d95fcafc426fd13dbb19c13a7075cf88030d1/proofs/oeis-a294115.lean"
+    "id": "oeis-a332938",
+    "parent": 79826,
+    "statementBlob": "ee28ccd6ef9aa03ca6c24359bd8e9467e1e204d3",
+    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6e9f936f1dbfff0097d86260813345d5b853df09/statements/oeis-a332938.lean",
+    "proofURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/cb5ab9f5e91b5f52fcadd03593123032b2d77599/proofs/oeis-a332938.lean",
+    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/cb5ab9f5e91b5f52fcadd03593123032b2d77599/proofs/oeis-a332938.lean",
+    "expectedProof": "e9f58dbb496a646af11279e73fe3532df56013f2"
   },
   {
-    "id": "oeis-a294115",
-    "parent": 100631,
-    "statementBlob": "cf55816100589c61d45012ab924adc7fb53617c7",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/cd87ab90cee57415960a9cdf3281746190027563/statements/oeis-a294115.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/054d95fcafc426fd13dbb19c13a7075cf88030d1/proofs/oeis-a294115.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/054d95fcafc426fd13dbb19c13a7075cf88030d1/proofs/oeis-a294115.lean"
+    "id": "oeis-a372710",
+    "parent": 73507,
+    "statementBlob": "72e1f45b015462ae3a56fa149abda2b7472adb47",
+    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6e9f936f1dbfff0097d86260813345d5b853df09/statements/oeis-a372710.lean",
+    "proofURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/ca24c02c1ec8f17941e2c3a9a7455c22606aef4a/proofs/oeis-a372710.lean",
+    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/ca24c02c1ec8f17941e2c3a9a7455c22606aef4a/proofs/oeis-a372710.lean",
+    "expectedProof": "fedc48a8697cdcb216b2ee7db45923644325487f"
   },
   {
-    "id": "oeis-a295607",
-    "parent": 102081,
-    "statementBlob": "a35e835a44f98a91013b69c1c4d0e3909837865b",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e695b66fd5609cb7a0e38c3d7a41d8fbbb32c67f/statements/oeis-a295607.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/6bdfd5516e2176b3dc3d439f3c3f52e6d3c5d12e/proofs/oeis-a295607.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/6bdfd5516e2176b3dc3d439f3c3f52e6d3c5d12e/proofs/oeis-a295607.lean"
+    "id": "oeis-a387631",
+    "parent": 71120,
+    "statementBlob": "33e808b5bce7f5e5b71cdf9de54460493ee1d294",
+    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6e9f936f1dbfff0097d86260813345d5b853df09/statements/oeis-a387631.lean",
+    "proofURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/b46c4d1f362d8bc2095056fb9d1c5edadf72e2c0/proofs/oeis-a387631.lean",
+    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/b46c4d1f362d8bc2095056fb9d1c5edadf72e2c0/proofs/oeis-a387631.lean",
+    "expectedProof": "1537032fec66b95f7343793026939f7799bdcefc"
   },
   {
-    "id": "oeis-a295607",
-    "parent": 101318,
-    "statementBlob": "4fdbc698d2465b01a75d6c54cd17268bcda3cd1e",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/eb92d5096654347a153517cbe296e7520df1f513/statements/oeis-a295607.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/6bdfd5516e2176b3dc3d439f3c3f52e6d3c5d12e/proofs/oeis-a295607.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/6bdfd5516e2176b3dc3d439f3c3f52e6d3c5d12e/proofs/oeis-a295607.lean"
+    "id": "oeis-a284386",
+    "parent": 71109,
+    "statementBlob": "97b9ae365e681617dcae226a96910d5df2764413",
+    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6e9f936f1dbfff0097d86260813345d5b853df09/statements/oeis-a284386.lean",
+    "proofURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/39b8b8d74c85b52867763b8b4b26292b2e221fcb/proofs/oeis-a284386.lean",
+    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/39b8b8d74c85b52867763b8b4b26292b2e221fcb/proofs/oeis-a284386.lean",
+    "expectedProof": "65edbcc833c4398c693b8dc7d1ad5538a78c3ce0"
   },
   {
-    "id": "oeis-a232434",
-    "parent": 88927,
-    "statementBlob": "1da0a42b177bf88edc2f264e2a2dd651a8411663",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/74cfbf499ba74965fbfc8a3a8fdf627524cc8b57/statements/oeis-a232434.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/d25f5106597fc246142d193fbf0753ea2fea0056/proofs/oeis-a232434.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/d25f5106597fc246142d193fbf0753ea2fea0056/proofs/oeis-a232434.lean"
+    "id": "oeis-a376239",
+    "parent": 68791,
+    "statementBlob": "a9d2f5b8cb94dda2a05ab2da8c4056e08fe5d8d6",
+    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6e9f936f1dbfff0097d86260813345d5b853df09/statements/oeis-a376239.lean",
+    "proofURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e7c113df5ba3735eb69200e86a7f1ec68d2ad5f0/proofs/oeis-a376239.lean",
+    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/e7c113df5ba3735eb69200e86a7f1ec68d2ad5f0/proofs/oeis-a376239.lean",
+    "expectedProof": "70e58abce7473e96a09a92b448cf94b905b03689"
   },
   {
-    "id": "oeis-a331905",
-    "parent": 102573,
-    "statementBlob": "6819444b2b11c81d196e6183f8e6b937eeca95ea",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/14357f954242083559ef34afed7e44e5cd2d7a51/statements/oeis-a331905.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a331905.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a331905.lean"
+    "id": "oeis-a356015",
+    "parent": 66742,
+    "statementBlob": "8f2cb45e29f9990c154aeff6fbdf793b09721707",
+    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6e9f936f1dbfff0097d86260813345d5b853df09/statements/oeis-a356015.lean",
+    "proofURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/8c5f2c523d4741a5621abe436210d886f7178a4e/proofs/oeis-a356015.lean",
+    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/8c5f2c523d4741a5621abe436210d886f7178a4e/proofs/oeis-a356015.lean",
+    "expectedProof": "8ab7d46475ccdb28909a7140071a25d9ae621749"
   },
   {
-    "id": "oeis-a331905",
-    "parent": 103949,
-    "statementBlob": "034a1632fafa6fddb34483c488f4adc223fc159d",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/193ddd2734bfd56bb5f2ef9495fd8d1f38454f5e/statements/oeis-a331905.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a331905.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a331905.lean"
+    "id": "oeis-a372527",
+    "parent": 64429,
+    "statementBlob": "1fe5f8d2be2c84912818a53c2b8e58e10664200d",
+    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6e9f936f1dbfff0097d86260813345d5b853df09/statements/oeis-a372527.lean",
+    "proofURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/d7918087cb79188893bf24aeda931ed52ed521ff/proofs/oeis-a372527.lean",
+    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/d7918087cb79188893bf24aeda931ed52ed521ff/proofs/oeis-a372527.lean",
+    "expectedProof": "229d3a514b5fee8e386e0724cecd6e3ee3c9ee11"
   },
   {
-    "id": "oeis-a117414",
-    "parent": 100757,
-    "statementBlob": "0fb1d2108de01f6a6c8f177428ee8b074336ebd7",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/0e7e9723bccabf675fe1c86a531c52a9182d90eb/statements/oeis-a117414.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a117414.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a117414.lean"
+    "id": "oeis-a052870",
+    "parent": 62107,
+    "statementBlob": "160d96aca434c76e936cde9fc4cd9734731859cd",
+    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6e9f936f1dbfff0097d86260813345d5b853df09/statements/oeis-a052870.lean",
+    "proofURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/1a3f432cc60676fb90ae185b8118fd8c0f164ac4/proofs/oeis-a052870.lean",
+    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/1a3f432cc60676fb90ae185b8118fd8c0f164ac4/proofs/oeis-a052870.lean",
+    "expectedProof": "1e3c12fff43366e10477b030a64581a57e40fc5b"
   },
   {
-    "id": "oeis-a117414",
-    "parent": 109065,
-    "statementBlob": "0fb1d2108de01f6a6c8f177428ee8b074336ebd7",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/678e5eb209bfba6be81deae5c0425d15c6aa2ba7/statements/oeis-a117414.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a117414.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/25a02bd457e3f47286d76d6ee28f8417122a6d39/proofs/oeis-a117414.lean"
+    "id": "oeis-a352654",
+    "parent": 50680,
+    "statementBlob": "49bea9111430919012903d7bec43987bca7ed87d",
+    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6e9f936f1dbfff0097d86260813345d5b853df09/statements/oeis-a352654.lean",
+    "proofURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4665a0d8e92cab2664f815b844d67ece3f6e06c/proofs/oeis-a352654.lean",
+    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/e4665a0d8e92cab2664f815b844d67ece3f6e06c/proofs/oeis-a352654.lean",
+    "expectedProof": "b93033ca0063f709d3d3d63433358eba103f07d7"
   },
   {
-    "id": "oeis-a357097",
-    "parent": 105786,
-    "statementBlob": "6d5f301d9a50dea8afbcab50cc6f809519749a71",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/adacf79be0f1127a1ff8f95248e368418e3d3b63/statements/oeis-a357097.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/5247eaea11e27a431a956e7df53a9af0a138ecad/proofs/oeis-a357097.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/5247eaea11e27a431a956e7df53a9af0a138ecad/proofs/oeis-a357097.lean"
+    "id": "oeis-a007052",
+    "parent": 48986,
+    "statementBlob": "830c6733dd5a868d2973be1b3eb63c625cfcdab6",
+    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6e9f936f1dbfff0097d86260813345d5b853df09/statements/oeis-a007052.lean",
+    "proofURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/be2fbc63df38e1d67508c9c8e08d4ef8b3b2e0e6/proofs/oeis-a007052.lean",
+    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/be2fbc63df38e1d67508c9c8e08d4ef8b3b2e0e6/proofs/oeis-a007052.lean",
+    "expectedProof": "c4c21a5828d03e37853be870954cbd38390c509d"
   },
   {
-    "id": "oeis-a192062",
-    "parent": 107853,
-    "statementBlob": "e9ed507ac585aaac4f0d14ca4abfe839f38b94df",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/70ec82d552eb50f6e3c8fc55127b511726fd2c47/statements/oeis-a192062.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/2e4bf07e4e45619e41a03c2b2cc01472af78cb87/proofs/oeis-a192062.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/2e4bf07e4e45619e41a03c2b2cc01472af78cb87/proofs/oeis-a192062.lean"
+    "id": "oeis-a204573",
+    "parent": 42507,
+    "statementBlob": "e8d36a518f1387193ecd0d2137b5cc76cd67c857",
+    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6e9f936f1dbfff0097d86260813345d5b853df09/statements/oeis-a204573.lean",
+    "proofURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/d0ae376cb81404dda95ef69ed63bd1e7517ea479/proofs/oeis-a204573.lean",
+    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/d0ae376cb81404dda95ef69ed63bd1e7517ea479/proofs/oeis-a204573.lean",
+    "expectedProof": "1e147dbb4918cf8612864d0c8a3588f39f93807e"
   },
   {
-    "id": "oeis-a397059",
-    "parent": 108259,
-    "statementBlob": "a358a5c92cc4eefda932f098d1b19fd4d5f2009d",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/dfacc845526b54206ae8948959ffa5c44649fe7c/statements/oeis-a397059.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/6bb98e897012040be8a77e0a86293174e37f9c27/proofs/oeis-a397059.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/6bb98e897012040be8a77e0a86293174e37f9c27/proofs/oeis-a397059.lean"
-  },
-  {
-    "id": "oeis-a121254",
-    "parent": 109733,
-    "statementBlob": "ca4c1f4e8e2b0685f1084a33c4564b3ed6ee5cef",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6dfa354a31504de5d4709e6c94f8483d921f0815/statements/oeis-a121254.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/3cbfd8bd1de36d8a1702b65c7f09b67cb9cae47a/proofs/oeis-a121254.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/3cbfd8bd1de36d8a1702b65c7f09b67cb9cae47a/proofs/oeis-a121254.lean"
-  },
-  {
-    "id": "oeis-a121255",
-    "parent": 109822,
-    "statementBlob": "ac5686540a411b4d4e89e5affc643cd3286179b7",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/8fb0872c2b4cab22b4d667566cebdbc93fda6293/statements/oeis-a121255.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/f84e3618a5891697a6484c069aba9e4cb35c9b9a/proofs/oeis-a121255.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/f84e3618a5891697a6484c069aba9e4cb35c9b9a/proofs/oeis-a121255.lean"
-  },
-  {
-    "id": "oeis-a354387",
-    "parent": 110114,
-    "statementBlob": "06908cb8289362b85eb99364a575d02db91b77e1",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/b2214a0c401bd3dbf837db6abdf2b7ff73b3da16/statements/oeis-a354387.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/fdb53e7fd0fed80b57aaf5006647f1cc18b551e1/proofs/oeis-a354387.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/fdb53e7fd0fed80b57aaf5006647f1cc18b551e1/proofs/oeis-a354387.lean"
-  },
-  {
-    "id": "oeis-a399306",
-    "parent": 89015,
-    "statementBlob": "b95c8543d4b31df4105614ce747a37a4a6ccfb70",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/a6a7e2e654714e83714701bc8aef32acb8f6cb1b/statements/oeis-a399306.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/e3103cfb6cbf976658b9b28367a26e729c274357/proofs/oeis-a399306.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/e3103cfb6cbf976658b9b28367a26e729c274357/proofs/oeis-a399306.lean"
-  },
-  {
-    "id": "oeis-a022344",
-    "parent": 114455,
-    "statementBlob": "9e31afd86fe6b4606776068a7b9b89fd8dbed311",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/4274cac48fd0920e6e4fc3788ad046ebb6752704/statements/oeis-a022344.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/477a1790603e6a5b90e0b4284d712becf97e75ac/proofs/oeis-a022344.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/477a1790603e6a5b90e0b4284d712becf97e75ac/proofs/oeis-a022344.lean"
-  },
-  {
-    "id": "oeis-a185726",
-    "parent": 117837,
-    "statementBlob": "7fe43b3ebfc15d1204d1c5144d1a553394244286",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/0dd014fd111ffc95b77b6f78330db8c50588364d/statements/oeis-a185726.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/7f860affc2b1d7a30adaf783a43d72a769082274/proofs/oeis-a185726.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/7f860affc2b1d7a30adaf783a43d72a769082274/proofs/oeis-a185726.lean"
-  },
-  {
-    "id": "oeis-a333086",
-    "parent": 119713,
-    "statementBlob": "54858b51d9bc67b656b579cd41a8d0bdfd9452e7",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/8ff42d7d76ce3b305a5400cccaa705a995287e20/statements/oeis-a333086.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/48f8a17b27f493c4203f4e039348150df4c22b2c/proofs/oeis-a333086.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/48f8a17b27f493c4203f4e039348150df4c22b2c/proofs/oeis-a333086.lean"
-  },
-  {
-    "id": "oeis-a167154",
-    "parent": 121180,
-    "statementBlob": "2c703aab493fe8fa8659a7a51f70381b73e913b6",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/7f5a10106025ebeb118a881bf4299207afc6303e/statements/oeis-a167154.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/fc06d5764ce8bf5f39976e7c73703a88a54a54dc/proofs/oeis-a167154.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/fc06d5764ce8bf5f39976e7c73703a88a54a54dc/proofs/oeis-a167154.lean"
-  },
-  {
-    "id": "mo-437509",
-    "parent": 118468,
-    "statementBlob": "4face52d19972d64cd4f0f61e980c5fd841b561f",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/cc08a974b45ff8db1297009d31559e259710229d/statements/mo-437509.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/e6a663cb74116dc6867d8d69dee53954c5def034/proofs/mo-437509.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/e6a663cb74116dc6867d8d69dee53954c5def034/proofs/mo-437509.lean"
-  },
-  {
-    "id": "mo-403711",
-    "parent": 118525,
-    "statementBlob": "521ac0d765486356fefb7c509778b75cc32fb31d",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/7b38438af1cc0c10a7a205077f6d4c3dd358d112/statements/mo-403711.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/f9f79092019ed09d148f7a216c0eb8eba084aad9/proofs/mo-403711.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/f9f79092019ed09d148f7a216c0eb8eba084aad9/proofs/mo-403711.lean"
-  },
-  {
-    "id": "mo-474166",
-    "parent": 122533,
-    "statementBlob": "db929d416f787e09db03839d77b3dd6295eee889",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/3f7a0ec6de981ff6cbe241d11fc2d518381297f3/statements/mo-474166.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/e3b84c789519d2bc7238a543d354f8b20ebf940d/proofs/mo-474166.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/e3b84c789519d2bc7238a543d354f8b20ebf940d/proofs/mo-474166.lean"
-  },
-  {
-    "id": "mo-471139",
-    "parent": 131889,
-    "statementBlob": "79d4aef55a43edbfccefa1be5c59cf5ff5095827",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/fc649d4d846d8aea35de5449e27cfce1786d7cf3/statements/mo-471139.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/5cfb576fddcaaab1f0feb061c9bb022b9bccc2ce/proofs/mo-471139.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/5cfb576fddcaaab1f0feb061c9bb022b9bccc2ce/proofs/mo-471139.lean"
-  },
-  {
-    "id": "mo-414165",
-    "parent": 114786,
-    "statementBlob": "6745306cb5fb5733a22d0fcbc8fdee76278348e7",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/09a1a0de2ad8f416c29d89dc8d8331c49812a865/statements/mo-414165.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/fb118e4d99d83822d1c9ad7a0789fe3b8fe3e280/proofs/mo-414165.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/fb118e4d99d83822d1c9ad7a0789fe3b8fe3e280/proofs/mo-414165.lean"
-  },
-  {
-    "id": "mo-474865",
-    "parent": 113558,
-    "statementBlob": "e5ca2c6f5b1b66153b803cd20b521931b012c9d3",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/c25eac08b22cc56689efdc5dd287b2b89461ebd0/statements/mo-474865.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/b9d577ad7ec6baf797cda24098d674d38b0e0c6c/proofs/mo-474865.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/b9d577ad7ec6baf797cda24098d674d38b0e0c6c/proofs/mo-474865.lean"
-  },
-  {
-    "id": "mo-490937",
-    "parent": 134434,
-    "statementBlob": "b7722a36674754051538bb7427c483e662694b18",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/0278e4ab1e3bf54e8101c6139f243951611a0cfc/statements/mo-490937.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/e6ea482796f358ad1de48e896de1d15401d11037/proofs/mo-490937.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/e6ea482796f358ad1de48e896de1d15401d11037/proofs/mo-490937.lean"
-  },
-  {
-    "id": "mo-437447",
-    "parent": 120669,
-    "statementBlob": "f2d9224c27b4073076b49e6c6deb0e9f0a43736a",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/87baa28982eec463b8e64ae1cc9208c73476ade8/statements/mo-437447.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/097424fc0cc81a2c0607b542f5f369bc65d7ef14/proofs/mo-437447.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/097424fc0cc81a2c0607b542f5f369bc65d7ef14/proofs/mo-437447.lean"
-  },
-  {
-    "id": "mo-437447",
-    "parent": 114294,
-    "statementBlob": "73b85e285c8c4f21f191ae43bd28d852bc95cce5",
-    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/7236a40428a13c4927b764fa7fe4d5f169fb16b0/statements/mo-437447.lean",
-    "proofURL": "https://raw.githubusercontent.com/NOELOO6/open-math-agents/097424fc0cc81a2c0607b542f5f369bc65d7ef14/proofs/mo-437447.lean",
-    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/097424fc0cc81a2c0607b542f5f369bc65d7ef14/proofs/mo-437447.lean"
+    "id": "oeis-a080894",
+    "parent": 42501,
+    "statementBlob": "f6e43db7ec07a206ca5b890f070f4b37d34d1224",
+    "statementURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6e9f936f1dbfff0097d86260813345d5b853df09/statements/oeis-a080894.lean",
+    "proofURL": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/3666b29209f3ddab828936efba01ffd23591b4c6/proofs/oeis-a080894.lean",
+    "publicProof": "https://github.com/NOELOO6/open-math-agents/blob/3666b29209f3ddab828936efba01ffd23591b4c6/proofs/oeis-a080894.lean",
+    "expectedProof": "5e0bac21820c2379fa2c7900f69701f5012b43d5"
   }
 ]

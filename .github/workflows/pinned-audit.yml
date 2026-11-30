@@ -7,7 +7,7 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,30 +36,10 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib
-      - name: Verify oeis-a360753
-        if: always() && !cancelled()
-        working-directory: oma
-        run: |
-          mkdir -p statements reductions proofs
-          cp ../Verification/statements/oeis-a360753.lean statements/oeis-a360753.lean
-          cp ../Verification/proofs/oeis-a360753.lean proofs/oeis-a360753.lean
-          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
-          result=0
-          tools/check.sh proofs/oeis-a360753.lean /tmp/oeis-a360753.json || result=$?
-          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a360753.json | head -110
-          exit "$result"
-      - name: Verify proposed statement oeis-a360753
-        if: always() && !cancelled()
-        working-directory: oma
-        run: |
-          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
-          result=0
-          tools/check.sh statements/oeis-a360753.lean /tmp/oeis-a360753-parent.json || result=$?
-          jq -c '{file,verdict,reason}' /tmp/oeis-a360753-parent.json
-          exit "$result"
-      - name: Retain complete checker verdicts
-        if: always()
+      - name: Check pending statement and proof pairs
+        run: python3 Verification/check_queued_remote.py
+      - name: Save certificate receipts
         uses: actions/upload-artifact@v4
         with:
-          name: recognition-transfer-verdicts
-          path: /tmp/oeis-*.json
+          name: replacement-proof-verdicts
+          path: queued-verdicts.json
