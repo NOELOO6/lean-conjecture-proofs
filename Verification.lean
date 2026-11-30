@@ -19,7 +19,7 @@ structure Enclosure where
   let hi := x.upper*y.upper
   let shift := hi.log2-128
   let power := 2^shift
-  ⟨x.lower*y.lower/power, hi/power+1, shift+x.scale+y.scale⟩
+  ⟨x.lower*y.lower/power, (if power=1 then hi else hi/power+1), shift+x.scale+y.scale⟩
 
  theorem valid_times {x y : Enclosure} {a b : ℕ} (hx : x.valid a) (hy : y.valid b) :
     (times x y).valid (a*b) := by
@@ -28,7 +28,7 @@ structure Enclosure where
   have hp : 0 < p := by dsimp [p]; positivity
   have he : 2^(s+x.scale+y.scale) = p*2^x.scale*2^y.scale := by rw [pow_add,pow_add]
   change x.lower*y.lower/p * 2^(s+x.scale+y.scale) ≤ a*b ∧
-    a*b ≤ (x.upper*y.upper/p+1) * 2^(s+x.scale+y.scale)
+    a*b ≤ (if p=1 then x.upper*y.upper else x.upper*y.upper/p+1) * 2^(s+x.scale+y.scale)
   rw [he]
   constructor
   · calc
@@ -36,16 +36,18 @@ structure Enclosure where
       _ ≤ (x.lower*y.lower)*(2^x.scale*2^y.scale) := Nat.mul_le_mul_right _ (Nat.div_mul_le_self _ _)
       _ = (x.lower*2^x.scale)*(y.lower*2^y.scale) := by ring
       _ ≤ a*b := Nat.mul_le_mul hx.1 hy.1
-  · have hquot : x.upper*y.upper ≤ (x.upper*y.upper/p+1)*p := by
-      have hmod := Nat.mod_lt (x.upper*y.upper) hp
-      have hsum := Nat.mod_add_div (x.upper*y.upper) p
-      rw [Nat.mul_comm p _] at hsum
-      rw [Nat.add_mul]
-      omega
+  · have hquot : x.upper*y.upper ≤ (if p=1 then x.upper*y.upper else x.upper*y.upper/p+1)*p := by
+      split_ifs with heq
+      · simp [heq]
+      · have hmod := Nat.mod_lt (x.upper*y.upper) hp
+        have hsum := Nat.mod_add_div (x.upper*y.upper) p
+        rw [Nat.mul_comm p _] at hsum
+        rw [Nat.add_mul]
+        omega
     calc
       _ ≤ (x.upper*2^x.scale)*(y.upper*2^y.scale) := Nat.mul_le_mul hx.2 hy.2
       _ = (x.upper*y.upper)*(2^x.scale*2^y.scale) := by ring
-      _ ≤ ((x.upper*y.upper/p+1)*p)*(2^x.scale*2^y.scale) := Nat.mul_le_mul_right _ hquot
+      _ ≤ ((if p=1 then x.upper*y.upper else x.upper*y.upper/p+1)*p)*(2^x.scale*2^y.scale) := Nat.mul_le_mul_right _ hquot
       _ = _ := by ring
 
  def powerBoundsAux (a : ℕ) : ℕ → ℕ → Enclosure
