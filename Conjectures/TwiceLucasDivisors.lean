@@ -1,0 +1,169 @@
+import Mathlib
+
+/-!
+# A330777: numbers k such that k and Lucas(k) have the same number of divisors
+
+Source: https://oeis.org/A330777
+Credit: @jarrettbranch
+
+A330777 lists the numbers `k` such that `k` and the Lucas number `Lucas(k)` have the same number of
+divisors: `1, 2, 5, 7, 10, 11, 13, 14, 17, 19, 24, ...`. The entry records:
+*Conjecture: all terms are of the form 2^k*p for k >= 0 and p prime.*
+
+Conventions:
+* The Lucas numbers are `L(0) = 2`, `L(1) = 1`, `L(n+2) = L(n+1) + L(n)` (A000032). The number of
+  divisors is `(Nat.divisors n).card`.
+* The first term `1` (`d(1) = d(L(1)) = 1`) is not of the form `2^j * p`. The conjecture is about
+  the terms after it, so `main` states it for terms `k ≥ 2`. All the other listed terms fit, e.g.
+  `24 = 2^3 * 3` and `40 = 2^3 * 5`.
+-/
+
+namespace OMA.S_oeis_a330777
+
+/-- The Lucas numbers: `L(0) = 2`, `L(1) = 1`, `L(n+2) = L(n+1) + L(n)`. -/
+def lucas : ℕ → ℕ
+  | 0 => 2
+  | 1 => 1
+  | n + 2 => lucas (n + 1) + lucas n
+
+/-- The terms of A330777: `k ≥ 1` with as many divisors as `Lucas(k)`. -/
+def terms : Set ℕ := {k | 1 ≤ k ∧ (Nat.divisors k).card = (Nat.divisors (lucas k)).card}
+
+end OMA.S_oeis_a330777
+
+namespace LucasDivisorCount
+open OMA.S_oeis_a330777
+open scoped goldenRatio
+
+private theorem positive (n : ℕ) : 0 < lucas n := by
+  induction n using Nat.twoStepInduction with
+  | zero => decide
+  | one => decide
+  | more n ih jh => change 0 < lucas (n+1)+lucas n; omega
+
+private theorem rising : StrictMono (fun n => lucas (n+1)) := by
+  apply strictMono_nat_of_lt_succ
+  intro n
+  change lucas (n+1) < lucas (n+1)+lucas n
+  exact Nat.lt_add_of_pos_right (positive n)
+
+private theorem rise {a b : ℕ} (a1 : 1 ≤ a) (ab : a < b) : lucas a < lucas b := by
+  obtain ⟨x,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show a ≠ 0 by omega)
+  obtain ⟨y,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show b ≠ 0 by omega)
+  exact rising (by omega : x < y)
+
+private theorem gap {a b : ℕ} (ab : a+2 ≤ b) : lucas a < lucas b := by
+  by_cases h : a=0
+  · subst a
+    rcases Nat.eq_or_lt_of_le ab with e|e
+    · subst b; decide
+    · exact (by decide : lucas 0 < lucas 2).trans (rise (by decide) e)
+  · exact rise (by omega) (by omega)
+
+private theorem binet (n : ℕ) : (lucas n : ℝ) = φ^n+ψ^n := by
+  induction n using Nat.twoStepInduction with
+  | zero => norm_num [lucas]
+  | one => simpa [lucas] using Real.goldenRatio_add_goldenConj.symm
+  | more n ih jh =>
+    change ((lucas (n+1)+lucas n : ℕ) : ℝ) = _
+    rw [Nat.cast_add, jh, ih, pow_add φ n 2, pow_add ψ n 2, Real.goldenRatio_sq,
+      Real.goldenConj_sq, pow_succ φ n, pow_succ ψ n]
+    ring
+
+end LucasDivisorCount
+
+namespace TwiceLucas
+
+open OMA.S_oeis_a330777
+open scoped goldenRatio
+
+private theorem even_product (a r : ℕ) (ha : Even a) :
+    lucas a * lucas (a+r) = lucas (a+a+r) + lucas r := by
+  have cross : φ^a*ψ^a = 1 := by rw [← mul_pow, Real.goldenRatio_mul_goldenConj, ha.neg_one_pow]
+  have alg : (lucas a : ℝ)*(lucas (a+r) : ℝ) = (lucas (a+a+r) : ℝ)+(lucas r : ℝ) := by
+    simp only [LucasDivisorCount.binet, pow_add]
+    linear_combination (φ^r+ψ^r)*cross
+  exact_mod_cast alg
+
+private theorem odd_multiple (a k : ℕ) (ha : Even a) : lucas a ∣ lucas ((2*k+1)*a) := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    let r := (2*k+1)*a
+    have idx : (2*(k+1)+1)*a = a+a+r := by dsimp [r]; ring
+    have mult := even_product a r ha
+    rw [idx]
+    apply (Nat.dvd_add_iff_left ih).mp
+    rw [←mult]
+    exact dvd_mul_right _ _
+
+private theorem even_index_map {d m : ℕ} (hm : Odd m) (h : d ∣ m) :
+    lucas (2*d) ∣ lucas (2*m) := by
+  obtain ⟨v,rfl⟩ := h
+  obtain ⟨k,hk⟩ := (Nat.odd_mul.mp hm).2
+  rw [hk,show 2*(d*(2*k+1))=(2*k+1)*(2*d) by ring]
+  exact odd_multiple _ _ ⟨d,by omega⟩
+
+private theorem separated (j : ℕ) (jp : 1 ≤ j) : 3*lucas j < lucas (j+4) := by
+  have lt := LucasDivisorCount.rise jp (by omega : j < j+1)
+  change 3*lucas j < (lucas (j+1)+lucas j+lucas (j+1))+(lucas (j+1)+lucas j)
+  omega
+
+private theorem square_small {e m : ℕ} (hm : Odd m) (he : e ∈ m.properDivisors) :
+    lucas (2*e)*lucas (2*e) < lucas (2*m) := by
+  obtain ⟨hd,lt⟩ := Nat.mem_properDivisors.mp he
+  have hp := Nat.pos_of_mem_properDivisors he
+  obtain ⟨q,hq⟩ := hd
+  have oq := (Nat.odd_mul.mp (hq ▸ hm : Odd (e*q))).2
+  have qbig : 3 ≤ q := by
+    obtain ⟨v,hv⟩ := oq
+    by_contra! hsmall
+    have : q=1 := by omega
+    simp [hq,this] at lt
+  have bound : e*3 ≤ m := hq ▸ Nat.mul_le_mul_left e qbig
+  have prod := even_product (2*e) 0 ⟨e,by omega⟩
+  simp only [Nat.add_zero,show lucas 0=2 by rfl] at prod
+  have l := LucasDivisorCount.rise (show 1 ≤ 2*e+2*e+2 by omega)
+    (show 2*e+2*e+2 < 2*m+1 by omega)
+  have above : lucas (2*e+2*e)+2 < lucas (2*e+2*e+2) := by
+    change lucas (2*e+2*e)+2 < lucas (2*e+2*e+1)+lucas (2*e+2*e)
+    have v := LucasDivisorCount.rise (a:=2) (by decide) (by omega : 2 < 2*e+2*e+1)
+    have c : lucas 2=3 := rfl
+    omega
+  rcases Nat.eq_or_lt_of_le (show 2*e+2*e+2 ≤ 2*m by omega) with h|h
+  · rwa [prod,←h]
+  · exact prod.trans_lt (above.trans (LucasDivisorCount.rise (by omega) h))
+
+private theorem reflect {N : ℕ} (hN : 0 < N) (s : Finset ℕ)
+    (mem : s ⊆ N.divisors) (small : ∀ x ∈ s, x*x < N) :
+    2*s.card ≤ N.divisors.card := by
+  let f := fun x => N/x
+  have hd (x : ℕ) (hx : x ∈ s) : x ∣ N := (Nat.mem_divisors.mp (mem hx)).1
+  have inv (x : ℕ) (hx : x ∈ s) : N/(f x)=x := Nat.div_div_self (hd x hx) hN.ne'
+  have inj : Set.InjOn f (↑s) := by
+    intro x hx y hy h
+    calc x = N/(f x) := (inv x hx).symm
+         _ = N/(f y) := by rw [h]
+         _ = y := inv y hy
+  have disj : Disjoint s (s.image f) := by
+    apply Finset.disjoint_left.mpr
+    intro x hx hx'
+    obtain ⟨y,hy,rfl⟩ := Finset.mem_image.mp hx'
+    have ex : f y*y=N := Nat.div_mul_cancel (hd y hy)
+    have a := small y hy
+    have b := small _ hx
+    rcases le_total (f y) y with h|h
+    · have v := Nat.mul_le_mul_right y h; omega
+    · have v := Nat.mul_le_mul_left (f y) h; omega
+  have sub : s ∪ s.image f ⊆ N.divisors := by
+    intro x hx
+    rcases Finset.mem_union.mp hx with h|h
+    · exact mem h
+    · obtain ⟨v,hv,rfl⟩ := Finset.mem_image.mp h
+      exact Nat.mem_divisors.mpr ⟨Nat.div_dvd_of_dvd (hd v hv),hN.ne'⟩
+  have count := Finset.card_le_card sub
+  rw [Finset.card_union_of_disjoint disj, Finset.card_image_of_injOn inj] at count
+  omega
+
+
+end TwiceLucas
