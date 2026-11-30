@@ -33,13 +33,13 @@ lemma rows_valid (v3 old : ℕ → ℕ) (A : ℕ) :
     by_cases h : k=A+2
     · subst k
       have hh := hi (A+2) (by omega) le_rfl
-      change Function.update _ (A+2) (aggregate (jStep v3 (rows v3 old A) (A+2)).1 (A+2)) (A+2) = _
+      change Function.update (rows v3 old A).2.1 (A+2) (aggregate (jStep v3 (rows v3 old A) (A+2)).1 (A+2)) (A+2) = _
       simpa using hh
-    · change Function.update _ (A+2) _ k = _
+    · change Function.update (rows v3 old A).2.1 (A+2) _ k = _
       rw [Function.update_of_ne h]
       exact ih.2 k hl (by omega)
 
-lemma kernel_congr {x y : ℕ → ℕ} {m : ℕ} (h : ∀ i, i≤m → x i = y i) :
+lemma kernel_congr {x y : ℕ → ℕ} {m : ℕ} (h : ∀ (i : ℕ), (i ≤ m) → x i = y i) :
     kernel x m 0 = kernel y m 0 := by
   simp only [kernel,Nat.zero_add]
   exact sum_congr rfl fun i hi => by rw [h i (by have := mem_range.mp hi;omega)]
@@ -57,7 +57,7 @@ lemma rows_output (v3 old : ℕ → ℕ) (A : ℕ) (hA : 0<A) :
   obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hA.ne'
   rw [rows_succ]
   let v := (jStep v3 (rows v3 old k) (k+2)).1
-  change (∑ s ∈ Icc 1 (k+2),v s)+(k+1)*v 2 = Function.update _ (k+2) (aggregate v (k+2)) (k+2)
+  change (∑ s ∈ Icc 1 (k+2),v s)+(k+1)*v 2 = Function.update (rows v3 old k).2.1 (k+2) (aggregate v (k+2)) (k+2)
   rw [Function.update_self]
   unfold aggregate
   simp only [←interval_eq]

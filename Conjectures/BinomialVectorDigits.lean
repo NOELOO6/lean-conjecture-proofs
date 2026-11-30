@@ -24,7 +24,10 @@ theorem vals_spec (f n : ℕ) (hn : n ≤ f) :
     (vals f n).Pairwise (· ≤ ·) ∧
     (∀ e ∈ vals f n, padicValNat 2 n ≤ e) := by
   induction f generalizing n with
-  | zero => have : n=0 := by omega; subst n; simp [vals]
+  | zero =>
+    have : n=0 := by omega
+    subst n
+    simp [vals]
   | succ f ih =>
     by_cases hz : n=0
     · subst n;simp [vals_zero]
