@@ -15,7 +15,7 @@ private theorem power_form (k : ℕ) : ∃ r : ℕ, 10^(3+k)=90*r+10 := by
 private theorem enumerate
   (incl : ∀ k : ℕ, let t:=10^(3+k)
     P ((t+2)/6) ∧ P ((t+2)/3) ∧ P ((2*t+1)/3) ∧ P t ∧ P (t+1))
-  (exhaust : ∀ m : ℕ, 167≤m → P m → ∃ k : ℕ, let t:=10^(3+k)
+  (exhaust : ∀ m : ℕ, 167 ≤ m → P m → ∃ k : ℕ, let t:=10^(3+k)
     m=(t+2)/6 ∨ m=(t+2)/3 ∨ m=(2*t+1)/3 ∨ m=t ∨ m=t+1) :
   (∀ k : ℕ, let t:=10^(3+k)
     a (20+5*k)=(t+2)/6 ∧ a (21+5*k)=(t+2)/3 ∧ a (22+5*k)=(2*t+1)/3 ∧
@@ -136,7 +136,7 @@ private theorem gf (f : ℕ → ℕ)
 
 def H1 : Prop := ∀ k : ℕ, let t:=10^(3+k)
     P ((t+2)/6) ∧ P ((t+2)/3) ∧ P ((2*t+1)/3) ∧ P t ∧ P (t+1)
-def H2 : Prop := ∀ m : ℕ, 167≤m → P m → ∃ k : ℕ, let t:=10^(3+k)
+def H2 : Prop := ∀ m : ℕ, 167 ≤ m → P m → ∃ k : ℕ, let t:=10^(3+k)
     m=(t+2)/6 ∨ m=(t+2)/3 ∨ m=(2*t+1)/3 ∨ m=t ∨ m=t+1
 
 theorem main : H1 → H2 → type_of% @OMA.S_oeis_a380974.main := by
