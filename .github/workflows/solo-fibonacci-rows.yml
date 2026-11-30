@@ -1,0 +1,32 @@
+name: Check signed Fibonacci representations in Pascal rows
+on:
+  push:
+    branches: [research/solo-fibonacci-rows]
+permissions:
+  contents: read
+jobs:
+  rows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compute exact signed subsets
+        working-directory: Research/fibonacci_pascal_search
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          g++ -O3 -march=native -std=c++17 fib_search.cpp -o fib_search
+          g++ -O3 -march=native -DUSE_WIDE -std=c++17 fib_search.cpp -o fib_wide
+          python -u run_rows.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rows-${{ matrix.lane }}
+          path: Research/fibonacci_pascal_search/results.txt
+          retention-days: 7
