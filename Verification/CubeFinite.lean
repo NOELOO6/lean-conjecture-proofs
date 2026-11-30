@@ -24,7 +24,8 @@ theorem card_bound (S : Finset ℕ) (pos : 0 ∉ S) (cap : ℕ) (bound : ∀ x �
     S.card≤cap := by
   have sub : S⊆Icc 1 cap := fun x hx => mem_Icc.mpr ⟨by
     by_contra! h
-    exact pos (by have e : x=0 := by omega;simpa [e] using hx),bound x hx⟩
+    have e : x=0 := by omega
+    exact pos (e ▸ hx),bound x hx⟩
   simpa using card_le_card sub
 
 theorem complete : ∀ n (S : Finset ℕ), S.card=n → 0 ∉ S →
@@ -84,11 +85,11 @@ theorem test_of_rep {n k : ℕ} (rep : Rep n k) : possible n k (k^3)=true := by
 
 structure Witness where
   value : ℕ
-  prefix : ℕ
+  initialLength : ℕ
   tail : List ℕ
   deriving Inhabited
 
-def numbers (w : Witness) : Finset ℕ := ((List.range' 1 w.prefix)++w.tail).toFinset
+def numbers (w : Witness) : Finset ℕ := ((List.range' 1 w.initialLength)++w.tail).toFinset
 def verified (n : ℕ) (w : Witness) : Bool := decide
   (0<w.value ∧ (numbers w).card=n ∧ 0∉numbers w ∧ (∑ x ∈ numbers w,x^3)=w.value^3)
 
@@ -102,7 +103,7 @@ theorem comparison {n : ℕ} {w v : Witness} (a : verified n w=true)
     (b : verified (n+1) v=true) (e : excludes (n+1) w.value=true) :
     least n≤least (n+1) := by
   have ua : least n≤w.value := Nat.sInf_le (verified_rep a)
-  have rb : Rep (n+1) (least (n+1)) := Nat.sInf_mem ⟨_,verified_rep b⟩
+  have rb : Rep (n+1) (least (n+1)) := Nat.sInf_mem (show {k | Rep (n+1) k}.Nonempty from ⟨_,verified_rep b⟩)
   apply ua.trans
   by_contra! h
   have chk := List.all_eq_true.mp e (least (n+1)) (List.mem_range.mpr h)
