@@ -40,7 +40,7 @@ theorem values_of_factors (ps : List (ℕ × ℕ)) (n : ℕ) (hn : 0 < n)
       (Nat.factorization_le_iff_dvd hv.ne' hn.ne').2 hd
     have rest := ih v hv (fun t ht => primes t (List.mem_cons_of_mem _ ht)) cover'
       (fun t ht => (facle t.1).trans (bounds t (List.mem_cons_of_mem _ ht)))
-    have repr :=  Values.cons (bounds (p,cap) (by simp)) rest
+    have repr := Values.cons (p := p) (bounds (p,cap) (by simp)) rest
     rw [← eqn]
     rw [tau_prime_pow_mul hp hc e]
     exact repr
