@@ -9,7 +9,7 @@ private instance (a b c : ℕ) : Decidable (AdditiveTriple a b c) :=
   inferInstanceAs (Decidable (a = b+c ∨ b = a+c ∨ c = a+b))
 
 private theorem noInteriorPeak (a b c d m : ℕ)
-    (ha : 0<a ∧ a≤m) (hb : 0<b ∧ b≤m) (hc : 0<c ∧ c≤m) (hd : 0<d ∧ d≤m)
+    (ha : 0 < a ∧ a≤m) (hb : 0 < b ∧ b≤m) (hc : 0 < c ∧ c≤m) (hd : 0 < d ∧ d≤m)
     (ends : a ≠ d) (one : AdditiveTriple a b c) (two : AdditiveTriple b c d) :
     b ≠ m ∧ c ≠ m := by
   rcases one with h|h|h <;> rcases two with g|g|g <;> constructor <;> omega
@@ -39,6 +39,7 @@ private theorem removeLargest (n : ℕ) (hn : 3 ≤ n) (path : HasAdditiveOrder 
   by_cases atZero : f 0 = n+1
   · refine ⟨fun i => f (i+1),?_,?_,?_⟩
     · intro i hi
+      change 1 ≤ f (i+1) ∧ f (i+1) ≤ n
       have b := bd (i+1) (by omega)
       have ne : f (i+1) ≠ n+1 := by
         intro e
@@ -84,13 +85,19 @@ private theorem noSix : ¬ HasAdditiveOrder 6 := by
     intro i j eq
     apply Fin.ext
     exact inj i.isLt j.isLt ((recover i).symm.trans ((congrArg (fun x : Fin 6 => x.val+1) eq).trans (recover j)))
+  have v0 : (0 : Fin 6).val = 0 := by decide
+  have v1 : (1 : Fin 6).val = 1 := by decide
+  have v2 : (2 : Fin 6).val = 2 := by decide
+  have v3 : (3 : Fin 6).val = 3 := by decide
+  have v4 : (4 : Fin 6).val = 4 := by decide
+  have v5 : (5 : Fin 6).val = 5 := by decide
   apply sixTable (g 0) (g 1) (g 2) (g 3) (g 4) (g 5)
   refine ⟨?_,?_,?_,?_,?_⟩
   · exact (show ([0,1,2,3,4,5] : List (Fin 6)).Nodup by decide).map single
-  · simpa only [recover] using step 0 (by decide)
-  · simpa only [recover] using step 1 (by decide)
-  · simpa only [recover] using step 2 (by decide)
-  · simpa only [recover] using step 3 (by decide)
+  · simpa only [recover,v0,v1,v2,v3,v4,v5] using step 0 (by decide)
+  · simpa only [recover,v0,v1,v2,v3,v4,v5] using step 1 (by decide)
+  · simpa only [recover,v0,v1,v2,v3,v4,v5] using step 2 (by decide)
+  · simpa only [recover,v0,v1,v2,v3,v4,v5] using step 3 (by decide)
 
 /-- At every length at least six, an ordering of the positive magnitudes must contain
 a consecutive triple in which no entry equals the sum of the other two. -/
@@ -102,7 +109,7 @@ theorem nonadditive_triple (n : ℕ) (hn : 6 ≤ n) (f : ℕ → ℕ)
     | zero => exact noSix
     | succ k ih => exact fun h => ih (removeLargest (6+k) (by omega) h)
   by_contra h
-  push_neg at h
+  push Not at h
   have path : HasAdditiveOrder n := ⟨f,bounds,distinct,h⟩
   exact obstruction (n-6) (by simpa only [show 6+(n-6)=n by omega] using path)
 
