@@ -1,0 +1,29 @@
+name: Find continued-fraction progression covers
+on:
+  push:
+    branches: [research/a336344-even-cover]
+permissions:
+  contents: read
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix:
+        progression: ['6 32','30 32','2 8']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Search and check affine quotient families
+        run: |
+          set -euo pipefail
+          read -r base stride <<< '${{ matrix.progression }}'
+          g++ -std=c++20 -O3 Verification/continued/cover.cpp -o /tmp/cover
+          /tmp/cover "$base" "$stride" 50000 220 22 20 "rules${base}.txt"
+          gzip -9 "rules${base}.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rules-${{ matrix.progression }}
+          path: rules*.txt.gz
