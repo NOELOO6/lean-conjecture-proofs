@@ -4,7 +4,7 @@ import Mathlib
 # The three conjectures for A185095
 
 Source: https://oeis.org/A185095
-Credit: @Iraeeee
+Credit: @arod19 (elaboration repair; original statement: PR #10230)
 -/
 
 namespace OMA.S_oeis_a185095

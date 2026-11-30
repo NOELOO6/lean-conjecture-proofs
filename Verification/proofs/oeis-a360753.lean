@@ -407,17 +407,21 @@ private lemma fall_monic (j : ℕ) : (fallingPoly j).Monic := by
 
 private lemma fall_diag (j : ℕ) : (fallingPoly j).coeff j=1 := by
   have hn : (fallingPoly j).natDegree=j := natDegree_eq_of_degree_eq_some (fall_degree j)
-  simpa only [←hn] using (fall_monic j).coeff_natDegree
+  have eq := (fall_monic j).coeff_natDegree
+  rw [hn] at eq
+  exact eq
 
 private lemma fall_high (j k : ℕ) (h : j<k) : (fallingPoly j).coeff k=0 := by
-  exact coeff_eq_zero_of_natDegree_lt ((natDegree_eq_of_degree_eq_some (fall_degree j)) ▸ h)
+  apply coeff_eq_zero_of_natDegree_lt
+  rw [natDegree_eq_of_degree_eq_some (fall_degree j)]
+  exact h
 
 private lemma x_fall (j : ℕ) : X*falling j=falling (j+1)+weight j • falling j := by
-  change X*fallingPoly j=(X-C (weight j))*fallingPoly j+_
+  change X*fallingPoly j=(X-C (weight j))*fallingPoly j+weight j • fallingPoly j
   rw [smul_eq_C_mul];ring
 
 private lemma x_rise (j : ℕ) : X*rising j=rising (j+1)+(-(j:ℚ)) • rising j := by
-  change X*rise j=rise j*(X+C (j:ℚ))+_
+  change X*rise j=rise j*(X+C (j:ℚ))+(-(j:ℚ)) • rise j
   rw [smul_eq_C_mul];simp only [map_neg];ring
 
 private noncomputable def read (F : Seq) (k : ℕ) : P →ₗ[ℚ] ℚ := (basis F).coord k
@@ -485,10 +489,10 @@ private lemma B_coeff (n c : ℕ) : (B n c:ℚ)=(fallingPoly n).coeff c := by
     by_cases diag:n=c
     · subst c;simp [fall_diag]
     rw [if_neg diag]
-    have rec := reconstruction falling (X^n) n (by rw [degree_X_pow];exact_mod_cast Nat.lt_succ_self n)
-    apply_fun (fun p : P => p.coeff c) at rec
-    simp only [finsetSum_coeff,coeff_smul,smul_eq_mul,← A_coord,coeff_X_pow] at rec
-    rw [sum_range_succ,A_diag] at rec
+    have expansion := reconstruction falling (X^n) n (by rw [degree_X_pow];exact_mod_cast Nat.lt_succ_self n)
+    apply_fun (fun p : P => p.coeff c) at expansion
+    simp only [finsetSum_coeff,coeff_smul,smul_eq_mul,← A_coord,coeff_X_pow] at expansion
+    rw [sum_range_succ,A_diag] at expansion
     have jterm (j : Fin n) :
         ((if c≤j.val then A n j.val*B j.val c else 0 : ℤ):ℚ)=
           (A n j.val:ℚ)*(fallingPoly j.val).coeff c := by
@@ -496,10 +500,10 @@ private lemma B_coeff (n c : ℕ) : (B n c:ℚ)=(fallingPoly n).coeff c := by
       · simp [hj,ih j j.isLt c]
       · simp [hj,fall_high j c (by omega)]
     push_cast
-    rw [← Fin.sum_univ_eq_sum_range] at rec
-    change (∑ j : Fin n,(A n j:ℚ)*(fallingPoly j).coeff c)+(1:ℤ)*(fallingPoly n).coeff c =
-      (if n=c then 1 else 0) at rec
-    simp [diag] at rec
+    rw [← Fin.sum_univ_eq_sum_range] at expansion
+    change (∑ j : Fin n,(A n j:ℚ)*(fallingPoly j).coeff c)+(1:ℚ)*(fallingPoly n).coeff c =
+      (if c=n then 1 else 0) at expansion
+    simp [Ne.symm diag] at expansion
     simp_rw [jterm];linarith
 
 private noncomputable def entry (s d r : ℕ) : ℚ := coord falling (X^s * falling d) r
@@ -532,26 +536,25 @@ private lemma coord_shift_zero (m r : ℕ) :
   rw [map_add,map_smul];simp [read_apply,coords_zero rising _ x_rise]
 
 private lemma entry_shift (s d k : ℕ) (hd : 0<d) :
-    entry s d (d+k)=coord rising ((X+C ((d+k:ℕ):ℚ)+1)^s) k := by
+    entry s d (d+k)=coord rising ((X+C (((d+k:ℕ):ℚ)+1))^s) k := by
   induction s generalizing d k with
   | zero =>
     simp only [entry,pow_zero,one_mul,coord_self]
     change _=coord rising (rising 0) k
     rw [coord_self];cases k <;> simp
   | succ s ih =>
-    have shift (r : ℕ) : X+C (r:ℚ)+1=(X+C ((r:ℚ)+1):P) := by simp [add_assoc]
     have w : weight d=(d:ℚ)+1 := by cases d <;> simp_all [weight] <;> ring
     rw [entry_succ,w]
     cases k with
     | zero =>
       simp only [Nat.add_zero]
-      rw [entry_out _ (d+1) d (by omega),zero_add,shift,coord_shift_zero]
-      simpa [shift] using congrArg (((d:ℚ)+1)*·) (ih d 0 hd)
+      rw [entry_out _ (d+1) d (by omega),zero_add,coord_shift_zero]
+      simpa only [Nat.add_zero] using congrArg (((d:ℚ)+1)*·) (ih d 0 hd)
     | succ k =>
       have hi := ih (d+1) k (by omega)
       rw [show d+1+k=d+(k+1) by omega] at hi
-      rw [hi,ih d (k+1) hd,shift,coord_shift_succ]
-      simp only [shift];push_cast;ring
+      rw [hi,ih d (k+1) hd,coord_shift_succ]
+      push_cast;ring
 
 end Original360753
 
