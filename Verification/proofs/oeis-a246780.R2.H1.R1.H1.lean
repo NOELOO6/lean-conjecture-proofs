@@ -2512,6 +2512,8 @@ set_option maxRecDepth 50000 in
 set_option maxHeartbeats 0 in
 lemma tail31 : RowGood 31 127 21 → Upward 31 := rows_ok rows31 31 127 21 chk31 tail159
 
+set_option maxRecDepth 50000 in
+set_option maxHeartbeats 0 in
 theorem finite_steps : Upward 31 := tail31 ⟨by decide,by decide,by decide, by
   exact PrimeRecordPrefix.val_of_powers 31 127 21 (by decide) (by decide) (by decide) (by decide) (by decide)⟩
 
