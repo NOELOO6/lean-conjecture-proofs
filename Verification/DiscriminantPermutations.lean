@@ -7,19 +7,22 @@ This reduction separates the ordering of the positive magnitudes from the choice
 namespace QuadraticPermutations.Reduction
 
 /-- An unsigned ordering with an admissible discriminant at each triple. -/
-def H1 : Prop := ∀ n : ℕ, ∃ b : ℕ → ℤ,
+def HalfPath (n : ℕ) : Prop := ∃ b : ℕ → ℤ,
     Set.BijOn b (Set.Iio n) (Set.Icc 1 (n : ℤ)) ∧ ∀ i, i+2 < n → (IsSquare (b (i+1)^2 - 4*b i*b (i+2)) ∨ IsSquare (b (i+1)^2 + 4*b i*b (i+2)))
+
+def H1 : Prop := ∀ n, HalfPath n
 
 /-- The signs allowed independently by the triples can be realized simultaneously. -/
 def H2 : Prop := ∀ (n : ℕ) (b : ℕ → ℤ), (∀ i, i+2 < n → (IsSquare (b (i+1)^2 - 4*b i*b (i+2)) ∨ IsSquare (b (i+1)^2 + 4*b i*b (i+2)))) →
     ∃ s : ℕ → ℤ, (∀ i, s i = b i ∨ s i = -b i) ∧
       ∀ i, i+2 < n → IsSquare (s (i+1)^2 - 4*s i*s (i+2))
 
-theorem main : H1 → H2 → ∀ N : ℕ, ∃ a : ℕ → ℤ,
+def Arrangement (N : ℕ) : Prop := ∃ a : ℕ → ℤ,
     Set.BijOn a (Set.Icc 0 (2 * N)) (Set.Icc (-(N : ℤ)) (N : ℤ)) ∧
-    ∀ i : ℕ, 0 < i → i < 2 * N → IsSquare (a i ^ 2 - 4 * a (i - 1) * a (i + 1)) := by
-  intro paths signs n
-  obtain ⟨b, hb, tests⟩ := paths n
+    ∀ i : ℕ, 0 < i → i < 2 * N → IsSquare (a i ^ 2 - 4 * a (i - 1) * a (i + 1))
+
+theorem from_half (n : ℕ) (path : HalfPath n) (signs : H2) : Arrangement n := by
+  obtain ⟨b, hb, tests⟩ := path
   obtain ⟨s, hs, sq⟩ := signs n b tests
   let a (i : ℕ) : ℤ := if i < n then s i else if i=n then 0 else -s (2*n-i)
   have left (i : ℕ) (h : i < n) : a i = s i := if_pos h
@@ -75,6 +78,9 @@ theorem main : H1 → H2 → ∀ N : ℕ, ∃ a : ℕ → ℤ,
   have w := sq j (by dsimp [j]; omega)
   rw [e1,e2] at w
   convert w using 1 <;> dsimp [j] <;> ring
+
+theorem main (paths : H1) (signs : H2) (n : ℕ) : Arrangement n :=
+  from_half n (paths n) signs
 
 end QuadraticPermutations.Reduction
 
@@ -308,3 +314,92 @@ theorem fifteen : ∃ S : Finset (List ℕ), S.card = 140 ∧ ∀ l ∈ S, Good 
   exact sound l ((List.all_eq_true.mp tested) l (List.mem_toFinset.mp hl))
 
 end QuadraticPermutations
+
+namespace QuadraticPermutations.Bounds
+open QuadraticPermutations.Reduction
+
+private def triple (a b c : ℕ) : Bool :=
+  let x : ℤ := (b:ℤ)^2 - 4*(a:ℤ)*(c:ℤ)
+  let y : ℤ := (b:ℤ)^2 + 4*(a:ℤ)*(c:ℤ)
+  let u : ℤ := x.toNat.sqrt
+  let v : ℤ := y.toNat.sqrt
+  u*u == x || v*v == y
+
+private theorem triple_sound {a b c : ℕ} (h : triple a b c = true) :
+    IsSquare ((b:ℤ)^2 - 4*(a:ℤ)*(c:ℤ)) ∨ IsSquare ((b:ℤ)^2 + 4*(a:ℤ)*(c:ℤ)) := by
+  simp only [triple, Bool.or_eq_true, beq_iff_eq] at h
+  rcases h with h|h
+  · exact Or.inl ⟨_,h.symm⟩
+  · exact Or.inr ⟨_,h.symm⟩
+
+private def checked (n : ℕ) (r inv : ℕ → ℕ) : Bool :=
+  ((List.range n).all fun i => decide (1 ≤ r i ∧ r i ≤ n ∧ inv (r i - 1) = i ∧
+    inv i < n ∧ r (inv i) = i+1)) &&
+  ((List.range (n-2)).all fun i => triple (r i) (r (i+1)) (r (i+2)))
+
+private theorem toHalfPath (n : ℕ) (r inv : ℕ → ℕ) (h : checked n r inv = true) :
+    HalfPath n := by
+  simp only [checked, Bool.and_eq_true, List.all_eq_true, List.mem_range, decide_eq_true_eq] at h
+  let b (i : ℕ) : ℤ := r i
+  refine ⟨b, ⟨?_,?_,?_⟩,?_⟩
+  · intro i hi
+    obtain ⟨hl,hu,_⟩ := h.1 i hi
+    change 1 ≤ (r i:ℤ) ∧ (r i:ℤ) ≤ (n:ℤ)
+    omega
+  · intro i hi j hj eq
+    have e : r i = r j := by exact_mod_cast (show (r i:ℤ) = (r j:ℤ) from eq)
+    have p := (h.1 i hi).2.2.1
+    have q := (h.1 j hj).2.2.1
+    rwa [e,q] at p
+  · intro z hz
+    obtain ⟨low,high⟩ := hz
+    let j := z.toNat-1
+    have hj : j < n := by dsimp [j]; omega
+    obtain ⟨_,_,_,hi,eq⟩ := h.1 j hj
+    refine ⟨inv j,hi,?_⟩
+    change (r (inv j) : ℤ) = z
+    dsimp [j] at eq
+    omega
+  · intro i hi
+    exact triple_sound (h.2 i (by omega))
+
+private def readEntry (a : Array ℕ) (i : ℕ) : ℕ := a[i]?.getD 0
+
+private def checkOrder (n : ℕ) (a : Array ℕ) : Bool :=
+  let inverse := (List.range n).foldl
+    (fun z i => z.setIfInBounds (readEntry a i - 1) i) (Array.replicate n 0)
+  checked n (readEntry a) (readEntry inverse)
+
+private theorem solve_of_check (n : ℕ) (a : Array ℕ) (h : checkOrder n a = true) :
+    Arrangement n := by
+  apply from_half n _ QuadraticPermutations.SignLift.main
+  exact toHalfPath n _ _ h
+
+private def block0 : Array (Array ℕ) := #[
+  #[],
+  #[1],
+  #[1, 2],
+  #[2, 1, 3],
+  #[2, 1, 3, 4],
+  #[4, 1, 3, 2, 5],
+  #[2, 3, 1, 4, 5, 6],
+  #[4, 1, 3, 2, 5, 7, 6],
+  #[5, 6, 8, 2, 1, 3, 4, 7],
+  #[3, 7, 2, 9, 4, 5, 1, 6, 8],
+  #[8, 6, 1, 5, 4, 9, 2, 7, 3, 10]]
+
+set_option maxRecDepth 24000 in
+set_option maxHeartbeats 4000000 in
+private theorem checked_block0 :
+    (List.range 11).all (fun j => checkOrder (0+j) (block0[j]?.getD #[])) = true := by
+  decide +kernel
+
+/-- Every signed square-discriminant permutation instance through 10 has a solution. -/
+theorem through_10 (n : ℕ) (hn : n ≤ 10) : Arrangement n := by
+  have hj : n-0 < 11 := by omega
+  have h := (List.all_eq_true.mp checked_block0) (n-0) (List.mem_range.mpr hj)
+  rw [show 0+(n-0) = n by omega] at h
+  exact solve_of_check n _ h
+
+
+end QuadraticPermutations.Bounds
