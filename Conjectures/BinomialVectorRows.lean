@@ -60,7 +60,7 @@ lemma rows_output (v3 old : ℕ → ℕ) (A : ℕ) (hA : 0<A) :
   change (∑ s ∈ Icc 1 (k+2),v s)+(k+1)*v 2 = Function.update _ (k+2) (aggregate v (k+2)) (k+2)
   rw [Function.update_self]
   unfold aggregate
-  simp only [←Nat.Ico_succ_right]
+  simp only [←interval_eq]
   rw [sum_eq_sum_Ico_succ_bot (by omega : 1<k+2+1),sum_eq_sum_Ico_succ_bot (by omega : 2<k+2+1)]
   ring
 

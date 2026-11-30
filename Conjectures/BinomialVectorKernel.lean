@@ -40,11 +40,16 @@ lemma aggregate_succ (v : ℕ → ℕ) (k : ℕ) (hk : 2 ≤ k) :
   rw [sum_Icc_succ_top (by omega : 3≤k+1)]
   ring
 
+lemma interval_eq (a b : ℕ) : Ico a (b+1)=Icc a b := by
+  ext i
+  simp only [mem_Ico,mem_Icc]
+  omega
+
 lemma inner_update (v3 : ℕ → ℕ) (st : (ℕ → ℕ) × (ℕ → ℕ) × (ℕ → ℕ)) (j k : ℕ)
     (hk : 2≤k) (hj : k+1≤j) :
     (jStep v3 st j).1 (k+1) = aggregate st.2.2 k := by
   simp [jStep,aggregate,show k+1≠1 by omega,show k+1≠2 by omega,show 3≤k+1 by omega,hj,
-    Nat.Ico_succ_right,show k≠0 by omega]
+    interval_eq,show k≠0 by omega]
 
 /-- At inner iteration j the first k slots encode the transform of a sliding input window. -/
 theorem inner_invariant (v3 : ℕ → ℕ) (st : (ℕ → ℕ) × (ℕ → ℕ) × (ℕ → ℕ)) (j : ℕ)

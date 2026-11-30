@@ -37,6 +37,7 @@ lemma sequence_even (i b : ℕ) (p q : ℝ) : sequence (2^(i+1)*(2*b+1)) p q =
     dsimp [t]; rw [show 2*(2^i*(2*b+1)) = 2^i*(4*b+1)+2^i by ring, Nat.add_sub_cancel]
   rw [hi,sequence, if_neg (by omega),if_neg (by omega)]
   simp only [show 2*t/2=t by omega,hl,ha,hb]
+  rfl
 
 /-- The formula for the actual sequence, constructed above for every pair of real parameters. -/
 theorem sequence_triangle (n : ℕ) (p q : ℝ) : sequence ((4^n-1)/3) p q =
