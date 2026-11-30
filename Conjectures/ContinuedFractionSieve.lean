@@ -153,4 +153,543 @@ theorem exceptions_in_progression (ks : List ℕ) (sep : separated ks = true)
     exact h'.eq_of_lt_of_lt (Finset.mem_range.mp (Finset.mem_filter.mp hi).1)
       (Finset.mem_range.mp (Finset.mem_filter.mp hj).1)
 
+/-- Quotient reconstruction as in chuyeow's first registered A336344 reduction. -/
+private theorem terminal (a : ℕ) (ha : 2 ≤ a) :
+    0 < 1 ∧ 1 < a ∧ Nat.gcd a 1 = 1 ∧ cfLen a 1 = 1 := by
+  refine ⟨by decide, ha, Nat.gcd_one_right _, ?_⟩
+  rw [cfLen, Nat.mod_one, cfLen]
+
+private theorem prepend (q : ℕ) (hq : 0 < q) {a b l : ℕ}
+    (h : 0 < b ∧ b < a ∧ Nat.gcd a b = 1 ∧ cfLen a b = l) :
+    0 < a ∧ a < q*a+b ∧ Nat.gcd (q*a+b) a = 1 ∧ cfLen (q*a+b) a = l+1 := by
+  obtain ⟨hb, hba, hg, hl⟩ := h
+  have hm : (q*a+b) % a = b := by rw [Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt hba]
+  refine ⟨by omega, by nlinarith [Nat.mul_le_mul_right a hq], ?_, ?_⟩
+  · rw [Nat.gcd_comm, Nat.gcd_rec, hm, Nat.gcd_comm, hg]
+  · rw [step _ _ (by omega),hm,hl]
+
+private lemma from_chains {a b l u v d n k : ℕ}
+    (hs : 0 < b ∧ b < a ∧ Nat.gcd a b = 1 ∧ cfLen a b = l)
+    (hq : 0 < v ∧ v < u ∧ Nat.gcd u v = 1 ∧ cfLen u v = d)
+    (ha : a = n) (hb : b = k) (hu : u = n^2) (hv : v = k^2) (hl : d = 2*l) : Has n := by
+  subst a; subst b; subst u; subst v
+  exact ⟨k,hs.1,hs.2.1.le,hs.2.2.1,by rw [hq.2.2.2,hs.2.2.2,hl]⟩
+
+set_option maxHeartbeats 2000000 in
+private theorem multiples_tail0 (t : ℕ) : Has (36450+29160*t) := by
+  have s0 := terminal (2) (by omega)
+  have s1 := prepend (3) (by omega) s0
+  have s2 := prepend (1) (by omega) s1
+  have s3 := prepend (449+360*t) (by omega) s2
+  have s4 := prepend (4) (by omega) s3
+  have s5 := prepend (1) (by omega) s4
+  have s6 := prepend (1) (by omega) s5
+  have u0 := terminal (13) (by omega)
+  have u1 := prepend (1) (by omega) u0
+  have u2 := prepend (1) (by omega) u1
+  have u3 := prepend (44+36*t) (by omega) u2
+  have u4 := prepend (2) (by omega) u3
+  have u5 := prepend (12) (by omega) u4
+  have u6 := prepend (4) (by omega) u5
+  have u7 := prepend (4) (by omega) u6
+  have u8 := prepend (5) (by omega) u7
+  have u9 := prepend (1) (by omega) u8
+  have u10 := prepend (4+4*t) (by omega) u9
+  have u11 := prepend (6) (by omega) u10
+  have u12 := prepend (4) (by omega) u11
+  have u13 := prepend (3) (by omega) u12
+  exact from_chains (n := (36450+29160*t)) (k := (20249+16200*t)) s6 u13 (by ring) (by ring) (by ring) (by ring) (by decide)
+
+private theorem multiples_init0_0 : Has 7290 := by
+  have s0 := terminal (5) (by omega)
+  have s1 := prepend (6) (by omega) s0
+  have s2 := prepend (235) (by omega) s1
+  have u0 := terminal (5) (by omega)
+  have u1 := prepend (31) (by omega) u0
+  have u2 := prepend (1) (by omega) u1
+  have u3 := prepend (4) (by omega) u2
+  have u4 := prepend (1) (by omega) u3
+  have u5 := prepend (55300) (by omega) u4
+  exact from_chains (n := 7290) (k := 31) s2 u5 (by ring) (by ring) (by ring) (by ring) (by decide)
+
+theorem progression_2_mod_8_multiple_3645 (n : ℕ) (hn : 71 ≤ n) (hr : n % 8 = 2) (hd : 3645 ∣ n) : Has n := by
+  by_cases h0 : n = 7290
+  · rw [h0]; exact multiples_init0_0
+  have hmod : n % 29160 = 7290 := by omega
+  let t := (n - 36450) / 29160
+  have he : n = 36450+29160*t := by dsimp [t]; omega
+  rw [he]; exact multiples_tail0 t
+
+set_option maxHeartbeats 2000000 in
+private theorem multiples_tail1 (t : ℕ) : Has (7750+4000*t) := by
+  have s0 := terminal (6) (by omega)
+  have s1 := prepend (1) (by omega) s0
+  have s2 := prepend (1) (by omega) s1
+  have s3 := prepend (1) (by omega) s2
+  have s4 := prepend (38+20*t) (by omega) s3
+  have s5 := prepend (10) (by omega) s4
+  have u0 := terminal (5) (by omega)
+  have u1 := prepend (1) (by omega) u0
+  have u2 := prepend (7) (by omega) u1
+  have u3 := prepend (1) (by omega) u2
+  have u4 := prepend (1) (by omega) u3
+  have u5 := prepend (30+16*t) (by omega) u4
+  have u6 := prepend (2) (by omega) u5
+  have u7 := prepend (3) (by omega) u6
+  have u8 := prepend (13) (by omega) u7
+  have u9 := prepend (1) (by omega) u8
+  have u10 := prepend (1+1*t) (by omega) u9
+  have u11 := prepend (100) (by omega) u10
+  exact from_chains (n := (7750+4000*t)) (k := (773+400*t)) s5 u11 (by ring) (by ring) (by ring) (by ring) (by decide)
+
+private theorem multiples_init1_0 : Has 3750 := by
+  have s0 := terminal (3) (by omega)
+  have s1 := prepend (6) (by omega) s0
+  have s2 := prepend (2) (by omega) s1
+  have s3 := prepend (91) (by omega) s2
+  have u0 := terminal (9) (by omega)
+  have u1 := prepend (1) (by omega) u0
+  have u2 := prepend (17) (by omega) u1
+  have u3 := prepend (1) (by omega) u2
+  have u4 := prepend (3) (by omega) u3
+  have u5 := prepend (1) (by omega) u4
+  have u6 := prepend (1) (by omega) u5
+  have u7 := prepend (8365) (by omega) u6
+  exact from_chains (n := 3750) (k := 41) s3 u7 (by ring) (by ring) (by ring) (by ring) (by decide)
+
+theorem progression_6_mod_32_multiple_125 (n : ℕ) (hn : 71 ≤ n) (hr : n % 32 = 6) (hd : 125 ∣ n) : Has n := by
+  by_cases h0 : n = 3750
+  · rw [h0]; exact multiples_init1_0
+  have hmod : n % 4000 = 3750 := by omega
+  let t := (n - 7750) / 4000
+  have he : n = 7750+4000*t := by dsimp [t]; omega
+  rw [he]; exact multiples_tail1 t
+
+set_option maxHeartbeats 2000000 in
+private theorem multiples_tail2 (t : ℕ) : Has (9990+4320*t) := by
+  have s0 := terminal (2) (by omega)
+  have s1 := prepend (2) (by omega) s0
+  have s2 := prepend (1) (by omega) s1
+  have s3 := prepend (1) (by omega) s2
+  have s4 := prepend (138+60*t) (by omega) s3
+  have s5 := prepend (5) (by omega) s4
+  have s6 := prepend (1) (by omega) s5
+  have u0 := terminal (5) (by omega)
+  have u1 := prepend (1) (by omega) u0
+  have u2 := prepend (1331+576*t) (by omega) u1
+  have u3 := prepend (3) (by omega) u2
+  have u4 := prepend (16) (by omega) u3
+  have u5 := prepend (2) (by omega) u4
+  have u6 := prepend (1) (by omega) u5
+  have u7 := prepend (1+1*t) (by omega) u6
+  have u8 := prepend (1) (by omega) u7
+  have u9 := prepend (1) (by omega) u8
+  have u10 := prepend (1) (by omega) u9
+  have u11 := prepend (3) (by omega) u10
+  have u12 := prepend (2) (by omega) u11
+  have u13 := prepend (1) (by omega) u12
+  exact from_chains (n := (9990+4320*t)) (k := (8327+3600*t)) s6 u13 (by ring) (by ring) (by ring) (by ring) (by decide)
+
+private theorem multiples_init2_0 : Has 1350 := by
+  have s0 := terminal (3) (by omega)
+  have s1 := prepend (2) (by omega) s0
+  have s2 := prepend (2) (by omega) s1
+  have s3 := prepend (79) (by omega) s2
+  have u0 := terminal (2) (by omega)
+  have u1 := prepend (3) (by omega) u0
+  have u2 := prepend (1) (by omega) u1
+  have u3 := prepend (1) (by omega) u2
+  have u4 := prepend (1) (by omega) u3
+  have u5 := prepend (2) (by omega) u4
+  have u6 := prepend (4) (by omega) u5
+  have u7 := prepend (6306) (by omega) u6
+  exact from_chains (n := 1350) (k := 17) s3 u7 (by ring) (by ring) (by ring) (by ring) (by decide)
+
+private theorem multiples_init2_1 : Has 5670 := by
+  have s0 := terminal (8) (by omega)
+  have s1 := prepend (1) (by omega) s0
+  have s2 := prepend (1) (by omega) s1
+  have s3 := prepend (333) (by omega) s2
+  have u0 := terminal (7) (by omega)
+  have u1 := prepend (1) (by omega) u0
+  have u2 := prepend (1) (by omega) u1
+  have u3 := prepend (1) (by omega) u2
+  have u4 := prepend (1) (by omega) u3
+  have u5 := prepend (6) (by omega) u4
+  have u6 := prepend (1) (by omega) u5
+  have u7 := prepend (111241) (by omega) u6
+  exact from_chains (n := 5670) (k := 17) s3 u7 (by ring) (by ring) (by ring) (by ring) (by decide)
+
+theorem progression_6_mod_32_multiple_135 (n : ℕ) (hn : 71 ≤ n) (hr : n % 32 = 6) (hd : 135 ∣ n) : Has n := by
+  by_cases h0 : n = 1350
+  · rw [h0]; exact multiples_init2_0
+  by_cases h1 : n = 5670
+  · rw [h1]; exact multiples_init2_1
+  have hmod : n % 4320 = 1350 := by omega
+  let t := (n - 9990) / 4320
+  have he : n = 9990+4320*t := by dsimp [t]; omega
+  rw [he]; exact multiples_tail2 t
+
+set_option maxHeartbeats 2000000 in
+private theorem multiples_tail3 (t : ℕ) : Has (14406+10976*t) := by
+  have s0 := terminal (2) (by omega)
+  have s1 := prepend (2) (by omega) s0
+  have s2 := prepend (1) (by omega) s1
+  have s3 := prepend (293+224*t) (by omega) s2
+  have s4 := prepend (3) (by omega) s3
+  have s5 := prepend (1) (by omega) s4
+  have s6 := prepend (1) (by omega) s5
+  have u0 := terminal (49) (by omega)
+  have u1 := prepend (5+4*t) (by omega) u0
+  have u2 := prepend (4) (by omega) u1
+  have u3 := prepend (2) (by omega) u2
+  have u4 := prepend (1) (by omega) u3
+  have u5 := prepend (3) (by omega) u4
+  have u6 := prepend (3) (by omega) u5
+  have u7 := prepend (1) (by omega) u6
+  have u8 := prepend (4) (by omega) u7
+  have u9 := prepend (3) (by omega) u8
+  have u10 := prepend (4+4*t) (by omega) u9
+  have u11 := prepend (1) (by omega) u10
+  have u12 := prepend (15) (by omega) u11
+  have u13 := prepend (3) (by omega) u12
+  exact from_chains (n := (14406+10976*t)) (k := (8231+6272*t)) s6 u13 (by ring) (by ring) (by ring) (by ring) (by decide)
+
+private theorem multiples_init3_0 : Has 3430 := by
+  have s0 := terminal (3) (by omega)
+  have s1 := prepend (3) (by omega) s0
+  have s2 := prepend (3) (by omega) s1
+  have s3 := prepend (1) (by omega) s2
+  have s4 := prepend (79) (by omega) s3
+  have u0 := terminal (2) (by omega)
+  have u1 := prepend (1) (by omega) u0
+  have u2 := prepend (1) (by omega) u1
+  have u3 := prepend (5) (by omega) u2
+  have u4 := prepend (1) (by omega) u3
+  have u5 := prepend (3) (by omega) u4
+  have u6 := prepend (2) (by omega) u5
+  have u7 := prepend (5) (by omega) u6
+  have u8 := prepend (1) (by omega) u7
+  have u9 := prepend (6362) (by omega) u8
+  exact from_chains (n := 3430) (k := 43) s4 u9 (by ring) (by ring) (by ring) (by ring) (by decide)
+
+theorem progression_6_mod_32_multiple_343 (n : ℕ) (hn : 71 ≤ n) (hr : n % 32 = 6) (hd : 343 ∣ n) : Has n := by
+  by_cases h0 : n = 3430
+  · rw [h0]; exact multiples_init3_0
+  have hmod : n % 10976 = 3430 := by omega
+  let t := (n - 14406) / 10976
+  have he : n = 14406+10976*t := by dsimp [t]; omega
+  rw [he]; exact multiples_tail3 t
+
+set_option maxHeartbeats 2000000 in
+private theorem multiples_tail4 (t : ℕ) : Has (171366+70304*t) := by
+  have s0 := terminal (2) (by omega)
+  have s1 := prepend (1) (by omega) s0
+  have s2 := prepend (2) (by omega) s1
+  have s3 := prepend (1) (by omega) s2
+  have s4 := prepend (3) (by omega) s3
+  have s5 := prepend (1) (by omega) s4
+  have s6 := prepend (125+52*t) (by omega) s5
+  have s7 := prepend (1) (by omega) s6
+  have s8 := prepend (25) (by omega) s7
+  have u0 := terminal (21) (by omega)
+  have u1 := prepend (2) (by omega) u0
+  have u2 := prepend (5) (by omega) u1
+  have u3 := prepend (1) (by omega) u2
+  have u4 := prepend (3) (by omega) u3
+  have u5 := prepend (1) (by omega) u4
+  have u6 := prepend (8+4*t) (by omega) u5
+  have u7 := prepend (1) (by omega) u6
+  have u8 := prepend (22) (by omega) u7
+  have u9 := prepend (1) (by omega) u8
+  have u10 := prepend (2) (by omega) u9
+  have u11 := prepend (1) (by omega) u10
+  have u12 := prepend (1) (by omega) u11
+  have u13 := prepend (3) (by omega) u12
+  have u14 := prepend (2) (by omega) u13
+  have u15 := prepend (1+1*t) (by omega) u14
+  have u16 := prepend (1) (by omega) u15
+  have u17 := prepend (675) (by omega) u16
+  exact from_chains (n := (171366+70304*t)) (k := (6593+2704*t)) s8 u17 (by ring) (by ring) (by ring) (by ring) (by decide)
+
+private theorem multiples_init4_0 : Has 30758 := by
+  have s0 := terminal (2) (by omega)
+  have s1 := prepend (5) (by omega) s0
+  have s2 := prepend (2796) (by omega) s1
+  have u0 := terminal (4) (by omega)
+  have u1 := prepend (1) (by omega) u0
+  have u2 := prepend (5) (by omega) u1
+  have u3 := prepend (3) (by omega) u2
+  have u4 := prepend (1) (by omega) u3
+  have u5 := prepend (7818632) (by omega) u4
+  exact from_chains (n := 30758) (k := 11) s2 u5 (by ring) (by ring) (by ring) (by ring) (by decide)
+
+private theorem multiples_init4_1 : Has 101062 := by
+  have s0 := terminal (24) (by omega)
+  have s1 := prepend (2) (by omega) s0
+  have s2 := prepend (2062) (by omega) s1
+  have u0 := terminal (2) (by omega)
+  have u1 := prepend (8) (by omega) u0
+  have u2 := prepend (7) (by omega) u1
+  have u3 := prepend (3) (by omega) u2
+  have u4 := prepend (6) (by omega) u3
+  have u5 := prepend (4253864) (by omega) u4
+  exact from_chains (n := 101062) (k := 49) s2 u5 (by ring) (by ring) (by ring) (by ring) (by decide)
+
+theorem progression_6_mod_32_multiple_2197 (n : ℕ) (hn : 71 ≤ n) (hr : n % 32 = 6) (hd : 2197 ∣ n) : Has n := by
+  by_cases h0 : n = 30758
+  · rw [h0]; exact multiples_init4_0
+  by_cases h1 : n = 101062
+  · rw [h1]; exact multiples_init4_1
+  have hmod : n % 70304 = 30758 := by omega
+  let t := (n - 171366) / 70304
+  have he : n = 171366+70304*t := by dsimp [t]; omega
+  rw [he]; exact multiples_tail4 t
+
+set_option maxHeartbeats 2000000 in
+private theorem multiples_tail5 (t : ℕ) : Has (6750+4320*t) := by
+  have s0 := terminal (11) (by omega)
+  have s1 := prepend (1) (by omega) s0
+  have s2 := prepend (92+60*t) (by omega) s1
+  have s3 := prepend (1) (by omega) s2
+  have s4 := prepend (4) (by omega) s3
+  have s5 := prepend (1) (by omega) s4
+  have u0 := terminal (24) (by omega)
+  have u1 := prepend (56+36*t) (by omega) u0
+  have u2 := prepend (5) (by omega) u1
+  have u3 := prepend (23) (by omega) u2
+  have u4 := prepend (1) (by omega) u3
+  have u5 := prepend (4) (by omega) u4
+  have u6 := prepend (1+1*t) (by omega) u5
+  have u7 := prepend (2) (by omega) u6
+  have u8 := prepend (1) (by omega) u7
+  have u9 := prepend (3) (by omega) u8
+  have u10 := prepend (2) (by omega) u9
+  have u11 := prepend (1) (by omega) u10
+  exact from_chains (n := (6750+4320*t)) (k := (5623+3600*t)) s5 u11 (by ring) (by ring) (by ring) (by ring) (by decide)
+
+private theorem multiples_init5_0 : Has 2430 := by
+  have s0 := terminal (10) (by omega)
+  have s1 := prepend (1) (by omega) s0
+  have s2 := prepend (220) (by omega) s1
+  have u0 := terminal (5) (by omega)
+  have u1 := prepend (3) (by omega) u0
+  have u2 := prepend (1) (by omega) u1
+  have u3 := prepend (4) (by omega) u2
+  have u4 := prepend (1) (by omega) u3
+  have u5 := prepend (48800) (by omega) u4
+  exact from_chains (n := 2430) (k := 11) s2 u5 (by ring) (by ring) (by ring) (by ring) (by decide)
+
+theorem progression_30_mod_32_multiple_135 (n : ℕ) (hn : 71 ≤ n) (hr : n % 32 = 30) (hd : 135 ∣ n) : Has n := by
+  by_cases h0 : n = 2430
+  · rw [h0]; exact multiples_init5_0
+  have hmod : n % 4320 = 2430 := by omega
+  let t := (n - 6750) / 4320
+  have he : n = 6750+4320*t := by dsimp [t]; omega
+  rw [he]; exact multiples_tail5 t
+
+set_option maxHeartbeats 2000000 in
+private theorem multiples_tail6 (t : ℕ) : Has (6174+10976*t) := by
+  have s0 := terminal (2) (by omega)
+  have s1 := prepend (2) (by omega) s0
+  have s2 := prepend (1) (by omega) s1
+  have s3 := prepend (125+224*t) (by omega) s2
+  have s4 := prepend (3) (by omega) s3
+  have s5 := prepend (1) (by omega) s4
+  have s6 := prepend (1) (by omega) s5
+  have u0 := terminal (49) (by omega)
+  have u1 := prepend (2+4*t) (by omega) u0
+  have u2 := prepend (4) (by omega) u1
+  have u3 := prepend (2) (by omega) u2
+  have u4 := prepend (1) (by omega) u3
+  have u5 := prepend (3) (by omega) u4
+  have u6 := prepend (3) (by omega) u5
+  have u7 := prepend (1) (by omega) u6
+  have u8 := prepend (4) (by omega) u7
+  have u9 := prepend (3) (by omega) u8
+  have u10 := prepend (1+4*t) (by omega) u9
+  have u11 := prepend (1) (by omega) u10
+  have u12 := prepend (15) (by omega) u11
+  have u13 := prepend (3) (by omega) u12
+  exact from_chains (n := (6174+10976*t)) (k := (3527+6272*t)) s6 u13 (by ring) (by ring) (by ring) (by ring) (by decide)
+
+theorem progression_30_mod_32_multiple_343 (n : ℕ) (hn : 71 ≤ n) (hr : n % 32 = 30) (hd : 343 ∣ n) : Has n := by
+  have hmod : n % 10976 = 6174 := by omega
+  let t := (n - 6174) / 10976
+  have he : n = 6174+10976*t := by dsimp [t]; omega
+  rw [he]; exact multiples_tail6 t
+
+set_option maxHeartbeats 2000000 in
+private theorem multiples_tail7 (t : ℕ) : Has (55902+42592*t) := by
+  have s0 := terminal (2) (by omega)
+  have s1 := prepend (1) (by omega) s0
+  have s2 := prepend (1) (by omega) s1
+  have s3 := prepend (2) (by omega) s2
+  have s4 := prepend (2) (by omega) s3
+  have s5 := prepend (1) (by omega) s4
+  have s6 := prepend (57+44*t) (by omega) s5
+  have s7 := prepend (22) (by omega) s6
+  have u0 := terminal (21) (by omega)
+  have u1 := prepend (1) (by omega) u0
+  have u2 := prepend (1) (by omega) u1
+  have u3 := prepend (21) (by omega) u2
+  have u4 := prepend (1) (by omega) u3
+  have u5 := prepend (4+4*t) (by omega) u4
+  have u6 := prepend (3) (by omega) u5
+  have u7 := prepend (2) (by omega) u6
+  have u8 := prepend (2) (by omega) u7
+  have u9 := prepend (1) (by omega) u8
+  have u10 := prepend (1) (by omega) u9
+  have u11 := prepend (1) (by omega) u10
+  have u12 := prepend (4) (by omega) u11
+  have u13 := prepend (3) (by omega) u12
+  have u14 := prepend (1+1*t) (by omega) u13
+  have u15 := prepend (484) (by omega) u14
+  exact from_chains (n := (55902+42592*t)) (k := (2539+1936*t)) s7 u15 (by ring) (by ring) (by ring) (by ring) (by decide)
+
+private theorem multiples_init7_0 : Has 13310 := by
+  have s0 := terminal (16) (by omega)
+  have s1 := prepend (1) (by omega) s0
+  have s2 := prepend (782) (by omega) s1
+  have u0 := terminal (8) (by omega)
+  have u1 := prepend (3) (by omega) u0
+  have u2 := prepend (1) (by omega) u1
+  have u3 := prepend (7) (by omega) u2
+  have u4 := prepend (1) (by omega) u3
+  have u5 := prepend (612996) (by omega) u4
+  exact from_chains (n := 13310) (k := 17) s2 u5 (by ring) (by ring) (by ring) (by ring) (by decide)
+
+theorem progression_30_mod_32_multiple_1331 (n : ℕ) (hn : 71 ≤ n) (hr : n % 32 = 30) (hd : 1331 ∣ n) : Has n := by
+  by_cases h0 : n = 13310
+  · rw [h0]; exact multiples_init7_0
+  have hmod : n % 42592 = 13310 := by omega
+  let t := (n - 55902) / 42592
+  have he : n = 55902+42592*t := by dsimp [t]; omega
+  rw [he]; exact multiples_tail7 t
+
+set_option maxHeartbeats 2000000 in
+private theorem multiples_tail8 (t : ℕ) : Has (153790+70304*t) := by
+  have s0 := terminal (2) (by omega)
+  have s1 := prepend (1) (by omega) s0
+  have s2 := prepend (2) (by omega) s1
+  have s3 := prepend (1) (by omega) s2
+  have s4 := prepend (3) (by omega) s3
+  have s5 := prepend (1) (by omega) s4
+  have s6 := prepend (112+52*t) (by omega) s5
+  have s7 := prepend (1) (by omega) s6
+  have s8 := prepend (25) (by omega) s7
+  have u0 := terminal (3) (by omega)
+  have u1 := prepend (2) (by omega) u0
+  have u2 := prepend (1) (by omega) u1
+  have u3 := prepend (2) (by omega) u2
+  have u4 := prepend (4) (by omega) u3
+  have u5 := prepend (5) (by omega) u4
+  have u6 := prepend (1) (by omega) u5
+  have u7 := prepend (1) (by omega) u6
+  have u8 := prepend (8+4*t) (by omega) u7
+  have u9 := prepend (4) (by omega) u8
+  have u10 := prepend (1) (by omega) u9
+  have u11 := prepend (4) (by omega) u10
+  have u12 := prepend (3) (by omega) u11
+  have u13 := prepend (3) (by omega) u12
+  have u14 := prepend (5) (by omega) u13
+  have u15 := prepend (1+1*t) (by omega) u14
+  have u16 := prepend (1) (by omega) u15
+  have u17 := prepend (675) (by omega) u16
+  exact from_chains (n := (153790+70304*t)) (k := (5917+2704*t)) s8 u17 (by ring) (by ring) (by ring) (by ring) (by decide)
+
+private theorem multiples_init8_0 : Has 13182 := by
+  have s0 := terminal (3) (by omega)
+  have s1 := prepend (4) (by omega) s0
+  have s2 := prepend (1) (by omega) s1
+  have s3 := prepend (1) (by omega) s2
+  have s4 := prepend (454) (by omega) s3
+  have u0 := terminal (3) (by omega)
+  have u1 := prepend (1) (by omega) u0
+  have u2 := prepend (2) (by omega) u1
+  have u3 := prepend (1) (by omega) u2
+  have u4 := prepend (1) (by omega) u3
+  have u5 := prepend (2) (by omega) u4
+  have u6 := prepend (2) (by omega) u5
+  have u7 := prepend (1) (by omega) u6
+  have u8 := prepend (3) (by omega) u7
+  have u9 := prepend (206617) (by omega) u8
+  exact from_chains (n := 13182) (k := 29) s4 u9 (by ring) (by ring) (by ring) (by ring) (by decide)
+
+private theorem multiples_init8_1 : Has 83486 := by
+  have s0 := terminal (5) (by omega)
+  have s1 := prepend (16697) (by omega) s0
+  have u0 := terminal (4) (by omega)
+  have u1 := prepend (5) (by omega) u0
+  have u2 := prepend (1) (by omega) u1
+  have u3 := prepend (278796487) (by omega) u2
+  exact from_chains (n := 83486) (k := 5) s1 u3 (by ring) (by ring) (by ring) (by ring) (by decide)
+
+theorem progression_30_mod_32_multiple_2197 (n : ℕ) (hn : 71 ≤ n) (hr : n % 32 = 30) (hd : 2197 ∣ n) : Has n := by
+  by_cases h0 : n = 13182
+  · rw [h0]; exact multiples_init8_0
+  by_cases h1 : n = 83486
+  · rw [h1]; exact multiples_init8_1
+  have hmod : n % 70304 = 13182 := by omega
+  let t := (n - 153790) / 70304
+  have he : n = 153790+70304*t := by dsimp [t]; omega
+  rw [he]; exact multiples_tail8 t
+
+-- The following two families are the previously proved cases of muhuuh, PR #99691.
+set_option maxHeartbeats 2000000 in
+private theorem multiples_tail9 (t : ℕ) : Has (78+32*t) := by
+  have s0 := terminal (4) (by omega)
+  have s1 := prepend (9+4*t) (by omega) s0
+  have s2 := prepend (2) (by omega) s1
+  have u0 := terminal (4) (by omega)
+  have u1 := prepend (37+16*t) (by omega) u0
+  have u2 := prepend (1) (by omega) u1
+  have u3 := prepend (3) (by omega) u2
+  have u4 := prepend (2+1*t) (by omega) u3
+  have u5 := prepend (4) (by omega) u4
+  exact from_chains (n := (78+32*t)) (k := (37+16*t)) s2 u5 (by ring) (by ring) (by ring) (by ring) (by decide)
+
+theorem progression_14_mod_32_multiple_1 (n : ℕ) (hn : 71 ≤ n) (hr : n % 32 = 14) (hd : 1 ∣ n) : Has n := by
+  have hmod : n % 32 = 14 := by omega
+  let t := (n - 78) / 32
+  have he : n = 78+32*t := by dsimp [t]; omega
+  rw [he]; exact multiples_tail9 t
+
+set_option maxHeartbeats 2000000 in
+private theorem multiples_tail10 (t : ℕ) : Has (86+32*t) := by
+  have s0 := terminal (4) (by omega)
+  have s1 := prepend (10+4*t) (by omega) s0
+  have s2 := prepend (2) (by omega) s1
+  have u0 := terminal (2) (by omega)
+  have u1 := prepend (167+64*t) (by omega) u0
+  have u2 := prepend (1) (by omega) u1
+  have u3 := prepend (1) (by omega) u2
+  have u4 := prepend (2+1*t) (by omega) u3
+  have u5 := prepend (4) (by omega) u4
+  exact from_chains (n := (86+32*t)) (k := (41+16*t)) s2 u5 (by ring) (by ring) (by ring) (by ring) (by decide)
+
+theorem progression_22_mod_32_multiple_1 (n : ℕ) (hn : 71 ≤ n) (hr : n % 32 = 22) (hd : 1 ∣ n) : Has n := by
+  have hmod : n % 32 = 22 := by omega
+  let t := (n - 86) / 32
+  have he : n = 86+32*t := by dsimp [t]; omega
+  rw [he]; exact multiples_tail10 t
+
+/-- All even numerators in the unresolved parity class that are divisible by 3645 have witnesses. -/
+theorem multiples_3645 (n : ℕ) (hn : 71 ≤ n) (h : n % 4 = 2) (hd : 3645 ∣ n) : Has n := by
+  have h135 : 135 ∣ n := dvd_trans (by decide : 135 ∣ 3645) hd
+  have cases : n%8=2 ∨ n%32=6 ∨ n%32=30 ∨ n%32=14 ∨ n%32=22 := by
+    clear hd hn h135
+    rw [← Nat.mod_mod_of_dvd n (by decide : 8 ∣ 32)]
+    rw [← Nat.mod_mod_of_dvd n (by decide : 4 ∣ 32)] at h
+    have hlt : n % 32 < 32 := Nat.mod_lt _ (by decide)
+    generalize n % 32 = j at hlt h ⊢
+    revert h
+    interval_cases j <;> decide
+  rcases cases with h | h | h | h | h
+  · exact progression_2_mod_8_multiple_3645 n hn h hd
+  · exact progression_6_mod_32_multiple_135 n hn h h135
+  · exact progression_30_mod_32_multiple_135 n hn h h135
+  · exact progression_14_mod_32_multiple_1 n hn h (one_dvd _)
+  · exact progression_22_mod_32_multiple_1 n hn h (one_dvd _)
+
 end ContinuedFractionSieve
