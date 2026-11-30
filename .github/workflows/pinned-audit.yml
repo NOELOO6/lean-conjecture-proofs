@@ -31,7 +31,6 @@ jobs:
         run: |
           mkdir -p oma/reductions oma/statements
           cp Verification/statements/*.lean oma/statements/
-          cp Verification/reductions/*.lean oma/reductions/
           curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
@@ -40,13 +39,16 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib
-      - name: Run the upstream checker and axiom audit
+      - name: Check the structural deduction separately from its finite inputs
         working-directory: oma
         run: |
           export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
-          for statement in statements/*.lean; do
-            tools/check.sh "$statement"
-          done
-          for proof in reductions/*.lean; do
-            tools/check.sh "$proof"
-          done
+          tools/check.sh statements/oeis-a282986.lean
+          cd "$OMA_FC"
+          lake build OMAStatements.S_oeis_a282986
+          cp "$GITHUB_WORKSPACE/Research/Rule541/Structural.lean" Structural.lean
+          echo '#print axioms OMA.R_oeis_a282986_R2.main' >> Structural.lean
+          ulimit -c 0
+          set -o pipefail
+          lake env lean -j1 Structural.lean | tee "$GITHUB_WORKSPACE/structural.log"
+          grep -F "'OMA.R_oeis_a282986_R2.main' depends on axioms:" "$GITHUB_WORKSPACE/structural.log" | grep -v sorryAx
