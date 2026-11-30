@@ -6,7 +6,7 @@ who strengthened the anonymous November 29, 2026 construction. Source version
 v1.0.0, commit 52f50fbbce0503d5d1af4abc076ee1d17593d467, from
 https://github.com/lluiseriksson/erdos-170-sparse-rulers .
 The OMA maximum-span corollary was formalized by NOELOO6.
-Statement credited to Sudharsan Rajendiran.
+Statement credited to @azmiozgen.
 -/
 /-
 MIT License
