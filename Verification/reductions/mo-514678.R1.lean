@@ -50,7 +50,7 @@ theorem main : H1 → H2 → type_of% @OMA.S_mo_514678.main := by
     · refine ⟨2*n-i,⟨by omega,by omega⟩,?_⟩
       rw [right _ (by omega), show 2*n-(2*n-i)=i by omega,e',neg_neg]
   have inj : Set.InjOn a (Set.Icc 0 (2*n)) := by
-    apply Set.injOn_of_ncard_image_eq
+    refine Set.injOn_of_ncard_image_eq ?_ (Set.finite_Icc _ _)
     rw [Set.Subset.antisymm maps.image_subset surj, Set.ncard_Icc_nat,
       ← Finset.coe_Icc, Set.ncard_coe_finset, Int.card_Icc]
     omega
