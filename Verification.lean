@@ -15,6 +15,7 @@ theorem log_upper {x k : ℕ} (hx : 0 < x) (bound : x ≤ 2^k) :
   rw [Real.log_pow] at hh
   exact hh.trans (by nlinarith [Real.log_two_lt_d9, show 0 ≤ (k:ℝ) by positivity])
 
+set_option maxRecDepth 8192 in
 theorem growing : ∀ j : ℕ, 58 ≤ j →
     24 + 10^10 * (2*j+2) * (2*j+3) < 2^j := by
   intro j hj
@@ -31,6 +32,11 @@ theorem low_linear : ∀ j : ℕ, 2 ≤ j → j+2 ≤ 2^j := by
   induction j, hj using Nat.le_induction with
   | base => decide
   | succ j hj ih => rw [pow_succ]; omega
+
+theorem just_algebra {z L d C : ℝ} (hl : 0 < L) (lo : -z*L < d-C*L) (hi : d ≤ 24*L) :
+    C < 24+z := by
+  apply (mul_lt_mul_iff_left₀ hl).mp
+  linarith only [lo, hi]
 
 theorem ordered (estimate : TwoLogarithmEstimate) (a A c C : ℕ)
     (ha : 2 ≤ a) (hA : a ≤ A) (hc : 2 ≤ c) (hC : c ≤ C)
@@ -74,12 +80,15 @@ theorem ordered (estimate : TwoLogarithmEstimate) (a A c C : ℕ)
     have m := estimate a A c C ha hc hne
     rw [Real.log_div hd.ne' rp.ne', Real.log_pow] at m
     have me : (C:ℝ) < 24+(10^10:ℝ)*(1+Real.log (max A C : ℕ))*Real.log a := by
-      apply (mul_lt_mul_iff_left₀ logc).mp
-      nlinarith
+      apply just_algebra logc (d:=Real.log ((a:ℝ)^A-(c:ℝ)^C))
+      · convert m using 1 <;> ring
+      · exact_mod_cast ld
     have la0 : 0 ≤ Real.log (a:ℝ) := Real.log_nonneg (by exact_mod_cast (show 1≤a by omega))
-    have mr : (10^10:ℝ)*(1+Real.log (max A C : ℕ))*Real.log a ≤ 10^10*(2*j+3)*(2*j+2) := by
-      push_cast at la lm
-      gcongr <;> linarith
+    have la' : Real.log (a:ℝ) ≤ 2*(j:ℝ)+2 := by exact_mod_cast la
+    have lm' : Real.log (max A C : ℕ) ≤ 2*(j:ℝ)+2 := by exact_mod_cast lm
+    have mr : (10^10:ℝ)*(1+Real.log (max A C : ℕ))*Real.log a ≤ 10^10*(2*(j:ℝ)+3)*(2*(j:ℝ)+2) := by
+      apply mul_le_mul _ la' la0 (by positivity)
+      exact mul_le_mul_of_nonneg_left (by linarith only [lm']) (by positivity)
     have up : C < 24+10^10*(2*j+2)*(2*j+3) := by
       exact_mod_cast (show (C:ℝ) < 24+10^10*(2*j+2)*(2*j+3) by nlinarith)
     have := growing j big
