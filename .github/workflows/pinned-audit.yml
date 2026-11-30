@@ -35,15 +35,11 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib
-      - name: Check the partition ratio reduction and its finite and combinatorial steps
+      - name: Check the labelled group reduction
         working-directory: oma
         run: |
-          mkdir -p statements reductions proofs
-          cp ../Verification/statements/oeis-a330996.lean statements/
-          cp ../Verification/reductions/oeis-a330996.R1.lean reductions/
-          cp ../Verification/proofs/oeis-a330996.R1.H2.lean proofs/
-          cp ../Verification/proofs/oeis-a330996.R1.H3.lean proofs/
+          mkdir -p statements reductions
+          cp ../Verification/statements/oeis-a353071.lean statements/
+          cp ../Verification/reductions/oeis-a353071.R1.lean reductions/
           export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
-          tools/check.sh reductions/oeis-a330996.R1.lean
-          tools/check.sh proofs/oeis-a330996.R1.H2.lean
-          tools/check.sh proofs/oeis-a330996.R1.H3.lean
+          tools/check.sh reductions/oeis-a353071.R1.lean
