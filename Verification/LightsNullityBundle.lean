@@ -400,7 +400,8 @@ theorem nullity_eq_gcd (n : ℕ) :
     (GCDMonoid.gcd (pathPoly n) (shifted n)).natDegree := by
   letI := (path_monic_degree n).1.finite_adjoinRoot
   have cards := Nat.card_congr (kernelEquiv n)
-  rw [Module.natCard_eq_pow_finrank (K:=K),Module.natCard_eq_pow_finrank (K:=K)] at cards
+  rw [Module.natCard_eq_pow_finrank (K:=K) (V:=(toggleMatrix n).toLin'.ker),
+    Module.natCard_eq_pow_finrank (K:=K) (V:=(multiplier n).ker)] at cards
   have ranks := Nat.pow_right_injective (show 2≤Nat.card K by simp [K]) cards
   exact ranks.trans (LightsOut.mul_nullity _ _ (path_monic_degree n).1)
 

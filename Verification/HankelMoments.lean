@@ -39,8 +39,8 @@ theorem ct_two (v u w : E) (m n : ℕ) :
   rw [mul_sum,map_sum]
   apply sum_congr rfl
   intro j _
-  rw [mul_smul_comm,smul_mul_assoc,mul_smul_comm,mon_mul,mon_mul,map_smul,map_smul,ct_mon]
-  split <;> simp
+  simp only [mul_smul_comm,smul_mul_assoc,mon_mul,map_smul,ct_mon,smul_eq_mul]
+  split <;> simp [mul_comm]
 
 def posX : E := (1,0)
 def posY : E := (0,1)
