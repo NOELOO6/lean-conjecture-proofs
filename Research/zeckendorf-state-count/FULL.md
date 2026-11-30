@@ -27,7 +27,7 @@ $$
 2n^2+(C+D)n+106+8R,\qquad C=2g^2/\sqrt5,\quad D=\delta g^2/\sqrt5.
 $$
 
-In the exterior $z=-w<-m_b$, every accepted suffix has input zero. In fact $\sqrt5(d_r+F_{k-b})\le g^{-2}(g(n+1)+g)<\sqrt5n$, and $u\ge1$ would give $d_r+F_{k-b}>n$. For each length there is at most one accepted word. An accepted output has positive integer $j=F_{k-b}-v$ and
+In the exterior $z=-w<-m_b$, every accepted suffix has input zero. [Exterior.lean](Exterior.lean) proves this conclusion uniformly for $n\ge2$, proves the upper-edge exclusion for $n\ge5$, and derives the two-sided suffix strip and the required conjugate sign. In fact $\sqrt5(d_r+F_{k-b})\le g^{-2}(g(n+1)+g)<\sqrt5n$, and $u\ge1$ would give $d_r+F_{k-b}>n$. For each length there is at most one accepted word. An accepted output has positive integer $j=F_{k-b}-v$ and
 $$
 \sqrt5j=g^k(m_b-w)-h^k(h^{-b}+z'),\qquad j\le 0.725n g^{-k}.
 $$
@@ -101,13 +101,10 @@ python3 middle.py
 ```
 
 
-For a separate Lean check of individual small multipliers, [SmallAutomata.lean](SmallAutomata.lean) proves that a finite quotient table satisfying local transition and acceptance certificates recognizes the multiplication language for words of every length. This checker uses an invariant two-sided escape bound with a direct Fibonacci induction. Its [generator](generate_small.py) emits Lean terms whose transition, acceptance and state-count obligations are all checked by the kernel. [Finite2.lean](Finite2.lean) gives the ten-state case. With the repository’s pinned Lean and Mathlib available, the following reproduces this check and the geometric identities from the proof directory:
+For a separate Lean check of individual small multipliers, [SmallAutomata.lean](SmallAutomata.lean) proves that a finite quotient table satisfying local transition and acceptance certificates recognizes the multiplication language for words of every length. This checker uses an invariant two-sided escape bound with a direct Fibonacci induction. Its [generator](generate_small.py) emits Lean terms whose transition, acceptance and state-count obligations are all checked by the kernel. [Finite2.lean](Finite2.lean) gives the ten-state case. The generated proofs have been locally kernel-checked for every $2\le n\le11$. The ten-state certificate also type-checked directly as a specialization of the official recognizer statement. The existing upstream reduction handles $n=1$.
+
+From the repository root, the following reproduces the geometric proofs and the first four generated certificates in a temporary directory. Supply positive multiplier arguments after the script name to select additional cases. Kernel checking large generated tables requires more time and memory.
 
 ```sh
-export LEAN_PATH="$PWD:${LEAN_PATH}"
-lean -o SuffixValues.olean SuffixValues.lean
-lean -o SmallAutomata.olean SmallAutomata.lean
-lean CarryGeometry.lean
-python3 generate_small.py 2 3 4 5
-for n in 2 3 4 5; do lean "Finite${n}.lean"; done
+lake env bash Research/zeckendorf-state-count/verify_lean.sh 2 3 4 5
 ```
