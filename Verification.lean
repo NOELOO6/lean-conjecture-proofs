@@ -1,1 +1,2 @@
 import Conjectures.TwiceLucasDivisors
+#print axioms TwiceLucas.twice_composite

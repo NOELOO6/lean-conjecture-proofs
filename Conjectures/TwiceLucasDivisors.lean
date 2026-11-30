@@ -165,5 +165,93 @@ private theorem reflect {N : ℕ} (hN : 0 < N) (s : Finset ℕ)
   rw [Finset.card_union_of_disjoint disj, Finset.card_image_of_injOn inj] at count
   omega
 
+theorem twice_composite {m : ℕ} (hm : Odd m) (m2 : 2 ≤ m) (np : ¬ m.Prime) :
+    (2*m).divisors.card < (lucas (2*m)).divisors.card := by
+  let s := m.properDivisors
+  let A := fun e => lucas (2*e)
+  let B := fun e => A e / 3
+  have Mpos := LucasDivisorCount.positive (2*m)
+  have pos (e : ℕ) (he : e ∈ s) : 0 < e := Nat.pos_of_mem_properDivisors he
+  have odd (e : ℕ) (he : e ∈ s) : Odd e := by
+    obtain ⟨d,eq⟩ := (Nat.mem_properDivisors.mp he).1
+    exact (Nat.odd_mul.mp (eq ▸ hm : Odd (e*d))).1
+  have dv (e : ℕ) (he : e ∈ s) : A e ∣ lucas (2*m) :=
+    even_index_map hm (Nat.mem_properDivisors.mp he).1
+  have three (e : ℕ) (he : e ∈ s) : 3 ∣ A e := by
+    have h := even_index_map (d:=1) (odd e he) (one_dvd e)
+    exact h
+  have fac (e : ℕ) (he : e ∈ s) : B e * 3 = A e := Nat.div_mul_cancel (three e he)
+  have below (e : ℕ) (he : e ∈ s) : B e < A e := by
+    have h := LucasDivisorCount.positive (2*e)
+    dsimp [A,B]
+    exact Nat.div_lt_self h (by decide)
+  have sep {e d : ℕ} (he : e ∈ s) (hd : d ∈ s) (lt : e < d) : A e < B d := by
+    have a := odd e he
+    have b := odd d hd
+    obtain ⟨u,hu⟩ := a
+    obtain ⟨v,hv⟩ := b
+    have step : 2*e+4 ≤ 2*d := by omega
+    have growth := separated (2*e) (by have := pos e he; omega)
+    have ed : lucas (2*e+4) ≤ lucas (2*d) := by
+      rcases step.eq_or_lt with h|h
+      · rw [h]
+      · exact (LucasDivisorCount.rise (by omega) h).le
+    have f := fac d hd
+    change 3*A e < lucas (2*e+4) at growth
+    change lucas (2*e+4) ≤ A d at ed
+    omega
+  have injA : Set.InjOn A (↑s) := by
+    intro e he d hd eq
+    rcases lt_trichotomy e d with h|h|h
+    · have := (sep he hd h).trans (below d hd); omega
+    · exact h
+    · have := (sep hd he h).trans (below e he); omega
+  have injB : Set.InjOn B (↑s) := by
+    intro e he d hd h
+    exact injA he hd (by rw [←fac e he,←fac d hd,h])
+  have disj : Disjoint (s.image A) (s.image B) := by
+    apply Finset.disjoint_left.mpr
+    intro x hx hy
+    obtain ⟨e,he,rfl⟩ := Finset.mem_image.mp hx
+    obtain ⟨d,hd,eq⟩ := Finset.mem_image.mp hy
+    rcases lt_trichotomy e d with h|h|h
+    · have := sep he hd h; omega
+    · subst d; have := below e he; omega
+    · have := ((below d hd).trans (sep hd he h)).trans (below e he); omega
+  let small := s.image A ∪ s.image B
+  have sub : small ⊆ (lucas (2*m)).divisors := by
+    intro x hx
+    rcases Finset.mem_union.mp hx with hx|hx
+    · obtain ⟨e,he,rfl⟩ := Finset.mem_image.mp hx
+      exact Nat.mem_divisors.mpr ⟨dv e he,Mpos.ne'⟩
+    · obtain ⟨e,he,rfl⟩ := Finset.mem_image.mp hx
+      exact Nat.mem_divisors.mpr ⟨(Nat.div_dvd_of_dvd (three e he)).trans (dv e he),Mpos.ne'⟩
+  have sq (x : ℕ) (hx : x ∈ small) : x*x < lucas (2*m) := by
+    rcases Finset.mem_union.mp hx with hx|hx
+    · obtain ⟨e,he,rfl⟩ := Finset.mem_image.mp hx
+      exact square_small hm he
+    · obtain ⟨e,he,rfl⟩ := Finset.mem_image.mp hx
+      exact (Nat.mul_le_mul (below e he).le (below e he).le).trans_lt (square_small hm he)
+  have lower := reflect Mpos small sub sq
+  have sz : small.card=s.card+s.card := by
+    simp only [small,Finset.card_union_of_disjoint disj,Finset.card_image_of_injOn injA,
+      Finset.card_image_of_injOn injB]
+  have bm : m.divisors.card=s.card+1 := by
+    rw [← Nat.cons_self_properDivisors (show m ≠ 0 by omega), Finset.card_cons]
+  have cp : Nat.Coprime 2 m := Nat.coprime_two_left.mpr hm
+  have value := cp.card_divisors_mul
+  have two : (2:ℕ).divisors.card=2 := by decide
+  obtain ⟨v,vd,v2,vm⟩ := Nat.exists_dvd_of_not_prime2 m2 np
+  have sh : ({1,v} : Finset ℕ) ⊆ s := by
+    intro e he
+    simp only [Finset.mem_insert,Finset.mem_singleton] at he
+    rcases he with rfl|rfl
+    · exact Nat.one_mem_properDivisors_iff_one_lt.mpr m2
+    · exact Nat.mem_properDivisors.mpr ⟨vd,vm⟩
+  have sc := Finset.card_le_card sh
+  have w : ({1,v} : Finset ℕ).card=2 := by simp [show (1:ℕ) ≠ v by omega]
+  rw [w] at sc
+  rw [value,two]
+  omega
 
 end TwiceLucas
