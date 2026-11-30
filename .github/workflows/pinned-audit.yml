@@ -38,13 +38,10 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib
-      - name: Run the pinned checker and axiom audit with one Lean worker
+      - name: Run the upstream checker and axiom audit
         working-directory: oma
         run: |
           export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
-          sed -i 's/lake env lean "$SUB"/lake env lean -j1 -M12500 "$SUB"/' tools/check.sh
-          git diff -- tools/check.sh
-          ulimit -c 0
           for statement in statements/*.lean; do
             tools/check.sh "$statement"
           done
