@@ -1,0 +1,27 @@
+name: Count A343419 difference sets
+on:
+  push:
+    branches: [research/a343419-exact-counts]
+permissions:
+  contents: read
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        interval: ['0 23', '24 26', '27 28', '29 30', '31 32']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Enumerate and reconstruct each difference set
+        run: |
+          g++ -std=c++20 -O3 -Wall -Wextra -pedantic Research/count_difference_profiles.cpp -o /tmp/count_profiles
+          /tmp/count_profiles ${{ matrix.interval }} | tee counts.txt
+          if [ '${{ matrix.interval }}' = '0 23' ]; then diff -u Verification/A343419-known.txt counts.txt; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: counts-${{ matrix.interval }}
+          path: counts.txt
