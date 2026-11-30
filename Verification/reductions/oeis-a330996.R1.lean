@@ -132,7 +132,7 @@ theorem positive_tail_nondecreasing (q : ℕ → ℕ) (pos : ∀ n,0 < q n)
     | zero => simp
     | succ j ih =>
       change q (n+(j+1))+(j+1) ≤ q n
-      rw [←Nat.add_assoc]
+      rw [←Nat.add_assoc n j 1]
       have := down j
       omega
   have := impossible (q n+1)
@@ -152,7 +152,7 @@ theorem of_partition_data (P Q : ℕ → ℕ) (qpositive : ∀ n, 0 < Q n)
   let p (n : ℕ) : ℚ := P n
   let q (n : ℕ) : ℚ := Q n
   have hp (n : ℕ) : 0 ≤ p n := Nat.cast_nonneg _
-  have hq (n : ℕ) : 0 < q n := by exact_mod_cast qpositive n
+  have hq (n : ℕ) : 0 < q n := by simp only [q]; exact_mod_cast qpositive n
   have lc (n : ℕ) (hn : 33 ≤ n) : q (n-1)*q (n+1) ≤ q n^2 := by
     simp only [q]; exact_mod_cast logc n hn
   refine compare p q hp hq ?_ ?_ lc ?_ ?_ ?_ ?_ ?_
