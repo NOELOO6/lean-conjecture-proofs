@@ -122,27 +122,27 @@ theorem row_recurrence {n : ℕ} (a : Board n) (silent : (toggleMatrix n).mulVec
     _ = t := by rw [add_assoc,eqn,add_zero]
 
 theorem chase_silent {n : ℕ} (a : Board n) (h : (toggleMatrix n).mulVec a=0)
-    (k : ℕ) (hk : k≤n+1) : row a k = chase (row a 1) k := by
+    (k : ℕ) (hk : k ≤ n+1) : row a k = chase (row a 1) k := by
   induction k using Nat.strong_induction_on with
   | h k ih =>
     match k with
     | 0 => ext i; simp [row,chase]
     | 1 => rfl
     | j+2 =>
-      have hj : j<n := by omega
+      have hj : j < n := by omega
       rw [row_recurrence a h ⟨j,hj⟩,ih (j+1) (by omega) (by omega),ih j (by omega) (by omega)]
       rfl
 
 def fromFirst {n : ℕ} (v : Row n) : Board n := fun xy => chase v (xy.2.val+1) xy.1
 
 theorem row_fromFirst {n : ℕ} (v : Row n) (terminal : chase v (n+1)=0)
-    (k : ℕ) (hk : k≤n+1) : row (fromFirst v) k=chase v k := by
+    (k : ℕ) (hk : k ≤ n+1) : row (fromFirst v) k=chase v k := by
   by_cases hz : k=0
   · subst k; ext i; simp [row,chase]
   by_cases he : k=n+1
   · subst k; rw [terminal]; ext i; simp [row]
   obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hz
-  have hj : j<n := by omega
+  have hj : j < n := by omega
   ext i
   exact sample_in _ (⟨j,hj⟩ : Fin n)
 
@@ -254,7 +254,7 @@ def horizontal {n : ℕ} (v : Fin n → F) (i : Fin n) : F :=
 theorem next_sum {n : ℕ} (j : Fin n) :
     (∑ i : Fin n, if j.val+1=i.val then q n i.val else 0) = q n (j.val+1) := by
   classical
-  by_cases h : j.val+1<n
+  by_cases h : j.val+1 < n
   · let t : Fin n := ⟨j.val+1,h⟩
     rw [sum_eq_single t]
     · simp [t]
@@ -400,7 +400,7 @@ theorem nullity_eq_gcd (n : ℕ) :
   have cards := Nat.card_congr (kernelEquiv n)
   rw [Module.natCard_eq_pow_finrank (K:=K) (V:=(toggleMatrix n).toLin'.ker),
     Module.natCard_eq_pow_finrank (K:=K) (V:=(multiplier n).ker)] at cards
-  have ranks := Nat.pow_right_injective (show 2≤Nat.card K by simp [K]) cards
+  have ranks := Nat.pow_right_injective (show 2 ≤ Nat.card K by simp [K]) cards
   exact ranks.trans (LightsOut.mul_nullity _ _ (path_monic_degree n).1)
 
 end LightsNullity
@@ -450,12 +450,12 @@ theorem shift_at_zero {R : Type*} [CommSemiring R] (x : R) (m : ℕ)
 then all the zeros have indices divisible by m. -/
 theorem zero_index {R : Type*} [CommSemiring R]
     (x : R) (m : ℕ) (hm : 0 < m) (zero_m : fibEval x m=0)
-    (unit_m : IsUnit (fibEval x (m+1))) (small : ∀ j, 0<j → j<m → fibEval x j ≠ 0) :
+    (unit_m : IsUnit (fibEval x (m+1))) (small : ∀ j, 0 < j → j < m → fibEval x j ≠ 0) :
     ∀ n, fibEval x n=0 ↔ m ∣ n := by
   intro n
   induction n using Nat.strong_induction_on with
   | h n ih =>
-    by_cases short : n<m
+    by_cases short : n < m
     · by_cases zn : n=0
       · simp [zn]
       · exact iff_of_false (small n (by omega) short) (fun h => (not_le_of_gt short) (Nat.le_of_dvd (by omega) h))
@@ -493,19 +493,19 @@ theorem multiple_zero {R : Type*} [CommSemiring R] (x : R) {m n : ℕ}
 
 /-- Testing the maximal proper divisors certifies the first zero and every
 subsequent zero, even if the coefficient ring has zero divisors. -/
-theorem certify_period {R : Type*} [CommRing R] (x : R) (m : ℕ) (pos : 0<m)
+theorem certify_period {R : Type*} [CommRing R] (x : R) (m : ℕ) (pos : 0 < m)
     (zero : fibEval x m=0)
     (primeTests : ∀ p, p.Prime → p ∣ m → fibEval x (m/p)≠0) :
     ∀ N, fibEval x N=0 ↔ m ∣ N := by
   classical
-  let ex : ∃ j, 0<j ∧ fibEval x j=0 := ⟨m,pos,zero⟩
+  let ex : ∃ j, 0 < j ∧ fibEval x j=0 := ⟨m,pos,zero⟩
   let j := Nat.find ex
-  have hj : 0<j ∧ fibEval x j=0 := Nat.find_spec ex
+  have hj : 0 < j ∧ fibEval x j=0 := Nat.find_spec ex
   have unit : IsUnit (fibEval x (j+1)) := by
     have cp := consecutive x j
     rw [hj.2,isCoprime_zero_left] at cp
     exact cp
-  have short (i : ℕ) (hi : 0 < i) (lt : i<j) : fibEval x i≠0 := by
+  have short (i : ℕ) (hi : 0 < i) (lt : i < j) : fibEval x i≠0 := by
     intro e
     have h := Nat.find_min' ex ⟨hi,e⟩
     omega
@@ -587,7 +587,7 @@ def digit : Bits → ℕ → Bool
   | b::_,0 => b
   | _::s,k+1 => digit s k
 
-theorem digit_out (s : Bits) (k : ℕ) (h : s.length≤k) : digit s k=false := by
+theorem digit_out (s : Bits) (k : ℕ) (h : s.length ≤ k) : digit s k=false := by
   induction s generalizing k with
   | nil => rfl
   | cons b s ih =>
@@ -611,7 +611,7 @@ theorem same_iff (s t : Bits) : same s t=true ↔ poly s=poly t := by
   · intro h
     ext k
     rw [coeff,coeff]
-    by_cases hk : k<max s.length t.length
+    by_cases hk : k < max s.length t.length
     · have de := List.all_eq_true.mp h k (List.mem_range.mpr hk)
       exact congrArg bit (beq_iff_eq.mp de)
     · rw [digit_out _ _ (by omega),digit_out _ _ (by omega)]
@@ -669,7 +669,7 @@ def reduce (g : Bits) : Bits → Bits
   | [] => []
   | b::s =>
     let z:=trim (b::reduce g s)
-    if (trim g).length≤z.length then trim (plus z (trim g)) else z
+    if (trim g).length ≤ z.length then trim (plus z (trim g)) else z
 
 theorem mk_reduce (g s : Bits) :
     AdjoinRoot.mk (poly g) (poly (reduce g s))=AdjoinRoot.mk (poly g) (poly s) := by
@@ -680,7 +680,7 @@ theorem mk_reduce (g s : Bits) :
     split <;> simp only [poly_trim,poly_plus,map_add,AdjoinRoot.mk_self,add_zero,poly,map_mul,ih]
 
 theorem short_ne {g r : Bits} (gdeg : ℕ) (hd : (poly g).natDegree=gdeg)
-    (small : r.length≤gdeg) (nz : same r []=false) :
+    (small : r.length ≤ gdeg) (nz : same r []=false) :
     AdjoinRoot.mk (poly g) (poly r)≠0 := by
   have hn : poly r≠0 := by
     intro e
@@ -776,7 +776,7 @@ theorem digit_get (s : Bits) (i : ℕ) : digit s i = (s[i]?).getD false := by
   | nil => simp [digit]
   | cons b s ih => cases i <;> simp [digit,ih]
 
-theorem represent (p : K[X]) (h : p.natDegree<11) :
+theorem represent (p : K[X]) (h : p.natDegree < 11) :
     ∃ u : Fin 2048, poly (decode 11 u.val)=p := by
   let v (i : Fin 11) := decide (p.coeff i.val=1)
   let s := List.ofFn v
@@ -787,7 +787,7 @@ theorem represent (p : K[X]) (h : p.natDegree<11) :
   rw [←len,decode_asNat]
   ext k
   rw [coeff]
-  by_cases hk : k<11
+  by_cases hk : k < 11
   · have digitV : digit s k=v ⟨k,hk⟩ := by
       rw [digit_get]
       change ((List.ofFn v)[k]?).getD false = _
@@ -795,7 +795,7 @@ theorem represent (p : K[X]) (h : p.natDegree<11) :
     rw [digitV]
     have eq : ∀ a : K, a=0 ∨ a=1 := by decide
     rcases eq (p.coeff k) with e | e <;> simp [v,bit,e]
-  · rw [digit_out _ _ (by omega), coeff_eq_zero_of_natDegree_lt (by omega : p.natDegree<k)]
+  · rw [digit_out _ _ (by omega), coeff_eq_zero_of_natDegree_lt (by omega : p.natDegree < k)]
     rfl
 
 end LightsBits
@@ -821,7 +821,7 @@ theorem weak_two (g : Bits) (a : AdjoinRoot (poly g)) : a+a=0 := by
   obtain ⟨p,rfl⟩ := AdjoinRoot.mk_surjective a
   rw [←map_add,CharTwo.add_self_eq_zero,map_zero]
 
-theorem pair_ok (g x : Bits) (h n : ℕ) (size : n<2^h) :
+theorem pair_ok (g x : Bits) (h n : ℕ) (size : n < 2^h) :
     atRoot g (pair g x h n).1 = fibEval (atRoot g x) n ∧
     atRoot g (pair g x h n).2 = fibEval (atRoot g x) (n+1) := by
   induction h generalizing n with
@@ -830,7 +830,7 @@ theorem pair_ok (g x : Bits) (h n : ℕ) (size : n<2^h) :
     subst n
     simp [pair,atRoot,poly,bit]
   | succ h ih =>
-    have limit : n/2<2^h := by rw [pow_succ] at size; omega
+    have limit : n/2 < 2^h := by rw [pow_succ] at size; omega
     obtain ⟨a,b⟩ := ih (n/2) limit
     have add (s t : Bits) : atRoot g (reduce g (plus s t)) = atRoot g s+atRoot g t := by
       unfold atRoot; rw [mk_reduce,poly_plus,map_add]
@@ -856,7 +856,7 @@ theorem pair_ok (g x : Bits) (h n : ℕ) (size : n<2^h) :
 
 def remFib (g x : Bits) (n : ℕ) := (pair g x 12 n).1
 
-theorem remFib_ok (g x : Bits) (n : ℕ) (bound : n<4096) :
+theorem remFib_ok (g x : Bits) (n : ℕ) (bound : n < 4096) :
     atRoot g (remFib g x n)=fibEval (atRoot g x) n :=
   (pair_ok g x 12 n bound).1
 
@@ -870,16 +870,16 @@ theorem mk_fibP (g : Bits) (n : ℕ) :
     AdjoinRoot.mk (poly g) (fibP n)=fibEval (atRoot g var) n := by
   simpa [fibP,atRoot] using fib_map (AdjoinRoot.mk (poly g)) (X : LightsBits.K[X]) n
 
-theorem translate_fibP (n : ℕ) : translate (fibP n)=fibEval (X+1) n := by
+theorem translate_fibP (n : ℕ) : LightsRank.translate (fibP n)=fibEval (X+1) n := by
   induction n using Nat.twoStepInduction with
-  | zero => simp [fibP,translate]
-  | one => simp [fibP,translate]
+  | zero => simp [fibP,LightsRank.translate]
+  | one => simp [fibP,LightsRank.translate]
   | more n a b =>
-    simp only [fibP,translate,fib_next,add_comp,mul_comp,X_comp] at *
+    simp only [fibP,LightsRank.translate,fib_next,add_comp,mul_comp,X_comp] at *
     rw [a,b]
 
 theorem mk_shifted (g : Bits) (n : ℕ) :
-    AdjoinRoot.mk (poly g) (translate (fibP n)) = fibEval (atRoot g varShift) n := by
+    AdjoinRoot.mk (poly g) (LightsRank.translate (fibP n)) = fibEval (atRoot g varShift) n := by
   rw [translate_fibP]
   rw [fib_map (AdjoinRoot.mk (poly g)) (X+1)]
   change _=fibEval (AdjoinRoot.mk _ (poly varShift)) n
@@ -891,7 +891,7 @@ namespace LightsObstruction
 open LightsBits LightsModFib LightsRank LightsOut Polynomial
 open scoped Polynomial
 
-abbrev ZeroCheck (g x : Bits) (i : ℕ) : Prop := i<4096 ∧ same (remFib g x i) []=true
+abbrev ZeroCheck (g x : Bits) (i : ℕ) : Prop := i < 4096 ∧ same (remFib g x i) []=true
 
 theorem zero_sound {g x : Bits} {i : ℕ} (check : ZeroCheck g x i) :
     fibEval (atRoot g x) i=0 := by
@@ -901,9 +901,9 @@ theorem zero_sound {g x : Bits} {i : ℕ} (check : ZeroCheck g x i) :
   exact map_zero _
 
 abbrev PeriodCheck (g : Bits) (d m : ℕ) : Prop :=
-  0<m ∧ ZeroCheck g var m ∧ ∀ p : Fin (m+1), p.val ∣ m → p.val.Prime →
+  0 < m ∧ ZeroCheck g var m ∧ ∀ p : Fin (m+1), p.val ∣ m → p.val.Prime →
     let s := remFib g var (m/p.val)
-    s.length≤d ∧ same s []=false
+    s.length ≤ d ∧ same s []=false
 
 theorem period_sound {g : Bits} {d m : ℕ} (hd : (poly g).natDegree=d)
     (check : PeriodCheck g d m) (N : ℕ) :
@@ -917,7 +917,7 @@ theorem period_sound {g : Bits} {d m : ℕ} (hd : (poly g).natDegree=d)
   exact short_ne d hd small nz
 
 abbrev ObstructionCheck (w : Bits) (d m : ℕ) : Prop :=
-  d<(degreeCode w).getD 0 ∧ ZeroCheck w var m ∧ ZeroCheck w varShift m
+  d < (degreeCode w).getD 0 ∧ ZeroCheck w var m ∧ ZeroCheck w varShift m
 
 theorem obstruction_sound {w : Bits} {d m N : ℕ} (hn : common N≠0)
     (hd : (common N).natDegree=d) (check : ObstructionCheck w d m) : ¬m ∣ N := by
@@ -925,7 +925,7 @@ theorem obstruction_sound {w : Bits} {d m N : ℕ} (hn : common N≠0)
   have a : poly w ∣ fibP N := by
     rw [←AdjoinRoot.mk_eq_zero,mk_fibP]
     exact multiple_zero _ (zero_sound check.2.1) dvd
-  have b : poly w ∣ translate (fibP N) := by
+  have b : poly w ∣ LightsRank.translate (fibP N) := by
     rw [←AdjoinRoot.mk_eq_zero,mk_shifted]
     exact multiple_zero _ (zero_sound check.2.2) dvd
   have le := natDegree_le_of_dvd (show poly w ∣ common N from dvd_gcd a b) hn
@@ -1147,7 +1147,7 @@ theorem small_nullities (n : ℕ) :
   have eq : Module.finrank (ZMod 2) (LightsGrid.toggleMatrix n).toLin'.ker =
       (common (n+1)).natDegree := by
     rw [LightsNullity.nullity_eq_gcd]
-    simp only [LightsNullity.shifted,path_eq_fib,common,translate]
+    simp only [LightsNullity.shifted,path_eq_fib,common,LightsRank.translate]
   rw [eq]
   exact LightsTable.five_cases (n+1)
 
