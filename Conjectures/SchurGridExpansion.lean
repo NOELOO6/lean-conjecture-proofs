@@ -48,11 +48,13 @@ lemma repeated_zero {n : ℕ} (x : Fin n → K) (e : Fin n → ℕ) (h : ¬ Func
 
 lemma canonical_labels {m n d : ℕ} {l : Label m n} (hl : l ∈ labels m n d) :
     StrictMono l.1 ∧ StrictMono l.2 := by
+  classical
   obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp hl
   have h : regular a := (Finset.mem_filter.mp ha).2
   exact ⟨(Tuple.monotone_sort _).strictMono_of_injective (h.1.comp (Tuple.sort _).injective),
     (Tuple.monotone_sort _).strictMono_of_injective (h.2.comp (Tuple.sort _).injective)⟩
 
+set_option maxHeartbeats 2000000 in
 theorem bialternant_identity {m n : ℕ} (d : ℕ) (w : K) (x : Fin m → K) (y : Fin n → K) :
     productCoeff d w x y * alternant x stair * alternant y stair =
       ∑ l ∈ labels m n d, schurCoeff d w l * alternant x l.1 * alternant y l.2 := by

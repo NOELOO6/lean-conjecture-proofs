@@ -1,5 +1,2 @@
-import Conjectures.CubePathCombine
-import Conjectures.CubePathClassification
-import Conjectures.CubePathCases04
-import Conjectures.CubePathCases05
+import Conjectures.CubePathAll
 import Conjectures.SchurGridFormal

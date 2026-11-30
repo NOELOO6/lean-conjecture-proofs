@@ -39,7 +39,11 @@ jobs:
           key: lean4331-cube-build-v2-${{ github.sha }}
           restore-keys: lean4331-cube-build-v2-
       - name: Check the complete proof
-        run: lake build Conjectures.CubePathTestAll
+        run: |
+          lake build Conjectures.CubePathCases06 Conjectures.CubePathCases07
+          lake build Conjectures.CubePathCases08 Conjectures.CubePathCases09
+          lake build Conjectures.CubePathCases10 Conjectures.CubePathCases11
+          lake build Conjectures.CubePathTestAll
       - uses: actions/cache/save@v4
         if: always() && steps.cube_cache.outputs.cache-hit != 'true'
         with:
