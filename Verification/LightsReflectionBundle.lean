@@ -317,14 +317,18 @@ theorem reflect_bijective {m n k : ℕ} (size : n+1=(m+1)*k)
   letI := Fintype.ofFinite (Null n)
   apply (Fintype.bijective_iff_injective_and_card _).mpr
   constructor
-  · have hk : 1 ≤ k := by by_contra! hz;have : k=0 := by omega; simp [this] at size
+  · have hk : 1 ≤ k := by
+      by_contra! hz
+      have eq : k=0 := by omega
+      rw [eq,Nat.mul_zero] at size
+      omega
     have h := Nat.mul_le_mul_left (m+1) hk
     have bound : m+1 ≤ (m+1)*k := by simpa using h
     have small : m ≤ n := by omega
     intro a b eq
     exact Subtype.ext (reflect_injective small (congrArg Subtype.val eq))
-  · rw [← Nat.card_eq_fintype_card,← Nat.card_eq_fintype_card,Module.natCard_eq_pow_finrank,
-      Module.natCard_eq_pow_finrank,dims]
+  · rw [← Nat.card_eq_fintype_card,← Nat.card_eq_fintype_card,Module.natCard_eq_pow_finrank (K:=F) (V:=Null m),
+      Module.natCard_eq_pow_finrank (K:=F) (V:=Null n),dims]
 
 theorem fold_tile {L r : ℕ} (q : ℕ) (h : r ≤ L) (pos : 0 < L) :
     (Even q ∧ fold L (L*q+r)=r) ∨ (Odd q ∧ fold L (L*q+r)=L-r) := by

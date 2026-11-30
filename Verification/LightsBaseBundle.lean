@@ -514,7 +514,7 @@ theorem bitsPair_ok (n : ℕ) :
   | succ n ih =>
     obtain ⟨a,b⟩:=ih
     simp only [bitsPair,poly_plus,poly,bit,Bool.false_eq_true,if_false,map_zero,zero_add,a,b]
-    exact ⟨rfl,rfl⟩
+    exact ⟨trivial,rfl⟩
 
 def check (N d : ℕ) (g u v a b : Bits) : Bool :=
   let f:=(bitsPair N).1
