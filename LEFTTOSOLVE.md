@@ -2,6 +2,10 @@
 
 The earlier submission snapshot covers 99 registered OEIS entries from 28–29 November. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).
 
+## MO403711 · The triangle for an alternating binary subsequence
+
+The signed proof verifies the proposed triangle and gives its generalization to all real parameters. It passed the pinned checker and is attached to the proposed statement. [Explanation and Lean proof](solutions/MO403711.md) · [Submission on PR #118525](https://github.com/lefttosolve2/open-math-agents/pull/118525#issuecomment-7266294608)
+
 ## MO437509 · A closed form for A347205
 
 The signed proof covers the binary formula for every positive index and every nonnegative parameter. It passed the pinned checker and is attached to the proposed statement, pending its review. [Explanation and Lean proof](solutions/MO437509.md) · [Submission on PR #118468](https://github.com/lefttosolve2/open-math-agents/pull/118468#issuecomment-7266536353)
