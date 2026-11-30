@@ -35,6 +35,48 @@ theorem rise_multiples {p n m} (hm : Rise p n m) : ∀ j : ℕ, Rise p n ((j+1)*
   | zero => simpa using hm
   | succ j ih => simpa only [Nat.succ_mul] using rise_add ih hm
 
+/-- Rising gaps above the smallest rising gap `m` form a suffix within each residue class. -/
+theorem rise_suffix {p n m r i j} (hm : Rise p n m) (hi : Rise p n (r+i*m))
+    (le : i ≤ j) : Rise p n (r+j*m) := by
+  induction j, le using Nat.le_induction with
+  | base => exact hi
+  | succ j hj ih => simpa only [Nat.succ_mul,← Nat.add_assoc] using rise_add ih hm
+
+/-- In a nonzero residue class the slots above the first gap form a rising suffix,
+with a single extra possibility for a falling last gap. The very longest gap cannot be mixed. -/
+def chainOptions (N m r : ℕ) : ℕ :=
+  let k := (N-r)/m
+  if k = 0 then 1 else if N % m = r then k+1 else k+2
+
+/-- The upper bound obtained by summing the residue-class counts over possible first pure gaps. -/
+def envelope (N : ℕ) : ℕ := 2 * ((List.range N).map fun t =>
+  ((List.range t).map fun s => chainOptions N (t+1) (s+1)).prod).sum
+
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 32000 in
+theorem small_envelope : ∀ N : Fin 32, 0 < N.val → envelope N.val ≤ 2^N.val := by decide +kernel
+
+/-- Twice the number of gap classes times `sqrt(3)^N` is at most `2^N` for `N ≥ 32`,
+written without square roots. -/
+theorem envelope_tail (N : ℕ) (h : 32 ≤ N) : (2*N)^2 * 3^N ≤ 4^N := by
+  induction N, h using Nat.le_induction with
+  | base => decide
+  | succ N hn ih =>
+    have step : 3*(2*(N+1))^2 ≤ 4*(2*N)^2 := by nlinarith [Nat.mul_self_le_mul_self hn]
+    calc
+      (2*(N+1))^2 * 3^(N+1) = (3*(2*(N+1))^2)*3^N := by rw [pow_succ]; ring
+      _ ≤ (4*(2*N)^2)*3^N := Nat.mul_le_mul_right _ step
+      _ ≤ 4^(N+1) := by rw [pow_succ]; nlinarith only [Nat.mul_le_mul_left 4 ih]
+
+/-- Each residue chain with `k ≥ 1` optional entries has at most `k+2` patterns. -/
+theorem chain_power_bound (k : ℕ) (h : 1 ≤ k) : (k+2)^2 ≤ 3^(k+1) := by
+  induction k, h using Nat.le_induction with
+  | base => decide
+  | succ k hk ih =>
+    calc
+      (k+1+2)^2 ≤ 3*(k+2)^2 := by nlinarith
+      _ ≤ 3^(k+1+1) := by rw [pow_succ]; simpa [Nat.mul_comm] using Nat.mul_le_mul_left 3 ih
+
 noncomputable section
 open scoped Classical
 
