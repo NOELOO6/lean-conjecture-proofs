@@ -1,25 +1,30 @@
-name: Search for a smaller Firoozbakht certificate
+name: Test the last uncovered decimal width at near-complete obstructions
 on:
   push:
     branches: [research/solo-firoozbakht-certificate]
 permissions:
   contents: read
 jobs:
-  check:
+  exact:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {prime: 36046111, width: 5}
+          - {prime: 38172373, width: 5}
+          - {prime: 120995711, width: 10}
+          - {prime: 132436979, width: 10}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Search residues for all separator widths
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libgmp-dev
+      - name: Compute the exact shared factor
+        env:
+          PRIME: ${{ matrix.prime }}
+          WIDTH: ${{ matrix.width }}
         run: |
-          g++ -O3 -march=native -std=c++17 Research/prime_gaps_concatenation/compact-search.cpp -o /tmp/search
-          /tmp/search 15000000000 > near-matches.tsv
-          awk '$8 == "0"' near-matches.tsv | head -20
-          wc -l near-matches.tsv
-      - uses: actions/upload-artifact@v4
-        with:
-          name: near-matches
-          path: near-matches.tsv
-          retention-days: 7
+          g++ -O3 -std=c++17 Research/prime_gaps_concatenation/width-gcd.cpp -lgmpxx -lgmp -o /tmp/gcd
+          /tmp/gcd "$PRIME" "$WIDTH"
