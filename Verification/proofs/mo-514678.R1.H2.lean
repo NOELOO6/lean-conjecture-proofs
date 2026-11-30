@@ -27,6 +27,8 @@ theorem main : H2 := by
   · intro i
     rcases unitSign b i with h|h <;> simp [h]
   · intro i hi
+    change IsSquare ((sign b (i+1)*b (i+1))^2 -
+      4*(sign b i*b i)*(sign b (i+2)*b (i+2)))
     have hu := unitSign b i
     have hv := unitSign b (i+1)
     have recur : sign b (i+2) =
