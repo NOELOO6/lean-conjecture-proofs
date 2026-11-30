@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **223 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **224 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 LeftToSolve tracks first-solve credit and pull requests separately. The submission index links every numbered entry to its published result, registry status and available proof PR. [Submission index](LEFTTOSOLVE.md)
 
@@ -229,6 +229,7 @@ LeftToSolve tracks first-solve credit and pull requests separately. The submissi
 | #221 | MO259331 · Martingale bounds for a birth–death hitting time | Probability | Exponential tail and exact mean | [Read solution](solutions/MO259331.md) |
 | #222 | MO391823 · Computing skew zonal polynomials by a determinant | Enumerative combinatorics | Determinant formula | [Read solution](solutions/MO391823.md) |
 | #223 | MO477204 · An undefined Dirichlet coefficient at 361 | Number theory | Counterexample to the raw quotient | [Read solution](solutions/MO477204.md) |
+| #224 | A399232 · When an odd-modulus power sum is a product of consecutive integers | Number theory | Exact classification | [Read solution](solutions/A399232.md) |
 
 ## Mathematical fields
 
@@ -236,7 +237,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 
 | Mathematical field | Problems |
 | --- | ---: |
-| Number theory | 63 |
+| Number theory | 64 |
 | Enumerative combinatorics | 74 |
 | Graph theory | 17 |
 | Discrete geometry | 13 |
@@ -247,7 +248,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 6 |
 | Probability | 6 |
 | Theoretical computer science | 3 |
-| **Total** | **223** |
+| **Total** | **224** |
 
 ## Related work
 
