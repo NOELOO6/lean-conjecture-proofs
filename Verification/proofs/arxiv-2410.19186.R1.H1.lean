@@ -381,7 +381,9 @@ theorem table12 : ∃ G, HD G (kernel (3) (1) (-5)) := by
 
 end Fine
 theorem OMA.solution : OMA.R_arxiv_2410_19186_R1.H1 := by
-  intro a b c listed
+  intro a b c
+  dsimp only
+  intro listed
   suffices h : ∃ G, Fine.HD G (Fine.kernel a b c) by
     rcases h with ⟨G,p,q,hq,_,hd⟩
     refine ⟨p,q,hq,?_⟩
