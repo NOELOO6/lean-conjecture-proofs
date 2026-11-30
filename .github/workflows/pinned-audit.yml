@@ -1,7 +1,7 @@
 name: Audit standalone LeftToSolve proof
 on:
   push:
-    branches: [research/square-greedy-diagonal-witnesses]
+    branches: [research/square-greedy-eight]
 permissions:
   contents: read
 jobs:
@@ -46,5 +46,16 @@ jobs:
         run: |
           export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
           tools/check.sh statements/oeis-a401737.lean
-          tools/check.sh reductions/oeis-a401737.R1.lean
-          tools/check.sh proofs/oeis-a401737.R1.H1.lean
+          python3 "$GITHUB_WORKSPACE/Research/square-greedy/check-eight.py"
+          cd "$OMA_FC"
+          lake build +OMAStatements.S_oeis_a401737
+          cp "$GITHUB_WORKSPACE/Research/square-greedy/ThresholdEight.lean" ThresholdEight.lean
+          printf '\n#print axioms GreedyDiagonalEight.progression_bound\n' >> ThresholdEight.lean
+          set -o pipefail
+          lake env lean ThresholdEight.lean | tee "$RUNNER_TEMP/eight.log"
+          python3 - <<'PYCODE'
+          import os
+          from pathlib import Path
+          log=(Path(os.environ['RUNNER_TEMP'])/'eight.log').read_text()
+          assert "'GreedyDiagonalEight.progression_bound' depends on axioms: [propext, Classical.choice, Quot.sound]" in log
+          PYCODE
