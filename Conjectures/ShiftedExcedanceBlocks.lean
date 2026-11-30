@@ -4,28 +4,28 @@ namespace Conjectures.ShiftedExcedance
 open Finset BinaryRows BinaryStirling Polynomial
 noncomputable section
 
-lemma row_ratio (s i t m q : ℕ) (hi : i≤s) :
+lemma row_ratio (s i t m q : ℕ) (hi : i ≤ s) :
     rowSum s (s-i) t m q / (i.factorial:ℚ) =
       ∑ l ∈ range (s-i+1), W (l+1) (s-l) (((s-i:ℕ):ℤ)-l) * shifted m q (block l 0 t) := by
-  rw [div_eq_iff (by positivity : (i.factorial:ℚ)≠0),Finset.sum_mul]
+  rw [div_eq_iff (by positivity : (i.factorial:ℚ) ≠ 0),Finset.sum_mul]
   unfold rowSum coefficient
   apply Finset.sum_congr rfl
   intro j _
   rw [show s-(s-i)=i by omega,weight_agrees];ring
 
-lemma delta_difference (s g i : ℕ) (hi : i≤s) : differences s g i =
+lemma delta_difference (s g i : ℕ) (hi : i ≤ s) : differences s g i =
     ∑ j ∈ range (i+1), ((s-j+1:ℕ):ℚ)^g*(i.choose j:ℚ)*(-1:ℚ)^j := by
   unfold differences
   apply Finset.sum_congr rfl
   intro j hj
-  have hjs : j≤s := by have := mem_range.mp hj;omega
+  have hjs : j ≤ s := by have := mem_range.mp hj;omega
   push_cast [Nat.cast_sub hjs]
   rw [show (s:ℚ)+1-j=(s:ℚ)-j+1 by ring]
   ring
 
 lemma padded_suffix (m q : ℕ) (hq : q<2^m) :
     ∃ v : List Bool,v.length=m ∧ encode v=q := by
-  have hs : q.size≤ m := Nat.size_le.mpr hq
+  have hs : q.size ≤ m := Nat.size_le.mpr hq
   refine ⟨List.replicate (m-q.size) false ++ word q, by simp [word_length];omega, ?_⟩
   have hz (j : ℕ) : encode (List.replicate j false)=0 := by
     induction j with
@@ -46,7 +46,7 @@ theorem bounded (m q s g t : ℕ) (hq : q<2^m) :
     change encode (List.replicate l true++(word t++v)) = _
     rw [←List.append_assoc,encode_append,hlen,hqv,encode_append,encode_word,encode_ones,word_length]
     simp [block,Nat.add_comm,Nat.mul_comm]
-  have hr (i : ℕ) (hi : i≤s) : (weightedRows s (s-i) u).eval 1 =
+  have hr (i : ℕ) (hi : i ≤ s) : (weightedRows s (s-i) u).eval 1 =
       rowSum s (s-i) t m q / (i.factorial:ℚ) := by
     by_cases hz : i=0
     · subst i
@@ -60,7 +60,7 @@ theorem bounded (m q s g t : ℕ) (hq : q<2^m) :
   unfold proposal
   apply Finset.sum_congr rfl
   intro i hi
-  have his : i≤s := by have := mem_range.mp hi;omega
+  have his : i ≤ s := by have := mem_range.mp hi;omega
   rw [hr i his,delta_difference _ _ _ his,mul_comm]
 
 lemma small_value (n : ℕ) : (countExcedance n:ℚ) = (row n).eval 1 := (row_eval_one n).symm
