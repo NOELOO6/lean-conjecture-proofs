@@ -57,7 +57,7 @@ theorem pair_stats (a : ℕ) (s : Finset ℕ) (pos : 0∉s) (width : ∀ x ∈ s
       sum_image (fun x hx y hy h => rm hx hy h),←sum_add_distrib]
     calc
       _ = ∑ x ∈ s,(2*a^3+24*a*x^2) := sum_congr rfl fun x hx => cubic_pair (width x hx)
-      _ = _ := by rw [sum_add_distrib,sum_const,←mul_sum];simp only [nsmul_eq_mul];ring
+      _ = _ := by rw [sum_add_distrib,sum_const,←mul_sum];simp only [nsmul_eq_mul,Nat.cast_id];ring
 
 theorem pair_properties {a c v : ℕ} {s : Finset ℕ} (width : ∀ x ∈ s,c+2*x<a)
     (hv : v∈pairs a s) : c<v ∧ v%2=a%2 := by

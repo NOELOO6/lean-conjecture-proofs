@@ -3,6 +3,7 @@ import Mathlib.Data.Nat.Sqrt
 import Mathlib.Tactic
 
 /-! Quantitative inequalities for the uniform distinct-cubes construction. -/
+set_option maxRecDepth 12000
 namespace CubeBounds
 
 def budget (n a : ℕ) :=
@@ -35,7 +36,7 @@ theorem center {r n h : ℕ} (large : 500000≤n) (eq : r+22=n) (mass : 23*(r+1)
   have under : t≤h := (budget_ge n t).trans fits
   let a:=Nat.findGreatest (fun x => budget n x≤h) h
   have ta : t≤a := Nat.le_findGreatest under fits
-  have good : budget n a≤h := Nat.findGreatest_spec under fits
+  have good : budget n a≤h := Nat.findGreatest_spec (P:=fun x => budget n x≤h) under fits
   refine ⟨a, by dsimp [t] at ta;omega, good,?_⟩
   by_contra! better
   have le : a+1≤h := (budget_ge n (a+1)).trans better
@@ -92,15 +93,15 @@ theorem split {a w : ℕ} (pos : 0<a)
     (Nat.add_le_add_right (Nat.mul_le_mul_left (a+1) (show v≤a+246 by omega)) _).trans lo
   have identity : v+a*q=w := by dsimp [v];omega
   have qq : v+246≤q := by
-    apply (Nat.le_of_mul_le_mul_left (a:=a) _ pos)
-    nlinarith only [cap,identity]
+    have m : a*(v+246)≤a*q := by nlinarith only [cap,identity]
+    exact Nat.le_of_mul_le_mul_left m pos
   let u:=q-v
   have solution : a*u+(a+1)*v=w := by
     have dv : u+v=q := Nat.sub_add_cancel (by omega)
     nlinarith only [congrArg (fun z:ℕ => a*z) dv,identity]
   refine ⟨u,v,by dsimp [u];omega,by dsimp [v];omega,?_,vcap,solution⟩
-  apply (Nat.lt_of_mul_lt_mul_left (a:=a))
-  nlinarith only [solution,hi,Nat.zero_le ((a+1)*v)]
+  have m : a*u<a*(16*a) := by nlinarith only [solution,hi,Nat.zero_le ((a+1)*v)]
+  exact Nat.lt_of_mul_lt_mul_left m
 
 #print axioms budget_upper
 #print axioms widths
