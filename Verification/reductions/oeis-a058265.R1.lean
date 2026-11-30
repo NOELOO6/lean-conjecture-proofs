@@ -42,23 +42,19 @@ theorem product_gt_one {q : ℝ} (hq : 0 < q) (h1 : q < 1) : 1 < A q := by
     Summable.of_nonneg_of_le (fun n => by exact div_nonneg (by positivity) (yd n).le) bound
       ((summable_geometric_of_lt_one hq.le h1).mul_left (2/(1-q)))
   let f (n : ℕ) := (1+y n)/(1-y n)
-  have mult : Multipliable f := by
-    apply (Real.multipliable_one_add_of_summable sum).congr
-    intro n
+  have feq (n : ℕ) : 1+2*y n/(1-y n) = f n := by
     dsimp [f]
     field_simp [(yd n).ne']
     <;> ring
+  have logs : Summable (fun n => Real.log (f n)) :=
+    (Real.summable_log_one_add_of_summable sum).congr (fun n => congrArg Real.log (feq n))
   have fl (n : ℕ) : 1 < f n := by
     apply (lt_div_iff₀ (yd n)).mpr
     linarith [hy n]
-  -- Compare finite partial products in the usual nonnegative-real ordered monoid.
-  let g (n : ℕ) : ℝ≥0 := ⟨f n, (zero_lt_one.trans (fl n)).le⟩
-  have hg : Multipliable g := by
-    exact NNReal.multipliable_coe.mp mult
-  have hglt := hg.one_lt_tprod (fun n => show (1 : ℝ≥0) ≤ g n from (fl n).le) 0 (fl 0)
+  have hp := Real.hasProd_of_hasSum_log (fun n => zero_lt_one.trans (fl n)) logs.hasSum
   change 1 < ∏' n : ℕ, f n
-  have h : (1 : ℝ) < (↑(∏' n, g n) : ℝ) := by exact_mod_cast hglt
-  simpa [NNReal.coe_tprod, g] using h
+  rw [hp.tprod_eq]
+  exact Real.one_lt_exp_iff.mpr (logs.tsum_pos (fun n => (Real.log_pos (fl n)).le) 0 (Real.log_pos (fl 0)))
 
 private theorem above_one {t : ℝ} (h : t^3-t^2-t-1=0) : 1 < t := by
   by_contra! ht
@@ -80,7 +76,7 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a058265.main := by
   intro h₁ h₂ t ht
   let q := Real.exp (-(Real.pi/Real.sqrt 11))
   have hq : 0 < q := Real.exp_pos _
-  have hq1 : q < 1 := Real.exp_lt_one_iff.mpr (by positivity)
+  have hq1 : q < 1 := Real.exp_lt_one_iff.mpr (neg_lt_zero.mpr (by positivity))
   have sq := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 11)
   have rt : 0 < Real.sqrt 11 := by positivity
   have nomes : q^11 = Real.exp (-(Real.pi*Real.sqrt 11)) := by
@@ -88,7 +84,7 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a058265.main := by
     rw [← Real.exp_nat_mul]
     congr 1
     field_simp
-    nlinarith [congrArg (fun z : ℝ => Real.pi*z) sq]
+    norm_num [sq]
   let a := A q
   let b := A (q^11)
   have ap : 0 < a := zero_lt_one.trans (product_gt_one hq hq1)
@@ -97,7 +93,7 @@ theorem main : H1 → H2 → type_of% @OMA.S_oeis_a058265.main := by
     simpa only [b,a,nomes,q] using h₁ (Real.sqrt 11) rt
   let u := 1/(a*b)^2
   have up : 0 < u := by dsimp [u]; positivity
-  have d : u^4*a^8*b^8=1 := by dsimp [u]; field_simp; ring
+  have d : u^4*a^8*b^8=1 := by dsimp [u]; field_simp <;> ring
   have c : u^4*a^8*b^8=(a^8-1)*(b^8-1) := by linear_combination d+comp
   have modEq := h₂ q hq hq1 u u up up c d
   let x := a*b/Real.sqrt 2
