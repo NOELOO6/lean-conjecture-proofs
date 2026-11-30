@@ -274,7 +274,7 @@ def reduce (g : Bits) : Bits → Bits
   | [] => []
   | b::s =>
     let z:=trim (b::reduce g s)
-    if g.length≤z.length then trim (plus z g) else z
+    if (trim g).length≤z.length then trim (plus z (trim g)) else z
 
 theorem mk_reduce (g s : Bits) :
     AdjoinRoot.mk (poly g) (poly (reduce g s))=AdjoinRoot.mk (poly g) (poly s) := by
