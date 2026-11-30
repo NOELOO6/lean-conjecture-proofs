@@ -47,16 +47,18 @@ jobs:
           lake build OMAStatements.S_oeis_a282986
           cp "$GITHUB_WORKSPACE/oma/proofs/oeis-a282986.lean" Profile.lean
           sed -i '3i set_option Elab.async false' Profile.lean
+          sed -i -E '/^(namespace A282985|lemma st_0 |lemma st_[0-9]+ |lemma ok_all |theorem H123_all|theorem A282986Left.axis)/i run_cmd IO.eprintln "certificate declaration reached"' Profile.lean
           echo '#print axioms OMA.solution' >> Profile.lean
+          ulimit -c 0
           free -m
           cat /sys/fs/cgroup/memory.max || true
           (
             while true; do
               date '+%H-%M-%S'
               ps -e -o rss,comm --sort=-rss | head -4
-              sleep 15
+              sleep 8
             done
           ) &
           monitor=$!
           trap 'kill "$monitor" 2>/dev/null || true' EXIT
-          stdbuf -oL -eL lake env lean -j1 -M5000 --profile Profile.lean
+          stdbuf -oL -eL lake env lean -j1 -M12500 --profile Profile.lean
