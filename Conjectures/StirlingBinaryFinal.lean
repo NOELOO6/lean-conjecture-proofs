@@ -16,7 +16,10 @@ lemma jet_opposite (c : ℤ) : jet (-c)*derivative ℚ (jet c)=jet c := by
   · subst c; simp [jet_deriv]
   apply mul_left_cancel₀ (show (C (c:ℚ):PS)≠0 by
     have hq : (c:ℚ)≠0 := by exact_mod_cast h
-    simpa using hq)
+    intro hz
+    apply hq
+    have z := congrArg (PowerSeries.constantCoeff (R:=ℚ)) hz
+    simpa only [constantCoeff_C,map_zero] using z)
   have hp := jet_pair c
   rw [jet_deriv (-c)] at hp
   push_cast at hp

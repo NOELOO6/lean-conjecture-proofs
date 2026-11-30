@@ -62,6 +62,7 @@ def slots (a : Multiset ℕ) : Multiset ℕ := a.bind Multiset.range
 
 @[simp] lemma slots_zero : slots 0=0 := by simp [slots]
 @[simp] lemma slots_add (a b : Multiset ℕ) : slots (a+b)=slots a+slots b := by simp [slots]
+@[simp] lemma slots_cons (h : ℕ) (a : Multiset ℕ) : slots (h ::ₘ a)=Multiset.range h+slots a := by simp [slots]
 @[simp] lemma slots_single (h : ℕ) : slots {h}=Multiset.range h := by simp [slots]
 
 /-- Every rise accounts for one peak-prefix slot left after the valley identifications. -/
