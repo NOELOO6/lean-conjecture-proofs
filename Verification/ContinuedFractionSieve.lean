@@ -693,32 +693,38 @@ theorem multiples_3645 (n : ℕ) (hn : 71 ≤ n) (h : n % 4 = 2) (hd : 3645 ∣ 
   · exact progression_14_mod_32_multiple_1 n hn h (one_dvd _)
   · exact progression_22_mod_32_multiple_1 n hn h (one_dvd _)
 
-/-- No uniform denominator bound can cover even one residue class modulo 2048
-congruent to 2 modulo 4. These numerators actually possess witnesses. -/
-theorem unbounded_witness_denominators (r K T : ℕ) (hr : r < 2048) (he : r%4=2) :
-    ∃ n : ℕ, T ≤ n ∧ n%2048=r ∧ Has n ∧ ∀ k : ℕ, 1 ≤ k → k ≤ n →
+/-- In every class modulo a power of two congruent to 2 modulo 4, arbitrarily
+large numerators have witnesses and every witness exceeds any prescribed bound. -/
+theorem unbounded_witness_denominators (e r K T : ℕ) (hr : r < 2^(e+2)) (he : r%4=2) :
+    ∃ n : ℕ, T ≤ n ∧ n%(2^(e+2))=r ∧ Has n ∧ ∀ k : ℕ, 1 ≤ k → k ≤ n →
       Nat.gcd n k = 1 → cfLen (n^2) (k^2) = 2*cfLen n k → K < k := by
-  let oddPart := ∏ i ∈ Finset.range (K+1), (2*i+1)
+  let m : ℕ := 2^(e+2)
+  have hm : 0 < m := pow_pos (by decide) _
+  have h4 : 4 ∣ m := by
+    dsimp [m]
+    rw [pow_add]
+    exact dvd_mul_left 4 (2^e)
+  let oddPart : ℕ := ∏ i ∈ Finset.range (K+1), (2*i+1)
   let Q := 3645 * oddPart
   have hp : 0 < Q := Nat.mul_pos (by decide) (Finset.prod_pos (fun i _ => by omega))
-  have hcop : (2048 : ℕ).Coprime Q := by
-    apply Nat.Coprime.mul_right (by decide : (2048 : ℕ).Coprime 3645)
+  have hc2 : (2 : ℕ).Coprime Q := by
+    apply Nat.Coprime.mul_right (by decide : (2 : ℕ).Coprime 3645)
     apply Nat.coprime_prod_right_iff.mpr
     intro i _
-    change (2^11).Coprime (2*i+1)
-    exact (Nat.coprime_two_left.mpr ⟨i,by omega⟩).pow_left 11
+    exact Nat.coprime_two_left.mpr ⟨i,by omega⟩
+  have hcop : m.Coprime Q := hc2.pow_left _
   let v := Nat.chineseRemainder hcop r 0
-  let z := (T+71)*(2048*Q)
+  let z := (T+71)*(m*Q)
   let n := v.val+z
-  have hshift : 2048 ∣ z := dvd_mul_of_dvd_right (dvd_mul_right 2048 Q) (T+71)
-  have hshiftQ : Q ∣ z := dvd_mul_of_dvd_right (dvd_mul_left Q 2048) (T+71)
+  have hshift : m ∣ z := dvd_mul_of_dvd_right (dvd_mul_right m Q) (T+71)
+  have hshiftQ : Q ∣ z := dvd_mul_of_dvd_right (dvd_mul_left Q m) (T+71)
   have hQn : Q ∣ n := dvd_add (Nat.modEq_zero_iff_dvd.mp v.property.2) hshiftQ
-  have hres : n ≡ r [MOD 2048] := by
+  have hres : n ≡ r [MOD m] := by
     simpa [n] using v.property.1.add (Nat.modEq_zero_iff_dvd.mpr hshift)
-  have hmod : n%2048=r := hres.trans (Nat.mod_eq_of_lt hr)
-  have hpar : n%4=2 := by rw [← Nat.mod_mod_of_dvd n (by decide : 4 ∣ 2048),hmod,he]
+  have hmod : n%m=r := Eq.trans (show n%m=r%m from hres) (Nat.mod_eq_of_lt hr)
+  have hpar : n%4=2 := by rw [← Nat.mod_mod_of_dvd n h4,hmod,he]
   have hlarge : T+71 ≤ n := by
-    have hz : T+71 ≤ z := Nat.le_mul_of_pos_right _ (Nat.mul_pos (by decide) hp)
+    have hz : T+71 ≤ z := Nat.le_mul_of_pos_right _ (Nat.mul_pos hm hp)
     dsimp [n]; omega
   have hgood := multiples_3645 n (by omega) hpar (dvd_trans (dvd_mul_right 3645 oddPart) hQn)
   refine ⟨n,by omega,hmod,hgood,?_⟩
