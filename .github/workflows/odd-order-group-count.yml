@@ -45,3 +45,6 @@ jobs:
         working-directory: odd-order
         run: |
           lake env lean "$GITHUB_WORKSPACE/Verification/OddOrderApplication.lean"
+      - name: Verify the published project modules and the full labelled-group theorem
+        working-directory: odd-order
+        run: bash "$GITHUB_WORKSPACE/Research/verify-odd-order.sh" "$PWD"

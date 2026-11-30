@@ -164,7 +164,7 @@ theorem labelled_upper (α : Type*) [Finite α] :
   have h := Nat.card_le_card_of_surjective (@relabel α) (relabel_surjective α)
   simpa only [Nat.card_prod,Nat.card_perm] using h
 
-private theorem tuple_generates (G : Type*) [Group G] [Finite G] (r : ℕ)
+theorem tuple_generates (G : Type*) [Group G] [Finite G] (r : ℕ)
     (order_le : Nat.card G ≤ 2^r) :
     ∃ tuple : Fin r → G, Subgroup.closure (Set.range tuple) = ⊤ := by
   classical
