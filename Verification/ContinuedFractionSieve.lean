@@ -683,7 +683,8 @@ theorem multiples_3645 (n : ℕ) (hn : 71 ≤ n) (h : n % 4 = 2) (hd : 3645 ∣ 
     rw [← Nat.mod_mod_of_dvd n (by decide : 4 ∣ 32)] at h
     have hlt : n % 32 < 32 := Nat.mod_lt _ (by decide)
     generalize n % 32 = j at hlt h ⊢
-    interval_cases j <;> decide +revert
+    revert h
+    interval_cases j <;> decide
   rcases cases with h | h | h | h | h
   · exact progression_2_mod_8_multiple_3645 n hn h hd
   · exact progression_6_mod_32_multiple_135 n hn h h135
