@@ -58,6 +58,10 @@ The exact signed tail and mean-bound proof accompanies the proposed statement. [
 
 The earlier submission snapshot covers 99 registered OEIS entries from 28–29 November. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).
 
+## MO391823 · Computing skew zonal polynomials by a determinant
+
+A partition-indexed determinant computes all power-sum coefficients and all evaluations at an alphabet of ones from the ordinary zonals. [Explanation and Lean proof](solutions/MO391823.md) · [Upstream submission](https://github.com/lefttosolve2/open-math-agents/pull/151830)
+
 ## MO300511 · A positive evaluation of the second Schur derivative
 
 Half the second Euler derivative at the unit point is a positive sum of binomial coefficients weighted by interlacing-chain multiplicities. [Explanation and Lean proof](solutions/MO300511.md) · [Upstream submission](https://github.com/lefttosolve2/open-math-agents/pull/142577)

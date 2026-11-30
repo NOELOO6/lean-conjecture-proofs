@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **221 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **222 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 LeftToSolve tracks first-solve credit and pull requests separately. The submission index links every numbered entry to its published result, registry status and available proof PR. [Submission index](LEFTTOSOLVE.md)
 
@@ -227,6 +227,7 @@ LeftToSolve tracks first-solve credit and pull requests separately. The submissi
 | #219 | MO496970 · Fourier and Wasserstein distances from holomorphic tests | Analysis | Metric bound and Wasserstein obstruction | [Read solution](solutions/MO496970.md) |
 | #220 | MO435603 · Sharp second return-time moments on finite trees | Probability | Exact formula and sharp bounds | [Read solution](solutions/MO435603.md) |
 | #221 | MO259331 · Martingale bounds for a birth–death hitting time | Probability | Exponential tail and exact mean | [Read solution](solutions/MO259331.md) |
+| #222 | MO391823 · Computing skew zonal polynomials by a determinant | Enumerative combinatorics | Determinant formula | [Read solution](solutions/MO391823.md) |
 
 ## Mathematical fields
 
@@ -235,7 +236,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Mathematical field | Problems |
 | --- | ---: |
 | Number theory | 62 |
-| Enumerative combinatorics | 73 |
+| Enumerative combinatorics | 74 |
 | Graph theory | 17 |
 | Discrete geometry | 13 |
 | Analysis | 12 |
@@ -245,7 +246,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 6 |
 | Probability | 6 |
 | Theoretical computer science | 3 |
-| **Total** | **221** |
+| **Total** | **222** |
 
 ## Related work
 
