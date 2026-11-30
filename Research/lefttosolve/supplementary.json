@@ -576,7 +576,7 @@
   {
     "id": "mo-514678",
     "status": "Verified reduction and a signed proof of one step",
-    "scope": "Simultaneous sign lifting and 140 distinct admissible unsigned orderings at N = 15. Existence for every N remains open.",
+    "scope": "Simultaneous sign lifting, complete solutions for every N ≤ 128, and an obstruction to all-additive orderings for N ≥ 6. The all-lengths conjecture remains open.",
     "publications": [
       "https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/MO514678.md"
     ],
