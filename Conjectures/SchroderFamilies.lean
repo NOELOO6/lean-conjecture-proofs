@@ -2,6 +2,7 @@ import Conjectures.SchroderPeaks
 
 namespace Conjectures.SchroderPeaks
 open Finset
+noncomputable section
 
 abbrev joinPath (p : Path × Path) := Path.arch p.1 p.2
 
@@ -13,7 +14,7 @@ def family (n : ℕ) : Finset Path :=
     univ.biUnion (fun i : Fin (n+1) =>
       ((family i.val) ×ˢ (family (n-i.val))).image joinPath)
 termination_by n
-decreasing_by all_goals have := i.isLt; omega
+decreasing_by all_goals omega
 
 lemma family_size (p : Path) (n : ℕ) : p∈family n ↔ p.size=n := by
   induction n using Nat.strong_induction_on generalizing p with
@@ -78,7 +79,6 @@ lemma family_sum {A : Type*} [AddCommMonoid A] (v : Path → A) (n : ℕ) :
   intro i _
   dsimp only [arches]
   rw [sum_image (fun _ _ _ _ h => join_inj h),sum_product]
-  rfl
 
 def riseWeight (f g : ℕ → ℤ) (h : ℕ) (p : Path) : ℤ :=
   ((p.levels h).map f).prod*((p.upSteps h).map g).prod
@@ -115,5 +115,10 @@ theorem row_next (f g : ℕ → ℤ) (h n : ℕ) : row f g h (n+1)=
   unfold row
   rw [family_sum]
   simp only [contribute_level,contribute_arch,mul_sum,sum_mul,mul_assoc]
+  congr 1
+  apply sum_congr rfl
+  intro i _
+  rw [sum_comm]
 
+end
 end Conjectures.SchroderPeaks
