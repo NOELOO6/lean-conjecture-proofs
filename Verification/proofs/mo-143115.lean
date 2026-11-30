@@ -5,6 +5,7 @@ import Mathlib
 so the claimed tail bound already fails for walks of length one. -/
 namespace RareEdge
 open OMA.S_mo_143115 Finset
+private instance {n : ℕ} : DecidableEq (Edge n) := by unfold Edge; infer_instance
 private def edge {n : ℕ} (hn : 2 ≤ n) : Edge n :=
   ⟨(⟨0,by omega⟩,⟨1,by omega⟩),by change 0 < 1; decide⟩
 private def graph {n : ℕ} (hn : 2 ≤ n) (w : Bool) (e : Edge n) : Bool :=
@@ -18,7 +19,7 @@ private lemma law {n : ℕ} (hn : 2 ≤ n) (q : ℝ) (hq : 0 ≤ q) (hQ : q ≤ 
   classical
   refine ⟨?_,?_,?_,?_⟩
   · intro w; cases w <;> simp [wt,hq,hQ]
-  · simp [Fintype.sum_bool,wt]
+  · simp [wt]
   · intro e; by_cases he : e = edge hn <;> simp [probability,he,hq,hQ]
   · intro S
     by_cases bad : ∃ e ∈ S, e ≠ edge hn
@@ -30,8 +31,8 @@ private lemma law {n : ℕ} (hn : 2 ≤ n) (q : ℝ) (hq : 0 ≤ q) (hQ : q ≤ 
     · have sub : S ⊆ {edge hn} := by
         intro e he; simp only [mem_singleton];by_contra h;exact bad ⟨e,he,h⟩
       rcases Finset.subset_singleton_iff.mp sub with hem|hs
-      · subst S;simp [Fintype.sum_bool,wt]
-      · subst S;simp [Fintype.sum_bool,wt,graph,probability]
+      · subst S;simp [wt]
+      · subst S;simp [wt,graph,probability]
 
 private lemma depth_one {n : ℕ} (hn : 2 ≤ n) (w : Bool) :
     Hd (graph hn w) 1 = if w then 1 else 0 := by
@@ -81,10 +82,10 @@ theorem impossible : ¬ (type_of% @OMA.S_mo_143115.main) := by
     rw [logn];dsimp [q];field_simp [ne_of_gt nk];rw [N];nlinarith
   have hn2 : 2≤n := by omega
   have M : MeanHd Bool (wt q) (graph hn2) 1=q := by
-    simp [MeanHd,Fintype.sum_bool,depth_one,wt]
+    simp [MeanHd,depth_one,wt]
   have T : TailHd Bool (wt q) (graph hn2) 1 c=q := by
     have nn : 0≤c*q*Real.log (n:ℝ) := by positivity
-    simp [TailHd,M,Fintype.sum_bool,depth_one,wt,TL,not_lt.mpr nn]
+    simp [TailHd,M,depth_one,wt,TL,not_lt.mpr nn]
   have H:=h n hn 1 (by decide) (by simpa using L) Bool (wt q) (graph hn2) (probability hn2 q)
     (law hn2 q qpos.le qle)
   rw [T] at H
