@@ -1,17 +1,17 @@
 import OMAStatements.S_mo_382503
 import Mathlib
 
+namespace Conjectures.DoubleSchur
+export OMA.S_mo_382503 (Laurent Series candidate complete content convolutionPower counterInput embed expSlices exponentialKernel model mulSlice numerator parameter realize reconstruct rows scalarHom schur)
+end Conjectures.DoubleSchur
+
 /-! Content products and the two weights which determine them. -/
 namespace Conjectures.DoubleSchur
 open Finset PowerSeries
 noncomputable section
 variable {K : Type*} [Field K]
 
-def rows {n : ℕ} (p : Nat.Partition n) : List ℕ := p.parts.sort (· ≥ ·)
 
-def content (G : PowerSeries K) (i : ℕ) : List ℕ → PowerSeries K
-  | [] => 1
-  | k::ks => (∏ j ∈ range k, rescale ((j : K)-i) G) * content G (i+1) ks
 
 lemma content_one (G : PowerSeries K) :
     content G 0 [1] = C (constantCoeff G) := by simp [content]
@@ -35,12 +35,8 @@ lemma null_content (G : PowerSeries K) (h : constantCoeff G = 0)
       simp [ht]
     simp only [content,hv G h,hv 0 (by simp),zero_mul]
 
-abbrev Laurent (K : Type*) [Field K] := HahnSeries ℤ K
 
-def embed (F : PowerSeries K) : Laurent K := HahnSeries.ofPowerSeries ℤ K F
 
-def reconstruct (v w : Laurent K) : PowerSeries K :=
-  PowerSeries.mk fun n => w.coeff (n:ℤ) / v.coeff 0
 
 lemma recover_coeff (G : PowerSeries K) (n : ℕ) :
     coeff n (reconstruct (embed (content G 0 [1])) (embed (content G 0 [2]))) =
@@ -70,13 +66,7 @@ open Finset PowerSeries Matrix
 noncomputable section
 variable {K : Type*} [Field K]
 
-def complete {R : Type*} [CommRing R] : List R → ℕ → R
-  | [], n => if n=0 then 1 else 0
-  | a::as, n => ∑ j ∈ range (n+1), a^j * complete as (n-j)
 
-def schur {R : Type*} [CommRing R] (x : List R) (s : List ℕ) : R :=
-  (Matrix.of fun i j : Fin s.length =>
-    if i.val ≤ s.get i + j.val then complete x (s.get i + j.val - i.val) else 0).det
 
 lemma schur_one {R : Type*} [CommRing R] (x : List R) (n : ℕ) :
     schur x [n] = complete x n := by
@@ -136,13 +126,7 @@ lemma two_shapes (p : Nat.Partition 2) : p = wide ∨ p = tall := by
   · right
     exact Nat.Partition.ext (by rw [← hl,h]; rfl)
 
-abbrev Series (K : Type*) [Field K] :=
-  ℕ → ℕ → List (Laurent K) → List (Laurent K) → Laurent K
 
-def model (G : PowerSeries K) : Series K := fun d e x y =>
-  if d=e then ∑ p : Nat.Partition d,
-    schur x (rows p) * schur y (rows p) * (embed (content G 0 (rows p)))
-  else 0
 
 lemma complete_single {R : Type*} [CommRing R] (a : R) (n : ℕ) :
     complete [a] n = a^n := by
@@ -193,8 +177,6 @@ open Finset PowerSeries
 noncomputable section
 variable {K : Type*} [Field K]
 
-def candidate (F : Series K) : PowerSeries K :=
-  reconstruct (F 1 1 [1] [1]) (F 2 2 [1] [1])
 
 lemma recover_model (G : PowerSeries K) : model (candidate (model G)) = model G := by
   unfold candidate
@@ -221,17 +203,8 @@ theorem unique_nonzero (F : Series K) (G : PowerSeries K) (hf : F=model G)
     (h : constantCoeff G ≠ 0) : candidate F = G := by
   rw [hf,candidate,model_one,model_two_ones,reconstruct_eq G h]
 
-/-- Finite bivariate Cauchy product at the chosen pair of alphabets. -/
-def mulSlice (A B : Series K) : Series K := fun d e x y =>
-  ∑ i ∈ range (d+1), ∑ j ∈ range (e+1), A i j x y * B (d-i) (e-j) x y
 
-def convolutionPower (A : Series K) : ℕ → Series K
-  | 0 => fun d e _ _ => if d=0 ∧ e=0 then 1 else 0
-  | r+1 => mulSlice A (convolutionPower A r)
 
-/-- Coefficients of exp(A), for a connected input of positive first-alphabet degree. -/
-def expSlices (A : Series K) : Series K := fun d e x y =>
-  ∑ r ∈ range (d+1), embed (C ((r.factorial : K)⁻¹)) * convolutionPower A r d e x y
 
 theorem connected_criterion (A : Series K) :
     (∃ G : PowerSeries K, expSlices A = model G) ↔
@@ -246,16 +219,12 @@ open Finset PowerSeries
 noncomputable section
 variable {K : Type*} [Field K]
 
-def parameter : Laurent K := embed (X : PowerSeries K)
 
 lemma parameter_ne : (parameter : Laurent K) ≠ 0 := by
   change HahnSeries.ofPowerSeries ℤ K X ≠ 0
   rw [← (HahnSeries.ofPowerSeries ℤ K).map_zero]
   exact HahnSeries.ofPowerSeries_injective (Γ:=ℤ) (R:=K) |>.ne PowerSeries.X_ne_zero
 
-/-- For g=0 and one marked point the coefficient at d=2 is q₁². All other records vanish. -/
-def numerator (g : ℕ) (q : K) : Polynomial K :=
-  if g=0 then Polynomial.C (q^2) * Polynomial.X^2 else 0
 
 lemma numerator_coeff (g d : ℕ) (q : K) :
     (numerator g q).coeff d = if g=0 ∧ d=2 then q^2 else 0 := by
@@ -266,8 +235,6 @@ lemma numerator_coeff (g d : ℕ) (q : K) :
 
 /-- Renormalize the second power sums by qᵣ=h·pᵣ(y).
 The connected exponent h⁻¹p₂(x)q₁² is then h·p₂(x)p₁(y)². -/
-def counterInput (d e : ℕ) (x y : List (Laurent K)) : Laurent K :=
-  if d=2 ∧ e=2 then parameter * (x.map (·^2)).sum * y.sum^2 else 0
 
 lemma counter_positive (e : ℕ) (x y : List (Laurent K)) :
     counterInput 0 e x y = 0 := by simp [counterInput]
@@ -326,14 +293,8 @@ open Finset PowerSeries
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K]
 
-def realize (F : Series K) (x y : List (Laurent K)) : PowerSeries (PowerSeries (Laurent K)) :=
-  mk fun d => mk fun e => F d e x y
 
-def scalarHom : K →+* PowerSeries (Laurent K) :=
-  PowerSeries.C.comp ((HahnSeries.ofPowerSeries ℤ K).comp PowerSeries.C)
 
-def exponentialKernel : PowerSeries (PowerSeries (Laurent K)) :=
-  (PowerSeries.exp K).map scalarHom
 
 omit [CharZero K] in
 lemma realize_mul (A B : Series K) (x y : List (Laurent K)) :
@@ -392,7 +353,8 @@ theorem actual_exponential (A : Series K) (x y : List (Laurent K))
 
 end
 end Conjectures.DoubleSchur
+set_option maxHeartbeats 2000000 in
 theorem OMA.solution : type_of% @OMA.S_mo_382503.main :=
   ⟨Conjectures.DoubleSchur.connected_criterion, Conjectures.DoubleSchur.actual_exponential,
    Conjectures.DoubleSchur.numerator_coeff, Conjectures.DoubleSchur.entire_numerator,
-   Conjectures.DoubleSchur.polynomial_counterexample⟩
+   Conjectures.DoubleSchur.polynomial_counterexample (K:=ℂ)⟩
