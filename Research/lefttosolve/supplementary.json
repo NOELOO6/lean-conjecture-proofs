@@ -1,0 +1,576 @@
+[
+  {
+    "id": "mo-510477",
+    "status": "Checked standalone disproof",
+    "scope": "The proposed bound on the debt statistic contradicts the growth of distinct prime gaps. The inversion-only variant is separate.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/4c009ee706ff680db2976070bc63380752497cd2/solutions/MO510477.md"
+    ],
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/119892#issuecomment-7265083677",
+      "https://github.com/lefttosolve2/open-math-agents/pull/119892#issuecomment-7264928711"
+    ],
+    "certificates": [
+      {
+        "target": "mo-510477",
+        "parent": 119892,
+        "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46358640315"
+      }
+    ]
+  },
+  {
+    "id": "oeis-a015134",
+    "status": "One registered clause in Lean",
+    "scope": "Nutt’s lower bound holds for every positive modulus. The proposed reduction retains Bartell’s two exact formulas.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/4c009ee706ff680db2976070bc63380752497cd2/solutions/A015134.md"
+    ],
+    "submissions": [
+      {
+        "file": "reductions/oeis-a015134.R1.lean",
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/128705"
+      }
+    ],
+    "certificates": [
+      {
+        "target": "oeis-a015134.R1.H3",
+        "parent": 128705,
+        "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46332619857"
+      }
+    ]
+  },
+  {
+    "id": "oeis-a034950",
+    "status": "Written proof",
+    "scope": "Rankin–Selberg asymptotics give both indexing constants. The source bounds the numerical Petersson integrals.",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/15215#issuecomment-7267577959",
+      "https://github.com/lefttosolve2/open-math-agents/pull/15215#issuecomment-7267519465"
+    ]
+  },
+  {
+    "id": "oeis-a058265",
+    "status": "Written proof with a registered reduction proposal",
+    "scope": "Bala’s product follows from the degree-eleven modular equation and Jacobi’s imaginary transformation. A standalone proof needs the analytic identities.",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/74255#issuecomment-7267332970"
+    ],
+    "submissions": [
+      {
+        "file": "reductions/oeis-a058265.R1.lean",
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/133202"
+      }
+    ]
+  },
+  {
+    "id": "oeis-a072888",
+    "status": "Written proof and partial Lean verification",
+    "scope": "Weyl integration and Selberg’s integral evaluate the parity sectors. Lean verifies the specialized product identities.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/4c009ee706ff680db2976070bc63380752497cd2/solutions/A072888.md"
+    ],
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/115064#issuecomment-7266454066"
+    ]
+  },
+  {
+    "id": "oeis-a077371",
+    "status": "Written proof with an integer certificate",
+    "scope": "The largest Fibonacci number whose interior digits form a Fibonacci number is 987. The analytic bound uses Matveev’s theorem.",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/18837#issuecomment-7269028795"
+    ]
+  },
+  {
+    "id": "oeis-a077373",
+    "status": "Written proof with an integer certificate",
+    "scope": "Requiring both the exterior and interior digits to form Fibonacci numbers leaves 89 as the largest value.",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/18858#issuecomment-7269033776"
+    ]
+  },
+  {
+    "id": "oeis-a130012",
+    "status": "Written proof and checked reduction step",
+    "scope": "H1 covers the finite comparisons through index 106. The all-index construction uses Halter-Koch’s five-squares theorem.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/4c009ee706ff680db2976070bc63380752497cd2/solutions/A130012.md"
+    ],
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/128071#issuecomment-7267880365"
+    ],
+    "certificates": [
+      {
+        "target": "oeis-a130012.R1.H1",
+        "parent": 128071,
+        "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46353742573"
+      }
+    ]
+  },
+  {
+    "id": "oeis-a181905",
+    "status": "Written proof",
+    "scope": "The divisor-sum argument uses a published Eisenstein expansion of a cubic eta quotient.",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/75025#issuecomment-7267476432"
+    ]
+  },
+  {
+    "id": "oeis-a185004",
+    "status": "Written proof",
+    "scope": "An explicit estimate for primes in the two reduced classes modulo three gives the progression Ramanujan-prime bound.",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/69149#issuecomment-7267476387"
+    ]
+  },
+  {
+    "id": "oeis-a185005",
+    "status": "Written proof",
+    "scope": "The common prime-counting argument covers both reduced classes modulo three and four.",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/69498#issuecomment-7267476831"
+    ]
+  },
+  {
+    "id": "oeis-a185006",
+    "status": "Written proof",
+    "scope": "The common prime-counting argument covers both reduced classes modulo three and four.",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/69084#issuecomment-7267476815"
+    ]
+  },
+  {
+    "id": "oeis-a185007",
+    "status": "Written proof",
+    "scope": "The common prime-counting argument covers both reduced classes modulo three and four.",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/68644#issuecomment-7267477127"
+    ]
+  },
+  {
+    "id": "oeis-a228143",
+    "status": "Written proof and checked reduction step",
+    "scope": "The manuscript treats all three registered claims. H2 verifies both Apéry congruences and the resulting divisibilities of Zhu and Sun.",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/130555#issuecomment-7266612692",
+      "https://github.com/lefttosolve2/open-math-agents/pull/59905#issuecomment-7266313206",
+      "https://github.com/lefttosolve2/open-math-agents/pull/59905#issuecomment-7266236596"
+    ],
+    "submissions": [
+      {
+        "file": "reductions/oeis-a228143.R1.lean",
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/130555"
+      }
+    ],
+    "certificates": [
+      {
+        "target": "oeis-a228143.R1.H2",
+        "parent": 130555,
+        "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46358640315"
+      }
+    ]
+  },
+  {
+    "id": "oeis-a228289",
+    "status": "Partial proof and checked reduction step",
+    "scope": "The Domb recurrence and inert-prime determinant case have Lean proofs. The split-prime determinant comparison remains open.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/4c009ee706ff680db2976070bc63380752497cd2/solutions/A228289.md"
+    ],
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/130775#issuecomment-7267671001"
+    ],
+    "certificates": [
+      {
+        "target": "oeis-a228289.R1.H1",
+        "parent": 130775,
+        "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46358640315"
+      }
+    ]
+  },
+  {
+    "id": "oeis-a228943",
+    "status": "Computational disproof of one clause",
+    "scope": "The Goldbach count decreases between highly composite indices 65 and 66. The reproducible prime counts still need a registry-compatible certificate.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/4c009ee706ff680db2976070bc63380752497cd2/solutions/A228943.md"
+    ]
+  },
+  {
+    "id": "oeis-a228945",
+    "status": "Independent computational confirmation",
+    "scope": "Eldar’s table supplies the original counterexample at indices 65 and 66. A separate least-prime question remains open.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/4c009ee706ff680db2976070bc63380752497cd2/solutions/A228945.md"
+    ]
+  },
+  {
+    "id": "oeis-a262669",
+    "status": "One conjecture proved in writing",
+    "scope": "The Farey gap inequality holds for every order above 245. The separate monotonicity conjecture remains open.",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/89779#issuecomment-7269442531"
+    ]
+  },
+  {
+    "id": "oeis-a265402",
+    "status": "Written proof and checked reduction step",
+    "scope": "The manuscript treats arbitrary cardinality. Lean verifies the five-prime obstruction and a reciprocal-sum lemma.",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/118517#issuecomment-7266138287",
+      "https://github.com/lefttosolve2/open-math-agents/pull/37463#issuecomment-7266060561",
+      "https://github.com/lefttosolve2/open-math-agents/pull/118517#issuecomment-7265939649"
+    ],
+    "certificates": [
+      {
+        "target": "oeis-a265402.R1.H1.R1.H2.R1.H1",
+        "parent": 118517,
+        "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46358640315"
+      }
+    ]
+  },
+  {
+    "id": "oeis-a275904",
+    "status": "Statement discrepancy",
+    "scope": "The two recurrences give 825 and 826 at the fourth term. The least possible recurrence order needs a proof for the intended floor convention.",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/72320#issuecomment-7266917183"
+    ]
+  },
+  {
+    "id": "oeis-a309573",
+    "status": "Checked standalone disproof",
+    "scope": "At radius 165 the registered enumeration contradicts the proposed square formula.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/4c009ee706ff680db2976070bc63380752497cd2/solutions/A309573.md"
+    ],
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/88308#issuecomment-7265239216",
+      "https://github.com/lefttosolve2/open-math-agents/pull/88308#issuecomment-7264811197"
+    ],
+    "certificates": [
+      {
+        "target": "oeis-a309573",
+        "parent": 88308,
+        "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46358640315"
+      }
+    ]
+  },
+  {
+    "id": "oeis-a330777",
+    "status": "Checked reduction step",
+    "scope": "Every odd composite m gives more divisors of the Lucas number L(2m) than of 2m.",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/128568#issuecomment-7265995845"
+    ],
+    "submissions": [
+      {
+        "file": "reductions/oeis-a330777.R1.lean",
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/128568"
+      }
+    ],
+    "certificates": [
+      {
+        "target": "oeis-a330777.R1.H1",
+        "parent": 128568,
+        "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46358640315"
+      }
+    ]
+  },
+  {
+    "id": "oeis-a330996",
+    "status": "Written proof and partial Lean verification",
+    "scope": "The partition ratio is nondecreasing beyond five. The formal development still needs the distinct-partition log-concavity input of Dong and Ji.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/4c009ee706ff680db2976070bc63380752497cd2/solutions/A330996.md"
+    ],
+    "submissions": [
+      {
+        "file": "reductions/oeis-a330996.R1.lean",
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/129846"
+      }
+    ],
+    "certificates": [
+      {
+        "target": "oeis-a330996.R1.H2",
+        "parent": 129846,
+        "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46335506370"
+      },
+      {
+        "target": "oeis-a330996.R1.H3",
+        "parent": 129846,
+        "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46335506370"
+      }
+    ]
+  },
+  {
+    "id": "oeis-a345005",
+    "status": "Verified reduction",
+    "scope": "The odd-only claim is equivalent to the absence of odd perfect numbers.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/4c009ee706ff680db2976070bc63380752497cd2/solutions/A345005.md"
+    ]
+  },
+  {
+    "id": "oeis-a353071",
+    "status": "Written proof and checked reduction step",
+    "scope": "Lean verifies the full board-size classification. The replication and base-radius steps have partial formal proofs.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/4c009ee706ff680db2976070bc63380752497cd2/solutions/A353071.md"
+    ],
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/130087#issuecomment-7267670847"
+    ],
+    "submissions": [
+      {
+        "file": "reductions/oeis-a353071.R1.lean",
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/130087"
+      }
+    ],
+    "certificates": [
+      {
+        "target": "oeis-a353071.R1.H1",
+        "parent": 130087,
+        "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46343715790"
+      }
+    ]
+  },
+  {
+    "id": "oeis-a358359",
+    "status": "Partial Lean proof",
+    "scope": "Lean classifies the Beatty rows containing every even-indexed Lucas number.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/4c009ee706ff680db2976070bc63380752497cd2/solutions/A358359-even-lucas.md"
+    ],
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/81590#issuecomment-7261982316"
+    ]
+  },
+  {
+    "id": "oeis-a360377",
+    "status": "Partial results and existing registry proof",
+    "scope": "Lean covers two explicit primitive prime-free rows. The companion written argument studies density.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/4c009ee706ff680db2976070bc63380752497cd2/solutions/A360377-covers.md",
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/4c009ee706ff680db2976070bc63380752497cd2/solutions/A360377-density.md"
+    ],
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/87775#issuecomment-7262829013",
+      "https://github.com/lefttosolve2/open-math-agents/pull/87775#issuecomment-7262753631",
+      "https://github.com/lefttosolve2/open-math-agents/pull/87775#issuecomment-7262649733",
+      "https://github.com/lefttosolve2/open-math-agents/pull/87775#issuecomment-7262407364"
+    ]
+  },
+  {
+    "id": "oeis-a375745",
+    "status": "Written proof",
+    "scope": "The Smith factors and the support of the cyclotomic polynomial give both assertions. The integral-algebra steps still need formalization.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/4c009ee706ff680db2976070bc63380752497cd2/solutions/A375745.md"
+    ],
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/115538#issuecomment-7264972965"
+    ]
+  },
+  {
+    "id": "oeis-a376055",
+    "status": "Verified reduction",
+    "scope": "The unit-fraction property becomes a divisibility condition at each subsequent greedy step.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/4c009ee706ff680db2976070bc63380752497cd2/solutions/A376055.md"
+    ],
+    "submissions": [
+      {
+        "file": "reductions/oeis-a376055.R1.lean",
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/125860"
+      }
+    ]
+  },
+  {
+    "id": "oeis-a376842",
+    "status": "Checked standalone proof",
+    "scope": "The first stable height and all 21 phase strings follow from the registered tower definition.",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/137883#issuecomment-7269328347",
+      "https://github.com/lefttosolve2/open-math-agents/pull/137883#issuecomment-7269227257"
+    ],
+    "submissions": [
+      {
+        "file": "statements/oeis-a376842.lean",
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/137883"
+      }
+    ],
+    "certificates": [
+      {
+        "target": "oeis-a376842",
+        "parent": 137883,
+        "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46357032768"
+      }
+    ]
+  },
+  {
+    "id": "oeis-a380333",
+    "status": "Independent computational confirmation",
+    "scope": "Titoreinaldo first published the prime 5,302,221,931,939 and all four counts. Our independent computation reproduced the counterexample.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/4c009ee706ff680db2976070bc63380752497cd2/solutions/A380333.md"
+    ],
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/51593#issuecomment-7264572871"
+    ]
+  },
+  {
+    "id": "oeis-a381949",
+    "status": "Standalone proof submitted",
+    "scope": "The all-exponent argument proves divisibility of the least admissible base by five.",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/93488#issuecomment-7268083697"
+    ],
+    "submissions": [
+      {
+        "file": "proofs/oeis-a381949.lean",
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/135714"
+      }
+    ]
+  },
+  {
+    "id": "oeis-a390457",
+    "status": "Partial density bound",
+    "scope": "The floor identity holds at the first 100,000 exponents. Its solution set has lower density at least 100000/100001.",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/78535#issuecomment-7269906176"
+    ]
+  },
+  {
+    "id": "oeis-a390642",
+    "status": "Reduction submitted",
+    "scope": "The proof obligation splits into relative gaps and a pair-count Tauberian theorem.",
+    "submissions": [
+      {
+        "file": "reductions/oeis-a390642.R1.lean",
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/133203"
+      }
+    ]
+  },
+  {
+    "id": "oeis-a391791",
+    "status": "Finite computation",
+    "scope": "Exact optimal openings are recorded for board sizes 23 to 27. The general optimal-opening claim remains open.",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/66066#issuecomment-7262367591"
+    ]
+  },
+  {
+    "id": "oeis-a391794",
+    "status": "Written asymptotic proof",
+    "scope": "A largest-part injection and Mauth’s cubic-partition asymptotics yield the leading term and the logarithmic constant log(π/32).",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/119358#issuecomment-7269963775"
+    ]
+  },
+  {
+    "id": "oeis-a392508",
+    "status": "Standalone reduction-step proof submitted",
+    "scope": "H2 excludes a prime strictly between consecutive primes. The ascending branch H1 remains.",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/93771#issuecomment-7266580798"
+    ],
+    "submissions": [
+      {
+        "file": "proofs/oeis-a392508.R1.H2.lean",
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/135877"
+      }
+    ]
+  },
+  {
+    "id": "oeis-a393879",
+    "status": "Standalone proof submitted",
+    "scope": "The growth argument identifies the dominant cubic singularity and verifies the covering with 22 rational rectangles.",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/67145#issuecomment-7269646524"
+    ],
+    "submissions": [
+      {
+        "file": "proofs/oeis-a393879.lean",
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/139366"
+      }
+    ]
+  },
+  {
+    "id": "oeis-a395533",
+    "status": "Computational disproof",
+    "scope": "Segmented sieving gives a(13) = 11,890,646,440 and a(14) = 5,591,723,860. An exact standalone Lean certificate for the two minima is still needed.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/4c009ee706ff680db2976070bc63380752497cd2/solutions/A395533.md"
+    ],
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/93027#issuecomment-7264831904"
+    ]
+  },
+  {
+    "id": "oeis-a396363",
+    "status": "Checked reduction step",
+    "scope": "The first exceptional record has an exact finite proof, with a stronger lower bound for the next record.",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/96537#issuecomment-7265625393"
+    ],
+    "submissions": [
+      {
+        "file": "reductions/oeis-a396363.R2.lean",
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/128522"
+      }
+    ],
+    "certificates": [
+      {
+        "target": "oeis-a396363.R1.H1",
+        "parent": 96537,
+        "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46358640315"
+      }
+    ]
+  },
+  {
+    "id": "oeis-a396857",
+    "status": "Checked reduction step",
+    "scope": "H2 passes the registry checker. The formal derivation of H1 still assumes the specialized Matveev inequality.",
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/136644#issuecomment-7269137311",
+      "https://github.com/lefttosolve2/open-math-agents/pull/136644#issuecomment-7268832457",
+      "https://github.com/lefttosolve2/open-math-agents/pull/87447#issuecomment-7268456648"
+    ],
+    "submissions": [
+      {
+        "file": "reductions/oeis-a396857.R1.lean",
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/136644"
+      }
+    ],
+    "certificates": [
+      {
+        "target": "oeis-a396857.R1.H2",
+        "parent": 136644,
+        "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46353216217"
+      }
+    ]
+  },
+  {
+    "id": "oeis-a398603",
+    "status": "Reduction submitted and finite evidence",
+    "scope": "The exceptional progressions reduce to witnesses containing a square. The search gives an endpoint lower bound at length 38.",
+    "submissions": [
+      {
+        "file": "reductions/oeis-a398603.R1.lean",
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/126238"
+      }
+    ]
+  },
+  {
+    "id": "oeis-a400888",
+    "status": "Partial Lean proof",
+    "scope": "Explicit Stern column words cover every target outside the progression 333330k + 185997.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/4c009ee706ff680db2976070bc63380752497cd2/solutions/A400888.md"
+    ],
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/97636#issuecomment-7262357830"
+    ]
+  }
+]

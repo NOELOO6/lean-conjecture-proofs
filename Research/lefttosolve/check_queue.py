@@ -1,4 +1,4 @@
-"""Compare the numbered catalogue and checked certificates with current registry main.
+"""Compare published results and checked certificates with current registry main.
 
 Run from any directory with an authenticated GitHub CLI. All requests are read-only.
 """
@@ -53,6 +53,16 @@ def catalogue_ids(readme):
         ids.append(("oeis-a" if prefix == "A" else "mo-") + digits)
     if not ids or len(ids) != len(set(ids)):
         raise ValueError("Expected distinct problem IDs in the numbered README table")
+    return ids
+
+
+def published_solution_ids(directory):
+    ids = set()
+    for path in directory.glob("*.md"):
+        match = re.match(r"^(A|MO)(\d+)(?:-|\.)", path.name)
+        if match:
+            prefix, digits = match.groups()
+            ids.add(("oeis-a" if prefix == "A" else "mo-") + digits)
     return ids
 
 
@@ -191,13 +201,15 @@ def main():
                         help="also check all open proof PRs against the shortest-proof rule")
     args = parser.parse_args()
     ids = catalogue_ids((HERE.parents[1] / "README.md").read_text())
+    publications = published_solution_ids(HERE.parents[1] / "solutions")
+    supplementary = {entry["id"] for entry in json.loads((HERE / "supplementary.json").read_text())}
     audit = (HERE / "recognition.txt").read_text()
     tracked = set(re.findall(r"^((?:oeis-a|mo-)\d+)   ", audit, re.M))
     queue = json.loads((HERE / "certificates.json").read_text())
     by_problem = defaultdict(list)
     for cert in queue:
         by_problem[cert["id"]].append(cert)
-    targets = list(dict.fromkeys([*ids, *by_problem]))
+    targets = list(dict.fromkeys([*ids, *sorted(publications | supplementary), *by_problem]))
     paths = set()
     for cert in queue:
         paths.update(cert.get("dependencies", {}))
@@ -212,17 +224,21 @@ def main():
     sha, files = registry_files(sorted(paths))
     rows = []
     for target in targets:
-        status, links = classify(target, tracked | set(by_problem), by_problem.get(target, []), files, own)
+        status, links = classify(target, tracked | supplementary | set(by_problem),
+                                 by_problem.get(target, []), files, own)
+        if status == "review new catalogue entry" and target not in ids:
+            status = "review newly published supplementary result"
         if args.all or status not in {"proof on main", "proof already submitted"}:
             rows.append({"id": target, "status": status, "links": links})
-    results = {"registry": sha, "catalogue": len(ids), "targets": rows}
+    additional = len((publications | supplementary) - set(ids))
+    results = {"registry": sha, "catalogue": len(ids), "supplementary": additional, "targets": rows}
     if args.replacements:
         from shorter_proofs import comparisons
         results["replacements"] = comparisons(github, sha, files, own)
     if args.json:
         print(json.dumps(results, indent=2))
     else:
-        print(f"{len(ids)} catalogue entries, registry main {sha}")
+        print(f"{len(ids)} numbered entries and {additional} supplementary problems, registry main {sha}")
         for row in rows:
             print("  ".join([row["id"], row["status"], *row["links"]]))
         for replacement in results.get("replacements", []):

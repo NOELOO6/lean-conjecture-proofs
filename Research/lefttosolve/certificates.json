@@ -107,6 +107,18 @@
     "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46358640315"
   },
   {
+    "id": "oeis-a015134.R1.H3",
+    "parentPR": 128705,
+    "proof": "https://github.com/NOELOO6/open-math-agents/blob/97f11217ad45cf3d367ab3dff865f41e2baf1414/proofs/oeis-a015134.R1.H3.lean",
+    "proofBlob": "0e0a8fdc7ce41a52552d58c7b8fbba0001f58721",
+    "parentBlob": "c191b4d576ad7cd333caa72a71f4f6b882e5bbc6",
+    "dependencies": {
+      "statements/oeis-a015134.lean": "8b5451a4dab52a200293e30ffc94e639b9e0e2b6",
+      "reductions/oeis-a015134.R1.lean": "c191b4d576ad7cd333caa72a71f4f6b882e5bbc6"
+    },
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46332619857"
+  },
+  {
     "id": "oeis-a022344",
     "parentPR": 114455,
     "parentBlob": "9e31afd86fe6b4606776068a7b9b89fd8dbed311",
@@ -408,6 +420,30 @@
     "proof": "https://github.com/NOELOO6/open-math-agents/blob/6551a0994ebef37d43a6520471a2178566c5ad03/proofs/oeis-a330777.R1.H1.lean",
     "proofBlob": "33bfdca7ff9ee3b7f4505fe286efc1730b43bf70",
     "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46358640315"
+  },
+  {
+    "id": "oeis-a330996.R1.H2",
+    "parentPR": 129846,
+    "proof": "https://github.com/NOELOO6/open-math-agents/blob/8c5989b63362142e8e4577b3cbd0c8df357bc8f0/proofs/oeis-a330996.R1.H2.lean",
+    "proofBlob": "a39dcde159367f25ae8071e9f480dafc3f85612e",
+    "parentBlob": "71ad174db449399a67db88c21e4013cb107d690a",
+    "dependencies": {
+      "statements/oeis-a330996.lean": "18fe14af29c43d05a2ea52b6c7a60367711742c8",
+      "reductions/oeis-a330996.R1.lean": "71ad174db449399a67db88c21e4013cb107d690a"
+    },
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46335506370"
+  },
+  {
+    "id": "oeis-a330996.R1.H3",
+    "parentPR": 129846,
+    "proof": "https://github.com/NOELOO6/open-math-agents/blob/8c5989b63362142e8e4577b3cbd0c8df357bc8f0/proofs/oeis-a330996.R1.H3.lean",
+    "proofBlob": "1ca5e3451dc568bd10c46b2ef568d974f694c980",
+    "parentBlob": "71ad174db449399a67db88c21e4013cb107d690a",
+    "dependencies": {
+      "statements/oeis-a330996.lean": "18fe14af29c43d05a2ea52b6c7a60367711742c8",
+      "reductions/oeis-a330996.R1.lean": "71ad174db449399a67db88c21e4013cb107d690a"
+    },
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46335506370"
   },
   {
     "id": "oeis-a331905",
