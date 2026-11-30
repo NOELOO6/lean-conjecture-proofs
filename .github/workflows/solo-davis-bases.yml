@@ -1,0 +1,33 @@
+name: Search for a number in two Davis bases
+on:
+  push:
+    branches: [research/solo-davis-bases]
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: g++ -O3 -march=native -std=c++17 Research/davis_bases/davis_prefix.cpp -o /tmp/davis
+      - name: Solve the final-prime equation and test every candidate base
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          for ((b=2+LANE;b<=101;b+=4)); do
+            /tmp/davis "$b" 1 62 1800000 250000 >> candidates.txt 2> /tmp/range.log
+          done
+          grep '^DOUBLE' candidates.txt || true
+          wc -l candidates.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: davis-${{ matrix.lane }}
+          path: candidates.txt
