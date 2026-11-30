@@ -40,17 +40,15 @@ theorem norm_surjective_prime (p : ℕ) [hp : Fact p.Prime] (p5 : p ≠ 5) :
   intro u
   have five : (5 : ZMod p) ≠ 0 := by
     change ((5:ℕ) : ZMod p) ≠ 0
-    rw [ZMod.natCast_eq_zero_iff]
-    exact fun h => p5 ((Nat.prime_dvd_prime_iff_eq hp.out (by decide)).mp h)
+    exact fun h => p5 ((Nat.prime_dvd_prime_iff_eq hp.out (by decide)).mp ((ZMod.natCast_eq_zero_iff 5 p).mp h))
   have two : (2 : ZMod p) ≠ 0 := by
     change ((2:ℕ) : ZMod p) ≠ 0
-    rw [ZMod.natCast_eq_zero_iff]
-    exact hp.out.coprime_iff_not_dvd.mp (Nat.odd_iff.mpr odd).coprime_two_left.symm
+    exact fun h => (hp.out.coprime_iff_not_dvd.mp (Nat.odd_iff.mpr odd).coprime_two_left.symm) ((ZMod.natCast_eq_zero_iff 2 p).mp h)
   let f : (ZMod p)[X] := X^2-C (4*u)
   let g : (ZMod p)[X] := C (-5)*X^2
   have fdeg : f.degree = 2 := degree_X_pow_sub_C (by decide) _
-  have gdeg : g.degree = 2 := by simp [g,degree_C_mul,neg_ne_zero.mpr five]
-  obtain ⟨z,x,h⟩ := Polynomial.exists_root_sum_quadratic fdeg gdeg (by simpa [ZMod.card] using odd)
+  have gdeg : g.degree = 2 := by rw [show g = C (-5)*X^2 from rfl, degree_C_mul (neg_ne_zero.mpr five),degree_X_pow]; rfl
+  obtain ⟨z,x,h⟩ := FiniteField.exists_root_sum_quadratic fdeg gdeg (by simpa [ZMod.card] using odd)
   simp only [f,g,eval_mul,eval_sub,eval_pow,eval_X,eval_C] at h
   refine ⟨(x,(z+x)/2),?_⟩
   dsimp [norm]
@@ -63,8 +61,7 @@ theorem nonsingular (p : ℕ) [hp : Fact p.Prime] (p5 : p ≠ 5)
   by_contra! h
   have five : (5 : ZMod p) ≠ 0 := by
     change ((5:ℕ) : ZMod p) ≠ 0
-    rw [ZMod.natCast_eq_zero_iff]
-    exact fun h => p5 ((Nat.prime_dvd_prime_iff_eq hp.out (by decide)).mp h)
+    exact fun h => p5 ((Nat.prime_dvd_prime_iff_eq hp.out (by decide)).mp ((ZMod.natCast_eq_zero_iff 5 p).mp h))
   have eq : 5*y=0 := by linear_combination -h.1+2*h.2
   have ey := (mul_eq_zero.mp eq).resolve_left five
   have ex : x=0 := by simpa [ey] using h.2

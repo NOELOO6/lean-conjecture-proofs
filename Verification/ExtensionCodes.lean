@@ -17,6 +17,8 @@ import Mathlib.GroupTheory.Solvable
 import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.GroupTheory.GroupAction.ConjAct
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
+import Mathlib.Data.Fintype.Sigma
 
 /-!
 # Counting labelled groups at adjacent orders
@@ -443,8 +445,7 @@ namespace GroupLabels.CyclicExtension
 /-- Any abstract finite group admits a labelled representative of its class. -/
 theorem class_model (H : Type*) [Group H] [Finite H] :
     ∃ B : IsoClass (Fin (Nat.card H)),
-      letI : Group (Fin (Nat.card H)) := B.out
-      Nonempty (Fin (Nat.card H) ≃* H) := by
+      Nonempty (@MulEquiv (Fin (Nat.card H)) H B.out.toMulOneClass.toMul _) := by
   classical
   letI := Fintype.ofFinite H
   let e : Fin (Nat.card H) ≃ H := (Fintype.equivFinOfCardEq (Nat.card_eq_fintype_card.symm)).symm
@@ -502,7 +503,7 @@ theorem exists_description {n : ℕ} (hn : 1 < n) (C : IsoClass (Fin n))
   · simpa [p,m] using (Subgroup.card_eq_card_quotient_mul_card_subgroup H).symm
   obtain ⟨B,⟨e⟩⟩ := class_model H
   letI : Group (Fin m) := B.out
-  let a : Fin m ≃* Fin m := (e.trans (MulAut.conjNormal t).symm).trans e.symm
+  let a : @MulEquiv (Fin m) (Fin m) B.out.toMulOneClass.toMul B.out.toMulOneClass.toMul := (e.trans (MulAut.conjNormal t).symm).trans e.symm
   let ι : Fin m →* Fin n := H.subtype.comp e.toMonoidHom
   have action (x : Fin m) : ι x * t = t * ι (a x) := by
     change (e x : Fin n) * t = t * ↑(e (e.symm ((MulAut.conjNormal t).symm (e x))))
@@ -520,5 +521,113 @@ theorem exists_description {n : ℕ} (hn : 1 < n) (C : IsoClass (Fin n))
   refine ⟨B,a,u,a.map_mul, v,?_⟩
   intro x y
   exact evalWord_mul ι t a u action wrap x y
+
+end GroupLabels.CyclicExtension
+
+namespace GroupLabels.CyclicExtension
+open scoped ArithmeticFunction.Omega
+
+private theorem determining_tuple (r m : ℕ) (hm : m ≤ 2^r) (B : IsoClass (Fin m)) :
+    ∃ x : Fin r → Fin m, ∀ f g : Fin m → Fin m, IsAction B f → IsAction B g →
+      (∀ i, f (x i) = g (x i)) → f = g := by
+  letI := B.out
+  obtain ⟨x,hx⟩ := tuple_generates (Fin m) r (by simpa using hm)
+  refine ⟨x,?_⟩
+  intro f g hf hg equal
+  let F := MonoidHom.mk' f hf
+  let G := MonoidHom.mk' g hg
+  have eq : F = G := MonoidHom.eq_of_eqOn_dense hx (by rintro _ ⟨i,rfl⟩; exact equal i)
+  exact congrArg DFunLike.coe eq
+
+/-- A row in the description of a cyclic extension records the subgroup
+order, the subgroup isomorphism class, the wraparound element, and the
+images of a determining generator tuple. -/
+private abbrev Size (r k : ℕ) :=
+  {m : Fin (2^r) // Odd m.val ∧ ArithmeticFunction.cardFactors m.val ≤ k}
+
+private abbrev Records (r k : ℕ) :=
+  Σ m : Size r k, (IsoClass (Fin m.val.val) × Fin m.val.val × (Fin r → Fin m.val.val))
+
+private noncomputable def tuple {r k} (m : Size r k) (B : IsoClass (Fin m.val.val)) :=
+  (determining_tuple r m.val.val m.val.isLt.le B).choose
+
+private def Compatible {r k} (n : ℕ) (code : Records r k) (C : IsoClass (Fin n)) : Prop :=
+  ∃ f : Fin code.1.val.val → Fin code.1.val.val, IsAction code.2.1 f ∧
+    (∀ i, f (tuple code.1 code.2.1 i) = code.2.2.2 i) ∧
+    Realizes (n / code.1.val.val) code.2.1 f code.2.2.1 C
+
+private theorem compatible_unique {n r k} {code : Records r k} {C D : IsoClass (Fin n)}
+    (hC : Compatible n code C) (hD : Compatible n code D) : C = D := by
+  obtain ⟨f,hf,ft,fc⟩ := hC
+  obtain ⟨g,hg,gt,gd⟩ := hD
+  have eq := (determining_tuple r _ code.1.val.isLt.le code.2.1).choose_spec
+    f g hf hg (fun i => (ft i).trans (gt i).symm)
+  exact determines (eq ▸ fc) gd
+
+private theorem records_cover {n r k} (hn : 1 < n) (hN : n ≤ 2^r) (ho : Odd n)
+    (hk : ArithmeticFunction.cardFactors n ≤ k+1) (C : IsoClass (Fin n))
+    (sol : @Group.IsSolvable (Fin n) C.out) : ∃ code : Records r k, Compatible n code C := by
+  obtain ⟨m,p,p2,size,B,f,u,hf,real⟩ := exists_description hn C sol
+  have mpos : 0 < m := by by_contra! hz; have : m=0 := by omega; simp [this] at size; omega
+  have mn : m < n := by nlinarith [Nat.mul_le_mul_right m p2]
+  have om : Odd m := ho.of_dvd_nat ⟨p,by rw [←size,Nat.mul_comm]⟩
+  have many : ArithmeticFunction.cardFactors p + ArithmeticFunction.cardFactors m =
+      ArithmeticFunction.cardFactors n := by rw [←size,ArithmeticFunction.cardFactors_mul (by omega) mpos.ne']
+  have pFactors := ArithmeticFunction.cardFactors_pos_iff_one_lt.mpr p2
+  let tag : Size r k := ⟨⟨m,mn.trans_le hN⟩,om,by omega⟩
+  refine ⟨⟨tag,B,u,fun i => f (tuple tag B i)⟩,f,hf,fun _ => rfl,?_⟩
+  change Realizes (n/m) B f u C
+  rwa [←size,Nat.mul_div_cancel _ mpos]
+
+private theorem card_records (r k : ℕ)
+    (bound : ∀ m : Size r k, unlabelledCount m.val.val ≤ (2^r)^(k*(r+2))) :
+    Nat.card (Records r k) ≤ (2^r)^((k+1)*(r+2)) := by
+  classical
+  let M := 2^r
+  letI : Fintype (Size r k) := Fintype.ofFinite _
+  letI (m : Size r k) : Fintype (IsoClass (Fin m.val.val)) := Fintype.ofFinite _
+  have ns : Fintype.card (Size r k) ≤ M := by
+    simpa only [Fintype.card_fin] using Fintype.card_subtype_le
+      (fun m : Fin (2^r) => Odd m.val ∧ ArithmeticFunction.cardFactors m.val ≤ k)
+  change Nat.card (Sigma _) ≤ _
+  rw [Nat.card_eq_fintype_card,Fintype.card_sigma]
+  have one (m : Size r k) :
+      Fintype.card (IsoClass (Fin m.val.val) × Fin m.val.val × (Fin r → Fin m.val.val))
+      ≤ M^(k*(r+2)) * (M * M^r) := by
+    rw [←Nat.card_eq_fintype_card,Nat.card_prod,Nat.card_prod,Nat.card_fun,Nat.card_fin,Nat.card_fin]
+    exact Nat.mul_le_mul (bound m) (Nat.mul_le_mul m.val.isLt.le (Nat.pow_le_pow_left m.val.isLt.le _))
+  calc
+    _ ≤ ∑ _m : Size r k, M^(k*(r+2))*(M*M^r) := Finset.sum_le_sum (fun m _ => one m)
+    _ ≤ M * (M^(k*(r+2)) * (M*M^r)) := by simpa using Nat.mul_le_mul_right _ ns
+    _ = _ := by change _ = M^((k+1)*(r+2)); rw [Nat.add_mul, one_mul, pow_add, pow_add]; ring
+
+/-- A fixed ambient order bound allows the same generator budget at every
+stage. The odd-order solvability theorem supplies the group-theoretic input. -/
+theorem odd_count (odd_solvable : ∀ (m : ℕ) (B : Group (Fin m)), Odd m →
+      @Group.IsSolvable (Fin m) B) (r k : ℕ) :
+    ∀ n : ℕ, Odd n → n ≤ 2^r → ArithmeticFunction.cardFactors n ≤ k →
+      unlabelledCount n ≤ (2^r)^(k*(r+2)) := by
+  classical
+  have at_one : unlabelledCount 1 ≤ 1 := by
+    letI : Subsingleton (Group (Fin 1)) := ⟨fun A B => Group.ext (Subsingleton.elim _ _)⟩
+    exact (Nat.card_le_one_iff_subsingleton _).mpr inferInstance
+  induction k with
+  | zero =>
+    intro n ho hn hk
+    have h := ArithmeticFunction.cardFactors_eq_zero_iff_eq_zero_or_one.mp (by omega : ArithmeticFunction.cardFactors n = 0)
+    rcases h with rfl | rfl
+    · simp at ho
+    · simpa using at_one
+  | succ k ih =>
+    intro n ho hn hk
+    by_cases one : n = 1
+    · subst n
+      exact at_one.trans (Nat.pow_pos (Nat.two_pow_pos _))
+    have big : 1 < n := by have := ho.pos; omega
+    have cover (C : IsoClass (Fin n)) := records_cover big hn ho hk C (odd_solvable n C.out ho)
+    choose code good using cover
+    have inj : Function.Injective code := fun a b h => compatible_unique (h ▸ good a) (good b)
+    exact (Nat.card_le_card_of_injective code inj).trans (card_records r k (fun m =>
+      ih _ m.property.1 m.val.isLt.le m.property.2))
 
 end GroupLabels.CyclicExtension
