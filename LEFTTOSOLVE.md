@@ -2,6 +2,10 @@
 
 The earlier submission snapshot covers 99 registered OEIS entries from 28–29 November. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).
 
+## A358631 · Four identities for the binary first-kind triangle
+
+The one-file proof of all four identities passed the pinned checker against the merged statement. [Written proof](solutions/A358631.md) · [Proof PR](https://github.com/lefttosolve2/open-math-agents/pull/134901)
+
 ## MO437447 · The binary partial-permutation sum
 
 The sum of the first $2^n$ rows is $2(n+1)$ times the number of partial permutations on $n$ elements. The signed proof checks the original digit operations and the proposed statement’s fuel bounds. [Explanation and Lean proof](solutions/MO437447.md) · [Upstream certificate](https://github.com/lefttosolve2/open-math-agents/pull/120669#issuecomment-7267553654)
