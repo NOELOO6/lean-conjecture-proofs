@@ -162,3 +162,38 @@ theorem odd_composite {n : ℕ} (h : Odd n) (n2 : 2 ≤ n) (np : ¬ n.Prime) :
   simpa [s,Finset.card_image_of_injOn inj] using lt
 
 end LucasDivisorCount
+
+namespace OMA.R_oeis_a330777_R1
+
+open OMA.S_oeis_a330777
+
+/-- A twice-odd composite index has a different divisor count from its Lucas number. -/
+def H1 : Prop := ∀ m : ℕ, Odd m → 2 ≤ m → ¬ m.Prime →
+    (2 * m).divisors.card ≠ (lucas (2 * m)).divisors.card
+
+/-- At indices divisible by four only the prime-times-power-of-two conclusion remains. -/
+def H2 : Prop := ∀ n : ℕ, 4 ∣ n → 2 ≤ n →
+    n.divisors.card = (lucas n).divisors.card →
+    ∃ j p : ℕ, p.Prime ∧ n = 2 ^ j * p
+
+theorem main : H1 → H2 →
+    ∀ k ∈ terms, 2 ≤ k → ∃ j p : ℕ, p.Prime ∧ k = 2 ^ j * p := by
+  intro twice four n ht hn
+  have eq : n.divisors.card = (lucas n).divisors.card := ht.2
+  by_cases even : 2 ∣ n
+  · obtain ⟨m,rfl⟩ := even
+    by_cases em : 2 ∣ m
+    · obtain ⟨v,rfl⟩ := em
+      exact four _ ⟨v, by ring⟩ hn eq
+    · have om : Odd m := Nat.odd_iff.mpr (by omega)
+      by_cases m1 : m = 1
+      · exact ⟨0,2,by decide,by simp [m1]⟩
+      · by_cases prime : m.Prime
+        · exact ⟨1,m,prime,by simp⟩
+        · exact False.elim (twice m om (by omega) prime eq)
+  · have odd : Odd n := Nat.odd_iff.mpr (by omega)
+    by_cases prime : n.Prime
+    · exact ⟨0,n,prime,by simp⟩
+    · exact False.elim ((LucasDivisorCount.odd_composite odd hn prime).ne eq)
+
+end OMA.R_oeis_a330777_R1
