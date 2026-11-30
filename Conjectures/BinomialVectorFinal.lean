@@ -66,7 +66,7 @@ lemma original_binomial (m k : ℕ) : original (2^m*(2*k+1)) =
   rw [hb]
   apply sum_congr rfl
   intro i hi
-  have he : i≤m := by have := mem_range.mp hi;omega
+  have he : i≤ m := by have := mem_range.mp hi;omega
   have hlt : 2^i*k < 2^m*(2*k+1) := lt_of_le_of_lt
     (Nat.mul_le_mul_right k (Nat.pow_le_pow_right (by decide) he))
     (Nat.mul_lt_mul_of_pos_left (by omega) hp)
