@@ -79,7 +79,7 @@ theorem high_zero (N m : ℕ) (hm : N < m) : (proj N X)^m = 0 := by
   exact pow_dvd_pow _ hm
 
 theorem high_geom (N m : ℕ) (hm : N < m) : proj N (geom m) = 1 := by
-  have h := congrArg (proj N) (geom_inv (by omega : 0<m))
+  have h := congrArg (proj N) (geom_inv (by omega : 0 < m))
   simpa [map_mul,map_sub,map_pow,high_zero N m hm] using h
 
 theorem P_stable (N k : ℕ) (h : N ≤ k) : proj N (P k) = proj N (P N) := by
@@ -162,7 +162,7 @@ theorem hstep (x : R) (p : ℕ → R) (hp : ∀ i, (1-x^(i+1))*p (i+1)=p i)
     ring
 
 theorem htel (x : R) (p : ℕ → R) (hp : ∀ i, (1-x^(i+1))*p (i+1)=p i)
-    (N : ℕ) (nil : ∀ m, N<m → x^m=0) (t : ℕ) :
+    (N : ℕ) (nil : ∀ m, N < m → x^m=0) (t : ℕ) :
     (∏ j ∈ range t, (1+x^(j+1)))*hsum x p N 1 = hsum x p N (t+1) := by
   induction t with
   | zero => simp
@@ -172,7 +172,7 @@ theorem htel (x : R) (p : ℕ → R) (hp : ∀ i, (1-x^(i+1))*p (i+1)=p i)
     simpa [nil ((t+1)*(N+1)) (by nlinarith only [Nat.zero_le (t*N),Nat.zero_le t])] using a
 
 theorem hlast (x : R) (p : ℕ → R) (h0 : p 0=1) (N : ℕ)
-    (nil : ∀ m, N<m → x^m=0) : hsum x p N (N+1)=1 := by
+    (nil : ∀ m, N < m → x^m=0) : hsum x p N (N+1)=1 := by
   unfold hsum
   rw [sum_eq_single 0]
   · simp [h0]
@@ -192,7 +192,7 @@ theorem prod_split (f : ℕ → R) (N : ℕ) :
     ring
 
 theorem inverse_odd (x : R) (p : ℕ → R) (hp : ∀ i, (1-x^(i+1))*p (i+1)=p i)
-    (h0 : p 0=1) (N : ℕ) (nil : ∀ m, N<m → x^m=0) :
+    (h0 : p 0=1) (N : ℕ) (nil : ∀ m, N < m → x^m=0) :
     hsum x p N 1 = ∏ j ∈ range N, (1-x^(2*j+1)) := by
   let A := ∏ j ∈ range N, (1+x^(j+1))
   let D := ∏ j ∈ range N, (1-x^(j+1))
@@ -246,7 +246,7 @@ theorem signed_identity (N : ℕ) : proj N (signedSum N) = proj N (oddProduct N)
     (by simp) N (high_zero N)
   simpa [signedSum,oddProduct,SignedAlgebra.hsum] using a
 
-theorem odd_factor_majorant {m : ℕ} (hm : 0<m) : Maj (1-X^m) (geom m) := by
+theorem odd_factor_majorant {m : ℕ} (hm : 0 < m) : Maj (1-X^m) (geom m) := by
   intro n
   rw [map_sub,coeff_one,coeff_X_pow]
   simp only [geom,coeff_mk]
