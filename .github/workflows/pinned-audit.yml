@@ -25,12 +25,20 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
-        run: lake exe cache get Mathlib.Algebra.BigOperators.Pi Mathlib.Algebra.Group.Ext Mathlib.Algebra.Group.MinimalAxioms Mathlib.Algebra.Group.Subgroup.Finite Mathlib.Algebra.Group.TransferInstance Mathlib.Data.Finite.Perm Mathlib.Data.Finset.Lattice.Fold Mathlib.Data.Finset.Max Mathlib.Data.Finset.Prod Mathlib.Data.Fintype.BigOperators Mathlib.Data.Fintype.Perm Mathlib.Data.Fintype.Sigma Mathlib.Data.Nat.Factorial.Basic Mathlib.Data.Nat.Factorization.Basic Mathlib.Data.Nat.Log Mathlib.Data.Set.Card Mathlib.Data.ZMod.Basic Mathlib.FieldTheory.Finite.Basic Mathlib.GroupTheory.Coset.Card Mathlib.GroupTheory.GroupAction.ConjAct Mathlib.GroupTheory.QuotientGroup.Basic Mathlib.GroupTheory.Rank Mathlib.GroupTheory.Solvable Mathlib.GroupTheory.SpecificGroups.Cyclic Mathlib.NumberTheory.ArithmeticFunction.Misc Mathlib.NumberTheory.LegendreSymbol.Basic Mathlib.NumberTheory.Multiplicity Mathlib.SetTheory.Cardinal.Finite Mathlib.Tactic
-      - name: Check SolvableSong
-        if: always() && !cancelled()
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Pi Mathlib.Algebra.Group.Ext Mathlib.Algebra.Group.MinimalAxioms Mathlib.Algebra.Group.Subgroup.Finite Mathlib.Algebra.Group.TransferInstance Mathlib.Data.Finite.Perm Mathlib.Data.Finset.Lattice.Fold Mathlib.Data.Finset.Max Mathlib.Data.Finset.Prod Mathlib.Data.Fintype.BigOperators Mathlib.Data.Fintype.Perm Mathlib.Data.Fintype.Sigma Mathlib.Data.Nat.Factorial.Basic Mathlib.Data.Nat.Factorization.Basic Mathlib.Data.Nat.Factorization.Induction Mathlib.Data.Nat.Log Mathlib.Data.Set.Card Mathlib.Data.ZMod.Basic Mathlib.FieldTheory.Finite.Basic Mathlib.GroupTheory.Coset.Card Mathlib.GroupTheory.GroupAction.ConjAct Mathlib.GroupTheory.QuotientGroup.Basic Mathlib.GroupTheory.Rank Mathlib.GroupTheory.Solvable Mathlib.GroupTheory.SpecificGroups.Cyclic Mathlib.NumberTheory.ArithmeticFunction.Misc Mathlib.NumberTheory.LegendreSymbol.Basic Mathlib.NumberTheory.Multiplicity Mathlib.SetTheory.Cardinal.Finite Mathlib.Tactic
+      - name: Build the repository modules on the pinned toolchain
         working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/SolvableSong.lean"
-      - name: Check FibonacciLifts
-        if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/FibonacciLifts.lean"
+        run: |
+          lake env bash -euo pipefail <<'PROOF'
+          export LEAN_PATH="$(python3 -c 'import os; print(os.pathsep.join(map(os.path.abspath, os.environ["LEAN_PATH"].split(os.pathsep))))')"
+          cd "$GITHUB_WORKSPACE/Verification"
+          out="$RUNNER_TEMP/checked"
+          mkdir -p "$out/Conjectures"
+          export LEAN_PATH="$out:$LEAN_PATH"
+          lean -o "$out/Conjectures/LabelledGroupGrowth.olean" "Conjectures/LabelledGroupGrowth.lean"
+          lean -o "$out/Conjectures/CyclicExtensionCount.olean" "Conjectures/CyclicExtensionCount.lean"
+          lean -o "$out/Conjectures/OddPowerNeighbours.olean" "Conjectures/OddPowerNeighbours.lean"
+          lean -o "$out/Conjectures/LabelledGroupComparison.olean" "Conjectures/LabelledGroupComparison.lean"
+          lean -o "$out/Conjectures/FibonacciNorm.olean" "Conjectures/FibonacciNorm.lean"
+          lean FibonacciCRT.lean
+          PROOF
