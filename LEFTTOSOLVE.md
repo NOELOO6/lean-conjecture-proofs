@@ -28,6 +28,10 @@ The exact signed disproof is ready for Jared Wilder’s pending statement. [Stat
 
 The signed metric proof and the separate verified Wasserstein lower bound accompany the proposed statement. [Upstream statement and proofs](https://github.com/lefttosolve2/open-math-agents/pull/143560). [Explanation and Lean proof](solutions/MO496970.md)
 
+## MO435603 · Sharp second return-time moments on finite trees
+
+The exact signed proof is attached to the proposed statement. [Upstream statement and proof](https://github.com/lefttosolve2/open-math-agents/pull/143747). [Explanation and Lean proof](solutions/MO435603.md)
+
 ## Earlier submission index, 29 November 2026
 
 The earlier submission snapshot covers 99 registered OEIS entries from 28–29 November. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).

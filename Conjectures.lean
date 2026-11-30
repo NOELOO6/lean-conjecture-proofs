@@ -83,3 +83,4 @@ import Conjectures.SchurMomentPositive
 import Conjectures.MO382934
 import Conjectures.RareEdge
 import Conjectures.HolomorphicDistance
+import Conjectures.TreeReturn
