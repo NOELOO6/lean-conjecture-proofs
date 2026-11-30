@@ -1,0 +1,26 @@
+name: Test Young's prime-square pattern conjecture
+on:
+  push:
+    branches: [research/solo-young-tiles]
+permissions:
+  contents: read
+jobs:
+  tile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        shapes: ["5,3 6,3 7,3 8,3", "6,2 7,2 8,2 9,2 10,2 11,2", "4,4 5,4 6,4", "5,5"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: g++ -O3 -march=native -std=c++17 Research/young_prime_tiles/young_tiles.cpp -o /tmp/tiles
+      - name: Check prime area eleven
+        env:
+          BOXES: ${{ matrix.shapes }}
+        run: |
+          for box in $BOXES; do
+            /tmp/tiles 11 "${box%,*}" "${box#*,}"
+          done
