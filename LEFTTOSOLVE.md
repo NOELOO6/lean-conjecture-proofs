@@ -15,6 +15,10 @@ The two latest standalone filings cover Hanna’s digit conjecture and Zaman’s
 
 The earlier submission snapshot covers 99 registered OEIS entries from 28–29 November. An entry can contain several questions. The catalogue includes proofs, counterexamples, and independent formalizations of previously known results. The solution pages explain each question and its proof, give credits, and link to the Lean theorems with their exact hypotheses. [Full catalogue](README.md).
 
+## MO472583 · Six segments through the cube corners
+
+The path length is at least 11.105. The standalone proof completes UlteriorAI’s geometric reduction with an analytic bound and an exhaustive rational certificate. [Explanation and Lean proof](solutions/MO472583.md) · [Upstream proof PR](https://github.com/lefttosolve2/open-math-agents/pull/138829)
+
 ## A358631 · Four identities for the binary first-kind triangle
 
 The one-file proof of all four identities passed the pinned checker against the merged statement. [Written proof](solutions/A358631.md) · [Proof PR](https://github.com/lefttosolve2/open-math-agents/pull/134901)

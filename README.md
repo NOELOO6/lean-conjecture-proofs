@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **207 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **208 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 LeftToSolve tracks first-solve credit and pull requests separately. The submission index links every numbered entry to its published result, registry status and available proof PR. [Submission index](LEFTTOSOLVE.md)
 
@@ -213,6 +213,7 @@ LeftToSolve tracks first-solve credit and pull requests separately. The submissi
 | #205 | MO474865 · A binary Stirling recurrence and its generating functions | Enumerative combinatorics | Proof | [Read solution](solutions/MO474865.md) |
 | #206 | MO490937 · A continued fraction for colored Schröder paths | Enumerative combinatorics | Proof | [Read solution](solutions/MO490937.md) |
 | #207 | MO437447 · The binary partial-permutation block sum | Enumerative combinatorics | Proof | [Read solution](solutions/MO437447.md) |
+| #208 | MO472583 · Six segments through the eight corners of a cube | Discrete geometry | Proof | [Read solution](solutions/MO472583.md) |
 
 ## Mathematical fields
 
@@ -223,7 +224,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Number theory | 62 |
 | Enumerative combinatorics | 66 |
 | Graph theory | 17 |
-| Discrete geometry | 11 |
+| Discrete geometry | 12 |
 | Analysis | 10 |
 | Combinatorics on words | 10 |
 | Algebra | 11 |
@@ -231,7 +232,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 6 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **207** |
+| **Total** | **208** |
 
 ## Related work
 

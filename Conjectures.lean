@@ -71,3 +71,4 @@ import Conjectures.SchurSubstitution
 import Conjectures.StirlingBinaryFinal
 import Conjectures.SchroderColors
 import Conjectures.PartialMatchingFinal
+import Conjectures.CubePathAll
