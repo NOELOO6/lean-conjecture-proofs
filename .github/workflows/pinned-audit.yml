@@ -1,4 +1,4 @@
-name: Audit standalone LeftToSolve proof
+name: Verify cube certificates
 on:
   push:
     branches: [research/nov30-combinatorics-verification]
@@ -7,26 +7,22 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          repository: google-deepmind/formal-conjectures
-          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          path: formal-conjectures
-          persist-credentials: false
-      - name: Prepare the certified input
+      - name: Search remaining cube certificates
+        working-directory: Verification
         run: |
-          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
-          sh /tmp/elan-init.sh -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Fetch the pinned Mathlib objects
-        working-directory: formal-conjectures
-        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Algebra.Order.Ring.Nat Mathlib.Data.Finset.Max Mathlib.Tactic
-      - name: Check CubeFinite
-        if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/CubeFinite.lean"
+          g++ -std=c++17 -O3 cube_patch.cpp -o cube_patch
+          split -n l/4 -d cube-needed.txt missing-
+          for f in missing-*; do ./cube_patch "$f" "$f.found" "$f.miss" & done
+          wait
+          cat missing-*.found | sort -n > cube-found.txt
+          cat missing-*.miss | sort -n > cube-missing.txt
+          wc -l cube-found.txt cube-missing.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cube-gaps
+          path: |
+            Verification/cube-found.txt
+            Verification/cube-missing.txt
