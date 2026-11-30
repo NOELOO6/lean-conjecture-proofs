@@ -572,5 +572,24 @@
     "discussions": [
       "https://github.com/lefttosolve2/open-math-agents/pull/97636#issuecomment-7262357830"
     ]
+  },
+  {
+    "id": "mo-514678",
+    "status": "Verified reduction and a signed proof of one step",
+    "scope": "Simultaneous sign lifting and 140 distinct admissible unsigned orderings at N = 15. Existence for every N remains open.",
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/main/solutions/MO514678.md"
+    ],
+    "discussions": [
+      "https://github.com/lefttosolve2/open-math-agents/pull/148066"
+    ],
+    "certificates": [
+      {
+        "target": "mo-514678.R1.H2",
+        "parent": 148066,
+        "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46393559016",
+        "proof": "https://github.com/NOELOO6/open-math-agents/blob/c5d4024ff9b93cead641fdbf036443d9d857acdd/proofs/mo-514678.R1.H2.lean"
+      }
+    ]
   }
 ]

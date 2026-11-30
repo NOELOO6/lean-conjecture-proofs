@@ -85,3 +85,4 @@ import Conjectures.RareEdge
 import Conjectures.HolomorphicDistance
 import Conjectures.TreeReturn
 import Conjectures.BirthDeath
+import Conjectures.DiscriminantPermutations

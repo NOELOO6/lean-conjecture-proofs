@@ -34,6 +34,10 @@ The exact signed proof is attached to the proposed statement. [Upstream statemen
 
 A391794 has two checked submissions waiting on successive prerequisites. The queue recognizes the signed reduction after statement #119358 merges, then the signed H1 proof after the matching reduction merges. [Staged files and checks](Research/lefttosolve/staged-submissions.json)
 
+## MO514678 · Permutations with square discriminants
+
+The signed proof establishes that every locally admissible ordering can be signed consistently. The unsigned ordering remains open for general lengths. [Proposed reduction and signed step](https://github.com/lefttosolve2/open-math-agents/pull/148066) · [Proof and finite enumeration](solutions/MO514678.md)
+
 ## MO259331 · Martingale bounds for a birth–death hitting time
 
 The exact signed tail and mean-bound proof accompanies the proposed statement. [Upstream statement and proof](https://github.com/lefttosolve2/open-math-agents/pull/144018). [Explanation and Lean proof](solutions/MO259331.md)
