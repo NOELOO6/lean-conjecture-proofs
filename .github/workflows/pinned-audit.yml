@@ -36,29 +36,17 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib
-      - name: Verify oeis-a131649
+      - name: Verify oeis-a173419
         if: always() && !cancelled()
         working-directory: oma
         run: |
           mkdir -p statements reductions proofs
-          cp ../Verification/statements/oeis-a131649.lean statements/oeis-a131649.lean
-          cp ../Verification/proofs/oeis-a131649.lean proofs/oeis-a131649.lean
+          cp ../Verification/statements/oeis-a173419.lean statements/oeis-a173419.lean
+          cp ../Verification/proofs/oeis-a173419.lean proofs/oeis-a173419.lean
           export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
           result=0
-          tools/check.sh proofs/oeis-a131649.lean /tmp/oeis-a131649.json || result=$?
-          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a131649.json | head -110
-          exit "$result"
-      - name: Verify oeis-a185095
-        if: always() && !cancelled()
-        working-directory: oma
-        run: |
-          mkdir -p statements reductions proofs
-          cp ../Verification/statements/oeis-a185095.lean statements/oeis-a185095.lean
-          cp ../Verification/proofs/oeis-a185095.lean proofs/oeis-a185095.lean
-          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
-          result=0
-          tools/check.sh proofs/oeis-a185095.lean /tmp/oeis-a185095.json || result=$?
-          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a185095.json | head -110
+          tools/check.sh proofs/oeis-a173419.lean /tmp/oeis-a173419.json || result=$?
+          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a173419.json | head -110
           exit "$result"
       - name: Retain complete checker verdicts
         if: always()

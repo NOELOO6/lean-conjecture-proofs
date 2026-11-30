@@ -232,7 +232,7 @@ private theorem prime_program : reachable 7 3359 [1] := by
   refine Or.inr ⟨15, by decide, 15, by decide, 225, Or.inr (Or.inr (by decide)), by decide, ?_⟩
   refine Or.inr ⟨15, by decide, 225, by decide, 3375, Or.inr (Or.inr (by decide)), by decide, ?_⟩
   refine Or.inr ⟨3375, by decide, 16, by decide, 3359, Or.inr (Or.inl (by decide)), by decide, ?_⟩
-  decide
+  exact List.mem_cons_self ..
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 4000000 in
