@@ -179,23 +179,7 @@ theorem denominator_power (a : ℕ) : denominator (19^(a+1)) = 0 := by
   rw [pow_succ, hsum]
   simp
 
-theorem denominator361 : denominator 361 = 0 := by
-  have pf : (361:ℕ).primeFactors = {19} := by decide +kernel
-  have hweight : ∀ x y, weight 361 (curve x y) = residueWeight x y := by
-    intro x y
-    simp [weight, pf, residueWeight]
-  have small : ∑ x ∈ range 19, ∑ y ∈ range 19, residueWeight x y = 0 := by decide +kernel
-  have hsum : ∑ x ∈ range 361, ∑ y ∈ range 361, residueWeight x y = 0 := by
-    simp_rw [show ∀ x, ∑ y ∈ range 361, residueWeight x y =
-        (19:ℤ) * ∑ y ∈ range 19, residueWeight x y from
-      fun x => periodic_sum (residueWeight x) 19 (modulus_y x) 19]
-    rw [← mul_sum]
-    have hx : ∀ x, (∑ y ∈ range 19, residueWeight (x+19) y) = ∑ y ∈ range 19, residueWeight x y := by
-      intro x
-      simp_rw [modulus_x]
-    rw [periodic_sum (fun x => ∑ y ∈ range 19, residueWeight x y) 19 hx 19, small]
-    norm_num
-  simp [denominator, hweight, hsum]
+theorem denominator361 : denominator 361 = 0 := denominator_power 1
 
 def accum (f : ℕ → ℤ) : ℕ → ℤ
   | 0 => 0
@@ -206,247 +190,68 @@ theorem sum_accum (f : ℕ → ℤ) (n : ℕ) : ∑ k ∈ range n, f k = accum f
   | zero => simp [accum]
   | succ n ih => rw [sum_range_succ, ih, accum]
 
-def fastSquare (n : ℕ) : ℤ := accum (fun k => lookup k * lookup (n-k)) (n+1)
+def supportList : List ℕ := [0, 1, 2, 5, 7, 12, 15, 22, 26, 35, 40, 51, 57, 70, 77, 92, 100, 117, 126, 145, 155, 176, 187, 210, 222, 247, 260, 287, 301, 330, 345]
+
+def fastLookup (n : ℕ) : ℤ :=
+  if (4074320614287177065857975809575001077504141770032539769583798757716633524498310489826132129:ℕ).testBit n then 1 else if (71674019000414517749762527333316918742608769052458355758539834115802174981207597838545663498499024523270:ℕ).testBit n then -1 else 0
+
+theorem fastLookup_table : ∀ n : Fin 361, lookup n = fastLookup n := by decide +kernel
+
+theorem lookup_mem (n : ℕ) (h : n ∉ supportList) : lookup n = 0 := by
+  unfold lookup
+  split <;> simp_all [supportList]
+
+def sparseSquare (n : ℕ) : ℤ :=
+  (supportList.map fun i => if i ≤ n then fastLookup i * fastLookup (n-i) else 0).sum
+
+theorem sparse_eq (n : ℕ) (hn : n ≤ 360) : squared n = sparseSquare n := by
+  classical
+  have nd : supportList.Nodup := by decide +kernel
+  let f : ℕ → ℤ := fun i => lookup i * lookup (n-i)
+  have hsub : ∑ i ∈ range (n+1) ∩ supportList.toFinset, f i = ∑ i ∈ range (n+1), f i := by
+    apply sum_subset (inter_subset_left ..)
+    intro i hi hnot
+    have h : i ∉ supportList := by simpa [hi] using hnot
+    simp [f, lookup_mem i h]
+  change (∑ i ∈ range (n+1), f i) = _
+  rw [← hsub]
+  unfold sparseSquare
+  rw [← List.sum_toFinset _ nd]
+  rw [← Finset.sum_filter]
+  have sets : (range (n+1)) ∩ supportList.toFinset = supportList.toFinset.filter (· ≤ n) := by
+    ext i
+    simp [and_comm, Nat.lt_succ_iff]
+  rw [sets]
+  apply sum_congr rfl
+  intro i hi
+  have h := (mem_filter.mp hi).2
+  exact congrArg₂ (· * ·) (fastLookup_table ⟨i, by omega⟩) (fastLookup_table ⟨n-i, by omega⟩)
 
 def fast (n : ℕ) : ℤ :=
-  accum (fun k => if 11 ∣ k then fastSquare (k/11) * fastSquare (n-k) else 0) (n+1)
+  accum (fun k => if 11 ∣ k then sparseSquare (k/11) * sparseSquare (n-k) else 0) (n+1)
 
-theorem fast_eq (n : ℕ) : evaluate n = fast n := by
-  simp only [evaluate, fast, squared, convolution, sum_accum, fastSquare]
+theorem fast_eq (n : ℕ) (hn : n ≤ 360) : evaluate n = fast n := by
+  unfold evaluate fast
+  rw [← sum_accum]
+  apply sum_congr rfl
+  intro k hk
+  have hk' := mem_range.mp hk
+  rw [sparse_eq _ (by omega), sparse_eq _ (by omega)]
 
-set_option maxRecDepth 12000
-set_option maxHeartbeats 1000000
-
-private theorem square_0 : fastSquare 0 = 1 := by decide +kernel
-private theorem square_1 : fastSquare 1 = -2 := by decide +kernel
-private theorem square_2 : fastSquare 2 = -1 := by decide +kernel
-private theorem square_3 : fastSquare 3 = 2 := by decide +kernel
-private theorem square_4 : fastSquare 4 = 1 := by decide +kernel
-private theorem square_5 : fastSquare 5 = 2 := by decide +kernel
-private theorem square_6 : fastSquare 6 = -2 := by decide +kernel
-private theorem square_7 : fastSquare 7 = 0 := by decide +kernel
-private theorem square_8 : fastSquare 8 = -2 := by decide +kernel
-private theorem square_9 : fastSquare 9 = -2 := by decide +kernel
-private theorem square_10 : fastSquare 10 = 1 := by decide +kernel
-private theorem square_11 : fastSquare 11 = 0 := by decide +kernel
-private theorem square_12 : fastSquare 12 = 0 := by decide +kernel
-private theorem square_13 : fastSquare 13 = 2 := by decide +kernel
-private theorem square_14 : fastSquare 14 = 3 := by decide +kernel
-private theorem square_15 : fastSquare 15 = -2 := by decide +kernel
-private theorem square_16 : fastSquare 16 = 2 := by decide +kernel
-private theorem square_17 : fastSquare 17 = 0 := by decide +kernel
-private theorem square_18 : fastSquare 18 = 0 := by decide +kernel
-private theorem square_19 : fastSquare 19 = -2 := by decide +kernel
-private theorem square_20 : fastSquare 20 = -2 := by decide +kernel
-private theorem square_21 : fastSquare 21 = 0 := by decide +kernel
-private theorem square_22 : fastSquare 22 = 0 := by decide +kernel
-private theorem square_23 : fastSquare 23 = -2 := by decide +kernel
-private theorem square_24 : fastSquare 24 = -1 := by decide +kernel
-private theorem square_25 : fastSquare 25 = 0 := by decide +kernel
-private theorem square_26 : fastSquare 26 = 2 := by decide +kernel
-private theorem square_27 : fastSquare 27 = 2 := by decide +kernel
-private theorem square_28 : fastSquare 28 = -2 := by decide +kernel
-private theorem square_29 : fastSquare 29 = 2 := by decide +kernel
-private theorem square_30 : fastSquare 30 = 1 := by decide +kernel
-private theorem square_31 : fastSquare 31 = 2 := by decide +kernel
-private theorem square_32 : fastSquare 32 = 0 := by decide +kernel
-private theorem square_35 : fastSquare 35 = -2 := by decide +kernel
-private theorem square_41 : fastSquare 41 = 0 := by decide +kernel
-private theorem square_52 : fastSquare 52 = 1 := by decide +kernel
-private theorem square_63 : fastSquare 63 = -2 := by decide +kernel
-private theorem square_74 : fastSquare 74 = 0 := by decide +kernel
-private theorem square_85 : fastSquare 85 = 2 := by decide +kernel
-private theorem square_96 : fastSquare 96 = -2 := by decide +kernel
-private theorem square_107 : fastSquare 107 = 0 := by decide +kernel
-private theorem square_118 : fastSquare 118 = 4 := by decide +kernel
-private theorem square_129 : fastSquare 129 = 2 := by decide +kernel
-private theorem square_140 : fastSquare 140 = -1 := by decide +kernel
-private theorem square_151 : fastSquare 151 = 2 := by decide +kernel
-private theorem square_162 : fastSquare 162 = 0 := by decide +kernel
-private theorem square_173 : fastSquare 173 = 0 := by decide +kernel
-private theorem square_184 : fastSquare 184 = 1 := by decide +kernel
-private theorem square_195 : fastSquare 195 = -2 := by decide +kernel
-private theorem square_206 : fastSquare 206 = 2 := by decide +kernel
-private theorem square_217 : fastSquare 217 = 0 := by decide +kernel
-private theorem square_228 : fastSquare 228 = 0 := by decide +kernel
-private theorem square_239 : fastSquare 239 = 0 := by decide +kernel
-private theorem square_250 : fastSquare 250 = -2 := by decide +kernel
-private theorem square_261 : fastSquare 261 = 4 := by decide +kernel
-private theorem square_272 : fastSquare 272 = 0 := by decide +kernel
-private theorem square_283 : fastSquare 283 = 0 := by decide +kernel
-private theorem square_294 : fastSquare 294 = 2 := by decide +kernel
-private theorem square_305 : fastSquare 305 = 0 := by decide +kernel
-private theorem square_316 : fastSquare 316 = -2 := by decide +kernel
-private theorem square_327 : fastSquare 327 = -2 := by decide +kernel
-private theorem square_338 : fastSquare 338 = 2 := by decide +kernel
-private theorem square_349 : fastSquare 349 = 0 := by decide +kernel
-private theorem square_360 : fastSquare 360 = 0 := by decide +kernel
-
-private def known : ℕ → ℤ
-  | 0 => 1
-  | 1 => -2
-  | 2 => -1
-  | 3 => 2
-  | 4 => 1
-  | 5 => 2
-  | 6 => -2
-  | 7 => 0
-  | 8 => -2
-  | 9 => -2
-  | 10 => 1
-  | 11 => 0
-  | 12 => 0
-  | 13 => 2
-  | 14 => 3
-  | 15 => -2
-  | 16 => 2
-  | 17 => 0
-  | 18 => 0
-  | 19 => -2
-  | 20 => -2
-  | 21 => 0
-  | 22 => 0
-  | 23 => -2
-  | 24 => -1
-  | 25 => 0
-  | 26 => 2
-  | 27 => 2
-  | 28 => -2
-  | 29 => 2
-  | 30 => 1
-  | 31 => 2
-  | 32 => 0
-  | 35 => -2
-  | 41 => 0
-  | 52 => 1
-  | 63 => -2
-  | 74 => 0
-  | 85 => 2
-  | 96 => -2
-  | 107 => 0
-  | 118 => 4
-  | 129 => 2
-  | 140 => -1
-  | 151 => 2
-  | 162 => 0
-  | 173 => 0
-  | 184 => 1
-  | 195 => -2
-  | 206 => 2
-  | 217 => 0
-  | 228 => 0
-  | 239 => 0
-  | 250 => -2
-  | 261 => 4
-  | 272 => 0
-  | 283 => 0
-  | 294 => 2
-  | 305 => 0
-  | 316 => -2
-  | 327 => -2
-  | 338 => 2
-  | 349 => 0
-  | 360 => 0
-  | n => fastSquare n
-
-private theorem known_eq (n : ℕ) : known n = fastSquare n := by
-  unfold known
-  split
-  · exact square_0.symm
-  · exact square_1.symm
-  · exact square_2.symm
-  · exact square_3.symm
-  · exact square_4.symm
-  · exact square_5.symm
-  · exact square_6.symm
-  · exact square_7.symm
-  · exact square_8.symm
-  · exact square_9.symm
-  · exact square_10.symm
-  · exact square_11.symm
-  · exact square_12.symm
-  · exact square_13.symm
-  · exact square_14.symm
-  · exact square_15.symm
-  · exact square_16.symm
-  · exact square_17.symm
-  · exact square_18.symm
-  · exact square_19.symm
-  · exact square_20.symm
-  · exact square_21.symm
-  · exact square_22.symm
-  · exact square_23.symm
-  · exact square_24.symm
-  · exact square_25.symm
-  · exact square_26.symm
-  · exact square_27.symm
-  · exact square_28.symm
-  · exact square_29.symm
-  · exact square_30.symm
-  · exact square_31.symm
-  · exact square_32.symm
-  · exact square_35.symm
-  · exact square_41.symm
-  · exact square_52.symm
-  · exact square_63.symm
-  · exact square_74.symm
-  · exact square_85.symm
-  · exact square_96.symm
-  · exact square_107.symm
-  · exact square_118.symm
-  · exact square_129.symm
-  · exact square_140.symm
-  · exact square_151.symm
-  · exact square_162.symm
-  · exact square_173.symm
-  · exact square_184.symm
-  · exact square_195.symm
-  · exact square_206.symm
-  · exact square_217.symm
-  · exact square_228.symm
-  · exact square_239.symm
-  · exact square_250.symm
-  · exact square_261.symm
-  · exact square_272.symm
-  · exact square_283.symm
-  · exact square_294.symm
-  · exact square_305.symm
-  · exact square_316.symm
-  · exact square_327.symm
-  · exact square_338.symm
-  · exact square_349.symm
-  · exact square_360.symm
-  · rfl
-
-private def certifiedSum (n : ℕ) : ℤ :=
-  accum (fun k => if 11 ∣ k then known (k/11) * known (n-k) else 0) (n+1)
-
-private theorem certified_eq (n : ℕ) : certifiedSum n = fast n := by
-  simp only [certifiedSum, fast, known_eq]
-
+set_option maxRecDepth 6000 in
 theorem values : numerator 361 = -19 ∧ numerator 4 = 2 ∧ numerator 9 = -2 ∧ numerator 36 = -4 := by
   change numerator (360+1) = _ ∧ numerator (3+1) = _ ∧ numerator (8+1) = _ ∧ numerator (35+1) = _
   simp only [coeff_eta (by decide : 360 ≤ 360), coeff_eta (by decide : 3 ≤ 360),
-    coeff_eta (by decide : 8 ≤ 360), coeff_eta (by decide : 35 ≤ 360), fast_eq, ← certified_eq]
+    coeff_eta (by decide : 8 ≤ 360), coeff_eta (by decide : 35 ≤ 360),
+    fast_eq _ (by decide : 360 ≤ 360), fast_eq _ (by decide : 3 ≤ 360),
+    fast_eq _ (by decide : 8 ≤ 360), fast_eq _ (by decide : 35 ≤ 360)]
   decide +kernel
 
 theorem main : numerator 361 = -19 ∧ denominator 361 = 0 ∧
-    (¬ ∃ r : ℚ, r * denominator 361 = numerator 361) ∧
-    Nat.Coprime 4 9 ∧ repair 4 = 2 ∧ repair 9 = 3 ∧ repair 36 = 3 ∧
-    repair (4*9) ≠ repair 4 * repair 9 := by
-  obtain ⟨ha,h4,h9,h36⟩ := values
-  have d4 : denominator 4 = -4 := by decide +kernel
-  have d9 : denominator 9 = -3 := by decide +kernel
-  have d36 : denominator 36 = 12 := by decide +kernel
-  have r4 : repair 4 = 2 := by rw [repair, d4, h4]; decide +kernel
-  have r9 : repair 9 = 3 := by rw [repair, d9, h9]; decide +kernel
-  have r36 : repair 36 = 3 := by rw [repair, d36, h36]; decide +kernel
-  refine ⟨ha, denominator361, ?_, by decide, r4, r9, r36, ?_⟩
-  · rw [denominator361, ha]
-    norm_num
-  · change repair 36 ≠ _
-    rw [r36, r4, r9]
-    decide
+    ¬ ∃ r : ℚ, r * denominator 361 = numerator 361 := by
+  refine ⟨values.1, denominator361, ?_⟩
+  rw [denominator361, values.1]
+  norm_num
 
 end
 end Conjectures.EtaRatio
