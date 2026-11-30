@@ -10,7 +10,7 @@ Let $h=1-g$, $m_b=g^{-b}$, $L_0=g$, $L_1=1$, $q=g^{-4}$ and $c=q/(1-q)$. Conside
 $$
 d_r=F_kA+F_{k+1}B=(g^kz-h^k z')/\sqrt5=nu-v.
 $$
-The fixed-length representation of each admissible value is unique. We count nonempty right languages. Their transition on a letter takes the corresponding left quotient, with the empty quotient discarded. The initial right language loops on the pair of zeros because padding preserves validity and value.
+The fixed-length representation of each admissible value is unique. [SuffixValues.lean](SuffixValues.lean) proves this for both final bits, constructs the unique joint suffix, and proves equivalence with the numerical carry equation using the registered validity and value definitions. We count nonempty right languages. Their transition on a letter takes the corresponding left quotient, with the empty quotient discarded. The initial right language loops on the pair of zeros because padding preserves validity and value.
 
 The four core rectangles have $-m_b\le z\le nm_a$ and the indicated conjugate windows. The sum of their areas divided by $\sqrt5$ is $2n^2+2g^3n/\sqrt5+2$. A prefix above the core cannot accept, since Binet gives $\sqrt5(d_r-nF_{k-a})\ge-g^{-2}(2gn+g)>-\sqrt5n$. For each $a$, merge output flags throughout the rectangle $nm_a-m_1\le z\le nm_a$ with the overlapping conjugate windows, of length exactly $nL_a$. Indeed the test for an output beginning with one in §3 gives $\sqrt5(d_r-nF_{k-a}+F_{k-1})\ge-g^{-3}(2gn+2g)>-\sqrt5n$, whereas such an accepted suffix would require this quantity to be at most $-\sqrt5n$.
 
