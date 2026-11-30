@@ -3332,7 +3332,7 @@ theorem H123_cert (TB : ℕ) (s0 : S3) (hTB : 240 ≤ TB) (hs : st TB = s0) (C :
     (fun T h30 he => (hH T h30).2 he)
 
 
-/-! ### The finite computation.  The states every 250 steps are produced by the elaborator (they are not written in this
+/-! ### The finite computation.  The states every 100 steps are produced by the elaborator (they are not written in this
 file) and each of them is checked by the kernel. -/
 
 def ini : S3 := ⟨2 ^ 0, 0, 0⟩
@@ -3385,7 +3385,7 @@ lemma st_100 : st 100 = (S3.mk ckg1.1 ckre1.1 ckrd1.1) := by
   exact h.trans step_0
 
 set_option maxRecDepth 1000000 in
-lemma ok_0 : chunkokg 100 0 ini := by
+def ok_0 : chunkokg 100 0 ini := by
   unfold chunkokg
   decide +kernel
 
@@ -3410,7 +3410,7 @@ lemma st_200 : st 200 = (S3.mk ckg2.1 ckre2.1 ckrd2.1) := by
   exact h.trans step_100
 
 set_option maxRecDepth 1000000 in
-lemma ok_100 : chunkokg 100 100 (S3.mk ckg1.1 ckre1.1 ckrd1.1) := by
+def ok_100 : chunkokg 100 100 (S3.mk ckg1.1 ckre1.1 ckrd1.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3435,7 +3435,7 @@ lemma st_300 : st 300 = (S3.mk ckg3.1 ckre3.1 ckrd3.1) := by
   exact h.trans step_200
 
 set_option maxRecDepth 1000000 in
-lemma ok_200 : chunkokg 100 200 (S3.mk ckg2.1 ckre2.1 ckrd2.1) := by
+def ok_200 : chunkokg 100 200 (S3.mk ckg2.1 ckre2.1 ckrd2.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3460,7 +3460,7 @@ lemma st_400 : st 400 = (S3.mk ckg4.1 ckre4.1 ckrd4.1) := by
   exact h.trans step_300
 
 set_option maxRecDepth 1000000 in
-lemma ok_300 : chunkokg 100 300 (S3.mk ckg3.1 ckre3.1 ckrd3.1) := by
+def ok_300 : chunkokg 100 300 (S3.mk ckg3.1 ckre3.1 ckrd3.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3485,7 +3485,7 @@ lemma st_500 : st 500 = (S3.mk ckg5.1 ckre5.1 ckrd5.1) := by
   exact h.trans step_400
 
 set_option maxRecDepth 1000000 in
-lemma ok_400 : chunkokg 100 400 (S3.mk ckg4.1 ckre4.1 ckrd4.1) := by
+def ok_400 : chunkokg 100 400 (S3.mk ckg4.1 ckre4.1 ckrd4.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3510,7 +3510,7 @@ lemma st_600 : st 600 = (S3.mk ckg6.1 ckre6.1 ckrd6.1) := by
   exact h.trans step_500
 
 set_option maxRecDepth 1000000 in
-lemma ok_500 : chunkokg 100 500 (S3.mk ckg5.1 ckre5.1 ckrd5.1) := by
+def ok_500 : chunkokg 100 500 (S3.mk ckg5.1 ckre5.1 ckrd5.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3535,7 +3535,7 @@ lemma st_700 : st 700 = (S3.mk ckg7.1 ckre7.1 ckrd7.1) := by
   exact h.trans step_600
 
 set_option maxRecDepth 1000000 in
-lemma ok_600 : chunkokg 100 600 (S3.mk ckg6.1 ckre6.1 ckrd6.1) := by
+def ok_600 : chunkokg 100 600 (S3.mk ckg6.1 ckre6.1 ckrd6.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3560,7 +3560,7 @@ lemma st_800 : st 800 = (S3.mk ckg8.1 ckre8.1 ckrd8.1) := by
   exact h.trans step_700
 
 set_option maxRecDepth 1000000 in
-lemma ok_700 : chunkokg 100 700 (S3.mk ckg7.1 ckre7.1 ckrd7.1) := by
+def ok_700 : chunkokg 100 700 (S3.mk ckg7.1 ckre7.1 ckrd7.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3585,7 +3585,7 @@ lemma st_900 : st 900 = (S3.mk ckg9.1 ckre9.1 ckrd9.1) := by
   exact h.trans step_800
 
 set_option maxRecDepth 1000000 in
-lemma ok_800 : chunkokg 100 800 (S3.mk ckg8.1 ckre8.1 ckrd8.1) := by
+def ok_800 : chunkokg 100 800 (S3.mk ckg8.1 ckre8.1 ckrd8.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3610,7 +3610,7 @@ lemma st_1000 : st 1000 = (S3.mk ckg10.1 ckre10.1 ckrd10.1) := by
   exact h.trans step_900
 
 set_option maxRecDepth 1000000 in
-lemma ok_900 : chunkokg 100 900 (S3.mk ckg9.1 ckre9.1 ckrd9.1) := by
+def ok_900 : chunkokg 100 900 (S3.mk ckg9.1 ckre9.1 ckrd9.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3635,7 +3635,7 @@ lemma st_1100 : st 1100 = (S3.mk ckg11.1 ckre11.1 ckrd11.1) := by
   exact h.trans step_1000
 
 set_option maxRecDepth 1000000 in
-lemma ok_1000 : chunkokg 100 1000 (S3.mk ckg10.1 ckre10.1 ckrd10.1) := by
+def ok_1000 : chunkokg 100 1000 (S3.mk ckg10.1 ckre10.1 ckrd10.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3660,7 +3660,7 @@ lemma st_1200 : st 1200 = (S3.mk ckg12.1 ckre12.1 ckrd12.1) := by
   exact h.trans step_1100
 
 set_option maxRecDepth 1000000 in
-lemma ok_1100 : chunkokg 100 1100 (S3.mk ckg11.1 ckre11.1 ckrd11.1) := by
+def ok_1100 : chunkokg 100 1100 (S3.mk ckg11.1 ckre11.1 ckrd11.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3685,7 +3685,7 @@ lemma st_1300 : st 1300 = (S3.mk ckg13.1 ckre13.1 ckrd13.1) := by
   exact h.trans step_1200
 
 set_option maxRecDepth 1000000 in
-lemma ok_1200 : chunkokg 100 1200 (S3.mk ckg12.1 ckre12.1 ckrd12.1) := by
+def ok_1200 : chunkokg 100 1200 (S3.mk ckg12.1 ckre12.1 ckrd12.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3710,7 +3710,7 @@ lemma st_1400 : st 1400 = (S3.mk ckg14.1 ckre14.1 ckrd14.1) := by
   exact h.trans step_1300
 
 set_option maxRecDepth 1000000 in
-lemma ok_1300 : chunkokg 100 1300 (S3.mk ckg13.1 ckre13.1 ckrd13.1) := by
+def ok_1300 : chunkokg 100 1300 (S3.mk ckg13.1 ckre13.1 ckrd13.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3735,7 +3735,7 @@ lemma st_1500 : st 1500 = (S3.mk ckg15.1 ckre15.1 ckrd15.1) := by
   exact h.trans step_1400
 
 set_option maxRecDepth 1000000 in
-lemma ok_1400 : chunkokg 100 1400 (S3.mk ckg14.1 ckre14.1 ckrd14.1) := by
+def ok_1400 : chunkokg 100 1400 (S3.mk ckg14.1 ckre14.1 ckrd14.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3760,7 +3760,7 @@ lemma st_1600 : st 1600 = (S3.mk ckg16.1 ckre16.1 ckrd16.1) := by
   exact h.trans step_1500
 
 set_option maxRecDepth 1000000 in
-lemma ok_1500 : chunkokg 100 1500 (S3.mk ckg15.1 ckre15.1 ckrd15.1) := by
+def ok_1500 : chunkokg 100 1500 (S3.mk ckg15.1 ckre15.1 ckrd15.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3785,7 +3785,7 @@ lemma st_1700 : st 1700 = (S3.mk ckg17.1 ckre17.1 ckrd17.1) := by
   exact h.trans step_1600
 
 set_option maxRecDepth 1000000 in
-lemma ok_1600 : chunkokg 100 1600 (S3.mk ckg16.1 ckre16.1 ckrd16.1) := by
+def ok_1600 : chunkokg 100 1600 (S3.mk ckg16.1 ckre16.1 ckrd16.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3810,7 +3810,7 @@ lemma st_1800 : st 1800 = (S3.mk ckg18.1 ckre18.1 ckrd18.1) := by
   exact h.trans step_1700
 
 set_option maxRecDepth 1000000 in
-lemma ok_1700 : chunkokg 100 1700 (S3.mk ckg17.1 ckre17.1 ckrd17.1) := by
+def ok_1700 : chunkokg 100 1700 (S3.mk ckg17.1 ckre17.1 ckrd17.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3835,7 +3835,7 @@ lemma st_1900 : st 1900 = (S3.mk ckg19.1 ckre19.1 ckrd19.1) := by
   exact h.trans step_1800
 
 set_option maxRecDepth 1000000 in
-lemma ok_1800 : chunkokg 100 1800 (S3.mk ckg18.1 ckre18.1 ckrd18.1) := by
+def ok_1800 : chunkokg 100 1800 (S3.mk ckg18.1 ckre18.1 ckrd18.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3860,7 +3860,7 @@ lemma st_2000 : st 2000 = (S3.mk ckg20.1 ckre20.1 ckrd20.1) := by
   exact h.trans step_1900
 
 set_option maxRecDepth 1000000 in
-lemma ok_1900 : chunkokg 100 1900 (S3.mk ckg19.1 ckre19.1 ckrd19.1) := by
+def ok_1900 : chunkokg 100 1900 (S3.mk ckg19.1 ckre19.1 ckrd19.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3885,7 +3885,7 @@ lemma st_2100 : st 2100 = (S3.mk ckg21.1 ckre21.1 ckrd21.1) := by
   exact h.trans step_2000
 
 set_option maxRecDepth 1000000 in
-lemma ok_2000 : chunkokg 100 2000 (S3.mk ckg20.1 ckre20.1 ckrd20.1) := by
+def ok_2000 : chunkokg 100 2000 (S3.mk ckg20.1 ckre20.1 ckrd20.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3910,7 +3910,7 @@ lemma st_2200 : st 2200 = (S3.mk ckg22.1 ckre22.1 ckrd22.1) := by
   exact h.trans step_2100
 
 set_option maxRecDepth 1000000 in
-lemma ok_2100 : chunkokg 100 2100 (S3.mk ckg21.1 ckre21.1 ckrd21.1) := by
+def ok_2100 : chunkokg 100 2100 (S3.mk ckg21.1 ckre21.1 ckrd21.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3935,7 +3935,7 @@ lemma st_2300 : st 2300 = (S3.mk ckg23.1 ckre23.1 ckrd23.1) := by
   exact h.trans step_2200
 
 set_option maxRecDepth 1000000 in
-lemma ok_2200 : chunkokg 100 2200 (S3.mk ckg22.1 ckre22.1 ckrd22.1) := by
+def ok_2200 : chunkokg 100 2200 (S3.mk ckg22.1 ckre22.1 ckrd22.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3960,7 +3960,7 @@ lemma st_2400 : st 2400 = (S3.mk ckg24.1 ckre24.1 ckrd24.1) := by
   exact h.trans step_2300
 
 set_option maxRecDepth 1000000 in
-lemma ok_2300 : chunkokg 100 2300 (S3.mk ckg23.1 ckre23.1 ckrd23.1) := by
+def ok_2300 : chunkokg 100 2300 (S3.mk ckg23.1 ckre23.1 ckrd23.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -3985,7 +3985,7 @@ lemma st_2500 : st 2500 = (S3.mk ckg25.1 ckre25.1 ckrd25.1) := by
   exact h.trans step_2400
 
 set_option maxRecDepth 1000000 in
-lemma ok_2400 : chunkokg 100 2400 (S3.mk ckg24.1 ckre24.1 ckrd24.1) := by
+def ok_2400 : chunkokg 100 2400 (S3.mk ckg24.1 ckre24.1 ckrd24.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -4010,7 +4010,7 @@ lemma st_2600 : st 2600 = (S3.mk ckg26.1 ckre26.1 ckrd26.1) := by
   exact h.trans step_2500
 
 set_option maxRecDepth 1000000 in
-lemma ok_2500 : chunkokg 100 2500 (S3.mk ckg25.1 ckre25.1 ckrd25.1) := by
+def ok_2500 : chunkokg 100 2500 (S3.mk ckg25.1 ckre25.1 ckrd25.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -4035,7 +4035,7 @@ lemma st_2700 : st 2700 = (S3.mk ckg27.1 ckre27.1 ckrd27.1) := by
   exact h.trans step_2600
 
 set_option maxRecDepth 1000000 in
-lemma ok_2600 : chunkokg 100 2600 (S3.mk ckg26.1 ckre26.1 ckrd26.1) := by
+def ok_2600 : chunkokg 100 2600 (S3.mk ckg26.1 ckre26.1 ckrd26.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -4060,7 +4060,7 @@ lemma st_2800 : st 2800 = (S3.mk ckg28.1 ckre28.1 ckrd28.1) := by
   exact h.trans step_2700
 
 set_option maxRecDepth 1000000 in
-lemma ok_2700 : chunkokg 100 2700 (S3.mk ckg27.1 ckre27.1 ckrd27.1) := by
+def ok_2700 : chunkokg 100 2700 (S3.mk ckg27.1 ckre27.1 ckrd27.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -4085,7 +4085,7 @@ lemma st_2900 : st 2900 = (S3.mk ckg29.1 ckre29.1 ckrd29.1) := by
   exact h.trans step_2800
 
 set_option maxRecDepth 1000000 in
-lemma ok_2800 : chunkokg 100 2800 (S3.mk ckg28.1 ckre28.1 ckrd28.1) := by
+def ok_2800 : chunkokg 100 2800 (S3.mk ckg28.1 ckre28.1 ckrd28.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -4110,7 +4110,7 @@ lemma st_3000 : st 3000 = (S3.mk ckg30.1 ckre30.1 ckrd30.1) := by
   exact h.trans step_2900
 
 set_option maxRecDepth 1000000 in
-lemma ok_2900 : chunkokg 100 2900 (S3.mk ckg29.1 ckre29.1 ckrd29.1) := by
+def ok_2900 : chunkokg 100 2900 (S3.mk ckg29.1 ckre29.1 ckrd29.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -4135,7 +4135,7 @@ lemma st_3100 : st 3100 = (S3.mk ckg31.1 ckre31.1 ckrd31.1) := by
   exact h.trans step_3000
 
 set_option maxRecDepth 1000000 in
-lemma ok_3000 : chunkokg 100 3000 (S3.mk ckg30.1 ckre30.1 ckrd30.1) := by
+def ok_3000 : chunkokg 100 3000 (S3.mk ckg30.1 ckre30.1 ckrd30.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -4160,7 +4160,7 @@ lemma st_3200 : st 3200 = (S3.mk ckg32.1 ckre32.1 ckrd32.1) := by
   exact h.trans step_3100
 
 set_option maxRecDepth 1000000 in
-lemma ok_3100 : chunkokg 100 3100 (S3.mk ckg31.1 ckre31.1 ckrd31.1) := by
+def ok_3100 : chunkokg 100 3100 (S3.mk ckg31.1 ckre31.1 ckrd31.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -4185,7 +4185,7 @@ lemma st_3300 : st 3300 = (S3.mk ckg33.1 ckre33.1 ckrd33.1) := by
   exact h.trans step_3200
 
 set_option maxRecDepth 1000000 in
-lemma ok_3200 : chunkokg 100 3200 (S3.mk ckg32.1 ckre32.1 ckrd32.1) := by
+def ok_3200 : chunkokg 100 3200 (S3.mk ckg32.1 ckre32.1 ckrd32.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -4210,7 +4210,7 @@ lemma st_3400 : st 3400 = (S3.mk ckg34.1 ckre34.1 ckrd34.1) := by
   exact h.trans step_3300
 
 set_option maxRecDepth 1000000 in
-lemma ok_3300 : chunkokg 100 3300 (S3.mk ckg33.1 ckre33.1 ckrd33.1) := by
+def ok_3300 : chunkokg 100 3300 (S3.mk ckg33.1 ckre33.1 ckrd33.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -4235,7 +4235,7 @@ lemma st_3500 : st 3500 = (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by
   exact h.trans step_3400
 
 set_option maxRecDepth 1000000 in
-lemma ok_3400 : chunkokg 100 3400 (S3.mk ckg34.1 ckre34.1 ckrd34.1) := by
+def ok_3400 : chunkokg 100 3400 (S3.mk ckg34.1 ckre34.1 ckrd34.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -4260,7 +4260,7 @@ lemma st_3600 : st 3600 = (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by
   exact h.trans step_3500
 
 set_option maxRecDepth 1000000 in
-lemma ok_3500 : chunkokg 100 3500 (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by
+def ok_3500 : chunkokg 100 3500 (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -4285,12 +4285,12 @@ lemma st_3700 : st 3700 = (S3.mk ckg37.1 ckre37.1 ckrd37.1) := by
   exact h.trans step_3600
 
 set_option maxRecDepth 1000000 in
-lemma ok_3600 : chunkokg 100 3600 (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by
+def ok_3600 : chunkokg 100 3600 (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by
   unfold chunkokg
   decide +kernel
 
 set_option maxRecDepth 1000000 in
-lemma ok_3700 : chunkokg 100 3700 (S3.mk ckg37.1 ckre37.1 ckrd37.1) := by
+def ok_3700 : chunkokg 100 3700 (S3.mk ckg37.1 ckre37.1 ckrd37.1) := by
   unfold chunkokg
   decide +kernel
 
@@ -4991,19 +4991,19 @@ lemma period_from_block (d c t mask : ℕ) (s : S3)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp4_0 : periodBlock 100 4 3500 mG4.1 (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by
+def bp4_0 : periodBlock 100 4 3500 mG4.1 (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by
   unfold periodBlock
   decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp4_100 : periodBlock 100 4 3600 mG4.1 (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by
+def bp4_100 : periodBlock 100 4 3600 mG4.1 (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by
   unfold periodBlock
   decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp4_200 : periodBlock 89 4 3700 mG4.1 (S3.mk ckg37.1 ckre37.1 ckrd37.1) := by
+def bp4_200 : periodBlock 89 4 3700 mG4.1 (S3.mk ckg37.1 ckre37.1 ckrd37.1) := by
   unfold periodBlock
   decide +kernel
 
@@ -5025,13 +5025,13 @@ lemma allp4 (k : ℕ) (hk : k < 289) : ((iter3 k 3500 s0).g ^^^ (iter3 (k+4) 350
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp144_0 : periodBlock 100 144 3500 mG144.1 (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by
+def bp144_0 : periodBlock 100 144 3500 mG144.1 (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by
   unfold periodBlock
   decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp144_100 : periodBlock 49 144 3600 mG144.1 (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by
+def bp144_100 : periodBlock 49 144 3600 mG144.1 (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by
   unfold periodBlock
   decide +kernel
 
@@ -5049,13 +5049,13 @@ lemma allp144 (k : ℕ) (hk : k < 149) : ((iter3 k 3500 s0).g ^^^ (iter3 (k+144)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp100_0 : periodBlock 100 100 3500 mG100.1 (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by
+def bp100_0 : periodBlock 100 100 3500 mG100.1 (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by
   unfold periodBlock
   decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp100_100 : periodBlock 93 100 3600 mG100.1 (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by
+def bp100_100 : periodBlock 93 100 3600 mG100.1 (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by
   unfold periodBlock
   decide +kernel
 
@@ -5073,19 +5073,19 @@ lemma allp100 (k : ℕ) (hk : k < 193) : ((iter3 k 3500 s0).g ^^^ (iter3 (k+100)
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp28_0 : periodBlock 100 28 3500 mG28.1 (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by
+def bp28_0 : periodBlock 100 28 3500 mG28.1 (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by
   unfold periodBlock
   decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp28_100 : periodBlock 100 28 3600 mG28.1 (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by
+def bp28_100 : periodBlock 100 28 3600 mG28.1 (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by
   unfold periodBlock
   decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp28_200 : periodBlock 65 28 3700 mG28.1 (S3.mk ckg37.1 ckre37.1 ckrd37.1) := by
+def bp28_200 : periodBlock 65 28 3700 mG28.1 (S3.mk ckg37.1 ckre37.1 ckrd37.1) := by
   unfold periodBlock
   decide +kernel
 
@@ -5107,19 +5107,19 @@ lemma allp28 (k : ℕ) (hk : k < 265) : ((iter3 k 3500 s0).g ^^^ (iter3 (k+28) 3
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp44_0 : periodBlock 100 44 3500 mG44.1 (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by
+def bp44_0 : periodBlock 100 44 3500 mG44.1 (S3.mk ckg35.1 ckre35.1 ckrd35.1) := by
   unfold periodBlock
   decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp44_100 : periodBlock 100 44 3600 mG44.1 (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by
+def bp44_100 : periodBlock 100 44 3600 mG44.1 (S3.mk ckg36.1 ckre36.1 ckrd36.1) := by
   unfold periodBlock
   decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-lemma bp44_200 : periodBlock 49 44 3700 mG44.1 (S3.mk ckg37.1 ckre37.1 ckrd37.1) := by
+def bp44_200 : periodBlock 49 44 3700 mG44.1 (S3.mk ckg37.1 ckre37.1 ckrd37.1) := by
   unfold periodBlock
   decide +kernel
 
