@@ -7,7 +7,11 @@ open Finset
 lemma process_zero (w : List Bool) : process w (fun _ => 0) = fun _ => 0 := by
   induction w with
   | nil => rfl
-  | cons b w ih => cases b <;> simpa [process, partialSum] using ih
+  | cons b w ih =>
+    cases b
+    · exact ih
+    · have hz : partialSum (fun _ => 0) = fun _ => 0 := by funext x; simp [partialSum]
+      simpa only [process, hz] using ih
 
 lemma process_sum (w : List Bool) {ι : Type*} (s : Finset ι) (f : ι → ℕ → ℚ) :
     process w (fun x => ∑ i ∈ s, f i x) = fun x => ∑ i ∈ s, process w (f i) x := by
@@ -20,7 +24,7 @@ lemma H_symm (a x : ℕ) : H a x = H x a := by
   unfold H
   rw [Nat.add_comm x a]
   congr 1
-  simpa using (Nat.choose_symm (n := a+x) (k := x) (by omega)).symm
+  simpa using (Nat.choose_symm (n := a+x) (k := x) (by omega))
 
 lemma H_shift_sum (a x : ℕ) : H a (x+1) = ∑ i ∈ range (a+1), H i x := by
   rw [H_symm, ←partial_H, partialSum]
@@ -58,7 +62,7 @@ lemma back_diff (w : List Bool) (x : ℕ) :
   | nil => simp
   | cons b w ih =>
     cases b
-    · simpa only [List.mem_cons, Bool.noConfusion, false_or, back_zero, clearFirst] using ih (x+1)
+    · simpa only [List.mem_cons, Bool.true_ne_false, false_or, back_zero, clearFirst] using ih (x+1)
     · simp [back_one, clearFirst, back_zero, partialSum, sum_range_succ (n:=x+1)]
 
 lemma clear_length (w : List Bool) : (clearFirst w).length = w.length := by
@@ -76,7 +80,9 @@ theorem aBits_correct (d : ℕ) (w : List Bool) (hw : w.length ≤ d) :
     | cons b w =>
       have hw' : w.length ≤ d := by simpa using hw
       cases b
-      · rw [aBits, Nat.cast_add, ih w hw', back_zero, back_diff]
+      · rw [aBits, Nat.cast_add, ih w hw', back_zero]
+        change _ = back w (0+1)
+        rw [back_diff w 0]
         split_ifs with h
         · rw [ih _ (by simpa [clear_length] using hw')]
         · simp
