@@ -26,7 +26,7 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib
-      - name: Check TreeReturn
+      - name: Check BirthDeathPoisson
         if: always() && !cancelled()
         working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/TreeReturn.lean"
+        run: lake env lean "$GITHUB_WORKSPACE/Verification/BirthDeathPoisson.lean"
