@@ -12,6 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - {prime: 12337379, width: 5}
           - {prime: 36046111, width: 5}
           - {prime: 38172373, width: 5}
           - {prime: 120995711, width: 10}
