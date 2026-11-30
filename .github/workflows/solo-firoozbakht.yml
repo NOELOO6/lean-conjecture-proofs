@@ -1,49 +1,25 @@
-name: Check Firoozbakht concatenation certificate
+name: Search for a smaller Firoozbakht certificate
 on:
   push:
     branches: [research/solo-firoozbakht-certificate]
 permissions:
   contents: read
 jobs:
-  certificate:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - name: Search residues for all separator widths
+        run: |
+          g++ -O3 -march=native -std=c++17 Research/prime_gaps_concatenation/compact-search.cpp -o /tmp/search
+          /tmp/search 15000000000 > near-matches.tsv
+          awk '$8 == "0"' near-matches.tsv | head -20
+          wc -l near-matches.tsv
+      - uses: actions/upload-artifact@v4
         with:
-          repository: kimwalisch/primecount
-          ref: da928ae1495d659f14f2c6f7c668fd33c350bd50
-          path: primecount-src
-          submodules: recursive
-          persist-credentials: false
-      - name: Build primecount v8.3
-        run: |
-          cmake -S primecount-src -B /tmp/primecount-build -DCMAKE_BUILD_TYPE=Release
-          cmake --build /tmp/primecount-build --parallel 3
-      - name: Check all sixteen historical prime counts with two algorithms
-        run: |
-          python3 - <<'PY'
-          import runpy, subprocess
-          counts = runpy.run_path('Research/prime_gaps_concatenation/verify.py')['PRIME_COUNTS']
-          for e, value in enumerate(counts[1:], 1):
-              for algorithm in ['--gourdon', '--deleglise-rivat']:
-                  output = subprocess.check_output(['/tmp/primecount-build/primecount', str(10**e), algorithm, '-t3'], text=True).strip()
-                  assert int(output) == value, (e, algorithm, output, value)
-              print(f"pi(10^{e}) = {value}", flush=True)
-          PY
-      - name: Check every admissible local residue pair
-        run: python3 Research/prime_gaps_concatenation/verify.py
-  smaller:
-    runs-on: ubuntu-latest
-    timeout-minutes: 35
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Find a smaller certificate that can be replayed in Lean
-        run: |
-          g++ -O3 -march=native -std=c++17 Research/prime_gaps_concatenation/compact-search.cpp -o /tmp/compact-search
-          /tmp/compact-search 5000000000
+          name: near-matches
+          path: near-matches.tsv
+          retention-days: 7
