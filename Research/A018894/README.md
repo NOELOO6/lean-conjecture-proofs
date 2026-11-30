@@ -52,3 +52,7 @@ Run `python independent.py` to check strict recordhood directly by the 3,032-pre
 Corneth stated the conjecture in 2020. The prior LeftToSolve computation by samyycX verified 38,706 records through 10^5000 and gave the initial-support, finite-exponent, and Pareto principles used here. The two-large-squares bound enables the short record certificate above. The disproof is computational with accompanying independently checkable code. A registry root Lean certificate is still in preparation.
 
 [Registered statement](https://github.com/lefttosolve2/open-math-agents/pull/59938) · [OEIS A018894](https://oeis.org/A018894)
+
+## Lean formalization
+
+The accompanying `ParentArithmetic.lean` verifies the cost and σ/φ comparison for all eight rows in Lean, including all local prime powers and coprimality tests. The theorem `CornethCounterexample.eliminates` lifts each comparison to an arbitrary positive complementary factor coprime to the old and new local products. The complete computational disproof and both Python verifiers are linked on the [canonical LeftToSolve submission](https://github.com/lefttosolve2/open-math-agents/pull/59938#issuecomment-7278621095).
