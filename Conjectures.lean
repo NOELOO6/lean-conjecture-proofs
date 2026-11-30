@@ -80,3 +80,5 @@ import Conjectures.DoubleSchurExponential
 import Conjectures.SymplecticWalkProduct
 import Conjectures.SelfSchurFormula
 import Conjectures.SchurMomentPositive
+import Conjectures.MO382934
+import Conjectures.RareEdge

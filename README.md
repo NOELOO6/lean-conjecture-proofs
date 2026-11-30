@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **216 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **218 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 LeftToSolve tracks first-solve credit and pull requests separately. The submission index links every numbered entry to its published result, registry status and available proof PR. [Submission index](LEFTTOSOLVE.md)
 
@@ -222,6 +222,8 @@ LeftToSolve tracks first-solve credit and pull requests separately. The submissi
 | #214 | MO482878 · A rectangular sum of symplectic Schur dimensions | Enumerative combinatorics | Proof | [Read solution](solutions/MO482878.md) |
 | #215 | MO435254 · A closed determinant for the self-conjugate Schur sum | Enumerative combinatorics | Proof | [Read solution](solutions/MO435254.md) |
 | #216 | MO300511 · A positive evaluation of the second Schur derivative | Enumerative combinatorics | Proof | [Read solution](solutions/MO300511.md) |
+| #217 | MO382934 · Two-sided decay in a coupled recurrence | Analysis | Disproof and bounded-solution classification | [Read solution](solutions/MO382934.md) |
+| #218 | MO143115 · Concentration of independent random graph neighborhoods | Probability | Counterexample | [Read solution](solutions/MO143115.md) |
 
 ## Mathematical fields
 
@@ -233,14 +235,14 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Enumerative combinatorics | 73 |
 | Graph theory | 17 |
 | Discrete geometry | 13 |
-| Analysis | 10 |
+| Analysis | 11 |
 | Combinatorics on words | 10 |
 | Algebra | 11 |
 | Discrete dynamics | 8 |
 | Linear algebra | 6 |
-| Probability | 3 |
+| Probability | 4 |
 | Theoretical computer science | 3 |
-| **Total** | **216** |
+| **Total** | **218** |
 
 ## Related work
 

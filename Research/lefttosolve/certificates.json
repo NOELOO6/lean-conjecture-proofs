@@ -1,5 +1,13 @@
 [
   {
+    "id": "mo-143115",
+    "parentPR": 110319,
+    "parentBlob": "51696d9784a22a369b7acac4928aea70bced5845",
+    "proof": "https://github.com/NOELOO6/open-math-agents/blob/084368c90ae4d399d42958778414c6c6d21e1f47/proofs/mo-143115.lean",
+    "proofBlob": "c8b18227392ac0ad53d35508c9f07ebcaa4fc2a3",
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46373824806"
+  },
+  {
     "id": "mo-300511",
     "parentPR": 142577,
     "parentBlob": "881b073a40086dc761b54d82b3b8420af3703081",
@@ -22,6 +30,14 @@
     "proof": "https://github.com/NOELOO6/open-math-agents/blob/1d0094218ab1f0aa645abe08878dcd5fb9ffe56b/proofs/mo-382503.lean",
     "proofBlob": "07d4e900b8e37125fbd359a36d4176a4cf4f4290",
     "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46365025842"
+  },
+  {
+    "id": "mo-382934",
+    "parentPR": 142984,
+    "parentBlob": "94deab7fd435adbac3af2b736c123e2492234c9a",
+    "proof": "https://github.com/NOELOO6/open-math-agents/blob/abf9cd7f0abc3d424aeed8ec35cdc3d91cbf01c1/proofs/mo-382934.lean",
+    "proofBlob": "96bde9138ef72481d509946e896bea9672c01661",
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46372405376"
   },
   {
     "id": "mo-393308",
@@ -404,6 +420,19 @@
     "dependencies": {
       "statements/oeis-a284026.lean": "3e2a4000efd281ef06144c0a651708055dc9b0fb",
       "reductions/oeis-a284026.R1.lean": "2239917c34b77d9f3b7828b6a020643c2a058df4"
+    }
+  },
+  {
+    "id": "oeis-a284027.R1.H2.R1.H1",
+    "parentPR": 88973,
+    "parentBlob": "12bff91fae32f0a7cd82aa1624e27357280de1d5",
+    "proof": "https://github.com/NOELOO6/open-math-agents/blob/62b1cb4e51bc0c6109d1f787fb37fc32b2f4ac5f/proofs/oeis-a284027.R1.H2.R1.H1.lean",
+    "proofBlob": "795af9c82f91d740fc60d5373cf8c5eca99266d8",
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46372323224",
+    "dependencies": {
+      "statements/oeis-a284027.lean": "461f821f501098c94db03bbd12d3e7267e565dbf",
+      "reductions/oeis-a284027.R1.lean": "6331ae81ed107dd6841d9c93b5eac806252bd269",
+      "reductions/oeis-a284027.R1.H2.R1.lean": "12bff91fae32f0a7cd82aa1624e27357280de1d5"
     }
   },
   {
