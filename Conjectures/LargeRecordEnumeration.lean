@@ -22,7 +22,7 @@ theorem values_of_factors (ps : List (ℕ × ℕ)) (n : ℕ) (hn : 0 < n)
     simpa [tau] using Values.nil
   | cons s ss ih =>
     obtain ⟨p,cap⟩ := s
-    have hp : p.Prime := primes _ (by simp)
+    have hp : p.Prime := primes (p,cap) (by simp)
     let e := n.factorization p
     let v := n / p^e
     have eqn : p^e*v=n := Nat.ordProj_mul_ordCompl_eq_self n p
@@ -40,10 +40,10 @@ theorem values_of_factors (ps : List (ℕ × ℕ)) (n : ℕ) (hn : 0 < n)
       (Nat.factorization_le_iff_dvd hv.ne' hn.ne').2 hd
     have rest := ih v hv (fun t ht => primes t (List.mem_cons_of_mem _ ht)) cover'
       (fun t ht => (facle t.1).trans (bounds t (List.mem_cons_of_mem _ ht)))
-    have rec := Values.cons (bounds (p,cap) (by simp)) rest
+    have repr :=  Values.cons (bounds (p,cap) (by simp)) rest
     rw [← eqn]
     rw [tau_prime_pow_mul hp hc e]
-    exact rec
+    exact repr
 
 /-- Visit exponent vectors. A zero cutoff allows all products. -/
 def sweep (limit : ℕ) (test : ℕ → ℕ → Bool) : List (ℕ × ℕ) → ℕ → ℕ → Bool
@@ -59,8 +59,16 @@ theorem sweep_sound {limit : ℕ} {test : ℕ → ℕ → Bool} {ps n d}
   induction rep generalizing u w with
   | nil => simpa [sweep] using checked
   | @cons p cap e n d ps he rest ih =>
-    have hn : 0<n := by by_contra! h; have : n=0 := by omega; simp [this] at positive
-    have hq : 0<p^e := by by_contra! h; have : p^e=0 := by omega; simp [this] at positive
+    have hn : 0<n := by
+      by_cases hn0 : n=0
+      · rw [hn0, Nat.mul_zero] at positive
+        exact ((Nat.lt_irrefl 0) positive).elim
+      · exact Nat.pos_of_ne_zero hn0
+    have hq : 0<p^e := by
+      by_cases hzero : p^e=0
+      · rw [hzero, Nat.zero_mul] at positive
+        exact ((Nat.lt_irrefl 0) positive).elim
+      · exact Nat.pos_of_ne_zero hzero
     have hl : limit=0 ∨ u*p^e≤limit := by
       rcases hlim with h|h
       · exact Or.inl h
@@ -143,5 +151,33 @@ theorem Table.record_mem {t : Table} {n : ℕ} (hn : Record n)
   · obtain ⟨hp,he⟩ := correct a ha
     have hh := hn.2 a.1 hp hlt
     omega
+
+/-- A row carries a prime factorization for independent arithmetic verification. -/
+inductive CertifiedTable where
+  | empty
+  | node (n d : ℕ) (factors : List (ℕ × ℕ)) (left right : CertifiedTable)
+
+def CertifiedTable.table : CertifiedTable → Table
+  | .empty => .empty
+  | .node n d _ l r => .node (n,d) l.table r.table
+
+def CertifiedTable.valid : CertifiedTable → Bool
+  | .empty => true
+  | .node n d f l r => factorsOK f && decide (factored f = (n,d)) && l.valid && r.valid
+
+theorem CertifiedTable.correct {s : CertifiedTable} (ok : s.valid=true) :
+    ∀ a ∈ s.table.rows, 0<a.1 ∧ tau a.1=a.2 := by
+  induction s with
+  | empty => simp [table,Table.rows]
+  | node n d f l r ihl ihr =>
+    simp only [valid, Bool.and_eq_true, decide_eq_true_eq] at ok
+    intro a ha
+    simp only [table, Table.rows, List.mem_cons, List.mem_append] at ha
+    rcases ha with he|hl|hr
+    · subst a
+      have h := factored_correct ok.1.1.1
+      rwa [ok.1.1.2] at h
+    · exact ihl ok.1.2 a hl
+    · exact ihr ok.2 a hr
 
 end Conjectures.LargeRecords
