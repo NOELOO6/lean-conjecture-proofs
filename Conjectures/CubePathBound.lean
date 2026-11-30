@@ -54,7 +54,7 @@ lemma halfLower_le {b : Box} {s t u : ℝ} (h : BoxHolds b (coords s t u)) (k : 
   let S := ratioI p q 11
   let T := ratioI q U 11
   let ST := meetI (ratioI p U 121) (mulPosI S T)
-  have p0 : 0≤ p.lo := le_max_left .. 
+  have p0 : 0≤ p.lo := le_max_left ..
   have q0 : 0≤ q.lo := le_max_left ..
   have U0 : 0≤ U.lo := le_max_left ..
   have hp : p.Holds (s*t*u) := holds_positive h.1 (mul_nonneg (mul_nonneg k.hs k.ht) k.hu)
