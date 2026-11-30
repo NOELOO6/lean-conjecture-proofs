@@ -1,4 +1,6 @@
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.Matrix.Block
+import Mathlib.Algebra.Polynomial.Degree.Support
+import Mathlib.Algebra.Polynomial.Monic
 import Mathlib.Data.Nat.Choose.Dvd
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic
@@ -36,7 +38,7 @@ theorem square_dvd_det {I : Type*} [Fintype I] [DecidableEq I]
 /-- Constant antidiagonal with zeros beyond it. This works over a commutative
 ring, in particular over the integers modulo p². -/
 theorem anti_det {R : Type*} [CommRing R] (n : ℕ) (A : Matrix (Fin n) (Fin n) R) (c : R)
-    (hz : ∀ i j : Fin n, n≤i.val+j.val → A i j=0)
+    (hz : ∀ i j : Fin n, n ≤ i.val+j.val → A i j=0)
     (hc : ∀ i j : Fin n, i.val+j.val+1=n → A i j=c) :
     A.det=(-1)^(n.choose 2)*c^n := by
   induction n with
@@ -46,7 +48,7 @@ theorem anti_det {R : Type*} [CommRing R] (n : ℕ) (A : Matrix (Fin n) (Fin n) 
     · simp only [Fin.val_last,Fin.val_zero,add_zero,Fin.succAbove_last,Fin.succAbove_zero]
       rw [hc _ _ (by simp)]
       let B := A.submatrix Fin.castSucc Fin.succ
-      have z (i j : Fin n) (h : n≤i.val+j.val) : B i j=0 := by
+      have z (i j : Fin n) (h : n ≤ i.val+j.val) : B i j=0 := by
         apply hz; simp; omega
       have v (i j : Fin n) (h : i.val+j.val+1=n) : B i j=c := by
         apply hc; simp; omega
@@ -108,6 +110,45 @@ theorem centered_inert {p : ℕ} (hp : p.Prime) (hi : p%3=2) (large : 5≤p) :
     rw [show p-1+(p-1)=2*p-2 by omega]
     exact_mod_cast inert_corner hp large
 
+open Polynomial
+open scoped Polynomial
+
+/-- A monic polynomial change of basis preserves an integer moment determinant. -/
+theorem basis_det (n : ℕ) (L : ℤ[X] →ₗ[ℤ] ℤ) (b : Fin n → ℤ[X])
+    (hd : ∀ i, (b i).natDegree=i.val) (hm : ∀ i, (b i).Monic) :
+    (Matrix.of fun i j => L (b i*b j)).det =
+      (hankel (fun k => L (X^k)) n).det := by
+  let B : Matrix (Fin n) (Fin n) ℤ := Matrix.of fun i j => (b j).coeff i
+  let H := hankel (fun k => L (X^k)) n
+  have basis (j : Fin n) : b j=∑ k : Fin n, C ((b j).coeff k.val)*X^k.val := by
+    rw [Fin.sum_univ_eq_sum_range (fun k => C ((b j).coeff k)*X^k)]
+    exact (b j).as_sum_range_C_mul_X_pow' (by rw [hd]; exact j.isLt)
+  have pair (i j : Fin n) : L (b i*b j) =
+      ∑ v : Fin n, ∑ u : Fin n, (b i).coeff u.val * L (X^(u.val+v.val)) * (b j).coeff v.val := by
+    conv_lhs => rw [basis j,mul_sum,map_sum]
+    apply sum_congr rfl
+    intro v _
+    conv_lhs => rw [basis i,sum_mul,map_sum]
+    apply sum_congr rfl
+    intro u _
+    rw [show C ((b i).coeff u.val)*X^u.val*(C ((b j).coeff v.val)*X^v.val)=
+        ((b i).coeff u.val*(b j).coeff v.val) • (X^(u.val+v.val) : ℤ[X]) by
+      rw [smul_eq_C_mul,map_mul,pow_add]; ring,map_smul]
+    simp [mul_comm,mul_left_comm,mul_assoc]
+  have fact : Matrix.of (fun i j => L (b i*b j)) = B.transpose*H*B := by
+    ext i j
+    simpa [B,H,hankel,Matrix.mul_apply,sum_mul] using pair i j
+  have detB : B.det=1 := Matrix.det_matrixOfPolynomials b hd hm
+  rw [fact, Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, detB, one_mul, mul_one]
+
+theorem translate_det (n : ℕ) (L : ℤ[X] →ₗ[ℤ] ℤ) (c : ℤ) :
+    (hankel (fun k => L ((X+C c)^k)) n).det = (hankel (fun k => L (X^k)) n).det := by
+  let b (j : Fin n) : ℤ[X] := (X+C c)^j.val
+  have hd (j : Fin n) : (b j).natDegree=j.val := by simp [b,natDegree_pow]
+  have hm (j : Fin n) : (b j).Monic := (monic_X_add_C _).pow _
+  simpa [b,hankel,pow_add,Matrix.of] using basis_det n L b hd hm
+
+#print axioms translate_det
 #print axioms centered_inert
 #print axioms anti_det
 end HankelPrime
