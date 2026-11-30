@@ -34,6 +34,9 @@ struct Block {
  int minCost(uint64_t r)const{auto p=buckets.find(r);return p==buckets.end()?100000:p->second.front().cost;}
  I bound=0;
  I base;
+ std::vector<I> budgetBound;
+ std::vector<uint8_t> residueCost;
+ int modulus=0;
  void enumerate(int j,I sum,int cost,uint32_t code) {
    if(j<(int)terms.size()){
      auto &t=terms[j];
@@ -63,7 +66,13 @@ struct Solver{
  bool solve(size_t j,I target,int money){
    ++visited;if(visited>budget){timed=true;return false;}
    auto &b=blocks[j];
-   if(target>b.bound || target < -b.bound)return false;
+   I magnitude=target<0?-target:target;
+   if(magnitude>b.budgetBound[std::min<int>(money,b.budgetBound.size()-1)])return false;
+   if(b.modulus){
+     auto r=static_cast<int>(target%(I)b.modulus);
+     if(r<0)r+=b.modulus;
+     if(b.residueCost[r]>money)return false;
+   }
    if(!b.period){
      auto it=b.tail.find(target);
      if(it==b.tail.end() || it->second.cost>money)return false;
@@ -101,6 +110,42 @@ int main(int argc,char **argv){
    auto &b=s.blocks[j];bound*=b.period;
    for(auto &t:b.terms)bound+=t.limit*t.value;
    b.bound=bound;
+   std::vector<I> units;
+   for(int k=j;k<nb;++k)for(auto &u:s.blocks[k].terms){
+     I value=u.value*(s.blocks[k].base/b.base);
+     for(int h=0;h<u.limit;++h)units.push_back(value);
+   }
+   std::sort(units.begin(),units.end(),[](auto a,auto z){return a>z;});
+   b.budgetBound={0};
+   for(I z:units)b.budgetBound.push_back(b.budgetBound.back()+z);
+
+   if(j+1<nb){
+     // Later blocks contribute zero modulo these successive gcd quotients.
+     uint64_t modulus=1;
+     int stop=j;
+     while(stop<nb-1 && s.blocks[stop].period<=400000/modulus){
+       modulus*=s.blocks[stop].period;
+       ++stop;
+     }
+     if(stop>=j+2 && modulus>1){
+       b.modulus=modulus;
+       std::vector<uint8_t> dp(modulus,126), next(modulus);
+       dp[0]=0;
+       for(int k=j;k<stop;k++)for(auto &u:s.blocks[k].terms){
+         uint64_t step=static_cast<uint64_t>(u.value*(s.blocks[k].base/b.base)%modulus);
+         for(unsigned i=0;i<modulus;++i){
+           int best=dp[i];
+           for(int c=1;c<=u.limit;++c){
+             unsigned d=(c*step)%modulus;
+             best=std::min({best,dp[(i+d)%modulus]+c,dp[(i+modulus-d)%modulus]+c});
+           }
+           next[i]=best;
+         }
+         dp.swap(next);
+       }
+       b.residueCost=std::move(dp);
+     }
+   }
  }
  auto start=std::chrono::steady_clock::now();
  bool yes=s.solve(0,f,allow);
