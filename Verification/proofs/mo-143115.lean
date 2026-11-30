@@ -5,13 +5,15 @@ import Mathlib
 so the claimed tail bound already fails for walks of length one. -/
 namespace RareEdge
 open OMA.S_mo_143115 Finset
-private instance {n : ℕ} : DecidableEq (Edge n) := by unfold Edge; infer_instance
+attribute [local reducible] OMA.S_mo_143115.Edge
 private def edge {n : ℕ} (hn : 2 ≤ n) : Edge n :=
   ⟨(⟨0,by omega⟩,⟨1,by omega⟩),by change 0 < 1; decide⟩
-private def graph {n : ℕ} (hn : 2 ≤ n) (w : Bool) (e : Edge n) : Bool :=
-  if e = edge hn then w else false
-private def probability {n : ℕ} (hn : 2 ≤ n) (q : ℝ) (e : Edge n) : ℝ :=
-  if e = edge hn then q else 0
+private noncomputable def graph {n : ℕ} (hn : 2 ≤ n) (w : Bool) (e : Edge n) : Bool := by
+  classical
+  exact if e = edge hn then w else false
+private noncomputable def probability {n : ℕ} (hn : 2 ≤ n) (q : ℝ) (e : Edge n) : ℝ := by
+  classical
+  exact if e = edge hn then q else 0
 private def wt (q : ℝ) (w : Bool) : ℝ := if w then q else 1-q
 
 private lemma law {n : ℕ} (hn : 2 ≤ n) (q : ℝ) (hq : 0 ≤ q) (hQ : q ≤ 1) :
