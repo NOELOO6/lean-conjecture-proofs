@@ -49,5 +49,15 @@
     },
     "source": "https://github.com/NOELOO6/open-math-agents/blob/a2d0a3f5ba341c0861f0142db263893e120482a9/reductions/oeis-a391794.R1.lean",
     "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46363287726"
+  },
+  {
+    "path": "proofs/oeis-a163511.R2.H2.lean",
+    "blob": "06c15a205c046deef74132151fd1678f9b3db885",
+    "dependencies": {
+      "statements/oeis-a163511.lean": "34a9cf7833c74fe92b29476d73b2082b44d22911",
+      "reductions/oeis-a163511.R2.lean": "464a4f8a087b7e75319f95e62e7cdbc7b00c8583"
+    },
+    "source": "https://github.com/NOELOO6/open-math-agents/blob/ec363d3ba4c36bf208fe5fbf15c632b3609cebe2/proofs/oeis-a163511.R2.H2.lean",
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46413310036"
   }
 ]
