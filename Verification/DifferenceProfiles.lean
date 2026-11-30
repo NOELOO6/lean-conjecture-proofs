@@ -66,7 +66,9 @@ theorem envelope_tail (N : ℕ) (h : 32 ≤ N) : (2*N)^2 * 3^N ≤ 4^N := by
     calc
       (2*(N+1))^2 * 3^(N+1) = (3*(2*(N+1))^2)*3^N := by rw [pow_succ]; ring
       _ ≤ (4*(2*N)^2)*3^N := Nat.mul_le_mul_right _ step
-      _ ≤ 4^(N+1) := by rw [pow_succ]; nlinarith only [Nat.mul_le_mul_left 4 ih]
+      _ ≤ 4^(N+1) := by
+        rw [pow_succ 4 N, Nat.mul_comm (4^N) 4, Nat.mul_assoc]
+        exact Nat.mul_le_mul_left 4 ih
 
 /-- Each residue chain with `k ≥ 1` optional entries has at most `k+2` patterns. -/
 theorem chain_power_bound (k : ℕ) (h : 1 ≤ k) : (k+2)^2 ≤ 3^(k+1) := by
@@ -75,7 +77,9 @@ theorem chain_power_bound (k : ℕ) (h : 1 ≤ k) : (k+2)^2 ≤ 3^(k+1) := by
   | succ k hk ih =>
     calc
       (k+1+2)^2 ≤ 3*(k+2)^2 := by nlinarith
-      _ ≤ 3^(k+1+1) := by rw [pow_succ]; simpa [Nat.mul_comm] using Nat.mul_le_mul_left 3 ih
+      _ ≤ 3^(k+1+1) := by
+        rw [pow_succ 3 (k+1), Nat.mul_comm (3^(k+1)) 3]
+        exact Nat.mul_le_mul_left 3 ih
 
 noncomputable section
 open scoped Classical
