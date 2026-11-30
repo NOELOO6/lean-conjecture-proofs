@@ -1,7 +1,7 @@
 name: Audit standalone LeftToSolve proof
 on:
   push:
-    branches: [research/square-greedy-eight]
+    branches: [research/square-greedy-four-progressions]
 permissions:
   contents: read
 jobs:
@@ -46,16 +46,16 @@ jobs:
         run: |
           export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
           tools/check.sh statements/oeis-a401737.lean
-          python3 "$GITHUB_WORKSPACE/Research/square-greedy/check-eight.py"
+          python3 "$GITHUB_WORKSPACE/Research/square-greedy/check-sixty-two.py"
           cd "$OMA_FC"
           lake build +OMAStatements.S_oeis_a401737
-          cp "$GITHUB_WORKSPACE/Research/square-greedy/ThresholdEight.lean" ThresholdEight.lean
-          printf '\n#print axioms GreedyDiagonalEight.progression_bound\n' >> ThresholdEight.lean
+          cp "$GITHUB_WORKSPACE/Research/square-greedy/ThresholdEightFour.lean" ThresholdEightFour.lean
+          printf '\n#print axioms GreedyDiagonalFour.progression_bound\n' >> ThresholdEightFour.lean
           set -o pipefail
-          lake env lean ThresholdEight.lean | tee "$RUNNER_TEMP/eight.log"
+          lake env lean ThresholdEightFour.lean | tee "$RUNNER_TEMP/eight.log"
           python3 - <<'PYCODE'
           import os
           from pathlib import Path
           log=(Path(os.environ['RUNNER_TEMP'])/'eight.log').read_text()
-          assert "'GreedyDiagonalEight.progression_bound' depends on axioms: [propext, Classical.choice, Quot.sound]" in log
+          assert "'GreedyDiagonalFour.progression_bound' depends on axioms: [propext, Classical.choice, Quot.sound]" in log
           PYCODE
