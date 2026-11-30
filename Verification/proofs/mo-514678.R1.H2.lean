@@ -29,11 +29,14 @@ theorem main : H2 := by
   · intro i hi
     have hu := unitSign b i
     have hv := unitSign b (i+1)
+    have recur : sign b (i+2) =
+        @ite ℤ (IsSquare (b (i+1)^2 - 4*b i*b (i+2))) (Classical.propDecidable _)
+          (sign b i) (-sign b i) := by rw [sign]
     by_cases minus : IsSquare (b (i+1)^2 - 4*b i*b (i+2))
-    · rw [sign b (i+2), if_pos minus]
+    · rw [recur, if_pos minus]
       convert minus using 1 <;> rcases hu with h|h <;> rcases hv with g|g <;> rw [h,g] <;> ring
     · have plus := (tests i hi).resolve_left minus
-      rw [sign b (i+2), if_neg minus]
+      rw [recur, if_neg minus]
       convert plus using 1 <;> rcases hu with h|h <;> rcases hv with g|g <;> rw [h,g] <;> ring
 end OMA.P_mo_514678_R1_H2
 
