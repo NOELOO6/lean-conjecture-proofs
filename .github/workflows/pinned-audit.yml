@@ -41,10 +41,23 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib
-      - name: Run the upstream checker and axiom audit
+      - name: Check the prerequisites and compile the negative step theorem directly
         working-directory: oma
         run: |
           export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
           tools/check.sh statements/oeis-a395909.lean
           tools/check.sh reductions/oeis-a395909.R1.lean
-          tools/check.sh proofs/oeis-a395909.R1.H2.lean
+          cd "$OMA_FC"
+          lake build +OMAReductions.R_oeis_a395909_R1
+          cp "$GITHUB_WORKSPACE/oma/proofs/oeis-a395909.R1.H2.lean" H2False.lean
+          printf '\nexample : ¬ (OMA.R_oeis_a395909_R1.H2) := OMA.disproof\n#print axioms OMA.disproof\n' >> H2False.lean
+          set -o pipefail
+          lake env lean H2False.lean 2>&1 | tee "$RUNNER_TEMP/h2.log"
+          python3 - <<'PYTHON'
+          import re
+          import os
+          from pathlib import Path
+          log = (Path(os.environ['RUNNER_TEMP']) / 'h2.log').read_text()
+          match = re.search(r"'OMA.disproof' depends on axioms: \[([^\]]+)\]",log,re.S)
+          assert match and set(x.strip() for x in match.group(1).split(',')) <= {'propext','Classical.choice','Quot.sound'}
+          PYTHON
