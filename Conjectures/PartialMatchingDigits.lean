@@ -8,10 +8,8 @@ lemma size_half (n : ℕ) (hn : n≠0) : n.size=(n/2).size+1 := by
   induction n using Nat.binaryRec with
   | zero => contradiction
   | bit b n ih =>
-    rw [Nat.size_bit hn]
-    congr 1
-    rw [Nat.bit_val]
-    cases b <;> simp <;> omega
+    have he : (Nat.bit b n)/2=n := by cases b <;> simp [Nat.bit_val] <;> omega
+    rw [Nat.size_bit hn,he]
 
 lemma log_half (n : ℕ) (hn : 2≤n) : n.log2=(n/2).log2+1 := by
   have h := size_half n (by omega)

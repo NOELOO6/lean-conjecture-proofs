@@ -29,13 +29,14 @@ theorem series_mul (f g : ℕ → ℤ) (h : ℕ) :
   have he : series f g h = 1 +
       (C (levelCoeff f h)*series f g h+
         C (archCoeff g h)*(series f g (h+1)*series f g h))*X := by
-    ext n
+    apply PowerSeries.ext
+    intro n
     cases n with
     | zero => simp [coeff_zero_eq_constantCoeff_apply,series_constant]
     | succ n =>
-      simp only [map_add,coeff_one,if_neg (Nat.succ_ne_zero _),zero_add,coeff_succ_mul_X,
-        coeff_C_mul,coeff_mul,Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk,series,coeff_mk]
-      exact row_next f g h n
+      rw [map_add,coeff_succ_mul_X,coeff_one,if_neg (Nat.succ_ne_zero _),zero_add,
+        map_add,coeff_C_mul,coeff_C_mul,coeff_mul,Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+      simpa only [series,coeff_mk,levelCoeff,archCoeff] using row_next f g h n
   unfold denom
   linear_combination he
 
@@ -72,7 +73,7 @@ theorem solution (f g : ℕ → ℤ) (n k d : ℕ) (hd : n≤d) :
   have h := (X_pow_dvd_iff.mp (stabilization f g d 0)) n (by omega)
   rw [map_sub,sub_eq_zero] at h
   rw [←h]
-  exact coefficient_row f g n k
+  simpa only [series,coeff_mk] using coefficient_row f g n k
 
 #print axioms solution
 end
