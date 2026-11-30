@@ -185,6 +185,65 @@ theorem shift_small (k : ℕ) :
   field_simp [(gamma_pos _).ne']
   linear_combination (norm := ring) even_pair k
 
+/-- Twice the positive even-dimensional average, with the Weyl factors of two. -/
+def twiceEven (m : ℕ) : ℚ :=
+  4^(2*m*m+m) * sel m 3 5 6 / sel m 1 1 2
+
+/-- The positive odd-dimensional average. -/
+def oddAvg (m : ℕ) : ℚ :=
+  4^(2*m*m+m) * 4^(2*m) * sel m 9 5 6 / sel m 3 1 2
+
+theorem odd_even (k : ℕ) :
+    2*oddAvg (k+1) = (6*((k:ℚ)+1)+1)*twiceEven (k+1) := by
+  let m := k+1
+  change 2*oddAvg m=(6*(m:ℚ)+1)*twiceEven m
+  have a := shift_large m (by dsimp [m]; omega)
+  have b := shift_small k
+  change 4^m * (sel m 3 1 2 / sel m 1 1 2) = 2 at b
+  have hq : (4:ℚ)^(3*m)=4^m*4^(2*m) := by rw [←pow_add]; congr 1; omega
+  rw [hq] at a
+  field_simp [(sel_pos ..).ne'] at a b
+  unfold twiceEven oddAvg
+  field_simp [(sel_pos ..).ne']
+  linear_combination (norm := ring)
+    4^(2*m*m+m)*sel m 1 1 2*a - 4^(2*m*m+m)*(6*(m:ℚ)+1)*sel m 3 5 6*b
+
+theorem even_next (m : ℕ) :
+    twiceEven (m+1) = 2*(3*(m:ℚ)+2)*oddAvg m := by
+  have a := dim_large m
+  have b := dim_small m
+  have ex : 2*(m+1)*(m+1)+(m+1)=(2*m*m+m)+(2*m)+(2*m+3) := by ring
+  have hq : (4:ℚ)^(3*m+2)=4^m*4^(2*m+2) := by rw [←pow_add]; congr 1; omega
+  rw [hq] at a
+  field_simp [(sel_pos ..).ne'] at a b
+  unfold twiceEven oddAvg
+  rw [ex,pow_add,pow_add]
+  have hb : sel (m+1) 1 1 2 = (((m:ℚ)+1)*sel m 3 1 2) / 4^m := by
+    apply (eq_div_iff (by positivity)).mpr
+    linear_combination (norm := ring) b
+  rw [hb]
+  field_simp [(sel_pos ..).ne',show (m:ℚ)+1≠0 by positivity]
+  rw [show (2*m+3)=(2*m+2)+1 by omega,pow_succ]
+  linear_combination (norm := ring)
+    (2/3:ℚ)*4^(2*m*m+m)*4^(2*m)*sel m 3 1 2*a
+
+def oddProduct (m : ℕ) : ℚ := ∏ j ∈ range m, (3*(j:ℚ)+2)*(6*((j:ℚ)+1)+1)
+
+theorem odd_closed (m : ℕ) : oddAvg m = oddProduct m := by
+  induction m with
+  | zero => norm_num [oddAvg,oddProduct,sel,chain]
+  | succ m ih =>
+    have a := odd_even m
+    rw [even_next,ih] at a
+    rw [oddProduct,prod_range_succ]
+    change oddAvg (m+1)=oddProduct m*((3*(m:ℚ)+2)*(6*((m:ℚ)+1)+1))
+    linear_combination (norm := ring) (1/2:ℚ)*a
+
+theorem even_closed (m : ℕ) : twiceEven (m+1)=2*(3*(m:ℚ)+2)*oddProduct m := by
+  rw [even_next,odd_closed]
+
+#print axioms even_closed
+#print axioms odd_closed
 #print axioms shift_large
 #print axioms shift_small
 #print axioms dim_small
