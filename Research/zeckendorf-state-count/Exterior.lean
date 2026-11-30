@@ -166,4 +166,22 @@ theorem exterior_sign (r v : ℕ) (b : Bool) (s : Raw)
     (pow_pos Real.goldenRatio_pos (r+2))
   linarith
 
+
+/-- Two elements of a geometric sequence in the accepted strip force its
+physical width bound. The smaller magnitude can be at most q times the larger. -/
+theorem two_lengths_width {w m q small large : ℝ} (hq : 0≤q) (hq' : q<1)
+    (hsmall : w-m≤small) (hlarge : large≤w) (hgap : small≤q*large) :
+    w≤m/(1-q) := by
+  apply (le_div_iff₀ (sub_pos.mpr hq')).mpr
+  have bound := mul_le_mul_of_nonneg_left hlarge hq
+  nlinarith only [hsmall,hgap,bound]
+
+/-- When the largest available magnitude is at most s*m, the narrow
+phase-bin cover has width q*s*m. -/
+theorem narrow_phase_width {w m q s small large : ℝ} (hq : 0≤q)
+    (hsmall : w-m≤small) (hlarge : large≤s*m) (hgap : small≤q*large) :
+    w≤m+q*s*m := by
+  have bound := mul_le_mul_of_nonneg_left hlarge hq
+  nlinarith only [hsmall,hgap,bound]
+
 end A372846.Exterior
