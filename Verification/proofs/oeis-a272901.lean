@@ -201,7 +201,7 @@ theorem trialPrime_sound {p : ℕ} (h : trialPrime p = true) : p.Prime := by
   have base := List.all_eq_true.mp checks (d/64) (List.mem_range.mpr (by omega))
   have part := of_decide_eq_true (List.all_eq_true.mp base (d%64) (List.mem_range.mpr (by omega)))
   have heq : 64 * (d/64) + d%64 = d := by omega
-  dsimp only at part
+  change 64*(d/64)+d%64 < 2 ∨ p.sqrt < 64*(d/64)+d%64 ∨ p%(64*(d/64)+d%64) ≠ 0 at part
   rw [heq] at part
   have hdvd := Nat.mod_eq_zero_of_dvd hm
   omega
@@ -1290,6 +1290,7 @@ theorem no_separation {x : ℕ} (hx : Record x) (hy : Record (x+56548800)) : Fal
 
 
 
+set_option maxHeartbeats 5000000 in
 private theorem missing_small_prime {n : ℕ} (hn : 0<n) (hb : n≤60540480) :
     ∃ p : ℕ, p.Prime ∧ p≠2 ∧ ¬p∣n ∧ p≤23 := by
   by_cases h3 : 3∣n
