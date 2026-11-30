@@ -36,7 +36,7 @@ theorem jet_deriv (c : ℤ) : derivative ℚ (jet c)=1+C (c:ℚ)*jet c := by
   | succ n =>
     have e := ec_jet c n
     simp only [ec,map_add,coeff_one,if_neg (Nat.succ_ne_zero _),zero_add,coeff_C_mul] at *
-    rw [mul_assoc,e,pow_succ']; rfl
+    rw [mul_assoc,e,pow_succ']
 
 theorem jet_deriv_exp (c : ℤ) : derivative ℚ (jet c)=rescale (c:ℚ) (exp ℚ) := by
   apply ec_ext
@@ -59,13 +59,13 @@ theorem jet_column (c : ℤ) (n j : ℕ) :
       have hd : derivative ℚ (jet c^(j+1)) =
           C ((j+1:ℕ):ℚ) * (jet c^j+C (c:ℚ)*jet c^(j+1)) := by
         rw [derivative_pow,jet_deriv,Nat.add_sub_cancel,pow_succ]
-        push_cast
+        simp only [Nat.cast_add_one,map_add,map_one,map_natCast]
         ring
       rw [←ec_deriv,hd,second_next]
       have hj := ih j
       have hj' := ih (j+1)
       simp only [ec,coeff_C_mul,map_add] at *
-      rw [Nat.factorial_succ j]
+      rw [Nat.factorial_succ j] at hj' ⊢
       push_cast at *
       linear_combination ((j:ℚ)+1)*hj + (((j:ℚ)+1)*(c:ℚ))*hj'
 

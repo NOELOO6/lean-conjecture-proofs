@@ -24,7 +24,7 @@ theorem obeys (q : ℕ) : satisfiesRecurrence q (sequence q) := by
   rw [read_word]
   let v (j i : ℕ) := secondRow (-(q:ℤ)) (m+1) j *
     ((j:ℤ)^n*(firstRow (-q) j i*sequence q (2^i*k)))
-  have small (j i : ℕ) (h : j<i) : v j i=0 := by
+  have small (j i : ℕ) (h : j < i) : v j i=0 := by
     simp [v,firstRow,Nat.stirlingFirst_eq_zero_of_lt h]
   calc
     _ = ∑ j ∈ range (m+2), ∑ i ∈ range (m+2), v j i := by
@@ -78,13 +78,12 @@ theorem recurrence_unique (q : ℕ) {b a : ℕ → ℤ}
     obtain ⟨r,v,⟨k,hk⟩,hv⟩ := Nat.exists_eq_two_pow_mul_odd (show t+1≠0 by omega)
     have hu' : u=2*t+1 := by omega
     have hv' : v=2*k+1 := by omega
-    have hh : 2^(r+1)*(2*k+1)=2*(t+1) := by rw [←hv',pow_succ,←hv]; ring
-    have hx : N=2^m*(2^(r+1)*(2*k+1)-1) := by rw [hh,hu,hu']; congr 1; omega
+    have hh : 2^(r+1)*(2*k+1)=2*(t+1) := by rw [←hv',pow_succ,hv]; ring
+    have hx : N=2^m*(2^(r+1)*(2*k+1)-1) := by rw [hh,hu,hu']; congr 1
     rw [hx,hb.2,ha.2]
     apply sum_congr rfl
     intro i hi
     have hi' := (mem_Icc.mp hi).2
-    have hp : 1≤2^r := by positivity
     have hsmall : 2*k<2*t+1 := by
       have hge : 2*k+1 ≤ t+1 := by
         rw [hv,hv']; exact Nat.le_mul_of_pos_left _ (Nat.two_pow_pos _)
