@@ -4827,14 +4827,14 @@ theorem span_le_card_sq {N : ℕ} {A : Finset ℕ} (h : Full N A) : N ≤ A.card
        _ ≤ (A ×ˢ A).card := Finset.card_image_le
        _ = _ := by simp [pow_two]
 
-theorem ends {N : ℕ} {A : Finset ℕ} (hn : 0<N) (ha : Full N A) : 0∈A ∧ N∈A := by
+theorem ends {N : ℕ} {A : Finset ℕ} (hn : 0 < N) (ha : Full N A) : 0∈A ∧ N∈A := by
   obtain ⟨x,hx,hxn⟩ := ha.2 N hn le_rfl
   have he := ha.1 (x+N) hxn
   have : x=0 := by omega
   subst x
   exact ⟨hx,by simpa using hxn⟩
 
-theorem all_gaps {N : ℕ} {A : Finset ℕ} (hn : 0<N) (ha : Full N A) :
+theorem all_gaps {N : ℕ} {A : Finset ℕ} (hn : 0 < N) (ha : Full N A) :
     ∀ d ≤ N, ∃ x∈A, x+d∈A := by
   intro d hd
   by_cases h : d=0
@@ -4842,8 +4842,8 @@ theorem all_gaps {N : ℕ} {A : Finset ℕ} (hn : 0<N) (ha : Full N A) :
     exact ⟨0,(ends hn ha).1,by simpa using (ends hn ha).1⟩
   · exact ha.2 d (by omega) hd
 
-theorem separation {N m : ℕ} (hN : 1000000<N) (hcover : N ≤ m^2) (hsmall : 25*m^2 ≤ 73*N) :
-    1000<m ∧ m^2+3*m < 3*N := by
+theorem separation {N m : ℕ} (hN : 1000000 < N) (hcover : N ≤ m^2) (hsmall : 25*m^2 ≤ 73*N) :
+    1000 < m ∧ m^2+3*m < 3*N := by
   have hsize : 1000 < m := by
     by_contra! hh
     have hp := Nat.pow_le_pow_left hh 2
@@ -4882,4 +4882,4 @@ theorem refute : ¬ OMA.R_oeis_a395909_R1.H2 := by
 
 end A395909Length
 
-theorem OMA.disproof : ¬ OMA.R_oeis_a395909_R1.H2 := A395909Length.refute
+theorem OMA.disproof : ¬ (OMA.R_oeis_a395909_R1.H2) := A395909Length.refute
