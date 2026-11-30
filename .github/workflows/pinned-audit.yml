@@ -36,120 +36,17 @@ jobs:
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib
-      - name: Verify oeis-a101900
+      - name: Verify mo-437447
         if: always() && !cancelled()
         working-directory: oma
         run: |
           mkdir -p statements reductions proofs
-          cp ../Verification/statements/oeis-a101900.lean statements/oeis-a101900.lean
-          cp ../Verification/proofs/oeis-a101900.lean proofs/oeis-a101900.lean
+          cp ../Verification/statements/mo-437447.lean statements/mo-437447.lean
+          cp ../Verification/proofs/mo-437447.lean proofs/mo-437447.lean
           export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
           result=0
-          tools/check.sh proofs/oeis-a101900.lean /tmp/oeis-a101900.json || result=$?
-          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a101900.json | head -110
-          exit "$result"
-      - name: Verify oeis-a295607
-        if: always() && !cancelled()
-        working-directory: oma
-        run: |
-          mkdir -p statements reductions proofs
-          cp ../Verification/statements/oeis-a295607.lean statements/oeis-a295607.lean
-          cp ../Verification/proofs/oeis-a295607.lean proofs/oeis-a295607.lean
-          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
-          result=0
-          tools/check.sh proofs/oeis-a295607.lean /tmp/oeis-a295607.json || result=$?
-          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a295607.json | head -110
-          exit "$result"
-      - name: Verify mo-510477
-        if: always() && !cancelled()
-        working-directory: oma
-        run: |
-          mkdir -p statements reductions proofs
-          cp ../Verification/statements/mo-510477.lean statements/mo-510477.lean
-          cp ../Verification/proofs/mo-510477.lean proofs/mo-510477.lean
-          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
-          result=0
-          tools/check.sh proofs/mo-510477.lean /tmp/mo-510477.json || result=$?
-          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/mo-510477.json | head -110
-          exit "$result"
-      - name: Verify oeis-a228143.R1.H2
-        if: always() && !cancelled()
-        working-directory: oma
-        run: |
-          mkdir -p statements reductions proofs
-          cp ../Verification/statements/oeis-a228143.lean statements/oeis-a228143.lean
-          cp ../Verification/reductions/oeis-a228143.R1.lean reductions/oeis-a228143.R1.lean
-          cp ../Verification/proofs/oeis-a228143.R1.H2.lean proofs/oeis-a228143.R1.H2.lean
-          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
-          result=0
-          tools/check.sh proofs/oeis-a228143.R1.H2.lean /tmp/oeis-a228143.R1.H2.json || result=$?
-          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a228143.R1.H2.json | head -110
-          exit "$result"
-      - name: Verify oeis-a228289.R1.H1
-        if: always() && !cancelled()
-        working-directory: oma
-        run: |
-          mkdir -p statements reductions proofs
-          cp ../Verification/statements/oeis-a228289.lean statements/oeis-a228289.lean
-          cp ../Verification/reductions/oeis-a228289.R1.lean reductions/oeis-a228289.R1.lean
-          cp ../Verification/proofs/oeis-a228289.R1.H1.lean proofs/oeis-a228289.R1.H1.lean
-          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
-          result=0
-          tools/check.sh proofs/oeis-a228289.R1.H1.lean /tmp/oeis-a228289.R1.H1.json || result=$?
-          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a228289.R1.H1.json | head -110
-          exit "$result"
-      - name: Verify oeis-a265402.R1.H1.R1.H2.R1.H1
-        if: always() && !cancelled()
-        working-directory: oma
-        run: |
-          mkdir -p statements reductions proofs
-          cp ../Verification/statements/oeis-a265402.lean statements/oeis-a265402.lean
-          cp ../Verification/reductions/oeis-a265402.R1.lean reductions/oeis-a265402.R1.lean
-          cp ../Verification/reductions/oeis-a265402.R1.H1.R1.lean reductions/oeis-a265402.R1.H1.R1.lean
-          cp ../Verification/reductions/oeis-a265402.R1.H1.R1.H2.R1.lean reductions/oeis-a265402.R1.H1.R1.H2.R1.lean
-          cp ../Verification/proofs/oeis-a265402.R1.H1.R1.H2.R1.H1.lean proofs/oeis-a265402.R1.H1.R1.H2.R1.H1.lean
-          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
-          result=0
-          tools/check.sh proofs/oeis-a265402.R1.H1.R1.H2.R1.H1.lean /tmp/oeis-a265402.R1.H1.R1.H2.R1.H1.json || result=$?
-          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a265402.R1.H1.R1.H2.R1.H1.json | head -110
-          exit "$result"
-      - name: Verify oeis-a309573
-        if: always() && !cancelled()
-        working-directory: oma
-        run: |
-          mkdir -p statements reductions proofs
-          cp ../Verification/statements/oeis-a309573.lean statements/oeis-a309573.lean
-          cp ../Verification/proofs/oeis-a309573.lean proofs/oeis-a309573.lean
-          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
-          result=0
-          tools/check.sh proofs/oeis-a309573.lean /tmp/oeis-a309573.json || result=$?
-          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a309573.json | head -110
-          exit "$result"
-      - name: Verify oeis-a330777.R1.H1
-        if: always() && !cancelled()
-        working-directory: oma
-        run: |
-          mkdir -p statements reductions proofs
-          cp ../Verification/statements/oeis-a330777.lean statements/oeis-a330777.lean
-          cp ../Verification/reductions/oeis-a330777.R1.lean reductions/oeis-a330777.R1.lean
-          cp ../Verification/proofs/oeis-a330777.R1.H1.lean proofs/oeis-a330777.R1.H1.lean
-          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
-          result=0
-          tools/check.sh proofs/oeis-a330777.R1.H1.lean /tmp/oeis-a330777.R1.H1.json || result=$?
-          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a330777.R1.H1.json | head -110
-          exit "$result"
-      - name: Verify oeis-a396363.R1.H1
-        if: always() && !cancelled()
-        working-directory: oma
-        run: |
-          mkdir -p statements reductions proofs
-          cp ../Verification/statements/oeis-a396363.lean statements/oeis-a396363.lean
-          cp ../Verification/reductions/oeis-a396363.R1.lean reductions/oeis-a396363.R1.lean
-          cp ../Verification/proofs/oeis-a396363.R1.H1.lean proofs/oeis-a396363.R1.H1.lean
-          export OMA_FC="$GITHUB_WORKSPACE/formal-conjectures"
-          result=0
-          tools/check.sh proofs/oeis-a396363.R1.H1.lean /tmp/oeis-a396363.R1.H1.json || result=$?
-          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/oeis-a396363.R1.H1.json | head -110
+          tools/check.sh proofs/mo-437447.lean /tmp/mo-437447.json || result=$?
+          jq -r '.reason, (.log // "" | split("\n") | map(select(contains("error:"))) | .[:35][]), (.log // "" | .[-1300:])' /tmp/mo-437447.json | head -110
           exit "$result"
       - name: Retain complete checker verdicts
         if: always()
