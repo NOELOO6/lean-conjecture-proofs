@@ -130,6 +130,7 @@ namespace CubeBounds
 def budget (n a : ℕ) :=
   10*a^3+10*(a+1)^3+2*(n+26)^3+24*((a+1)*(a+246)+246*a)
 
+set_option maxHeartbeats 2000000 in
 theorem test_fits {r n : ℕ} (hn : 500000≤n) (eq : r+22=n) :
     budget n ((1014*n+999)/1000) ≤ 23*(r+1)^3 := by
   let t:=(1014*n+999)/1000
@@ -139,7 +140,7 @@ theorem test_fits {r n : ℕ} (hn : 500000≤n) (eq : r+22=n) :
   have u3 : 1000*(n+26)≤1001*n := by omega
   have l : 999*n≤1000*(r+1) := by omega
   have q1 := Nat.mul_le_mul u1 u2
-  have q2 := Nat.mul_le_mul (show 1000*246≤n by omega) u0
+  have q2 := Nat.mul_le_mul (Nat.le_trans (by decide : 246000≤500000) hn) u0
   have cubic := Nat.mul_le_mul_right (n^2) hn
   change budget n t≤_
   unfold budget
@@ -239,7 +240,8 @@ theorem base_lower (r j : ℕ) : base r+j*(r+1)^3≤base (r+j) := by
   induction j with
   | zero => simp
   | succ j ih =>
-    rw [Nat.add_succ,base_succ,Nat.succ_mul,Nat.add_assoc]
+    change base r+(j+1)*(r+1)^3≤base ((r+j)+1)
+    rw [base_succ (r+j),Nat.succ_mul]
     have inc := Nat.pow_le_pow_left (show r+1≤r+j+1 by omega) 3
     omega
 

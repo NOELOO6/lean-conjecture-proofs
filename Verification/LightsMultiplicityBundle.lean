@@ -370,12 +370,12 @@ theorem folded_sum {m n k : ℕ} (size : n+1=(m+1)*k) (g : ℕ → ℕ)
       intro r hr
       rcases fold_tile q (Nat.le_of_lt (mem_range.mp hr)) pos with ⟨_,f⟩|⟨no,_⟩
       · rw [f]
-      · exact (e.not_odd no).elim
+      · obtain ⟨x,ex⟩:=e;obtain ⟨y,ey⟩:=no;omega
     · rw [←reflect_sum]
       apply sum_congr rfl
       intro r hr
       rcases fold_tile q (Nat.le_of_lt (mem_range.mp hr)) pos with ⟨no,_⟩|⟨_,f⟩
-      · exact (no.not_odd o).elim
+      · obtain ⟨x,ex⟩:=no;obtain ⟨y,ey⟩:=o;omega
       · rw [f]
   have tiles (q : ℕ) : (∑ r ∈ range (L*q),g (fold L r))=q*∑ r ∈ range L,g r := by
     induction q with
