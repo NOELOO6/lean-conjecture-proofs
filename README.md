@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **198 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **199 OEIS problems**. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -202,6 +202,7 @@ Lean-verified results for **198 OEIS problems**. Each solution includes the math
 | #196 | A294224 · The length of a graph-skewness row | Graph theory | Formalization of a known result | [Read solution](solutions/A294224.md) |
 | #197 | A034383 · Labelled groups at adjacent orders | Algebra | Complete Lean proof | [Read solution](solutions/A034383.md) |
 | #198 | A272901 · The first zero among differences of divisor records | Number theory | Proof | [Read solution](solutions/A272901.md) |
+| #199 | A167154 · Parity changes among omitted integers | Discrete dynamics | Proof | [Read solution](solutions/A167154.md) |
 
 ## Mathematical fields
 
@@ -216,7 +217,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Analysis | 10 |
 | Combinatorics on words | 10 |
 | Algebra | 10 |
-| Discrete dynamics | 7 |
+| Discrete dynamics | 8 |
 | Linear algebra | 6 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
