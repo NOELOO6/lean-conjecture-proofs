@@ -79,8 +79,11 @@ int main(int argc,char** argv) {
     const int first=std::atoi(argv[1]),last=std::atoi(argv[2]);
     for(int n=first;n<=last;++n) {
         const int s=state_count(n);
-        const auto phi=(1+std::sqrt(5.0))/2;
-        const int upper=2*n*n+std::floor(phi*phi*n+1);
+        const std::int64_t square=5LL*n*n;
+        std::int64_t root=std::sqrt((long double)square);
+        while ((root+1)*(root+1)<=square) ++root;
+        while (root*root>square) --root;
+        const std::int64_t upper=2LL*n*n+n+(n+root)/2+1;
         std::cout<<n<<" "<<s<<" "<<upper-s<<std::endl;
         if (s>upper) return 2;
     }

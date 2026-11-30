@@ -1,0 +1,16 @@
+name: Verify finite Zeckendorf state bounds
+on:
+  push:
+    branches: [research/zeckendorf-state-count]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recompute all 48 OEIS cases
+        run: python3 Research/zeckendorf-state-count/count_states.py
+      - name: Cross-check full DFA minimization and verify multipliers through 10000
+        run: python3 Research/zeckendorf-state-count/verify.py 10000
