@@ -1,0 +1,14 @@
+name: Recompute the four greedy diagonal progressions
+on:
+  push:
+    branches: [research/square-greedy-four-progressions]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild the strip and check the matching witnesses
+        run: python3 Research/square-greedy/check-sixty-two.py
