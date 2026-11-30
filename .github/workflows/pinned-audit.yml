@@ -36,6 +36,10 @@ jobs:
           curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify the Corneth record and all prime-parent witnesses
+        run: |
+          python Research/A018894/independent.py
+          python Research/A018894/parents.py
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
         run: lake exe cache get Mathlib
@@ -53,3 +57,12 @@ jobs:
           for proof in proofs/*.lean; do
             tools/check.sh "$proof"
           done
+      - name: Check the eight actual exceptional quotients in the Lean kernel
+        working-directory: formal-conjectures
+        run: |
+          set -eo pipefail
+          cat ../Verification/statements/oeis-a018894.lean > /tmp/CornethParents.lean
+          tail -n +2 ../Research/A018894/ParentArithmetic.lean >> /tmp/CornethParents.lean
+          echo '#print axioms CornethCounterexample.no_boundary_parent' >> /tmp/CornethParents.lean
+          lake env lean /tmp/CornethParents.lean | tee /tmp/corneth-axioms.log
+          grep -F "'CornethCounterexample.no_boundary_parent' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/corneth-axioms.log
