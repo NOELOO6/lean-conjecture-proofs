@@ -1,0 +1,261 @@
+name: Verify every Lean file in catalogue 216
+on:
+  push:
+    branches: [research/catalogue-216-all-modules]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage1:
+    name: Build all modules, part 1 of 6
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: ~/.cache/mathlib
+          key: square-factorial-lean4331-full-v1
+      - name: Fetch the mathlib objects
+        run: lake exe cache get Mathlib
+      - uses: actions/download-artifact@v4
+        with:
+          path: .lake/build
+          name: catalogue-build-2
+          run-id: 46361728748
+          github-token: ${{ github.token }}
+      - name: Check the next modules
+        env:
+          LEAN_NUM_THREADS: 1
+          MIMALLOC_PURGE_DELAY: 0
+        run: |
+          lake build Conjectures.A001752 Conjectures.ConsecutivePartitions Conjectures.A022344 Conjectures.DecimalSquareOrbits Conjectures.A025012 Conjectures.A038348 Conjectures.AlignmentCounts Conjectures.A085260 Conjectures.A107267 Conjectures.A109035 Conjectures.A113676 Conjectures.A117414 Conjectures.A124380Coefficients Conjectures.A131388 Conjectures.A131649 Conjectures.A144841 Conjectures.AngeliniSequence Conjectures.A173419 Conjectures.A188288 Conjectures.A193418 Conjectures.A198632 Conjectures.PrimeRowArithmetic Conjectures.A204573 Conjectures.A208060 Conjectures.A214979
+          lake build Conjectures.A214981 Conjectures.A227368 Conjectures.A232434 Conjectures.A245080 Conjectures.A260310 Conjectures.A264906 Conjectures.A266685 Conjectures.BinomialSeries Conjectures.A269870 Conjectures.A276051 Conjectures.A282715 Conjectures.NumberSquareIslands Conjectures.A287548 Conjectures.KurkovDigital Conjectures.A292414Partitions Conjectures.PseudoprimePeriod Conjectures.A297575 Conjectures.A299322 Conjectures.A306761 Conjectures.A307804 Conjectures.A319316 Conjectures.A321341 Conjectures.A326411 Conjectures.A329512 Conjectures.A331404
+          lake build Conjectures.A331404Strip Conjectures.A331905 Conjectures.A333086 Conjectures.A334184 Conjectures.A339636 Conjectures.A339950 Conjectures.SubwordComplexity Conjectures.A345005 Conjectures.A357097 Conjectures.A357314 Conjectures.A357448 Conjectures.A357518 Conjectures.SkewPartitionColumns Conjectures.A358612 Conjectures.A358359Even Conjectures.A360753 Conjectures.A368593 Conjectures.A375231 Conjectures.DigitSubsetAvoidance Conjectures.DecimalPrimeCounts Conjectures.CarrylessSearch Conjectures.PowerSeriesFixedPoint Conjectures.A393039 Conjectures.LegendreThreeSquare Conjectures.PolypletLimits
+          lake build Conjectures.A397443 Conjectures.A399306 Conjectures.StaircaseLevels Conjectures.BalaRows Conjectures.BalanceCoverage Conjectures.ReversionContinuity Conjectures.BinaryFitting Conjectures.BinaryFrobenius Conjectures.BinaryGreedyWeight Conjectures.SymmetricGreedy Conjectures.BinomialVectorModel Conjectures.BrockhausBands Conjectures.CatalanLogDerivative Conjectures.CentralBinomialProducts Conjectures.CloitreModel Conjectures.ComplementaryCorners Conjectures.CoprimeIntervalSieve Conjectures.CoronaCompositions Conjectures.CubeBounds Conjectures.CubeFinite Conjectures.CubePairs Conjectures.CubePathInterval Conjectures.CubePathPrior Conjectures.CubePlaneCharts Conjectures.LabelledGroupGrowth
+          lake build Conjectures.FactorIdempotents Conjectures.CyclotomicPrimitiveSums Conjectures.CypressModel Conjectures.RankPlacement Conjectures.DeltaModel Conjectures.DenseDivisorFibers Conjectures.DistinctExponentialSums Conjectures.DivisorQuarterBound Conjectures.DombTelescoping Conjectures.DominoBoard Conjectures.DottedEmbedding Conjectures.DottedEStatement Conjectures.DottedPermutationTriangle Conjectures.DoubleSchurContent Conjectures.EisensteinMetric Conjectures.EisensteinInterior Conjectures.EnergyReflection Conjectures.EqualFans Conjectures.EulerShiftBasis Conjectures.FloorQuotientLimits Conjectures.StirlingChangeOfBasis Conjectures.FibonacciContinuedDigits Conjectures.FibonacciEntryRanks Conjectures.FibonacciNorm Conjectures.FourSquareBalance
+          lake build Conjectures.GradedEnumeration Conjectures.GrammarObjects Conjectures.GranvikCongruences Conjectures.GraphSkewness Conjectures.MergeRulerRows Conjectures.GreedyPrimeSteps Conjectures.GreedyReciprocalStep Conjectures.HankelPrime Conjectures.HankelMoments Conjectures.HannaNormalized Conjectures.HannaScaledProduct Conjectures.HerscoviciInsertions Conjectures.HoneycombBoard Conjectures.HurwitzNewton Conjectures.IntegerCoefficientLists Conjectures.InverseDerivativeDigits Conjectures.RookExtensions Conjectures.KimberlingSubstitution Conjectures.KimberlingPartitionRanks Conjectures.KimberlingPrefix Conjectures.KimberlingRow Conjectures.KurepaCoefficients Conjectures.KurkovBinary Conjectures.KurkovPartitionMatrix Conjectures.OddPowerNeighbours
+          lake build Conjectures.LargeRecordArithmetic Conjectures.LatticeSliceCounts Conjectures.LegendreRational Conjectures.LightsAlgebra Conjectures.LightsBits Conjectures.LightsGrid Conjectures.LightsCyclic Conjectures.LightsPolynomial Conjectures.LightsWalsh Conjectures.MatchingDeletion
+      - uses: actions/upload-artifact@v4
+        with:
+          name: all-modules-1
+          path: .lake/build
+          include-hidden-files: true
+          retention-days: 1
+          compression-level: 1
+  stage2:
+    name: Build all modules, part 2 of 6
+    needs: stage1
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: ~/.cache/mathlib
+          key: square-factorial-lean4331-full-v1
+      - name: Fetch the mathlib objects
+        run: lake exe cache get Mathlib
+      - uses: actions/download-artifact@v4
+        with:
+          path: .lake/build
+          name: all-modules-1
+      - name: Check the next modules
+        env:
+          LEAN_NUM_THREADS: 1
+          MIMALLOC_PURGE_DELAY: 0
+        run: |
+          lake build Conjectures.MarkedCompositionRoots Conjectures.MarkedCompositionSeries Conjectures.RiordanCoordination Conjectures.MixedDigitResidues Conjectures.WythoffMobiusSeries Conjectures.MixedRadixDigitSums Conjectures.MoessnerBlocks Conjectures.NanotubeCircuits Conjectures.PathSineVectors Conjectures.NeighborReduction Conjectures.OddDenominators Conjectures.OrderedPartitionWords Conjectures.OuterTotalistic Conjectures.PartialMatchingSource Conjectures.PartitionRatio Conjectures.PathMatchings Conjectures.PolycubeRigid Conjectures.PolypletModel Conjectures.PrimeGapDebt Conjectures.PrimeMatrixBounds Conjectures.PrimorialDerivatives Conjectures.QueenSpiral Conjectures.RamseyArrays Conjectures.RascoeWords Conjectures.RectangularBands
+          lake build Conjectures.RectangularCauchyBinet Conjectures.ReversedDyadicBlocks Conjectures.RotatingStarGrid Conjectures.SchroderPeaks Conjectures.SchurGridModel Conjectures.SchurMomentBranching Conjectures.SchurSubstitution Conjectures.ShiftedExcedanceModel Conjectures.SkewOperators Conjectures.SkewWords Conjectures.SquareFactorialNewton Conjectures.SquareProgressionReduction Conjectures.StaircasePlacements Conjectures.SternColumnCoverage Conjectures.StirlingBinaryBasis Conjectures.SubstochasticVertices Conjectures.SymplecticWalkPolynomial Conjectures.TernaryTotalVariation Conjectures.TernaryVariation Conjectures.TetrastixMetric Conjectures.TrapezoidVariation Conjectures.TriwordIntervals Conjectures.WybourneSelberg Conjectures.WythoffPrimitiveRows Conjectures.XXOXXCoordinates
+          lake build Conjectures.ZonalPartition Conjectures.A023110 Conjectures.A062205 Conjectures.AlignmentMoments Conjectures.A109037 Conjectures.A124380 Conjectures.A167154 Conjectures.KimberlingZeroPositions Conjectures.A227370 Conjectures.A268601 Conjectures.A371798 Conjectures.A387084Parameter Conjectures.MotzkinDifferential Conjectures.A354387 Conjectures.A285766 Conjectures.A290615 Conjectures.A292414 Conjectures.A295607 Conjectures.A331404Inverse Conjectures.AdjacentPrimeFree Conjectures.A341761 Conjectures.KimberlingWythoffTails Conjectures.A357638 Conjectures.SkewPartitionDiagram Conjectures.A357990
+          lake build Conjectures.HannaSeries Conjectures.A382237 Conjectures.A391736 Conjectures.CarrylessAutomata Conjectures.A392211Parameter Conjectures.SquareDiagonalCore Conjectures.LucasOddCriterion Conjectures.AlternatingDivisorColumns Conjectures.StaircaseInversions Conjectures.StaircasePolygon Conjectures.StaircaseRatios Conjectures.BalaRowSeries Conjectures.BalanceChains Conjectures.BesselTransforms Conjectures.ExponentialIterationJets Conjectures.GrammarFormalLog Conjectures.ReversionFixedPoint Conjectures.SquaredSubstitutionFixedPoint Conjectures.TranslationFlow Conjectures.FittingCoordinates Conjectures.BinaryGreedyMatching Conjectures.BinomialVectorDigits Conjectures.BinomialVectorKernel Conjectures.BrockhausGreedy Conjectures.CentralBinomialCongruences
+          lake build Conjectures.PrimitiveBalancedCounts Conjectures.CloitreDescent Conjectures.CoprimeGapBounds Conjectures.CoronaAngles Conjectures.CubeTail Conjectures.CubePathBox Conjectures.CubePlaneCount Conjectures.CubePlaneGeometry Conjectures.CyclicExtensionCount Conjectures.CyclicSquare Conjectures.RadicalFourierWeights Conjectures.CypressEncoding Conjectures.CypressOperators Conjectures.DeletionRows Conjectures.DeltaMoments Conjectures.DeltaPaths Conjectures.DenseDivisorReflection Conjectures.DivisorGrid Conjectures.DombRecurrence Conjectures.DominoColumns Conjectures.DottedECut Conjectures.DoubleSchurBasis Conjectures.EisensteinDistance Conjectures.EisensteinSectors Conjectures.EulerCoefficients
+          lake build Conjectures.FactorialDivisorSums Conjectures.FallingVandermonde Conjectures.StirlingComplement Conjectures.FibonacciCylinders Conjectures.FibonacciDivisorPrefix Conjectures.FourSquareCertificateCheck Conjectures.FourSquareScale Conjectures.FourSquareUniform Conjectures.GapPartitions Conjectures.GrammarProduct Conjectures.GranvikWeights Conjectures.GreedyGrayWalk Conjectures.GreedyPrimeArrivals Conjectures.GreedyReciprocalPrefix Conjectures.HankelConclusion Conjectures.HannaTernary Conjectures.HannaProductTranslation Conjectures.HerscoviciDerivation Conjectures.HerscoviciWords Conjectures.HoneycombReflection Conjectures.HurwitzRaising Conjectures.IntegerPolynomialCertificate Conjectures.InvolutionExtensions Conjectures.RookBoard Conjectures.KimberlingBalance
+          lake build Conjectures.KimberlingPositions Conjectures.KimberlingPartitionBlocks Conjectures.KurepaMatrix Conjectures.KurkovAlternating Conjectures.KurkovDyadic Conjectures.KurkovMatrixPolynomials Conjectures.KurkovPartitionCertificate Conjectures.KurkovPrimeObstruction Conjectures.KurkovSignedActions Conjectures.LargeRecordEnumeration
+      - uses: actions/upload-artifact@v4
+        with:
+          name: all-modules-2
+          path: .lake/build
+          include-hidden-files: true
+          retention-days: 1
+          compression-level: 1
+  stage3:
+    name: Build all modules, part 3 of 6
+    needs: stage2
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: ~/.cache/mathlib
+          key: square-factorial-lean4331-full-v1
+      - name: Fetch the mathlib objects
+        run: lake exe cache get Mathlib
+      - uses: actions/download-artifact@v4
+        with:
+          path: .lake/build
+          name: all-modules-2
+      - name: Check the next modules
+        env:
+          LEAN_NUM_THREADS: 1
+          MIMALLOC_PURGE_DELAY: 0
+        run: |
+          lake build Conjectures.LegendreRodrigues Conjectures.LightsCover Conjectures.LightsReflection Conjectures.LightsNullity Conjectures.LightsRank Conjectures.LozengeLattice Conjectures.MarkedCompositionModes Conjectures.MarkedCompositionPoles Conjectures.MittagLefflerCoordination Conjectures.MixedDigitSmallDivisors Conjectures.MoessnerFactorial Conjectures.MoessnerSieve Conjectures.NeighborBoard Conjectures.PathSpectralTrace Conjectures.NeighborRoots Conjectures.NeighborUnits Conjectures.PartitionWordTransitions Conjectures.Rule262Initial Conjectures.PathBinomial Conjectures.PolycubeOrbits Conjectures.PolypletDecoration Conjectures.PolypletWalks Conjectures.PrimeLCMEntries Conjectures.PrimorialBlocks Conjectures.QueenLines
+          lake build Conjectures.RascoeSeries Conjectures.RectangularClassification Conjectures.SelfSchurBeta Conjectures.StirlingChains Conjectures.ReversedPrimeTree Conjectures.RotatingStarNorm Conjectures.SchroderFamilies Conjectures.SchroderWords Conjectures.SchurGridAlternants Conjectures.SchurMomentCharacter Conjectures.SkewLayers Conjectures.SkewMoments Conjectures.SkewReach Conjectures.SquareFactorialBounds Conjectures.StaircaseRows Conjectures.SuperprimorialDivisors Conjectures.StirlingBinarySeries Conjectures.StirlingBinaryWords Conjectures.SymplecticWalkDet Conjectures.TetrastixOrthants Conjectures.TrapezoidMesh Conjectures.WythoffLatticeMap Conjectures.WythoffPrimeRepresentation Conjectures.XXOXXGraph Conjectures.ZonalNorm
+          lake build Conjectures.ZonalSubstitution Conjectures.A062205Transform Conjectures.A124380Series Conjectures.A387084Operators Conjectures.A080894 Conjectures.A292414Product Conjectures.A331404Coefficients Conjectures.SkewPartitionProduct Conjectures.A373183 Conjectures.A391925 Conjectures.A392211Operators Conjectures.SquareDiagonalFixedPoint Conjectures.DivisorColumnPeriods Conjectures.A285356 Conjectures.StaircaseFactors Conjectures.A340880 Conjectures.BalancePartitions Conjectures.BesselBinomialCoefficients Conjectures.BesselJacobi Conjectures.ExponentialIterationDifferences Conjectures.HannaLogTransform Conjectures.ReversionDifferential Conjectures.ReversionSupport Conjectures.SquaredSubstitutionSeries Conjectures.TranslationCoordinate
+          lake build Conjectures.TranslationParameters Conjectures.FittingFrames Conjectures.BinaryGreedyPrimes Conjectures.BinomialVectorRows Conjectures.BrockhausFixed Conjectures.CentralBinomialBinary Conjectures.CloitreLimit Conjectures.GreedyCoprimeGrowth Conjectures.CoronaRotation Conjectures.CubePathBound Conjectures.CubePlaneGraphCuts Conjectures.LabelledGroupComparison Conjectures.ShuffleOrbits Conjectures.CyclotomicPeriodSpectrum Conjectures.CypressDuality Conjectures.CypressRows Conjectures.ColumnBoard Conjectures.DeletionTransfer Conjectures.DeltaNewton Conjectures.DenseDivisorAverages Conjectures.DivisorLimits Conjectures.DombIdentity Conjectures.DominoProfiles Conjectures.DottedEBijection Conjectures.DoubleSchurCriterion
+          lake build Conjectures.EisensteinFormula Conjectures.EulerInverseRows Conjectures.FactorialWeightedLimit Conjectures.StirlingMinorFactors Conjectures.FibonacciSquareWindow Conjectures.A233283 Conjectures.FourSquareWitnesses1 Conjectures.FourSquareWitnesses2 Conjectures.FourSquareWitnesses3 Conjectures.FourSquareWitnesses4 Conjectures.FourSquareWitnesses5 Conjectures.FourSquareWitnesses6 Conjectures.FourSquareEnvelope Conjectures.A224898 Conjectures.GrammarLogSum Conjectures.GranvikCoefficients Conjectures.SkewBinaryGreedy Conjectures.GreedyEvenCoverage Conjectures.GreedyOddFactors Conjectures.HannaDescent Conjectures.A177780 Conjectures.A177781 Conjectures.HerscoviciFlow Conjectures.A387631 Conjectures.HurwitzCurve
+          lake build Conjectures.InvolutionPopulation Conjectures.RookPathBoard Conjectures.A284386 Conjectures.A366105 Conjectures.KurepaColumn Conjectures.KurkovSeries Conjectures.KurkovBell Conjectures.KurkovSweepPolynomials Conjectures.KurkovBinaryShifts Conjectures.LargeRecordData Conjectures.A352654 Conjectures.LightsMultiplicity Conjectures.LightsModFib Conjectures.LozengeDeletion Conjectures.MarkedCompositionRecurrence Conjectures.A113413 Conjectures.MixedDigitAverages Conjectures.MixedDigitLargePrimes Conjectures.MoessnerPrimeBounds Conjectures.A232441 Conjectures.NeighborObstruction Conjectures.PartitionWordEnumeration Conjectures.Rule262Axis Conjectures.PolycubeConnectivity Conjectures.PolypletCounting
+          lake build Conjectures.PrimeLCMSections Conjectures.PrimorialDensity Conjectures.QueenShellMoves Conjectures.RascoeFraction Conjectures.A079243 Conjectures.SelfSchurShapes Conjectures.SelfSchurTableaux Conjectures.ReversedPrimeCoverage Conjectures.RotatingStarLevels Conjectures.SchroderFraction
+      - uses: actions/upload-artifact@v4
+        with:
+          name: all-modules-3
+          path: .lake/build
+          include-hidden-files: true
+          retention-days: 1
+          compression-level: 1
+  stage4:
+    name: Build all modules, part 4 of 6
+    needs: stage3
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: ~/.cache/mathlib
+          key: square-factorial-lean4331-full-v1
+      - name: Fetch the mathlib objects
+        run: lake exe cache get Mathlib
+      - uses: actions/download-artifact@v4
+        with:
+          path: .lake/build
+          name: all-modules-3
+      - name: Check the next modules
+        env:
+          LEAN_NUM_THREADS: 1
+          MIMALLOC_PURGE_DELAY: 0
+        run: |
+          lake build Conjectures.SchurGridExpansion Conjectures.SchurMomentDerivative Conjectures.SkewFraction Conjectures.SkewValidity Conjectures.SquareFactorialReduction Conjectures.AitkenRows Conjectures.StirlingBinaryRecurrence Conjectures.SymplecticWalkPaths Conjectures.TetrastixShells Conjectures.TrapezoidLimit Conjectures.WythoffStrip Conjectures.XXOXXPotential Conjectures.XXOXXTiling Conjectures.ZonalProjection Conjectures.A387084Certificate Conjectures.A331404Radius Conjectures.A357638Series Conjectures.A358631 Conjectures.ShiftedExcedanceWeights Conjectures.A392211Certificate Conjectures.SquareDiagonalBinary Conjectures.DivisorPartitionColumnFour Conjectures.StaircaseClassification Conjectures.StaircaseDivisors Conjectures.BalancePredictions
+          lake build Conjectures.A153197 Conjectures.IterateNewtonPolynomial Conjectures.HannaLogIntegrality Conjectures.ReversionIntegers Conjectures.ReversionResidues Conjectures.SelfCompositionFixedPoint Conjectures.A372527 Conjectures.TranslationIteration Conjectures.TranslationConstruction Conjectures.FittingCounts Conjectures.A380739 Conjectures.BinomialVectorLoop Conjectures.A114726 Conjectures.PrimitiveBalancedCongruences Conjectures.CloitreCycles Conjectures.GreedyCoprimeLimit Conjectures.GreedyCoprimePrefix Conjectures.CoronaCounting Conjectures.CubePathSearch Conjectures.CubePlaneVertical Conjectures.A327551 Conjectures.CyclotomicOriginalSeries Conjectures.CyclotomicReducedDenominators Conjectures.CypressArithmetic Conjectures.CypressFormula
+          lake build Conjectures.DeletionPlacement Conjectures.DeltaFinal Conjectures.A372709 Conjectures.A372710 Conjectures.DombTranslation Conjectures.DominoStrip Conjectures.DottedEBase Conjectures.DottedEToggle Conjectures.DoubleSchurCounter Conjectures.A322041 Conjectures.EulerPairs Conjectures.A356459 Conjectures.HarmonicQuotientBins Conjectures.A396563 Conjectures.FibonacciFarey Conjectures.FibonacciRecordFormulas Conjectures.FourSquareCertificates Conjectures.A052870 Conjectures.GranvikMultiplicative Conjectures.A339451 Conjectures.GreedyPrimeCoverage Conjectures.GreedyObstruction Conjectures.A352408 Conjectures.A336633 Conjectures.InvolutionMarks
+          lake build Conjectures.InvolutionRatios Conjectures.MenageCoordinates Conjectures.KurepaDeterminant Conjectures.A011965 Conjectures.KurkovBinaryLayers Conjectures.LargeRecordPrefix Conjectures.LargeRecordTail Conjectures.LightsObstruction Conjectures.LozengeLocality Conjectures.A261781 Conjectures.MixedDigitDivisorLimits Conjectures.MoessnerGrowth Conjectures.A366410 Conjectures.A007052 Conjectures.A280416 Conjectures.PolycubeBlocks Conjectures.PolycubeExtension Conjectures.A397059 Conjectures.PrimeLCMLimit Conjectures.A369653 Conjectures.A373598 Conjectures.QueenGame Conjectures.RascoeMotzkin Conjectures.SelfSchurDimension Conjectures.ReversedPrimeOrder
+          lake build Conjectures.A385330 Conjectures.SchroderColors Conjectures.SchurGridFormal Conjectures.SchurMomentFormula Conjectures.SkewOriginal Conjectures.SquareFactorialLargePrime Conjectures.A095149 Conjectures.StirlingBinaryGenerating Conjectures.SymplecticWalkTableaux Conjectures.A342235 Conjectures.A366271Variation Conjectures.WythoffDivisibleRows Conjectures.XXOXXAxes Conjectures.XXOXXExtension Conjectures.ZonalFormula Conjectures.A387084BinomialCertificate Conjectures.A387084RecurrenceCertificate Conjectures.PartialMatchingDigits Conjectures.ShiftedExcedanceBlocks Conjectures.A392211DerivativeCertificate Conjectures.SquareDiagonalBlocks Conjectures.A249223 Conjectures.StaircaseArea Conjectures.A254439 Conjectures.A381932
+          lake build Conjectures.HannaLogInverse Conjectures.A259268 Conjectures.A259270 Conjectures.A259271 Conjectures.SelfCompositionPrimitive Conjectures.TangentIteration Conjectures.BinaryGeneralLinearMass Conjectures.BinomialVectorFinal Conjectures.BalancedEulerExponents Conjectures.A131357 Conjectures.A308669 Conjectures.CubePathLinear Conjectures.CubePathSpecial Conjectures.A347753 Conjectures.A374385 Conjectures.CypressComplete Conjectures.ColumnDynamics Conjectures.DeltaGeneral Conjectures.DominoCounts Conjectures.DominoTransfers Conjectures.DottedECount Conjectures.DottedEBoundary Conjectures.DoubleSchurHolomorphic Conjectures.EulerCompression Conjectures.EulerExamples
+          lake build Conjectures.HarmonicBlockLimit Conjectures.FibonacciRootMinimum Conjectures.FourSquareRecords Conjectures.GranvikSeries Conjectures.A382868 Conjectures.HannaBinary Conjectures.HannaImplicit Conjectures.HerscoviciTriangle Conjectures.InvolutionMomentLimits Conjectures.MenagePermutations
+      - uses: actions/upload-artifact@v4
+        with:
+          name: all-modules-4
+          path: .lake/build
+          include-hidden-files: true
+          retention-days: 1
+          compression-level: 1
+  stage5:
+    name: Build all modules, part 5 of 6
+    needs: stage4
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: ~/.cache/mathlib
+          key: square-factorial-lean4331-full-v1
+      - name: Fetch the mathlib objects
+        run: lake exe cache get Mathlib
+      - uses: actions/download-artifact@v4
+        with:
+          path: .lake/build
+          name: all-modules-4
+      - name: Check the next modules
+        env:
+          LEAN_NUM_THREADS: 1
+          MIMALLOC_PURGE_DELAY: 0
+        run: |
+          lake build Conjectures.A236401 Conjectures.KurkovPartitionDigits Conjectures.LargeRecordFinal Conjectures.LightsTable Conjectures.LozengeOrthant Conjectures.MixedDigitSieve Conjectures.MixedDigitTailBounds Conjectures.A125312 Conjectures.A007052Full Conjectures.PolycubeCross Conjectures.PolycubeMinima Conjectures.PolypletGrowthTail Conjectures.PrimeLCMSecular Conjectures.QueenInitial Conjectures.RascoeRuns Conjectures.SelfSchurDeterminant Conjectures.SelfSchurFillings Conjectures.ReversedPrimeDoubling Conjectures.SchurMomentPositive Conjectures.A230823 Conjectures.SquareFactorialValuation Conjectures.StirlingBinaryFinal Conjectures.SymplecticWalkCells Conjectures.A342235Lattice Conjectures.A366271
+          lake build Conjectures.WythoffDivisorLimits Conjectures.XXOXXBoxes Conjectures.XXOXXLocalTest Conjectures.A387084Binomials Conjectures.PartialMatchingDiagonal Conjectures.ShiftedExcedanceRecursion Conjectures.A392211RecurrenceCertificate Conjectures.A397902 Conjectures.A237591 Conjectures.StaircaseWidths Conjectures.A294115 Conjectures.HannaSelfComposition Conjectures.HannaDyadicFlow Conjectures.BinaryMatrixNullityLaw Conjectures.CatalanDivisor Conjectures.CubePathCoordinates Conjectures.CubePathTrace Conjectures.A374412 Conjectures.A376239 Conjectures.DeltaSequence Conjectures.DominoOrbit Conjectures.DottedEFinal Conjectures.DoubleSchurExponential Conjectures.A133135 Conjectures.HarmonicLogBounds
+          lake build Conjectures.FibonacciRootRecurrence Conjectures.FourSquareChains Conjectures.GranvikEulerProduct Conjectures.A352409 Conjectures.InvolutionInversion Conjectures.MenageBoardCount Conjectures.KurkovPartitionCounts Conjectures.LightsSizes Conjectures.LozengeFiveData Conjectures.LozengeSixData Conjectures.LozengeTriangleSums Conjectures.MixedDigitPrimeTail Conjectures.PolycubeAssemblies Conjectures.PolypletGrowthGap Conjectures.PrimeLCMOperator Conjectures.QueenRounds Conjectures.RascoeLanes Conjectures.SelfSchurFormula Conjectures.A359416 Conjectures.SquareFactorialModel Conjectures.SymplecticWalkDimensions Conjectures.WythoffDensity Conjectures.XXOXXInventory Conjectures.XXOXXRedEastChecks Conjectures.A387084
+          lake build Conjectures.PartialMatchingFinal Conjectures.A392211 Conjectures.StaircaseHeights Conjectures.A212392 Conjectures.A212425 Conjectures.A393870 Conjectures.A385355 Conjectures.CatalanFiniteProducts Conjectures.CubePathOrders Conjectures.A376238 Conjectures.DominoRecurrence Conjectures.A356015 Conjectures.A309666 Conjectures.FourSquareDefinition Conjectures.A306653 Conjectures.A217876 Conjectures.InvolutionOrdinarySeries Conjectures.MenageDifferences Conjectures.KurkovPartitionDifferences Conjectures.LightsBase Conjectures.LozengeColumns Conjectures.MixedDigitDensity Conjectures.PolycubeSeeds Conjectures.A396695 Conjectures.QueenSequence
+          lake build Conjectures.RascoeBijection Conjectures.A202941 Conjectures.SymplecticWalkProduct Conjectures.A332938 Conjectures.A360374 Conjectures.XXOXXRedNorthChecks Conjectures.DenseDivisorBands Conjectures.StaircaseReflection Conjectures.A378424 Conjectures.CubePathCharts Conjectures.CubePathMotions Conjectures.A270668 Conjectures.A396760 Conjectures.InvolutionRecurrence Conjectures.A332709 Conjectures.KurkovPartitionConvolution Conjectures.KurkovPartitionOperators Conjectures.LozengeEventual Conjectures.LozengePaper Conjectures.A358976 Conjectures.A358977 Conjectures.PolycubeResidues Conjectures.A395348 Conjectures.A395349 Conjectures.RascoeArea
+          lake build Conjectures.A203278 Conjectures.XXOXXRedWestChecks Conjectures.DenseDivisorConnectivity Conjectures.A237593 Conjectures.CubePathCases00 Conjectures.CubePathCases01 Conjectures.CubePathCases02 Conjectures.CubePathCases03 Conjectures.CubePathCases04 Conjectures.CubePathCases05 Conjectures.CubePathCases06 Conjectures.CubePathCases07 Conjectures.CubePathCases08 Conjectures.CubePathCases09 Conjectures.CubePathCases10 Conjectures.CubePathCases11 Conjectures.CubePathOrient Conjectures.A170941 Conjectures.KurkovBinaryParity Conjectures.KurkovPartitionSeries Conjectures.A273464 Conjectures.A376798 Conjectures.RascoeDyck Conjectures.XXOXXRedSouthChecks Conjectures.A395160
+          lake build Conjectures.CubePathCoverage Conjectures.KurkovDiagonalResidues Conjectures.KurkovRowNumerators Conjectures.RascoeDiagrams Conjectures.XXOXXGreenEastChecks Conjectures.CubePathClassification Conjectures.CubePathCombine Conjectures.A381810 Conjectures.A226729 Conjectures.XXOXXGreenNorthChecks
+      - uses: actions/upload-artifact@v4
+        with:
+          name: all-modules-5
+          path: .lake/build
+          include-hidden-files: true
+          retention-days: 1
+          compression-level: 1
+  stage6:
+    name: Build all modules, part 6 of 6
+    needs: stage5
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: ~/.cache/mathlib
+          key: square-factorial-lean4331-full-v1
+      - name: Fetch the mathlib objects
+        run: lake exe cache get Mathlib
+      - uses: actions/download-artifact@v4
+        with:
+          path: .lake/build
+          name: all-modules-5
+      - name: Check the next modules
+        env:
+          LEAN_NUM_THREADS: 1
+          MIMALLOC_PURGE_DELAY: 0
+        run: |
+          lake build Conjectures.CubePathAll Conjectures.XXOXXGreenWestChecks Conjectures.XXOXXGreenSouthChecks Conjectures.XXOXXBlueEastChecks Conjectures.XXOXXBlueNorthChecks Conjectures.XXOXXBlueWestChecks Conjectures.XXOXXBlueSouthChecks Conjectures.XXOXXMetric Conjectures.XXOXXCoordination Conjectures.A350963 Conjectures.A351966 Conjectures.A351967
+          lake build
