@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **206 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **207 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -210,6 +210,7 @@ Lean-verified results for **206 problems** from the OEIS and MathOverflow. Each 
 | #204 | MO414165 · A counterexample to the Schur content identity | Algebra | Disproof | [Read solution](solutions/MO414165.md) |
 | #205 | MO474865 · A binary Stirling recurrence and its generating functions | Enumerative combinatorics | Proof | [Read solution](solutions/MO474865.md) |
 | #206 | MO490937 · A continued fraction for colored Schröder paths | Enumerative combinatorics | Proof | [Read solution](solutions/MO490937.md) |
+| #207 | MO437447 · The binary partial-permutation block sum | Enumerative combinatorics | Proof | [Read solution](solutions/MO437447.md) |
 
 ## Mathematical fields
 
@@ -218,7 +219,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Mathematical field | Problems |
 | --- | ---: |
 | Number theory | 62 |
-| Enumerative combinatorics | 65 |
+| Enumerative combinatorics | 66 |
 | Graph theory | 17 |
 | Discrete geometry | 11 |
 | Analysis | 10 |
@@ -228,7 +229,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | Linear algebra | 6 |
 | Probability | 3 |
 | Theoretical computer science | 3 |
-| **Total** | **206** |
+| **Total** | **207** |
 
 ## Related work
 
