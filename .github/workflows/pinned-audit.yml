@@ -25,12 +25,8 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the pinned Mathlib objects
         working-directory: formal-conjectures
-        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Data.Nat.Factorization.Induction Mathlib.Data.Nat.Totient Mathlib.Data.Rat.Defs Mathlib.Data.ZMod.Basic Mathlib.FieldTheory.Finite.Basic Mathlib.GroupTheory.Perm.Cycle.Basic Mathlib.NumberTheory.LegendreSymbol.Basic Mathlib.Tactic
-      - name: Check FibonacciStrata
+        run: lake exe cache get Mathlib.Data.Nat.Factorization.Induction Mathlib.Data.Nat.Totient Mathlib.Data.ZMod.Basic Mathlib.FieldTheory.Finite.Basic Mathlib.GroupTheory.Perm.Cycle.Basic Mathlib.NumberTheory.LegendreSymbol.Basic Mathlib.Tactic
+      - name: Check FibonacciAssembly
         if: always() && !cancelled()
         working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/FibonacciStrata.lean"
-      - name: Check PartitionComparison
-        if: always() && !cancelled()
-        working-directory: formal-conjectures
-        run: lake env lean "$GITHUB_WORKSPACE/Verification/PartitionComparison.lean"
+        run: lake env lean "$GITHUB_WORKSPACE/Verification/FibonacciAssembly.lean"
