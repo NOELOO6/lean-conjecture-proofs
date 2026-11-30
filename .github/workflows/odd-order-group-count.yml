@@ -1,0 +1,47 @@
+name: Check the finite odd-order theorem with the labelled group argument
+on:
+  push:
+    branches: [research/nov30-odd-order-library]
+permissions:
+  contents: read
+jobs:
+  library:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: yawara/odd-order
+          ref: 20a6fccbb63c0b138acda9f7fafd798c42f9441b
+          path: odd-order
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore compiled finite group theory
+        id: oddcache
+        uses: actions/cache/restore@v4
+        with:
+          path: odd-order/.lake/build
+          key: odd-order-20a6fcc-v4.33.0-olean
+      - name: Fetch the public Mathlib cache
+        working-directory: odd-order
+        run: lake exe cache get Mathlib
+      - name: Build the verified Feit–Thompson module
+        working-directory: odd-order
+        run: lake build +OddOrder.FeitThompson:olean
+      - name: Save the verified module for subsequent proof checks
+        if: steps.oddcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: odd-order/.lake/build
+          key: odd-order-20a6fcc-v4.33.0-olean
+      - name: Check Yawara Ishida's theorem and the labelled-group construction
+        working-directory: odd-order
+        run: |
+          lake env lean "$GITHUB_WORKSPACE/Verification/OddOrderApplication.lean"
