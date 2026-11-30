@@ -90,7 +90,7 @@ private theorem unshift {k t : ℕ} (hk : 1<k) (h : Shape k (2^k*t)) : Shape k t
     omega
   | @shift n hn => exact (Nat.eq_of_mul_eq_mul_left (by positivity : 0<2^k) hm) ▸ hn
 
-private theorem unshift_root {k t : ℕ} (hk : 1<k) (h : Shape k ((2*t)^k)) :
+theorem shape_unshift_root {k t : ℕ} (hk : 1<k) (h : Shape k ((2*t)^k)) :
     Shape k (t^k) := unshift hk (by simpa only [mul_pow] using h)
 
 open scoped Classical in
@@ -134,7 +134,7 @@ theorem shaped_recurrence {k : ℕ} (hk : 1<k) (L : ℕ) :
       rw [heq] at hr hpos hshape hlt ⊢
       apply Finset.mem_union_right
       exact Finset.mem_image.mpr ⟨v,Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega),
-        by omega, unshift_root hk hshape⟩,rfl⟩
+        by omega, shape_unshift_root hk hshape⟩,rfl⟩
     · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hn,ho⟩)
   exact (Finset.card_le_card hs).trans ((Finset.card_union_le _ _).trans
     (Nat.add_le_add_left Finset.card_image_le _))
