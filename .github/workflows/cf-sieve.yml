@@ -1,0 +1,28 @@
+name: Count prime-denominator witness classes
+on:
+  push:
+    branches: [research/a336344-prime-sieve]
+permissions:
+  contents: read
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        limits: ['3 511','512 1023','1024 1535','1536 2047','2048 2559','2560 3071','3072 3583','3584 4095']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Count the exact local residue classes
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++20 -Wall -Wextra Verification/continued/percent.cpp -o /tmp/count
+          /tmp/count ${{ matrix.limits }} > rows.txt
+          wc -l rows.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: residues-${{ matrix.limits }}
+          path: rows.txt
