@@ -52,6 +52,12 @@ case "${1:-}" in
     cp "$released/source/"* "$kernel/"
     bash "$kernel/replay_published_lookups.sh" "$released"
     ;;
+  --extended-anchors)
+    released="$proof_dir/counts/high-ranks/extended-anchors"
+    cp "$released/source/"* "$kernel/"
+    CENSUS_ANCHOR_TILES=8192,12288,16384,24576,32768,49152,65536,98304,131072,196608,245760,283295 bash "$kernel/rank_anchor_stage.sh" 15 0 0
+    (cd "$kernel" && sha256sum --quiet -c "$released/SHA256SUMS")
+    ;;
   --interior-anchors|--sparse-census)
     released="$proof_dir/counts/high-ranks/interior-anchors"
     cp "$released/source/"* "$kernel/"
