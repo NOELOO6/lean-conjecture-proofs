@@ -1,0 +1,31 @@
+name: Compute all sparse upper ranks for the ten-quadrillion sieve
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/sparse-high-counts.yml']
+permissions:
+  contents: read
+jobs:
+  hints:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Sieve the requested ranks between the two certified endpoints
+        run: |
+          cd Research/prime_gaps_concatenation/kernel
+          g++ -O3 -Wall -Wextra -Werror -std=c++20 sparse_high_counts.cpp -o "$RUNNER_TEMP/sieve"
+          "$RUNNER_TEMP/sieve" 9999999999999999 861772 11603927040 46415216640 524478884 1973923502 "$RUNNER_TEMP/upper-points.txt" "$RUNNER_TEMP/coarse-counts.txt"
+          cd "$RUNNER_TEMP"
+          sha256sum upper-points.txt coarse-counts.txt > sparse-digests.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ten-quadrillion-sparse-rank-hints
+          path: |
+            ${{ runner.temp }}/upper-points.txt
+            ${{ runner.temp }}/coarse-counts.txt
+            ${{ runner.temp }}/sparse-digests.txt
+          if-no-files-found: error
+          retention-days: 7
