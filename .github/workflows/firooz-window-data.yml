@@ -1,0 +1,19 @@
+name: Generate Lucas certificates for Firoozbakht’s prime interval
+on:
+  push:
+    branches: [research/firooz-window-data]
+permissions:
+  contents: read
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 Research/firooz_scratch/generate_window.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: interval-primality-data
+          path: Research/firooz_scratch/window-pratts.json
