@@ -1,0 +1,67 @@
+name: Verify the progression Ramanujan-prime conjectures
+on:
+  push:
+    branches: [research/solo-dyadic-root-verification]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        root: [oeis-a185004, oeis-a185005, oeis-a185006, oeis-a185007]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned upstream verifier
+        uses: actions/checkout@v4
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 2cb9b5294d586784f20699dc65a6d208c906b278
+          path: registry
+          persist-credentials: false
+          sparse-checkout: |
+            data
+            tools
+            statements
+            reductions
+      - name: Read registry pin
+        id: pin
+        run: echo "commit=$(jq -r '.meta.upstreamCommit' registry/data/catalog.json)" >> "$GITHUB_OUTPUT"
+      - name: Fetch formal-conjectures at the registry pin
+        uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ steps.pin.outputs.commit }}
+          path: formal
+          persist-credentials: false
+      - name: Install Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned Mathlib
+        working-directory: formal
+        run: lake exe cache get Mathlib
+      - name: Check signed file using the upstream verifier
+        working-directory: registry
+        env:
+          ROOT_ID: ${{ matrix.root }}
+          OMA_FC: ${{ github.workspace }}/formal
+          LEAN_NUM_THREADS: 1
+        run: |
+          mkdir -p proofs
+          cp "../Research/dyadic_primes/$ROOT_ID.lean" proofs/
+          sha256sum "proofs/$ROOT_ID.lean"
+          git hash-object "statements/$ROOT_ID.lean"
+          tools/check.sh "proofs/$ROOT_ID.lean" "$GITHUB_WORKSPACE/verdict.json" || true
+          cat "$GITHUB_WORKSPACE/verdict.json"
+          jq -e '.verdict == "accepted"' "$GITHUB_WORKSPACE/verdict.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.root }}-verdict
+          path: verdict.json
