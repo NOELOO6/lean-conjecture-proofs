@@ -1,0 +1,44 @@
+name: Measure verified segmented prime counts
+on:
+  push:
+    branches: [research/firooz-segment-speed]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [8192, 65536, 262144]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Data.Nat.Digits.Lemmas Mathlib.NumberTheory.PrimeCounting Mathlib.Data.ZMod.Basic Mathlib.Tactic.Ring Mathlib.Tactic.Linarith Mathlib.Data.Nat.Prime.Factorial Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Tactic.Eval Mathlib.Data.Nat.Bitwise
+      - name: Compile the soundness theorems
+        run: |
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for name in Obstruction Boundary DecadeTable Phi Meissel Pairs PhiWheel Legendre PackedRank SieveWindow PrimeSegment SegmentCounter SegmentBench
+          do lean -j1 -s 65536 -o "$name.olean" "$name.lean"; done
+      - name: Verify the rank of one segment at two different sieve depths
+        env:
+          WIDTH: ${{ matrix.width }}
+        run: |
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for depth in 10000 40000
+          do
+            printf 'import SegmentBench\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\ndef answer : Nat := eval%% benchRank %s %s 923456780\nexample : benchRank %s %s 923456780 = answer := by decide +kernel\n#eval answer\n' "$WIDTH" "$depth" "$WIDTH" "$depth" > Numeric.lean
+            /usr/bin/time -f 'elapsed=%e memoryKiB=%M' lean -j1 -s 65536 Numeric.lean
+          done
