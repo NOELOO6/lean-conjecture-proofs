@@ -1,7 +1,6 @@
 name: Verify the two intermediate prime counts with saved signed-sieve inputs
 on:
-  push:
-    branches: [research/firooz-middle-endpoints]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

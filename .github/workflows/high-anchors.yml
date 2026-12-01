@@ -1,0 +1,52 @@
+name: Verify signed terms at the two largest boundaries from shared prime ranks
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/high-anchors.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        exponent: [15, 16]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-13-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - name: Generate the signed terms from the verified smaller oracle
+        run: bash Research/prime_gaps_concatenation/kernel/high_anchors.sh prepare ${{ matrix.exponent }}
+      - name: Certify the least prime factors and signed weights
+        run: bash Research/prime_gaps_concatenation/kernel/high_anchors.sh factor ${{ matrix.exponent }}
+      - name: Certify the inverse prime indices
+        run: bash Research/prime_gaps_concatenation/kernel/high_anchors.sh index ${{ matrix.exponent }}
+      - name: Verify all dense prime ranks
+        run: bash Research/prime_gaps_concatenation/kernel/high_anchors.sh dense ${{ matrix.exponent }}
+      - name: Save the new checked numerical inputs
+        run: bash Research/prime_gaps_concatenation/kernel/high_anchors.sh freeze ${{ matrix.exponent }}
+      - uses: actions/cache/save@v4
+        with:
+          key: high-${{ github.sha }}-inputs-${{ matrix.exponent }}
+          path: ${{ runner.temp }}/high-inputs-${{ matrix.exponent }}.tgz
+      - name: Audit the exact ordinary and upper triangular terms
+        run: bash Research/prime_gaps_concatenation/kernel/high_anchors.sh terms ${{ matrix.exponent }}
+      - uses: actions/cache/save@v4
+        with:
+          key: high-${{ github.sha }}-terms-${{ matrix.exponent }}
+          path: ${{ runner.temp }}/high-terms-${{ matrix.exponent }}.tgz

@@ -24,10 +24,12 @@ def make(e,kind,method="Dag",alpha="1"):
           f'  join_query {ns}.sel {ns}.valAt {l} {z} {t} {v2} {v} {h2} {h}'])
         return l,z+t,n,'c'+n
     _,_,sum_,proof=paired(qs,merge)
-    out+= [f'theorem final_sum : {ph}+pc {y}-1-({sum_}+triangleFast (pc {y})-triangleFast (pc {r}))=Firoozbakht.tabulated {e} := by decide +kernel',
+    oracle_name=ns+'.pc' if method=='Lmo' and kind=='Word' else 'pc'
+    oracle_proof=ns+'.oracle' if method=='Lmo' and kind=='Word' else 'ranks'
+    out+= [f'theorem final_sum : {ph}+{oracle_name} {y}-1-({sum_}+triangleFast ({oracle_name} {y})-triangleFast ({oracle_name} {r}))=Firoozbakht.tabulated {e} := by decide +kernel',
        f'theorem count : ({x}:ℕ).primeCounting=Firoozbakht.tabulated {e} :=',
        f'  count_frozen_root (x:={x}) (y:={y}) (r:={r}) (ph:={ph}) (val:=Firoozbakht.tabulated {e})',
-       f'    (sums:={sum_}) (pc:=pc) (sel:={ns}.sel) ranks (by decide +kernel) (by decide) (by decide)',
+       f'    (sums:={sum_}) (pc:={oracle_name}) (sel:={ns}.sel) {oracle_proof} (by decide +kernel) (by decide) (by decide)',
        f'    (by decide) (by decide) (by decide) (by decide) (by decide) {ns}.primes_match phi_result {proof} final_sum',
        f'theorem verified : Firoozbakht.below {e}=Firoozbakht.tabulated {e} :=',
        f'  count_boundary {e} {x} (Firoozbakht.tabulated {e}) (by decide) count',f'end FiroozCount.{namespace}',f'#print axioms FiroozCount.{namespace}.verified']

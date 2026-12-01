@@ -3,7 +3,7 @@ import math,sys
 from render_dag import balanced_choices
 from render_ranges import paired
 w=Path(__file__).parent
-def make(prefix,y):
+def make(prefix,y,packed_flags=False,flag_width=32768):
     least=list(range(y+1));least[0]=2
     for p in range(2,math.isqrt(y)+1):
         if least[p]==p:
@@ -36,15 +36,30 @@ def make(prefix,y):
         f'  have h:=buffer_bits (base:=0) (j:=n) (w:={y+1}) (y:={depth}) rfl primeMask_ok (by decide) (by omega) (by omega)',
         f'  exact Bool.eq_iff_iff.mpr (by simpa only [primeBit,Nat.zero_add,decide_eq_true_eq] using h)',
         'def ftest (n : ℕ) := factors.check primeBit n',f'end FiroozCount.{prefix}']
+    if packed_flags:
+        from render_flags import make as make_flags
+        flag_module,flag_order=make_flags(w,prefix,y,flag_width)
+        first=next(i for i,v in enumerate(ls) if v.startswith('def primeMask'))
+        end=next(i for i,v in enumerate(ls) if v.startswith('def ftest'))
+        ls=['import '+flag_module]+ls[:first]+ls[end:]
+        mods.extend(flag_order)
     base=prefix+'FactorLookup';(w/(base+'.lean')).write_text('\n'.join(ls)+'\n');mods.append(base)
     blocks=[];shards=[]
     for baseIndex in range(0,y+1,1024):
+        start_index=len(blocks)
         body=['import '+base,'set_option maxHeartbeats 0','set_option maxRecDepth 100000',f'namespace FiroozCount.{prefix}']
         for lo in range(baseIndex,min(y+1,baseIndex+1024),128):
             hi=min(y+1,lo+128);bname=f'fr{lo}'
             body += [f'theorem fc{lo} : batchCheck ftest {lo} {hi-lo}=true := by decide +kernel',
                 f'theorem {bname} : (i : ℕ) → ({lo} ≤ i) → (i < {hi}) → ftest i=true := batchCheck_ok ftest {lo} {hi-lo} fc{lo}']
             blocks.append((lo,hi,bname))
+        if packed_flags:
+            def local(a,b):
+                l,m,h=a;n,r,t=b;assert m==n
+                name=f'local{l}_{r}'
+                body.append(f'theorem {name} : (i : ℕ) → ({l} ≤ i) → (i < {r}) → ftest i=true := check_join (f:=ftest) (mid:={m}) {h} {t}')
+                return l,r,name
+            blocks[start_index:]=[paired(blocks[start_index:],local)]
         name=prefix+'FactorCheck'+str(baseIndex//1024);shards.append(name);mods.append(name)
         (w/(name+'.lean')).write_text('\n'.join(body+[f'end FiroozCount.{prefix}'])+'\n')
     ls=['import '+m for m in shards]+['set_option maxHeartbeats 0','set_option maxRecDepth 100000',f'namespace FiroozCount.{prefix}']
