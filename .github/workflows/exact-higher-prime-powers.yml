@@ -36,10 +36,14 @@ jobs:
           tar xzf "$RUNNER_TEMP/inputs.tgz"
           test -s Word14Table.olean
           python3 render_power_columns.py 14 15
-          for m in SymmetricCount PrimePowerParity PrimeParityHyperbola PrimeParityIdentity PrimeParityPowers PowerColumns CheckedPrimePowers14 CheckedPrimePowers15; do
+          python3 kernel_order.py PowerColumns > power-order.txt
+          echo CheckedPrimePowers14 >> power-order.txt
+          echo CheckedPrimePowers15 >> power-order.txt
+          while read -r m; do
+            if [[ -s "$m.olean" ]]; then continue; fi
             echo "Checking $m"
             lean -j1 -M 5000 -s 65536 -o "$m.olean" "$m.lean"
-          done
+          done < power-order.txt
           sha256sum CheckedPrimePowers*.lean > corrections.sha256
           tar czf "$RUNNER_TEMP/prime-power-corrections.tgz" CheckedPrimePowers*.lean CheckedPrimePowers*.olean corrections.sha256
       - uses: actions/upload-artifact@v4
