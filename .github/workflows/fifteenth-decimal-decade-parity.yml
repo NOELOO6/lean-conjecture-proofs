@@ -1,0 +1,112 @@
+name: Prove the parity of the number of primes in the fifteenth decimal decade
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/fifteenth-decimal-decade-parity.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Factorization.Root Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.Nat.Squarefree Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.ArithmeticFunction.Moebius Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - name: Check prepare in the Lean kernel
+        run: bash Research/prime_gaps_concatenation/kernel/parity_ledger_stage.sh prepare 16 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parity-common-modules
+          path: ${{ runner.temp }}/parity-common.tgz
+          retention-days: 30
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parity-checked-gate
+          path: ${{ runner.temp }}/parity-gate.tgz
+          retention-days: 30
+          compression-level: 0
+  receipts:
+    needs: prepare
+    strategy:
+      max-parallel: 3
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Factorization.Root Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.Nat.Squarefree Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.ArithmeticFunction.Moebius Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-common-modules
+          path: ${{ runner.temp }}/base
+      - name: Check shard in the Lean kernel
+        run: bash Research/prime_gaps_concatenation/kernel/parity_ledger_stage.sh shard 16 ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parity-part-${{ matrix.part }}
+          path: ${{ runner.temp }}/parity-part-${{ matrix.part }}.tgz
+          retention-days: 30
+          compression-level: 0
+  audit:
+    needs: receipts
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Factorization.Root Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.Nat.Squarefree Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.ArithmeticFunction.Moebius Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-common-modules
+          path: ${{ runner.temp }}/base
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-checked-gate
+          path: ${{ runner.temp }}/gate
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: parity-part-*
+          path: ${{ runner.temp }}/all
+      - name: Check audit in the Lean kernel
+        run: bash Research/prime_gaps_concatenation/kernel/parity_ledger_stage.sh audit 16 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: certified-fifteenth-decade-parity
+          path: ${{ runner.temp }}/decade15-odd.tgz
+          retention-days: 30
+          compression-level: 0

@@ -43,7 +43,7 @@ private theorem sign_term (d h : ℕ) :
   · simp [sf,moebius_eq_zero_of_not_squarefree sf]
 
 /-- The parity of the number of prime powers up to x is a sum of divisor-hyperbola parities.
-This is the squarefree divisor-sum identity used by Tao, Croot and Helfgott. -/
+The divisor-sum approach follows Section 2 of D.H.J. Polymath, 'Deterministic methods to find primes'. -/
 theorem prime_powers_parity {x : ℕ} (hs : 2≤x.sqrt) : primePowers x % 2 = paritySum x % 2 := by
   have positive : 0 < x := by have := Nat.sqrt_le_self x;omega
   have totals:=congrArg (fun t:ℤ=>(t:R)) (weighted_hyperbola x)
