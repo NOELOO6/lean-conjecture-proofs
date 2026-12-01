@@ -1,0 +1,43 @@
+name: Verify the pending parity calculations in smaller Lean files [14]
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/bounded-parity-shards-14.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  receipts:
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        part: [14]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Factorization.Root Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.Nat.Squarefree Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.ArithmeticFunction.Moebius Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-common-modules
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/base
+      - name: Check shard in the Lean kernel
+        run: bash Research/prime_gaps_concatenation/kernel/parity_shard_repair.sh ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parity-part-${{ matrix.part }}
+          path: ${{ runner.temp }}/parity-part-${{ matrix.part }}.tgz
+          retention-days: 30
+          compression-level: 0
