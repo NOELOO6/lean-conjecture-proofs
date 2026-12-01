@@ -1,0 +1,232 @@
+name: Certify every original quadrillion grid receipt in the 1000-million layer
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/serial-quadrillion-grid-1000.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: sparse13-24aa391cd95e62cb293cc1b6c00b9f76b0672169-inputs
+          path: ${{ runner.temp }}/sieve-inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: high-4b064ad949c48eb045d2157af3e431dc4156a177-inputs-15
+          path: ${{ runner.temp }}/high-inputs-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-a3156134cb194cd412034116bf16550719ba8358-final
+          path: ${{ runner.temp }}/grid-certified.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: fast-terms-3f3a030bedd07d49882ad2a2e7eae051f2ca1b44-15
+          path: ${{ runner.temp }}/fast-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-grid-through-201523200
+          path: ${{ runner.temp }}/grid200
+          run-id: 46654279394
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: billion-verified-joins
+          path: ${{ runner.temp }}/grid1000
+          run-id: 46735289981
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: billion-checked-*
+          path: ${{ runner.temp }}/grid1000/tiles
+          run-id: 46665388052
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: quadrillion-spine-base
+          path: ${{ runner.temp }}/spine
+          run-id: 46670871454
+          github-token: ${{ github.token }}
+      - name: Check four original receipt ranges before the full replay
+        run: bash Research/prime_gaps_concatenation/kernel/billion_receipt_stage.sh prepare 1000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: original-grid-base
+          path: ${{ runner.temp }}/original-grid-base.tgz
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+  receipts:
+    needs: prepare
+    strategy:
+      max-parallel: 3
+      fail-fast: true
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9]
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: sparse13-24aa391cd95e62cb293cc1b6c00b9f76b0672169-inputs
+          path: ${{ runner.temp }}/sieve-inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: high-4b064ad949c48eb045d2157af3e431dc4156a177-inputs-15
+          path: ${{ runner.temp }}/high-inputs-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-a3156134cb194cd412034116bf16550719ba8358-final
+          path: ${{ runner.temp }}/grid-certified.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: fast-terms-3f3a030bedd07d49882ad2a2e7eae051f2ca1b44-15
+          path: ${{ runner.temp }}/fast-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-grid-through-201523200
+          path: ${{ runner.temp }}/grid200
+          run-id: 46654279394
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: billion-verified-joins
+          path: ${{ runner.temp }}/grid1000
+          run-id: 46735289981
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: billion-checked-*
+          path: ${{ runner.temp }}/grid1000/tiles
+          run-id: 46665388052
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: original-grid-base
+          path: ${{ runner.temp }}
+      - name: Verify the assigned original receipt indices
+        run: bash Research/prime_gaps_concatenation/kernel/billion_receipt_stage.sh shard 1000 ${{ matrix.part }} 10
+      - uses: actions/upload-artifact@v4
+        with:
+          name: original-grid-part-${{ matrix.part }}
+          path: ${{ runner.temp }}/original-grid-${{ matrix.part }}.tgz
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+  audit:
+    needs: receipts
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: sparse13-24aa391cd95e62cb293cc1b6c00b9f76b0672169-inputs
+          path: ${{ runner.temp }}/sieve-inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: high-4b064ad949c48eb045d2157af3e431dc4156a177-inputs-15
+          path: ${{ runner.temp }}/high-inputs-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-a3156134cb194cd412034116bf16550719ba8358-final
+          path: ${{ runner.temp }}/grid-certified.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: fast-terms-3f3a030bedd07d49882ad2a2e7eae051f2ca1b44-15
+          path: ${{ runner.temp }}/fast-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-grid-through-201523200
+          path: ${{ runner.temp }}/grid200
+          run-id: 46654279394
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: billion-verified-joins
+          path: ${{ runner.temp }}/grid1000
+          run-id: 46735289981
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: billion-checked-*
+          path: ${{ runner.temp }}/grid1000/tiles
+          run-id: 46665388052
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: original-grid-base
+          path: ${{ runner.temp }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: original-grid-part-*
+          path: ${{ runner.temp }}/all
+      - name: Prove every selected original terminal has its mathematical value
+        run: bash Research/prime_gaps_concatenation/kernel/billion_receipt_stage.sh audit 1000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: complete-original-grid-layer-1000
+          path: ${{ runner.temp }}/original-grid-verified.tgz
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
