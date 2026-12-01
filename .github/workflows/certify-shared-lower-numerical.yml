@@ -1,0 +1,581 @@
+name: Certify the terminal values and deletions of the shared lower sieve
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/certify-shared-lower-numerical.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  LOWER_EXPONENT: "16"
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-lower-numerical
+          path: ${{ runner.temp }}
+          run-id: 46752784256
+          github-token: ${{ github.token }}
+      - name: Compile the prime, leaf and deletion data from the exact raw graph
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash Research/prime_gaps_concatenation/kernel/shared_lower_math.sh data All
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lower-math-data
+          path: ${{ runner.temp }}/lower-math-data.tgz
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+  prepareGap:
+    needs: data
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      nparts: ${{ steps.plan.outputs.nparts }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: high-4b064ad949c48eb045d2157af3e431dc4156a177-inputs-16
+          path: ${{ runner.temp }}/high-inputs-16.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: fast-terms-3267e85fe3207804dfac46a5b73d2dd1a5a4c81b-16
+          path: ${{ runner.temp }}/fast-16.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: lower-math-data
+          path: ${{ runner.temp }}
+      - name: Check five actual files and measure the remaining workload
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash Research/prime_gaps_concatenation/kernel/shared_lower_math.sh gate Gap
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lower-Gap-inputs
+          path: ${{ runner.temp }}/Gap-inputs.tgz
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lower-Gap-timings
+          path: ${{ runner.temp }}/Gap-plan.json
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+  checkGap:
+    needs: prepareGap
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        part: ${{ fromJSON(needs.prepareGap.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: lower-Gap-inputs
+          path: ${{ runner.temp }}
+      - name: Verify the assigned certificate files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash Research/prime_gaps_concatenation/kernel/shared_lower_math.sh shard Gap ${{ matrix.part }} ${{ needs.prepareGap.outputs.nparts }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lower-Gap-${{ matrix.part }}
+          path: ${{ runner.temp }}/Gap-${{ matrix.part }}.tgz
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+  auditGap:
+    needs: [prepareGap, checkGap]
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: lower-Gap-inputs
+          path: ${{ runner.temp }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lower-Gap-[0-9]*
+          path: ${{ runner.temp }}/all
+      - name: Join every checked certificate in this family
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash Research/prime_gaps_concatenation/kernel/shared_lower_math.sh audit Gap ${{ needs.prepareGap.outputs.nparts }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-lower-Gap
+          path: ${{ runner.temp }}/verified-Gap.tgz
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+  prepareRank:
+    needs: data
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      nparts: ${{ steps.plan.outputs.nparts }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: high-4b064ad949c48eb045d2157af3e431dc4156a177-inputs-16
+          path: ${{ runner.temp }}/high-inputs-16.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: fast-terms-3267e85fe3207804dfac46a5b73d2dd1a5a4c81b-16
+          path: ${{ runner.temp }}/fast-16.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-packed-lower-prime-rank
+          path: ${{ runner.temp }}/byte
+          run-id: 46747244846
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: lower-math-data
+          path: ${{ runner.temp }}
+      - name: Check five actual files and measure the remaining workload
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash Research/prime_gaps_concatenation/kernel/shared_lower_math.sh gate Rank
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lower-Rank-inputs
+          path: ${{ runner.temp }}/Rank-inputs.tgz
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lower-Rank-timings
+          path: ${{ runner.temp }}/Rank-plan.json
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+  checkRank:
+    needs: prepareRank
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        part: ${{ fromJSON(needs.prepareRank.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: lower-Rank-inputs
+          path: ${{ runner.temp }}
+      - name: Verify the assigned certificate files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash Research/prime_gaps_concatenation/kernel/shared_lower_math.sh shard Rank ${{ matrix.part }} ${{ needs.prepareRank.outputs.nparts }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lower-Rank-${{ matrix.part }}
+          path: ${{ runner.temp }}/Rank-${{ matrix.part }}.tgz
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+  auditRank:
+    needs: [prepareRank, checkRank]
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: lower-Rank-inputs
+          path: ${{ runner.temp }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lower-Rank-[0-9]*
+          path: ${{ runner.temp }}/all
+      - name: Join every checked certificate in this family
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash Research/prime_gaps_concatenation/kernel/shared_lower_math.sh audit Rank ${{ needs.prepareRank.outputs.nparts }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-lower-Rank
+          path: ${{ runner.temp }}/verified-Rank.tgz
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+  prepareGrid:
+    needs: data
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      nparts: ${{ steps.plan.outputs.nparts }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: sparse13-24aa391cd95e62cb293cc1b6c00b9f76b0672169-inputs
+          path: ${{ runner.temp }}/sieve-inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: high-4b064ad949c48eb045d2157af3e431dc4156a177-inputs-16
+          path: ${{ runner.temp }}/high-inputs-16.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-a3156134cb194cd412034116bf16550719ba8358-final
+          path: ${{ runner.temp }}/grid-certified.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: fast-terms-3267e85fe3207804dfac46a5b73d2dd1a5a4c81b-16
+          path: ${{ runner.temp }}/fast-16.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: lower-math-data
+          path: ${{ runner.temp }}
+      - name: Check five actual files and measure the remaining workload
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash Research/prime_gaps_concatenation/kernel/shared_lower_math.sh gate Grid
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lower-Grid-inputs
+          path: ${{ runner.temp }}/Grid-inputs.tgz
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lower-Grid-timings
+          path: ${{ runner.temp }}/Grid-plan.json
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+  checkGrid:
+    needs: prepareGrid
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        part: ${{ fromJSON(needs.prepareGrid.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: lower-Grid-inputs
+          path: ${{ runner.temp }}
+      - name: Verify the assigned certificate files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash Research/prime_gaps_concatenation/kernel/shared_lower_math.sh shard Grid ${{ matrix.part }} ${{ needs.prepareGrid.outputs.nparts }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lower-Grid-${{ matrix.part }}
+          path: ${{ runner.temp }}/Grid-${{ matrix.part }}.tgz
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+  auditGrid:
+    needs: [prepareGrid, checkGrid]
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: lower-Grid-inputs
+          path: ${{ runner.temp }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lower-Grid-[0-9]*
+          path: ${{ runner.temp }}/all
+      - name: Join every checked certificate in this family
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash Research/prime_gaps_concatenation/kernel/shared_lower_math.sh audit Grid ${{ needs.prepareGrid.outputs.nparts }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-lower-Grid
+          path: ${{ runner.temp }}/verified-Grid.tgz
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+  prepareLeaf:
+    needs: data
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      nparts: ${{ steps.plan.outputs.nparts }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: sparse13-24aa391cd95e62cb293cc1b6c00b9f76b0672169-inputs
+          path: ${{ runner.temp }}/sieve-inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: high-4b064ad949c48eb045d2157af3e431dc4156a177-inputs-16
+          path: ${{ runner.temp }}/high-inputs-16.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-a3156134cb194cd412034116bf16550719ba8358-final
+          path: ${{ runner.temp }}/grid-certified.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: fast-terms-3267e85fe3207804dfac46a5b73d2dd1a5a4c81b-16
+          path: ${{ runner.temp }}/fast-16.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: lower-math-data
+          path: ${{ runner.temp }}
+      - name: Check five actual files and measure the remaining workload
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash Research/prime_gaps_concatenation/kernel/shared_lower_math.sh gate Leaf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lower-Leaf-inputs
+          path: ${{ runner.temp }}/Leaf-inputs.tgz
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lower-Leaf-timings
+          path: ${{ runner.temp }}/Leaf-plan.json
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+  checkLeaf:
+    needs: prepareLeaf
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        part: ${{ fromJSON(needs.prepareLeaf.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: lower-Leaf-inputs
+          path: ${{ runner.temp }}
+      - name: Verify the assigned certificate files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash Research/prime_gaps_concatenation/kernel/shared_lower_math.sh shard Leaf ${{ matrix.part }} ${{ needs.prepareLeaf.outputs.nparts }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lower-Leaf-${{ matrix.part }}
+          path: ${{ runner.temp }}/Leaf-${{ matrix.part }}.tgz
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+  auditLeaf:
+    needs: [prepareLeaf, checkLeaf]
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: lower-Leaf-inputs
+          path: ${{ runner.temp }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lower-Leaf-[0-9]*
+          path: ${{ runner.temp }}/all
+      - name: Join every checked certificate in this family
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash Research/prime_gaps_concatenation/kernel/shared_lower_math.sh audit Leaf ${{ needs.prepareLeaf.outputs.nparts }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-lower-Leaf
+          path: ${{ runner.temp }}/verified-Leaf.tgz
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
