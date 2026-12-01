@@ -1,0 +1,43 @@
+name: Check a common Lean environment for the prime window and decimal proofs (early)
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/join-verified-root-inputs-early.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Research/prime_gaps_concatenation/kernel
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-root-input-window
+          run-id: 46759454101
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-root-input-trillion
+          run-id: 46759454101
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-root-input-ten-trillion
+          run-id: 46759454101
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-root-input-parity
+          run-id: 46759454101
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs
+      - name: Check shared interfaces and assemble the available certificates
+        run: bash Research/prime_gaps_concatenation/kernel/assemble_balance_roots.sh early
