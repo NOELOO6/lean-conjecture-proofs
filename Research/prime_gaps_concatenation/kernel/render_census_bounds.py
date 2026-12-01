@@ -49,30 +49,33 @@ def make(w,width,starts,where,table,compressed=True):
     print(f'{ns}: {len(facts)} interval bounds, {sum(r[2] for r in facts)} prime candidates',flush=True)
     return ns
 
-def join(w,low,end,total,table):
+def join(w,low,end,total,table,anchor_module="PrimeCensusAnchors15End",anchor_namespace="PrimeCensusAnchors15",base=11603927040,span=122880):
     inp=sorted((r for f in w.glob('CensusBounds*At*.json') for r in json.loads(f.read_text()) if low<=r[0] and r[1]<=end),key=lambda r:r[0])
     assert inp[0][0]==low and inp[-1][1]==end and all(a[1]==b[0] for a,b in zip(inp,inp[1:]))
     n=len(inp); cum=[0]
     for _,_,delta,_ in inp:cum.append(cum[-1]+delta)
     actual={r[2]:r for r in points(table) if low<=r[2]<=end}
     ns=f'ConfirmedCensus{low}To{end}'
-    out=['import '+s for s in sorted({r[3].split('.')[0] for r in inp})]+['import PrimeCensusAnchors15End','open FiroozCount FiroozCount.Wheel30','set_option maxHeartbeats 0','set_option maxRecDepth 100000','namespace '+ns]
+    out=['import '+s for s in sorted({r[3].split('.')[0] for r in inp})]+['import '+anchor_module,'open FiroozCount FiroozCount.Wheel30','set_option maxHeartbeats 0','set_option maxRecDepth 100000','namespace '+ns]
     # The anchors count primes strictly below the two integer endpoints.
-    base=11603927040
-    for where,k,val,name in [(low,(low-base)//122880,total,'left'),(end,(end-base)//122880,total+cum[-1],'right')]:
-        assert base+122880*k==where
-        out+= [f'private theorem {name} : Nat.count Nat.Prime {where}={val} := PrimeCensusAnchors15.tile{k}']
-    out+=[f'private theorem up0 : Nat.count Nat.Prime {low}≤Nat.count Nat.Prime {low}+0 := Nat.le_refl _']
+    for where,k,val,name in [(low,(low-base)//span,total,'left'),(end,(end-base)//span,total+cum[-1],'right')]:
+        assert base+span*k==where
+        out+= [f'private theorem {name} : Nat.count Nat.Prime {where}={val} := {anchor_namespace}.tile{k}']
     for i,(l,r,d,lemma) in enumerate(inp):
+        step=lemma if i==0 else f'join_capsule_bounds (a:={low}) (b:={l}) (c:={r}) (u:={cum[i]}) (v:={d}) up{i} {lemma}'
         out.extend([f'private theorem up{i+1} : Nat.count Nat.Prime {r}≤Nat.count Nat.Prime {low}+{cum[i+1]} :=',
-                    f'  join_capsule_bounds up{i} {lemma}'])
-    out+=[f'private theorem dn{n} : Nat.count Nat.Prime {end}≤Nat.count Nat.Prime {end}+0 := Nat.le_refl _']
+                    f'  {step}'])
     for i in reversed(range(n)):
-        l,_,_,lemma=inp[i];out.extend([f'private theorem dn{i} : Nat.count Nat.Prime {end}≤Nat.count Nat.Prime {l}+{cum[-1]-cum[i]} :=',
-                f'  join_capsule_bounds {lemma} dn{i+1}'])
+        l,r,d,lemma=inp[i]
+        step=lemma if i==n-1 else f'join_capsule_bounds (a:={l}) (b:={r}) (c:={end}) (u:={d}) (v:={cum[-1]-cum[i+1]}) {lemma} dn{i+1}'
+        out.extend([f'private theorem dn{i} : Nat.count Nat.Prime {end}≤Nat.count Nat.Prime {l}+{cum[-1]-cum[i]} :=',
+                    f'  {step}'])
     encoded=[]
     for i,(_,r,_,_) in enumerate(inp,1):
         if r not in actual:continue
+        if r==end:
+            prime,_,_,rank,loss=actual[r];assert rank==total+cum[-1]
+            out.extend([f'theorem rank{prime} : ({r-1}:ℕ).primeCounting={rank} := right']);encoded.append((prime,rank,loss));continue
         prime,ind,_,rank,loss=actual[r];assert rank==total+cum[i]
         out.extend([f'theorem rank{prime} : ({r-1}:ℕ).primeCounting={rank} := by',
                     f'  change Nat.count Nat.Prime {r}={rank}',f'  have l:=up{i}; have h:=dn{i}', '  rw [left] at l; rw [right] at h','  exact anchor_squeeze l h (by decide) (by decide)'])
