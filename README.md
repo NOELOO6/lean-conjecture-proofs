@@ -2,6 +2,16 @@
 
 Machine-checked proofs and disproofs in Lean 4 for **230 problems** (207 OEIS sequences and 23 MathOverflow questions). Each entry links to a standalone write-up covering the exact claim proved, the mathematical argument, the Lean source, and attribution for prior work. See the [field breakdown](#mathematical-fields) below for distribution by area.
 
+## Selected Highlights
+
+Full resolutions of open conjectures with self-contained scientific write-ups and complete Lean 4 verification:
+
+- **[Complete classification of OEIS A180493](Research/remainder_product/README.md)** — Proves Robert G. Wilson v's completeness conjecture in Lean 4: the prime remainder product $R(p_n) = \prod_{k=2}^{p_n-1}(p_n \bmod k)$ divides $p_n!$ for exactly $33$ indices, terminating forever at $n = 53$ ($p_{53} = 241$).
+- **[Modular Ramanujan primes modulo 3 and 4 (`A185004`–`A185007`)](Research/dyadic_primes/README.md)** — Proves $D_a(x) \ge \lfloor D(x)/3 \rfloor$ for every $x \ge 0$ across all four reduced residue classes modulo $3$ and $4$ in standalone Lean 4, resolving Shevelev, Moses, and Greathouse's four conjectures ($R_n^{(q,a)} \le R_{3n}$).
+- **[Eventual period 48 for polycube symmetry orbits (`A376798`)](solutions/A376798.md)** — Proves Pontus von Brömssen's 2024 conjecture in Lean 4: for the minimum number $a(n)$ of symmetry-inequivalent cells in a face-connected $n$-cell polycube under full octahedral symmetry ($\lvert O_h \rvert = 48$), $a(n + 48) = a(n) + 1$ for all sufficiently large $n$, and every eventual period of $a(n) - n/48$ is divisible by $48$.
+
+## All Problems
+
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
 | #1 | A001752 · A coefficient of Spezia’s characteristic polynomial | Linear algebra | Proof | [Read solution](solutions/A001752.md) |
