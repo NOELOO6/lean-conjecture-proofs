@@ -1,0 +1,49 @@
+name: Verify the higher prime powers below the fourteenth and fifteenth decimal boundaries
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/exact-higher-prime-powers.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.NumberTheory.ArithmeticFunction.Moebius Mathlib.Data.Nat.Factorization.Root Mathlib.Algebra.BigOperators.Group.List.Lemmas Mathlib.Data.Nat.Count Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - name: Verify the two complete higher-power corrections
+        run: |
+          set -euo pipefail
+          kernel="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$kernel:$(lake env printenv LEAN_PATH)"
+          cd "$kernel"
+          tar xzf "$RUNNER_TEMP/inputs.tgz"
+          test -s Word14Table.olean
+          python3 render_power_columns.py 14 15
+          for m in SymmetricCount PrimePowerParity PrimeParityHyperbola PrimeParityIdentity PrimeParityPowers PowerColumns CheckedPrimePowers14 CheckedPrimePowers15; do
+            echo "Checking $m"
+            lean -j1 -M 5000 -s 65536 -o "$m.olean" "$m.lean"
+          done
+          sha256sum CheckedPrimePowers*.lean > corrections.sha256
+          tar czf "$RUNNER_TEMP/prime-power-corrections.tgz" CheckedPrimePowers*.lean CheckedPrimePowers*.olean corrections.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-higher-power-corrections
+          path: ${{ runner.temp }}/prime-power-corrections.tgz
+          retention-days: 30
