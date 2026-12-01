@@ -52,7 +52,9 @@ struct Node { U64 x; U32 i,previous,left,right; bool jump; };
 struct QueryList {std::vector<U32> xs,answers;};
 constexpr U32 terminal=std::numeric_limits<U32>::max();
 class Trace {
-    U32 rank_limit;
+    U64 rank_limit;
+    U32 node_count=0;
+    bool profile_only;
     U32 wheel_cut, max_nodes, cubic_budget;
     bool allow_jumps;
     U64 jump_count=0;
@@ -81,7 +83,7 @@ class Trace {
     U32 visit(U64 x,U32 i){
         U32 p=ps[i];
         if(x<=p||easy(x,p)||p==13||(p==17&&caps[i]>=510510))return terminal;
-        if(x<=caps[i]){requests[i].xs.push_back(x);return terminal;}
+        if(x<=caps[i]){if(!profile_only)requests[i].xs.push_back(x);return terminal;}
         if(p<=wheel_cut||cubic(x,i))return terminal;
         Key key{x,i};auto hit=seen.find(key);if(hit!=seen.end())return hit->second;
         U32 prior=i-1;
@@ -96,9 +98,10 @@ class Trace {
         auto left=visit(x,prior);
         auto right=jump?terminal:visit(x/p,prior);
         jump_count+=jump;
-        if(nodes.size()>=max_nodes)throw std::overflow_error("trace exceeds configured row budget");
-        U32 id=nodes.size();
-        nodes.push_back({x,i,prior,left,right,jump});seen.emplace(key,id);return id;
+        if(node_count>=max_nodes)throw std::overflow_error("trace exceeds configured row budget");
+        U32 id=node_count++;
+        if(!profile_only)nodes.push_back({x,i,prior,left,right,jump});
+        seen.emplace(key,id);return id;
     }
     void resolve_requests(){
         U32 last=0;
@@ -144,12 +147,15 @@ class Trace {
         return q.answers[iter-q.xs.begin()];
     }
 public:
-    Trace(U32 bound,U32 y,std::istream& levels,U32 cut,U32 budget,bool jumps,U32 cubic_work=0):rank_limit(bound),wheel_cut(cut),max_nodes(budget),cubic_budget(cubic_work),allow_jumps(jumps),pi(bound){
+    Trace(U64 bound,U32 y,std::istream& levels,U32 cut,U32 budget,bool jumps,U32 cubic_work=0,bool dimensions=false):
+        rank_limit(bound),profile_only(dimensions),wheel_cut(cut),max_nodes(budget),cubic_budget(cubic_work),allow_jumps(jumps),pi(dimensions?y:static_cast<U32>(bound)){
+        if(!dimensions&&bound>terminal)throw std::invalid_argument("exact native rank exceeds 32 bits");
+        U32 sieve_bound=dimensions?y:static_cast<U32>(bound);
         if(y>bound)throw std::invalid_argument("rank too short");
         pi.clear(1);
-        for(U32 p=2;p<=bound/p;++p)if(pi.test(p))
-            for(U64 k=U64(p)*p;k<=bound;k+=p)pi.clear(k);
-        pi.index(bound);
+        for(U32 p=2;p<=sieve_bound/p;++p)if(pi.test(p))
+            for(U64 k=U64(p)*p;k<=sieve_bound;k+=p)pi.clear(k);
+        pi.index(sieve_bound);
         for(U32 p=2;p<=y;++p)if(pi.test(p))ps.push_back(p);
         caps.resize(ps.size());requests.resize(ps.size());
         for(U32 p,c;levels>>p>>c;){
@@ -193,6 +199,7 @@ public:
             auto i=static_cast<U32>(it-ps.begin());roots.push_back({x,i,visit(x,i)});
         }
         if(!in.eof()||roots.empty())throw std::runtime_error("invalid root list");
+        if(profile_only){std::printf("%zu queries, %u trace nodes, %llu square jumps\n",roots.size(),node_count,static_cast<unsigned long long>(jump_count));return;}
         emit_nodes(path);
         std::ofstream out(answers);
         for(auto r:roots)out<<r.x<<' '<<ps[r.i]<<' '<<r.ref<<' '<<value(r.x,r.i,r.ref)<<'\n';
@@ -201,10 +208,10 @@ public:
     }
 };
 int main(int argc,char** argv){
-    if(argc==12&&std::string(argv[1])=="forest"){
+    if(argc==12&&(std::string(argv[1])=="forest"||std::string(argv[1])=="sizes")){
         std::ifstream levels(argv[4]);if(!levels)throw std::runtime_error("cannot read limits");
-        Trace trace(std::stoul(argv[3]),std::stoul(argv[2]),levels,std::stoul(argv[8]),std::stoul(argv[9]),
-                    std::string(argv[10])=="jumps",std::stoul(argv[11]));
+        Trace trace(std::stoull(argv[3]),std::stoul(argv[2]),levels,std::stoul(argv[8]),std::stoul(argv[9]),
+                    std::string(argv[10])=="jumps",std::stoul(argv[11]),std::string(argv[1])=="sizes");
         trace.forest(argv[5],argv[6],argv[7]);return 0;
     }
     if(argc<6||argc>9)return 2;

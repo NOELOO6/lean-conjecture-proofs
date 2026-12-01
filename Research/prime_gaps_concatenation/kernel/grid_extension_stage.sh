@@ -11,7 +11,7 @@ serial() { while read -r m; do check "$m"; done <"$1"; }
 case "$op" in
  prepare)
   tar xzf "$RUNNER_TEMP/inputs.tgz"
-  tar xzf "$RUNNER_TEMP/prior-grid.tgz"
+  tar xzf "$RUNNER_TEMP/grid-certified.tgz"
   g++ -std=c++20 -Wall -Wextra -O3 least_grid.cpp -o least-grid
   ./least-grid 32768 "$tiles" 7071 least-grid.bin
   python3 -c 'from pathlib import Path; from render_grid_blocks import blocks; blocks(Path.cwd(),"least-grid.bin","Grid200","SegmentRough",prior=("Grid50",410))'
