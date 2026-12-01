@@ -1,0 +1,21 @@
+name: Find the shortest local prime window covering every incoming residue
+on:
+  push:
+    branches: [research/firooz-extra-window]
+permissions:
+  contents: read
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          g++ -O3 -std=c++17 Research/firooz_scratch/universal_window.cpp -o /tmp/universal_window
+          /tmp/universal_window
+      - uses: actions/upload-artifact@v4
+        with:
+          name: universal-window-data
+          path: universal-primes.txt
