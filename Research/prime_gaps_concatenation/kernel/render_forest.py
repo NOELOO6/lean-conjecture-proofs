@@ -13,13 +13,27 @@ from render_ranges import paired
 from render_dag import balanced_choices
 import render_dag
 
+def grid_name():
+    return 'Grid200' if os.environ.get('LOSS_GRID')=='200' else 'Grid50'
+
+def input_name(e):
+    if e!=5 and os.environ.get('LOSS_SCOPED'):
+        return f'DirectIn{e}Rank{os.environ.get("LOSS_RANK","14")}{grid_name()}'
+    return 'Loss'+str(e)
+
+def atlas_name(e):
+    if e!=5 and os.environ.get('LOSS_SCOPED'):
+        return 'DirectAtlas'+grid_name()
+    return 'LossAtlas'
+
 def settings(e):
     x,y,_,_=parameters(e,4)
     if e==5:
         return x,y,17,73,316,'InnerCert5','Inner5Table','Atlas5'
     if e in (15,16):
-        r=15 if os.environ.get('LOSS_RANK')=='15' else 14
-        return x,y,37,isqrt(isqrt(x)),(2499993750 if r==15 else 1077203149),f'WordCert{r}',f'Word{r}Table','LossAtlas'
+        r=int(os.environ.get('LOSS_RANK','14'))
+        assert r in (14,15,16)
+        return x,y,37,isqrt(isqrt(x)),{14:1077203149,15:2499993750,16:11603983879}[r],f'WordCert{r}',f'Word{r}Table',atlas_name(e)
     raise ValueError(e)
 
 def configuration(e,ps):
@@ -40,11 +54,11 @@ def emit(w,m,ns,deps,ls):
 
 def inputs(w,e):
     w=Path(w);x,y,a,p,cap,oracle,mod,atlas=settings(e)
-    pre='Loss'+str(e)
+    pre=input_name(e)
     if e!=5:
         large=os.environ.get('LOSS_GRID')=='200'
         g='Grid200' if large else 'Grid50';span=201523200 if large else 50380800
-        emit(w,'LossAtlasTable','LossAtlas',['HintedTrace','FixedWheel',g+'Table','Extra13Table','SegmentRoughTable'],[
+        emit(w,atlas+'Table',atlas,['HintedTrace','FixedWheel',g+'Table','Extra13Table','SegmentRoughTable'],[
             f'def mainGrid := guardedCache {span} {g}.cache',
             'def sparse := guardedCache 300000000 Extra13.cache',
             'def cache := cascadeCache mainGrid (cascadeCache sparse (extendedWheel SegmentRough.wheel17))',
@@ -106,7 +120,7 @@ def generate(w,e,binary,lo,hi,profile=False,row=None,cutoff=None):
         x//=row;p=row-1;a=row;tag+=f'Row{row}'
     lo=max(lo,bisect_right(ps,a));hi=min(len(ps),hi)
     assert lo<hi
-    ns=f'{tag}From{lo}To{hi}';base=f'Loss{e}'
+    ns=f'{tag}From{lo}To{hi}';base=input_name(e)
     before=[ps[bisect_right(ps,min(p,q-1))-1] for q in ps[lo:hi]]
     limits=w/(ns+'.limits');queries=w/(ns+'.queries');answers=w/(ns+'.answers');data=w/(ns+'.bin')
     caps=configuration(e,ps)
