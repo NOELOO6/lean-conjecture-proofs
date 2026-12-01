@@ -39,21 +39,30 @@ def blocks(w,source,name,backup,pilot=False):
         frozen.append(write('Rows'+str(lo),['RoughBlocks'],[
             f'def {sym} : Array SweepRow := eval% ((#['+','.join(map(str,vals))+f'] : Array ℕ).map (sweepRow {width}))'],'families'))
         selectors.append((lo,f'({sym}[i-{lo}]?.getD (.dense 1 0))'))
+    prime_pages=[]
+    for lo in range(0,len(ps),16):
+        value=sum(p<<(16*j) for j,p in enumerate(ps[lo:lo+16]))
+        prime_pages.append((lo//16,hex(value)))
     base=write('Base',frozen,[
-        'def primes : Array ℕ := #['+','.join(map(str,ps))+']',
-        'def level (i : ℕ) := primes[i]?.getD 0',
+        'def primeWord (j : ℕ) : ℕ := '+balanced_choices(prime_pages,'j','0'),
+        'def level (i : ℕ) := readField (primeWord (i/16)) (16*(i%16)) 16',
         'def row (i : ℕ) := '+balanced_choices(selectors,'i','(.dense 1 0)'),
         f'def familyTest (i : ℕ) := decide (level i<level (i+1) ∧ fastPrime (level (i+1))=true ∧ 5<level (i+1) ∧ emptyGap (level i) (level (i+1))=true ∧ row i=sweepRow {width} (level (i+1)))',
         'def counts (packed i : ℕ) := readField packed (32*i) 32'],'base')
-    ls,items=check_range('familyTest','ff',0,m,8)
-    fit=join(items,'familyTest','ff',ls)[2]
+    family_parts=[]; intervals=[]
+    for low in range(0,m,24):
+        ls,items=check_range('familyTest','ff',low,min(low+24,m),4)
+        intervals.append(join(items,'familyTest','ff',ls))
+        family_parts.append(write('VerifyRows'+str(low),[base],ls,'family-checks'))
+    ls=[]
+    fit=join(intervals,'familyTest','ff',ls)[2]
     facts=(f'theorem facts (i : ℕ) (h : i<{m}) : level i<level (i+1) ∧ '
            f'fastPrime (level (i+1))=true ∧ 5<level (i+1) ∧ emptyGap (level i) (level (i+1))=true ∧ '
            f'row i=sweepRow {width} (level (i+1)) := of_decide_eq_true ({fit} i (Nat.zero_le _) h)')
     ls += [facts,f'def family : SweepFamily {width} where','  level := level','  row := row',f'  size := {m}',
            '  first := by decide','  grows i h := (facts i h).1','  prime i h := (fastPrime_spec _).mp (facts i h).2.1',
            '  above i h := (facts i h).2.2.1','  gap i h := (facts i h).2.2.2.1','  exact_row i h := (facts i h).2.2.2.2']
-    family=write('Family',[base],ls,'base')
+    family=write('Family',family_parts,ls,'family-end')
     offset_before=0;last=0;all_blocks=[]
     tests_per_module=128
     for j in range(tiles):

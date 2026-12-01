@@ -1,4 +1,4 @@
-name: Certify every partial prime sieve through fifty million
+name: Certify the checked prime-sieve panels and exact ranks through fifty million
 on:
   push:
     branches: [research/firooz-middle-endpoints]

@@ -17,6 +17,8 @@ case "$op" in
   python3 render_grid_blocks.py least-grid.bin "$name" SegmentRough
   parallel "$name-families.txt"
   serial "$name-base.txt"
+  parallel "$name-family-checks.txt"
+  serial "$name-family-end.txt"
   for j in 0 "$end"; do
     check "${name}Data$j"
     rg "^${name}Tile${j}At" "$name-checks.txt" > groups.txt
