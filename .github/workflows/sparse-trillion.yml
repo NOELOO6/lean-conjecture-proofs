@@ -1,0 +1,133 @@
+name: Verify the trillion endpoint from saved inputs and sparse partial-sieve tables
+on:
+  push:
+    branches: [research/firooz-sparse-trillion]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inputs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-trillion-inputs
+          run-id: 46620359867
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/trillion
+      - name: Generate signed layer and partial-sieve certificates
+        run: bash Research/prime_gaps_concatenation/kernel/sparse_endpoint.sh prepare 12
+      - name: Verify consecutive ranges of sieve primes
+        run: bash Research/prime_gaps_concatenation/kernel/sparse_endpoint.sh levels 12
+      - name: Certify the larger partial-sieve lookup
+        run: bash Research/prime_gaps_concatenation/kernel/sparse_endpoint.sh rough 12
+      - name: Verify the dense prime ranks and freeze the checked inputs
+        run: bash Research/prime_gaps_concatenation/kernel/sparse_endpoint.sh freeze 12
+      - uses: actions/cache/save@v4
+        with:
+          key: signed-${{ github.sha }}-inputs
+          path: ${{ runner.temp }}/sieve-inputs.tgz
+  leaves:
+    needs: inputs
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: signed-${{ github.sha }}-inputs
+          path: ${{ runner.temp }}/sieve-inputs.tgz
+          fail-on-cache-miss: true
+      - name: Verify signed layer pages
+        run: bash Research/prime_gaps_concatenation/kernel/sparse_endpoint.sh leaves 12 ${{ matrix.part }} 8
+      - uses: actions/cache/save@v4
+        with:
+          key: signed-${{ github.sha }}-part-${{ matrix.part }}
+          path: ${{ runner.temp }}/sieve-${{ matrix.part }}.tgz
+  audit:
+    needs: leaves
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: signed-${{ github.sha }}-inputs
+          path: ${{ runner.temp }}/sieve-inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: signed-${{ github.sha }}-part-0
+          path: ${{ runner.temp }}/sieve-0.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: signed-${{ github.sha }}-part-1
+          path: ${{ runner.temp }}/sieve-1.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: signed-${{ github.sha }}-part-2
+          path: ${{ runner.temp }}/sieve-2.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: signed-${{ github.sha }}-part-3
+          path: ${{ runner.temp }}/sieve-3.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: signed-${{ github.sha }}-part-4
+          path: ${{ runner.temp }}/sieve-4.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: signed-${{ github.sha }}-part-5
+          path: ${{ runner.temp }}/sieve-5.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: signed-${{ github.sha }}-part-6
+          path: ${{ runner.temp }}/sieve-6.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: signed-${{ github.sha }}-part-7
+          path: ${{ runner.temp }}/sieve-7.tgz
+          fail-on-cache-miss: true
+      - name: Audit the exact prime count and its axioms
+        run: bash Research/prime_gaps_concatenation/kernel/sparse_endpoint.sh audit 12 8
