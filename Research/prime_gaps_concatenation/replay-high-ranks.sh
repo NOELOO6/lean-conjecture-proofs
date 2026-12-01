@@ -52,4 +52,17 @@ case "${1:-}" in
     cp "$released/source/"* "$kernel/"
     bash "$kernel/replay_published_lookups.sh" "$released"
     ;;
+  --interior-anchors)
+    released="$proof_dir/counts/high-ranks/interior-anchors"
+    cp "$released/source/"* "$kernel/"
+    CENSUS_ANCHOR_TILES=0,128,512,1024,4096,8192 bash "$kernel/rank_anchor_stage.sh" 15 0 0
+    (cd "$kernel" && sha256sum --quiet -c "$released/SHA256SUMS")
+    ;;
+  --cubic-leaves)
+    released="$proof_dir/counts/high-ranks/cubic-leaves"
+    cp "$released/source/"* "$kernel/"
+    bash "$kernel/replay_terminal_inputs.sh"
+    bash "$kernel/original_cubic_stage.sh" 15 0 0
+    (cd "$kernel" && sha256sum --quiet -c "$released/SHA256SUMS")
+    ;;
 esac
