@@ -24,6 +24,16 @@ def make(w,e,binary,upper_count=0):
         labels=['rank'+str(q) for q in qs]
     else:
         targets=[lo-1,hi-1];labels=['left','right']
+    partial=os.environ.get('CENSUS_ANCHOR_TILES')
+    if partial:
+        assert not upper_count
+        slices=list(map(int,partial.split(',')))
+        assert slices==sorted(set(slices)) and slices[0]>=0
+        span=30 if e==5 else 122880
+        targets=[lo+span*t-1 for t in slices]
+        assert targets[-1]<hi
+        labels=['tile'+str(t) for t in slices]
+        pre=f'PrimeCensusAnchors{e}'
     roots=[isqrt(x) for x in targets]
     prev=[ps[bisect_right(ps,r)-1] for r in roots]
     (w/'anchor.queries').write_text(''.join(f'{x} {p}\n' for x,p in zip(targets,prev)))
