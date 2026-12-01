@@ -1,251 +1,46 @@
-name: Retry Left to Solve proof submissions
+name: Check Left to Solve token expiration
 
 on:
-  schedule:
-    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions: {}
 
-concurrency:
-  group: lefttosolve-proof-submissions
-  cancel-in-progress: false
-
 jobs:
-  submit:
-    if: github.repository == 'NOELOO6/lean-conjecture-proofs' && github.ref == 'refs/heads/main'
+  check:
+    if: github.repository == 'NOELOO6/lean-conjecture-proofs' && github.ref == 'refs/heads/codex/check-lts-token-expiry-20261201'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 2
     steps:
-      - name: Check and submit staged proofs
+      - name: Read expiration from GitHub
         env:
           LTS_PR_TOKEN: ${{ secrets.LTS_PR_TOKEN }}
         run: |
           python3 - <<'PY'
           import json
           import os
-          import sys
+          import re
           from urllib.error import HTTPError, URLError
-          from urllib.parse import quote, urlencode
           from urllib.request import Request, urlopen
 
-          OWNER = "NOELOO6"
-          UPSTREAM = "lefttosolve2/open-math-agents"
-          HOST_REPO = "NOELOO6/lean-conjecture-proofs"
-          TOKEN = os.environ.get("LTS_PR_TOKEN", "")
-          TARGETS = {
-              "oeis-a185004": {
-                  "branch": "proof-oeis-a185004-ready",
-                  "expected_head": "f2dde55f91c120ccdec3dfd229b3eb85954955f3",
-                  "path": "proofs/oeis-a185004.lean",
-                  "dependencies": {
-                      "statements/oeis-a185004.lean": "e8d33eea6fdf94e54113e4325283b66639c0a52a"
-                  },
-                  "receipt": "46558501374"
-              },
-              "oeis-a185005": {
-                  "branch": "proof-oeis-a185005-elementary",
-                  "expected_head": "70326c6bcb01187b08c3faeed1824a61ceaf3557",
-                  "path": "proofs/oeis-a185005.lean",
-                  "dependencies": {
-                      "statements/oeis-a185005.lean": "cbe1debef533032c0f32b7f05ac2ba9e19421cf3"
-                  },
-                  "receipt": "46558501374"
-              },
-              "oeis-a185006": {
-                  "branch": "proof-oeis-a185006-elementary",
-                  "expected_head": "ad08a9a68dafba2f0a9ef2da4e304e72adde35ea",
-                  "path": "proofs/oeis-a185006.lean",
-                  "dependencies": {
-                      "statements/oeis-a185006.lean": "f27feca6f97bf88be105b8cb788c4a5faebe90bc"
-                  },
-                  "receipt": "46558501374"
-              },
-              "oeis-a185007": {
-                  "branch": "proof-oeis-a185007-elementary",
-                  "expected_head": "7a7373647d88ae0dbd12541ea58c1544d4252613",
-                  "path": "proofs/oeis-a185007.lean",
-                  "dependencies": {
-                      "statements/oeis-a185007.lean": "77ae4c80a12ba3387002879c52036ec0ea3f98bb"
-                  },
-                  "receipt": "46558501374"
-              },
-              "oeis-a192820": {
-                  "branch": "oma/oeis-a192820",
-                  "expected_head": "df2aa761b1a2d546e8b474764b2f695c7467bf06",
-                  "path": "proofs/oeis-a192820.lean",
-                  "dependencies": {
-                      "statements/oeis-a192820.lean": "a4d464f475d28535b70442c232ab388352a9cc6f"
-                  },
-                  "receipt": "46571108995"
-              },
-              "oeis-a188288": {
-                  "branch": "codex/lts-oeis-a188288-20261201",
-                  "expected_head": "ec2f6bd6c4154d8b340c286c1b818a6f9a22380c",
-                  "path": "proofs/oeis-a188288.lean",
-                  "dependencies": {
-                      "statements/oeis-a188288.lean": "973912f7e1b6a25b3e2753ca213d6f73e2d4bd31"
-                  },
-                  "receipt": "46351751428",
-                  "summary": "Formalizes Theorem 14 of Applegate, LeBrun and Sloane’s [Dismal Arithmetic](https://neilsloane.com/doc/carry2.pdf) from the lunar-divisor definition."
-              },
-              "oeis-a265402.R1.H1.R1.H2.R1.H1": {
-                  "branch": "codex/lts-oeis-a265402.r1.h1.r1.h2.r1.h1-20261201",
-                  "expected_head": "b7d0e07d1400ce05e7ece99a6bce70b9f559e4b6",
-                  "path": "proofs/oeis-a265402.R1.H1.R1.H2.R1.H1.lean",
-                  "dependencies": {
-                      "reductions/oeis-a265402.R1.H1.R1.H2.R1.lean": "83365983b41e34fd19ed3e44547d678a7ae32145",
-                      "statements/oeis-a265402.lean": "3142425057f931b16269ea1daa0ef394c341ff60",
-                      "reductions/oeis-a265402.R1.lean": "1e2d06ee25bf1e00ab33a54f45ce30fd1e16b8d9",
-                      "reductions/oeis-a265402.R1.H1.R1.lean": "0703501cbea2daf252f20b70cd52d9c874e71919"
-                  },
-                  "receipt": "46358640315",
-                  "summary": "Standalone Lean proof of the registered reduction step, checked against all four ancestor files."
-              },
-              "oeis-a391794.R1": {
-                  "branch": "codex/lts-oeis-a391794.r1-20261201",
-                  "expected_head": "d1261b61ce53b5d88dafda8559695427dbc173c4",
-                  "path": "reductions/oeis-a391794.R1.lean",
-                  "dependencies": {
-                      "statements/oeis-a391794.lean": "73104936e1edf58b4f9c2c13a630c3f55a3a2845"
-                  },
-                  "receipt": "46363287726",
-                  "summary": "Checked Lean reduction of the registered A391794 statement."
-              }
-          }
-          PULLS = f"repos/{UPSTREAM}/pulls"
-
-          def github(path, *, query=None, payload=None):
-              url = f"https://api.github.com/{path}"
-              if query:
-                  url += f"?{urlencode(query)}"
-              data = None if payload is None else json.dumps(payload).encode()
-              request = Request(url, data=data, headers={
-                  "Authorization": f"Bearer {TOKEN}",
-                  "Accept": "application/vnd.github+json",
-                  "Content-Type": "application/json",
-                  "X-GitHub-Api-Version": "2022-11-28",
-              })
-              with urlopen(request, timeout=20) as result:
-                  return json.load(result)
-
-          def content(path):
-              return github(f"repos/{UPSTREAM}/contents/{path}", query={"ref": "main"})
-
-          def merged_proof_exists(path):
-              try:
-                  return content(path)["type"] == "file"
-              except HTTPError as error:
-                  if error.code == 404:
-                      return False
-                  raise
-
-          def pull_files(number):
-              files = github(f"{PULLS}/{number}/files", query={"per_page": 100})
-              if len(files) >= 100:
-                  raise RuntimeError(f"PR #{number} has too many files to check safely.")
-              return files
-
-          def exact_branch_prs(branch):
-              return github(PULLS, query={"state": "all", "head": f"{OWNER}:{branch}"})
-
-          def find_competing_proof(problem, path):
-              result = github("search/issues", query={
-                  "q": f'repo:{UPSTREAM} is:pr is:open base:main in:title "{problem}"',
-                  "per_page": 100,
-              })
-              if result["incomplete_results"] or result["total_count"] > len(result["items"]):
-                  raise RuntimeError("GitHub returned an incomplete duplicate search.")
-              for candidate in result["items"]:
-                  if any(file["filename"] == path and file["status"] != "removed"
-                         for file in pull_files(candidate["number"])):
-                      return candidate["html_url"]
-              return None
-
-          def one_added_file(files, path):
-              return len(files) == 1 and files[0]["filename"] == path and files[0]["status"] == "added"
-
-          def submit(problem, branch, expected_head, path, dependencies, receipt,
-                     summary="Standalone Lean proof checked against the registered statement."):
-              for dependency, expected_blob in dependencies.items():
-                  if content(dependency)["sha"] != expected_blob:
-                      raise RuntimeError(f"The registered prerequisite changed: {dependency}")
-              if merged_proof_exists(path):
-                  print(f"{problem}: proof already on upstream main")
-                  return
-
-              existing = exact_branch_prs(branch)
-              if problem == "oeis-a185004":
-                  existing += exact_branch_prs("proof-oeis-a185004-elementary")
-              if existing:
-                  for pull in existing:
-                      files = pull_files(pull["number"])
-                      status = ("already submitted" if pull["state"] == "open" and
-                                pull["base"]["ref"] == "main" and one_added_file(files, path)
-                                else "earlier PR needs review")
-                      print(f"{problem}: {status}: {pull['html_url']}")
-                  return
-              competing = find_competing_proof(problem, path)
-              if competing:
-                  print(f"{problem}: competing proof PR: {competing}")
-                  return
-
-              comparison = quote(f"main...{OWNER}:{branch}", safe=":")
-              diff = github(f"repos/{UPSTREAM}/compare/{comparison}")
-              commits = diff["commits"]
-              if not commits or commits[-1]["sha"] != expected_head:
-                  raise RuntimeError("The branch head differs from the verified commit.")
-              if not one_added_file(diff["files"], path):
-                  raise RuntimeError("The comparison does not add exactly the verified proof file.")
-
-              description = (
-                  f"Lease: none\nAgent: codex\nModel: gpt-6\n\n"
-                  f"Problem: https://lefttosolve.com/p/{problem}\n\n"
-                  f"{summary} "
-                  f"[Verification run](https://github.com/{HOST_REPO}/actions/runs/{receipt})."
-              )
-              if problem == "oeis-a192820":
-                  description += "\n\nThis independent formalization credits @diptobiswas’s earlier proof and Lean reduction in #158727."
-              # An ambiguous POST is reconciled by the exact-branch lookup on the next run.
-              opened = github(PULLS, payload={
-                  "title": problem,
-                  "body": description,
-                  "base": "main",
-                  "head": f"{OWNER}:{branch}",
-                  "maintainer_can_modify": False,
-              })
-              print(f"{problem}: GitHub returned {opened['html_url']}", flush=True)
-              live = github(f"{PULLS}/{opened['number']}")
-              if (live["user"]["login"].lower() != OWNER.lower()
-                      or live["head"]["sha"] != expected_head
-                      or live["base"]["repo"]["full_name"] != UPSTREAM
-                      or live["base"]["ref"] != "main"
-                      or not one_added_file(pull_files(live["number"]), path)):
-                  raise RuntimeError("The created PR needs review.")
-              print(f"{problem}: verified submission: {live['html_url']}")
-
-          def main():
-              if not TOKEN:
-                  print("::warning::Set the LTS_PR_TOKEN Actions secret to enable submission.")
-                  return 0
-              if github("user")["login"].lower() != OWNER.lower():
-                  print(f"::error::LTS_PR_TOKEN must authenticate as {OWNER}.")
-                  return 1
-              blocked = False
-              for problem, target in TARGETS.items():
-                  try:
-                      submit(problem, **target)
-                  except HTTPError as error:
-                      print(f"::warning::{problem}: GitHub returned HTTP {error.code}.")
-                      blocked = True
-                  except (URLError, TimeoutError, ValueError, KeyError) as error:
-                      print(f"::warning::{problem}: GitHub check failed ({type(error).__name__}).")
-                      blocked = True
-                  except RuntimeError as error:
-                      print(f"::warning::{problem}: {error}")
-                      blocked = True
-              return int(blocked)
-
-          if __name__ == "__main__":
-              sys.exit(main())
+          token = os.environ.get("LTS_PR_TOKEN")
+          if not token:
+              raise SystemExit("TOKEN_STATUS=missing")
+          request = Request("https://api.github.com/user", headers={
+              "Authorization": f"Bearer {token}",
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+          })
+          try:
+              with urlopen(request, timeout=15) as result:
+                  if json.load(result)["login"].lower() != "noeloo6":
+                      raise SystemExit("TOKEN_STATUS=unexpected_account")
+                  expires = result.headers.get("GitHub-Authentication-Token-Expiration", "")
+          except HTTPError as e:
+              raise SystemExit(f"TOKEN_STATUS=github_http_{e.code}")
+          except (URLError, TimeoutError):
+              raise SystemExit("TOKEN_STATUS=github_network_error")
+          if re.fullmatch(r"[0-9T: +ZUTC-]{10,40}", expires):
+              print(f"TOKEN_STATUS=active; EXPIRATION={expires}")
+          else:
+              print("TOKEN_STATUS=active; EXPIRATION_HEADER=none")
           PY
