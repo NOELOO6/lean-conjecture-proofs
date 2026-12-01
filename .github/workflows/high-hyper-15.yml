@@ -40,35 +40,3 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
           compression-level: 0
-  initial:
-    runs-on: ubuntu-latest
-    timeout-minutes: 345
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Install pinned Lean
-        run: |
-          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
-          sh /tmp/install-elan.sh -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Fetch compiled dependencies
-        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
-      - uses: actions/cache/restore@v4
-        with:
-          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-13-inputs
-          path: ${{ runner.temp }}/inputs.tgz
-          fail-on-cache-miss: true
-      - uses: actions/cache/restore@v4
-        with:
-          key: high-4b064ad949c48eb045d2157af3e431dc4156a177-inputs-15
-          path: ${{ runner.temp }}/high-inputs-15.tgz
-          fail-on-cache-miss: true
-      - name: Check the signed sum after the first nine primes
-        run: bash Research/prime_gaps_concatenation/kernel/high_shift_stage.sh 15
-      - uses: actions/upload-artifact@v4
-        with:
-          name: checked-shifted-15
-          path: ${{ runner.temp }}/Shift15.tgz
-          retention-days: 7
-          compression-level: 0

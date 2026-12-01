@@ -139,15 +139,20 @@ def generate(directory, exponent, alpha, tile_terms=256, module_terms=8192, *, c
         index='(fun t h hp=>index_actual t (by omega) hp)'
         endp=' (by decide)' if short else ''
         method='numerical_hyperbola' if short else 'numerical_clipped'
+        true_root=isqrt(X)
+        root_proof='(Nat.eq_sqrt.mpr ⟨by decide,by decide⟩)' if short else (
+            f'((by decide : {s}=min {y} {true_root}).trans '
+            f'(congrArg (min {y}) (Nat.eq_sqrt.mpr ⟨by decide,by decide⟩ : {true_root}=({X}:ℕ).sqrt)))')
+        prime_proof=f'((fastPrime_spec {p}).mp (by decide +kernel))'
         body.extend([f'theorem {row} : crossed {x} {y} {p}=({v}:ℤ) :=',
-                     f'  {method} (pc:={rank}) (atPrime:=atPrime) (X:={X}) (s:={s}) '
+                     f'  {method} (x:={x}) (y:={y}) (p:={p}) (v:={total}) (pc:={rank}) (atPrime:=atPrime) (X:={X}) (s:={s}) '
                      f'(a:={a}) (n:={n}) (k:={k}) (top:={len(primes)}) (first:={first})',
-                     f'    {rank_proof} {index} (by decide +kernel) (by decide) (by decide) (by decide) '
-                     f'(by decide) (by decide) (by decide) (by decide +kernel) (by decide){endp}',
+                     f'    {rank_proof} {index} {prime_proof} (by decide) (by decide) (by decide) '
+                     f'(by decide) (by decide) (by decide) {root_proof} (by decide){endp}',
                      f'    (by decide +kernel) (by decide +kernel) (by decide) (by decide +kernel) '
                      f'(by decide +kernel) {total_eq}',
                      f'theorem {layer} : layerSum {x} {y} {prev+1} {p-prev}=({v}:ℤ) := '
-                     f'single_layer (by decide +kernel) {row}'])
+                     f'single_layer (p:={p}) (lo:={prev+1}) (len:={p-prev}) (by decide +kernel) {row}'])
         leaves.append((prev+1, p-prev, v, layer))
         prev = p
         accum += max(k, 64)
