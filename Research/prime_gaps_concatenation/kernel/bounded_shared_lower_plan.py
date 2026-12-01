@@ -41,6 +41,9 @@ def generate_plan(ns, label, work):
     if ns=="SharedLower16" and label=="Grid":
         index={m:i for i,m in enumerate(modules)}
         sample.update(index[ns+label+"Part"+str(j)] for j in (244736,244800,244864,244928))
+    if ns=="SharedLower14" and label=="Grid":
+        index={m:i for i,m in enumerate(modules)}
+        sample.update(index[ns+label+"Part"+str(j)] for j in (5632,5696,5760,5824))
     times=[]
     for i in sorted(sample):
         begin=time.monotonic()
