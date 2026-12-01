@@ -1,0 +1,46 @@
+name: Recompute the numerical count at ten quadrillion from all least-factor losses
+on:
+  push:
+    branches: [research/firooz-large-ranks]
+    paths: ['.github/workflows/independent-decimal16-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        with:
+          key: isolated-7c0f15aa186d1e0e3354f959321787ea05715bf9-base
+          path: ${{ runner.temp }}/rank-setup.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ten-quadrillion-lower-*
+          run-id: 46685970304
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/lower
+      - uses: actions/download-artifact@v4
+        with:
+          name: ten-quadrillion-sparse-rank-hints
+          run-id: 46683205633
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/upper
+      - name: Read the independent prime-rank sum and combine both sieve contributions
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/numeric"
+          entry=$(tar tzf "$RUNNER_TEMP/rank-setup.tgz" | grep -E '^([.]/)?wheel16-hints.txt$')
+          tar xOzf "$RUNNER_TEMP/rank-setup.tgz" "$entry" | sed -n '1p' >"$RUNNER_TEMP/numeric/semiprime-header.txt"
+          python3 Research/prime_gaps_concatenation/kernel/audit_decimal16.py "$RUNNER_TEMP/lower" "$RUNNER_TEMP/upper/upper-points.txt" "$RUNNER_TEMP/numeric/semiprime-header.txt" | tee "$RUNNER_TEMP/numeric/decimal16.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: complete-numerical-decimal16
+          path: ${{ runner.temp }}/numeric
+          if-no-files-found: error
+          retention-days: 7

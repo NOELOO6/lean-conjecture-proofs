@@ -2,6 +2,7 @@ name: Verify the largest prime table with isolated far-interval certificates
 on:
   push:
     branches: [research/firooz-large-ranks]
+    paths: [Research/prime_gaps_concatenation/kernel/symbolic_rank_stage.sh, Research/prime_gaps_concatenation/kernel/render_tier_proofs.py]
 permissions:
   contents: read
 jobs:
