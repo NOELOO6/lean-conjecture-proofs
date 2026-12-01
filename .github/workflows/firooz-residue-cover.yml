@@ -1,0 +1,37 @@
+name: Verify all 121 residue witnesses in the prime window
+on:
+  push:
+    branches: [research/firooz-residue-cover]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib
+      - name: Compile the soundness theorems
+        run: |
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for name in Obstruction Boundary FastPower Pratt Interval Packets CoverTools FullRows
+          do lean -j1 -s 65536 -o "$name.olean" "$name.lean"; done
+      - name: Check all 121 admissible witnesses and audit their theorem
+        run: |
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          lean -j1 -s 65536 -o FullCover.olean FullCover.lean
+          printf 'import FullCover\n#print axioms FiroozCert.Full.all_pairs\n' > Audit.lean
+          lean -j1 Audit.lean | tee verdict
+          grep -F 'depends on axioms: [propext, Classical.choice, Quot.sound]' verdict
