@@ -1,0 +1,30 @@
+name: Davis bases with arbitrary prime-power prefixes
+on:
+  push:
+    branches: [research/solo-davis-residues]
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: g++ -O3 -march=native -std=c++17 Research/davis_bases/davis_residue.cpp -lgmpxx -lgmp -o /tmp/residue
+      - name: Known binary control and searches for two bases
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          /tmp/residue 2 1 80000000 200 200 4 0 1 control
+          for base in 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31; do
+            /tmp/residue "$base" 2 1200000000 750 2400 6 "$LANE" 4
+          done
+          /tmp/residue 2 2 20000000000 1450 6000 7 "$LANE" 4
+          /tmp/residue 3 2 9000000000 1500 3000 6 "$LANE" 4
+          for base in 2 3 4 5 6 7; do /tmp/residue "$base" 3 8000000000 1000 3000 7 "$LANE" 4; done
