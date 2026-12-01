@@ -152,3 +152,9 @@ The sieve for the 10¹⁶ boundary uses individual prime counts of the form π(�
 Run `bash Research/prime_gaps_concatenation/replay-high-ranks.sh` to rebuild the input tables, replay the proofs and compare the resulting sources with [the originals](counts/high-ranks/anchors). The source manifest records the historical Git blob identifier for every input file.
 
 A separate [factor certificate](counts/high-ranks/factor-packets) verifies that every unmarked wheel candidate in sixteen packets has two proper factors. Each packet covers 32,768 candidates. Run `bash Research/prime_gaps_concatenation/replay-factor-packets.sh` to check the original packet sources directly. The interior of the high quotient interval and the full conjecture proofs still require further evidence. [Factor verification](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46676485473/job/142745652389)
+
+## The exact prime count at ten trillion
+
+Lean proves that exactly **346,065,536,839** primes are below $10^{13}$. The partial sieve leaves **530,319,039,065** integers coprime to $43088!$ up to $10^{13}-1$. The semiprime correction and the final count were checked in the same Lean environment. The axiom report for `FiroozCount.Transfer13.verified` lists `propext`, `Classical.choice`, and `Quot.sound`. [Final Lean theorem](counts/13/checked/CertifiedDecimal13.lean) · [Hosted verification](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46688490663/job/142789009115)
+
+Run `bash Research/prime_gaps_concatenation/replay-ten-trillion.sh` from a built checkout to regenerate the inputs, the twelve proof shards and the final theorem. The replay compares the generated Lean sources with the checked release. With this boundary and the trillion boundary proved, the concatenation argument still needs three decade residues, for 14, 15, and 16 digits. [Replay script](replay-ten-trillion.sh) · [Remaining hypotheses](Beyond13.lean)
