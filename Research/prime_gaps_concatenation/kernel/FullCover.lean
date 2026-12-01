@@ -1354,135 +1354,135 @@ theorem all_pairs (h : Evidence) (x y : R) : ∃ t, Eligible t ∧ Prefix From t
   rcases y with ⟨y,hy⟩
   interval_cases x
   · interval_cases y
-    · exact ⟨5854,by decide +kernel,wit5854 h⟩
-    · exact ⟨2510,by decide +kernel,wit2510 h⟩
-    · exact ⟨1234,by decide +kernel,wit1234 h⟩
-    · exact ⟨3962,by decide +kernel,wit3962 h⟩
-    · exact ⟨2356,by decide +kernel,wit2356 h⟩
-    · exact ⟨5656,by decide +kernel,wit5656 h⟩
-    · exact ⟨7636,by decide +kernel,wit7636 h⟩
-    · exact ⟨2246,by decide +kernel,wit2246 h⟩
-    · exact ⟨2,by decide +kernel,wit2 h⟩
-    · exact ⟨9418,by decide +kernel,wit9418 h⟩
-    · exact ⟨8164,by decide +kernel,wit8164 h⟩
+    · exact ⟨5854,by unfold Eligible; decide +kernel,wit5854 h⟩
+    · exact ⟨2510,by unfold Eligible; decide +kernel,wit2510 h⟩
+    · exact ⟨1234,by unfold Eligible; decide +kernel,wit1234 h⟩
+    · exact ⟨3962,by unfold Eligible; decide +kernel,wit3962 h⟩
+    · exact ⟨2356,by unfold Eligible; decide +kernel,wit2356 h⟩
+    · exact ⟨5656,by unfold Eligible; decide +kernel,wit5656 h⟩
+    · exact ⟨7636,by unfold Eligible; decide +kernel,wit7636 h⟩
+    · exact ⟨2246,by unfold Eligible; decide +kernel,wit2246 h⟩
+    · exact ⟨2,by unfold Eligible; decide +kernel,wit2 h⟩
+    · exact ⟨9418,by unfold Eligible; decide +kernel,wit9418 h⟩
+    · exact ⟨8164,by unfold Eligible; decide +kernel,wit8164 h⟩
   · interval_cases y
-    · exact ⟨442,by decide +kernel,wit442 h⟩
-    · exact ⟨13136,by decide +kernel,wit13136 h⟩
-    · exact ⟨5062,by decide +kernel,wit5062 h⟩
-    · exact ⟨7174,by decide +kernel,wit7174 h⟩
-    · exact ⟨1894,by decide +kernel,wit1894 h⟩
-    · exact ⟨2048,by decide +kernel,wit2048 h⟩
-    · exact ⟨1586,by decide +kernel,wit1586 h⟩
-    · exact ⟨46,by decide +kernel,wit46 h⟩
-    · exact ⟨14522,by decide +kernel,wit14522 h⟩
-    · exact ⟨6074,by decide +kernel,wit6074 h⟩
-    · exact ⟨574,by decide +kernel,wit574 h⟩
+    · exact ⟨442,by unfold Eligible; decide +kernel,wit442 h⟩
+    · exact ⟨13136,by unfold Eligible; decide +kernel,wit13136 h⟩
+    · exact ⟨5062,by unfold Eligible; decide +kernel,wit5062 h⟩
+    · exact ⟨7174,by unfold Eligible; decide +kernel,wit7174 h⟩
+    · exact ⟨1894,by unfold Eligible; decide +kernel,wit1894 h⟩
+    · exact ⟨2048,by unfold Eligible; decide +kernel,wit2048 h⟩
+    · exact ⟨1586,by unfold Eligible; decide +kernel,wit1586 h⟩
+    · exact ⟨46,by unfold Eligible; decide +kernel,wit46 h⟩
+    · exact ⟨14522,by unfold Eligible; decide +kernel,wit14522 h⟩
+    · exact ⟨6074,by unfold Eligible; decide +kernel,wit6074 h⟩
+    · exact ⟨574,by unfold Eligible; decide +kernel,wit574 h⟩
   · interval_cases y
-    · exact ⟨640,by decide +kernel,wit640 h⟩
-    · exact ⟨3610,by decide +kernel,wit3610 h⟩
-    · exact ⟨7196,by decide +kernel,wit7196 h⟩
-    · exact ⟨1366,by decide +kernel,wit1366 h⟩
-    · exact ⟨6866,by decide +kernel,wit6866 h⟩
-    · exact ⟨3148,by decide +kernel,wit3148 h⟩
-    · exact ⟨2818,by decide +kernel,wit2818 h⟩
-    · exact ⟨970,by decide +kernel,wit970 h⟩
-    · exact ⟨4600,by decide +kernel,wit4600 h⟩
-    · exact ⟨7262,by decide +kernel,wit7262 h⟩
-    · exact ⟨1916,by decide +kernel,wit1916 h⟩
+    · exact ⟨640,by unfold Eligible; decide +kernel,wit640 h⟩
+    · exact ⟨3610,by unfold Eligible; decide +kernel,wit3610 h⟩
+    · exact ⟨7196,by unfold Eligible; decide +kernel,wit7196 h⟩
+    · exact ⟨1366,by unfold Eligible; decide +kernel,wit1366 h⟩
+    · exact ⟨6866,by unfold Eligible; decide +kernel,wit6866 h⟩
+    · exact ⟨3148,by unfold Eligible; decide +kernel,wit3148 h⟩
+    · exact ⟨2818,by unfold Eligible; decide +kernel,wit2818 h⟩
+    · exact ⟨970,by unfold Eligible; decide +kernel,wit970 h⟩
+    · exact ⟨4600,by unfold Eligible; decide +kernel,wit4600 h⟩
+    · exact ⟨7262,by unfold Eligible; decide +kernel,wit7262 h⟩
+    · exact ⟨1916,by unfold Eligible; decide +kernel,wit1916 h⟩
   · interval_cases y
-    · exact ⟨2906,by decide +kernel,wit2906 h⟩
-    · exact ⟨4622,by decide +kernel,wit4622 h⟩
-    · exact ⟨5260,by decide +kernel,wit5260 h⟩
-    · exact ⟨200,by decide +kernel,wit200 h⟩
-    · exact ⟨1960,by decide +kernel,wit1960 h⟩
-    · exact ⟨3104,by decide +kernel,wit3104 h⟩
-    · exact ⟨1498,by decide +kernel,wit1498 h⟩
-    · exact ⟨4666,by decide +kernel,wit4666 h⟩
-    · exact ⟨1190,by decide +kernel,wit1190 h⟩
-    · exact ⟨1300,by decide +kernel,wit1300 h⟩
-    · exact ⟨4798,by decide +kernel,wit4798 h⟩
+    · exact ⟨2906,by unfold Eligible; decide +kernel,wit2906 h⟩
+    · exact ⟨4622,by unfold Eligible; decide +kernel,wit4622 h⟩
+    · exact ⟨5260,by unfold Eligible; decide +kernel,wit5260 h⟩
+    · exact ⟨200,by unfold Eligible; decide +kernel,wit200 h⟩
+    · exact ⟨1960,by unfold Eligible; decide +kernel,wit1960 h⟩
+    · exact ⟨3104,by unfold Eligible; decide +kernel,wit3104 h⟩
+    · exact ⟨1498,by unfold Eligible; decide +kernel,wit1498 h⟩
+    · exact ⟨4666,by unfold Eligible; decide +kernel,wit4666 h⟩
+    · exact ⟨1190,by unfold Eligible; decide +kernel,wit1190 h⟩
+    · exact ⟨1300,by unfold Eligible; decide +kernel,wit1300 h⟩
+    · exact ⟨4798,by unfold Eligible; decide +kernel,wit4798 h⟩
   · interval_cases y
-    · exact ⟨178,by decide +kernel,wit178 h⟩
-    · exact ⟨7042,by decide +kernel,wit7042 h⟩
-    · exact ⟨5524,by decide +kernel,wit5524 h⟩
-    · exact ⟨1850,by decide +kernel,wit1850 h⟩
-    · exact ⟨2180,by decide +kernel,wit2180 h⟩
-    · exact ⟨860,by decide +kernel,wit860 h⟩
-    · exact ⟨2422,by decide +kernel,wit2422 h⟩
-    · exact ⟨3214,by decide +kernel,wit3214 h⟩
-    · exact ⟨8846,by decide +kernel,wit8846 h⟩
-    · exact ⟨904,by decide +kernel,wit904 h⟩
-    · exact ⟨18130,by decide +kernel,wit18130 h⟩
+    · exact ⟨178,by unfold Eligible; decide +kernel,wit178 h⟩
+    · exact ⟨7042,by unfold Eligible; decide +kernel,wit7042 h⟩
+    · exact ⟨5524,by unfold Eligible; decide +kernel,wit5524 h⟩
+    · exact ⟨1850,by unfold Eligible; decide +kernel,wit1850 h⟩
+    · exact ⟨2180,by unfold Eligible; decide +kernel,wit2180 h⟩
+    · exact ⟨860,by unfold Eligible; decide +kernel,wit860 h⟩
+    · exact ⟨2422,by unfold Eligible; decide +kernel,wit2422 h⟩
+    · exact ⟨3214,by unfold Eligible; decide +kernel,wit3214 h⟩
+    · exact ⟨8846,by unfold Eligible; decide +kernel,wit8846 h⟩
+    · exact ⟨904,by unfold Eligible; decide +kernel,wit904 h⟩
+    · exact ⟨18130,by unfold Eligible; decide +kernel,wit18130 h⟩
   · interval_cases y
-    · exact ⟨3280,by decide +kernel,wit3280 h⟩
-    · exact ⟨2642,by decide +kernel,wit2642 h⟩
-    · exact ⟨12410,by decide +kernel,wit12410 h⟩
-    · exact ⟨3412,by decide +kernel,wit3412 h⟩
-    · exact ⟨4358,by decide +kernel,wit4358 h⟩
-    · exact ⟨3808,by decide +kernel,wit3808 h⟩
-    · exact ⟨4490,by decide +kernel,wit4490 h⟩
-    · exact ⟨3764,by decide +kernel,wit3764 h⟩
-    · exact ⟨1652,by decide +kernel,wit1652 h⟩
-    · exact ⟨13180,by decide +kernel,wit13180 h⟩
-    · exact ⟨464,by decide +kernel,wit464 h⟩
+    · exact ⟨3280,by unfold Eligible; decide +kernel,wit3280 h⟩
+    · exact ⟨2642,by unfold Eligible; decide +kernel,wit2642 h⟩
+    · exact ⟨12410,by unfold Eligible; decide +kernel,wit12410 h⟩
+    · exact ⟨3412,by unfold Eligible; decide +kernel,wit3412 h⟩
+    · exact ⟨4358,by unfold Eligible; decide +kernel,wit4358 h⟩
+    · exact ⟨3808,by unfold Eligible; decide +kernel,wit3808 h⟩
+    · exact ⟨4490,by unfold Eligible; decide +kernel,wit4490 h⟩
+    · exact ⟨3764,by unfold Eligible; decide +kernel,wit3764 h⟩
+    · exact ⟨1652,by unfold Eligible; decide +kernel,wit1652 h⟩
+    · exact ⟨13180,by unfold Eligible; decide +kernel,wit13180 h⟩
+    · exact ⟨464,by unfold Eligible; decide +kernel,wit464 h⟩
   · interval_cases y
-    · exact ⟨2774,by decide +kernel,wit2774 h⟩
-    · exact ⟨376,by decide +kernel,wit376 h⟩
-    · exact ⟨68,by decide +kernel,wit68 h⟩
-    · exact ⟨11222,by decide +kernel,wit11222 h⟩
-    · exact ⟨3676,by decide +kernel,wit3676 h⟩
-    · exact ⟨1564,by decide +kernel,wit1564 h⟩
-    · exact ⟨10430,by decide +kernel,wit10430 h⟩
-    · exact ⟨2686,by decide +kernel,wit2686 h⟩
-    · exact ⟨926,by decide +kernel,wit926 h⟩
-    · exact ⟨1718,by decide +kernel,wit1718 h⟩
-    · exact ⟨3170,by decide +kernel,wit3170 h⟩
+    · exact ⟨2774,by unfold Eligible; decide +kernel,wit2774 h⟩
+    · exact ⟨376,by unfold Eligible; decide +kernel,wit376 h⟩
+    · exact ⟨68,by unfold Eligible; decide +kernel,wit68 h⟩
+    · exact ⟨11222,by unfold Eligible; decide +kernel,wit11222 h⟩
+    · exact ⟨3676,by unfold Eligible; decide +kernel,wit3676 h⟩
+    · exact ⟨1564,by unfold Eligible; decide +kernel,wit1564 h⟩
+    · exact ⟨10430,by unfold Eligible; decide +kernel,wit10430 h⟩
+    · exact ⟨2686,by unfold Eligible; decide +kernel,wit2686 h⟩
+    · exact ⟨926,by unfold Eligible; decide +kernel,wit926 h⟩
+    · exact ⟨1718,by unfold Eligible; decide +kernel,wit1718 h⟩
+    · exact ⟨3170,by unfold Eligible; decide +kernel,wit3170 h⟩
   · interval_cases y
-    · exact ⟨7790,by decide +kernel,wit7790 h⟩
-    · exact ⟨6382,by decide +kernel,wit6382 h⟩
-    · exact ⟨794,by decide +kernel,wit794 h⟩
-    · exact ⟨2312,by decide +kernel,wit2312 h⟩
-    · exact ⟨134,by decide +kernel,wit134 h⟩
-    · exact ⟨5392,by decide +kernel,wit5392 h⟩
-    · exact ⟨8252,by decide +kernel,wit8252 h⟩
-    · exact ⟨310,by decide +kernel,wit310 h⟩
-    · exact ⟨596,by decide +kernel,wit596 h⟩
-    · exact ⟨2576,by decide +kernel,wit2576 h⟩
-    · exact ⟨1168,by decide +kernel,wit1168 h⟩
+    · exact ⟨7790,by unfold Eligible; decide +kernel,wit7790 h⟩
+    · exact ⟨6382,by unfold Eligible; decide +kernel,wit6382 h⟩
+    · exact ⟨794,by unfold Eligible; decide +kernel,wit794 h⟩
+    · exact ⟨2312,by unfold Eligible; decide +kernel,wit2312 h⟩
+    · exact ⟨134,by unfold Eligible; decide +kernel,wit134 h⟩
+    · exact ⟨5392,by unfold Eligible; decide +kernel,wit5392 h⟩
+    · exact ⟨8252,by unfold Eligible; decide +kernel,wit8252 h⟩
+    · exact ⟨310,by unfold Eligible; decide +kernel,wit310 h⟩
+    · exact ⟨596,by unfold Eligible; decide +kernel,wit596 h⟩
+    · exact ⟨2576,by unfold Eligible; decide +kernel,wit2576 h⟩
+    · exact ⟨1168,by unfold Eligible; decide +kernel,wit1168 h⟩
   · interval_cases y
-    · exact ⟨508,by decide +kernel,wit508 h⟩
-    · exact ⟨4952,by decide +kernel,wit4952 h⟩
-    · exact ⟨266,by decide +kernel,wit266 h⟩
-    · exact ⟨398,by decide +kernel,wit398 h⟩
-    · exact ⟨17008,by decide +kernel,wit17008 h⟩
-    · exact ⟨2158,by decide +kernel,wit2158 h⟩
-    · exact ⟨1762,by decide +kernel,wit1762 h⟩
-    · exact ⟨244,by decide +kernel,wit244 h⟩
-    · exact ⟨4292,by decide +kernel,wit4292 h⟩
-    · exact ⟨772,by decide +kernel,wit772 h⟩
-    · exact ⟨1432,by decide +kernel,wit1432 h⟩
+    · exact ⟨508,by unfold Eligible; decide +kernel,wit508 h⟩
+    · exact ⟨4952,by unfold Eligible; decide +kernel,wit4952 h⟩
+    · exact ⟨266,by unfold Eligible; decide +kernel,wit266 h⟩
+    · exact ⟨398,by unfold Eligible; decide +kernel,wit398 h⟩
+    · exact ⟨17008,by unfold Eligible; decide +kernel,wit17008 h⟩
+    · exact ⟨2158,by unfold Eligible; decide +kernel,wit2158 h⟩
+    · exact ⟨1762,by unfold Eligible; decide +kernel,wit1762 h⟩
+    · exact ⟨244,by unfold Eligible; decide +kernel,wit244 h⟩
+    · exact ⟨4292,by unfold Eligible; decide +kernel,wit4292 h⟩
+    · exact ⟨772,by unfold Eligible; decide +kernel,wit772 h⟩
+    · exact ⟨1432,by unfold Eligible; decide +kernel,wit1432 h⟩
   · interval_cases y
-    · exact ⟨1388,by decide +kernel,wit1388 h⟩
-    · exact ⟨838,by decide +kernel,wit838 h⟩
-    · exact ⟨4556,by decide +kernel,wit4556 h⟩
-    · exact ⟨1036,by decide +kernel,wit1036 h⟩
-    · exact ⟨13730,by decide +kernel,wit13730 h⟩
-    · exact ⟨3016,by decide +kernel,wit3016 h⟩
-    · exact ⟨3434,by decide +kernel,wit3434 h⟩
-    · exact ⟨11068,by decide +kernel,wit11068 h⟩
-    · exact ⟨332,by decide +kernel,wit332 h⟩
-    · exact ⟨1696,by decide +kernel,wit1696 h⟩
-    · exact ⟨5876,by decide +kernel,wit5876 h⟩
+    · exact ⟨1388,by unfold Eligible; decide +kernel,wit1388 h⟩
+    · exact ⟨838,by unfold Eligible; decide +kernel,wit838 h⟩
+    · exact ⟨4556,by unfold Eligible; decide +kernel,wit4556 h⟩
+    · exact ⟨1036,by unfold Eligible; decide +kernel,wit1036 h⟩
+    · exact ⟨13730,by unfold Eligible; decide +kernel,wit13730 h⟩
+    · exact ⟨3016,by unfold Eligible; decide +kernel,wit3016 h⟩
+    · exact ⟨3434,by unfold Eligible; decide +kernel,wit3434 h⟩
+    · exact ⟨11068,by unfold Eligible; decide +kernel,wit11068 h⟩
+    · exact ⟨332,by unfold Eligible; decide +kernel,wit332 h⟩
+    · exact ⟨1696,by unfold Eligible; decide +kernel,wit1696 h⟩
+    · exact ⟨5876,by unfold Eligible; decide +kernel,wit5876 h⟩
   · interval_cases y
-    · exact ⟨1454,by decide +kernel,wit1454 h⟩
-    · exact ⟨2378,by decide +kernel,wit2378 h⟩
-    · exact ⟨3698,by decide +kernel,wit3698 h⟩
-    · exact ⟨3874,by decide +kernel,wit3874 h⟩
-    · exact ⟨112,by decide +kernel,wit112 h⟩
-    · exact ⟨7900,by decide +kernel,wit7900 h⟩
-    · exact ⟨2620,by decide +kernel,wit2620 h⟩
-    · exact ⟨18856,by decide +kernel,full196 h⟩
-    · exact ⟨2224,by decide +kernel,wit2224 h⟩
-    · exact ⟨706,by decide +kernel,wit706 h⟩
-    · exact ⟨13642,by decide +kernel,wit13642 h⟩
+    · exact ⟨1454,by unfold Eligible; decide +kernel,wit1454 h⟩
+    · exact ⟨2378,by unfold Eligible; decide +kernel,wit2378 h⟩
+    · exact ⟨3698,by unfold Eligible; decide +kernel,wit3698 h⟩
+    · exact ⟨3874,by unfold Eligible; decide +kernel,wit3874 h⟩
+    · exact ⟨112,by unfold Eligible; decide +kernel,wit112 h⟩
+    · exact ⟨7900,by unfold Eligible; decide +kernel,wit7900 h⟩
+    · exact ⟨2620,by unfold Eligible; decide +kernel,wit2620 h⟩
+    · exact ⟨18856,by unfold Eligible; decide +kernel,full196 h⟩
+    · exact ⟨2224,by unfold Eligible; decide +kernel,wit2224 h⟩
+    · exact ⟨706,by unfold Eligible; decide +kernel,wit706 h⟩
+    · exact ⟨13642,by unfold Eligible; decide +kernel,wit13642 h⟩
 end FiroozCert.Full
