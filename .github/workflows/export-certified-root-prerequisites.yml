@@ -1,0 +1,353 @@
+name: Reuse the completed prime windows and decimal-count proofs in both roots
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/export-certified-root-prerequisites.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  published:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        label: [window, billion, ten-billion, hundred-billion, shared-pilot]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 39f87ea77202e1fb00dc91b7d023008ac6c5ed6e
+          path: history
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        working-directory: history
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Algebra.BigOperators.Group.List.Lemmas Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Count Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Factorization.Root Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.Nat.Squarefree Mathlib.Data.ZMod.Basic Mathlib.FieldTheory.Finite.Basic Mathlib.NumberTheory.ArithmeticFunction.Moebius Mathlib.NumberTheory.LucasPrimality Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.FinCases Mathlib.Tactic.IntervalCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - name: Replay and retain the complete Lean dependency closure
+        run: bash Research/prime_gaps_concatenation/kernel/replay_root_prerequisite.sh ${{ matrix.label }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-root-input-${{ matrix.label }}
+          path: ${{ runner.temp }}/${{ matrix.label }}.tgz
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+  trillion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: e5b4e71db54bbbbdb7966d96694fbd413e34b010
+          path: history
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        working-directory: history
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Algebra.BigOperators.Group.List.Lemmas Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Count Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Factorization.Root Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.Nat.Squarefree Mathlib.Data.ZMod.Basic Mathlib.FieldTheory.Finite.Basic Mathlib.NumberTheory.ArithmeticFunction.Moebius Mathlib.NumberTheory.LucasPrimality Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.FinCases Mathlib.Tactic.IntervalCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: trace12-e5b4e71db54bbbbdb7966d96694fbd413e34b010-base
+          path: ${{ runner.temp }}/trace-base.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: trace12-e5b4e71db54bbbbdb7966d96694fbd413e34b010-part-0
+          path: ${{ runner.temp }}/trace-0.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: trace12-e5b4e71db54bbbbdb7966d96694fbd413e34b010-part-1
+          path: ${{ runner.temp }}/trace-1.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: trace12-e5b4e71db54bbbbdb7966d96694fbd413e34b010-part-2
+          path: ${{ runner.temp }}/trace-2.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: trace12-e5b4e71db54bbbbdb7966d96694fbd413e34b010-part-3
+          path: ${{ runner.temp }}/trace-3.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: trace12-e5b4e71db54bbbbdb7966d96694fbd413e34b010-part-4
+          path: ${{ runner.temp }}/trace-4.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: trace12-e5b4e71db54bbbbdb7966d96694fbd413e34b010-part-5
+          path: ${{ runner.temp }}/trace-5.tgz
+          fail-on-cache-miss: true
+      - name: Replay and retain the complete Lean dependency closure
+        run: bash Research/prime_gaps_concatenation/kernel/replay_root_prerequisite.sh trillion
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-root-input-trillion
+          path: ${{ runner.temp }}/trillion.tgz
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+  ten_trillion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 4b0b5c29d2aaee718ed2a67817116ca4948a104c
+          path: history
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        working-directory: history
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Algebra.BigOperators.Group.List.Lemmas Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Count Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Factorization.Root Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.Nat.Squarefree Mathlib.Data.ZMod.Basic Mathlib.FieldTheory.Finite.Basic Mathlib.NumberTheory.ArithmeticFunction.Moebius Mathlib.NumberTheory.LucasPrimality Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.FinCases Mathlib.Tactic.IntervalCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-base
+          path: ${{ runner.temp }}/linked-base.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-0
+          path: ${{ runner.temp }}/linked-0-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-1
+          path: ${{ runner.temp }}/linked-1-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-2
+          path: ${{ runner.temp }}/linked-2-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-3
+          path: ${{ runner.temp }}/linked-3-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-4
+          path: ${{ runner.temp }}/linked-4-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-5
+          path: ${{ runner.temp }}/linked-5-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-6
+          path: ${{ runner.temp }}/linked-6-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-7
+          path: ${{ runner.temp }}/linked-7-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-8
+          path: ${{ runner.temp }}/linked-8-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-9
+          path: ${{ runner.temp }}/linked-9-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-10
+          path: ${{ runner.temp }}/linked-10-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-11
+          path: ${{ runner.temp }}/linked-11-checked.tgz
+          fail-on-cache-miss: true
+      - name: Replay and retain the complete Lean dependency closure
+        run: bash Research/prime_gaps_concatenation/kernel/replay_root_prerequisite.sh ten-trillion
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-root-input-ten-trillion
+          path: ${{ runner.temp }}/ten-trillion.tgz
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: accab7b28944bb8bcaf028c82ab0b550478e8402
+          path: history
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        working-directory: history
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Algebra.BigOperators.Group.List.Lemmas Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Count Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Factorization.Root Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.Nat.Squarefree Mathlib.Data.ZMod.Basic Mathlib.FieldTheory.Finite.Basic Mathlib.NumberTheory.ArithmeticFunction.Moebius Mathlib.NumberTheory.LucasPrimality Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.FinCases Mathlib.Tactic.IntervalCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-common-modules
+          path: ${{ runner.temp }}/base
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-checked-gate
+          path: ${{ runner.temp }}/gate
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: exact-higher-power-corrections
+          path: ${{ runner.temp }}/powers
+          run-id: 46727321612
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-0
+          path: ${{ runner.temp }}/all/parity-part-0
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-1
+          path: ${{ runner.temp }}/all/parity-part-1
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-2
+          path: ${{ runner.temp }}/all/parity-part-2
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-3
+          path: ${{ runner.temp }}/all/parity-part-3
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-4
+          path: ${{ runner.temp }}/all/parity-part-4
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-5
+          path: ${{ runner.temp }}/all/parity-part-5
+          run-id: 46735665253
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-6
+          path: ${{ runner.temp }}/all/parity-part-6
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-7
+          path: ${{ runner.temp }}/all/parity-part-7
+          run-id: 46735665253
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-8
+          path: ${{ runner.temp }}/all/parity-part-8
+          run-id: 46735665253
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-9
+          path: ${{ runner.temp }}/all/parity-part-9
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-10
+          path: ${{ runner.temp }}/all/parity-part-10
+          run-id: 46737837348
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-11
+          path: ${{ runner.temp }}/all/parity-part-11
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-12
+          path: ${{ runner.temp }}/all/parity-part-12
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-13
+          path: ${{ runner.temp }}/all/parity-part-13
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-14
+          path: ${{ runner.temp }}/all/parity-part-14
+          run-id: 46741038521
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-15
+          path: ${{ runner.temp }}/all/parity-part-15
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - name: Replay and retain the complete Lean dependency closure
+        run: bash Research/prime_gaps_concatenation/kernel/replay_root_prerequisite.sh parity
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-root-input-parity
+          path: ${{ runner.temp }}/parity.tgz
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
