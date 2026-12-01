@@ -37,3 +37,7 @@ $$D(y)-D(z)\ge (L-(22/20)V/2)x/\log x\ge Bx/(7\log x)\ge P(x)/7.$$
 For $x<2^{22}$ the exact sieve supplies 532 intervals $[l,h]$ and witnesses $z\ge\lfloor h/2\rfloor$. On each interval the verifier bounds $D(y)$ below by $P(l)-P(\lfloor h/2\rfloor)$. This lower bound covers every demand $D(z)+\lfloor P(h)/7\rfloor$ accumulated through that interval. Later intervals preserve all earlier demands. The largest demand is 115864. Beyond $2^{22}$ the analytic lower bound gives $D(y)\ge127466$. This proves the required inequality for every pair $x\le y$.
 
 Run `python3 verify.py` to check the integer inequalities, rational constants, sieve and finite cover.
+
+## Lean verification
+
+The standalone Lean file proves the registered inequality for every positive index. The upstream checker accepted the file and audited the axioms of the full theorem. [Signed proof](oeis-a192820.lean) · [Checker verdict](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46571108995)

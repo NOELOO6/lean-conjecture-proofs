@@ -1043,5 +1043,12 @@
     "proof": "https://github.com/NOELOO6/lean-conjecture-proofs/blob/3994c168d4565bc569a846101f5121219b1da69a/Research/dyadic_primes/oeis-a185007.lean",
     "proofBlob": "3ebaff184e395c0e75a60d6739fd8d459da44323",
     "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46558501374"
+  },
+  {
+    "id": "oeis-a192820",
+    "parentBlob": "a4d464f475d28535b70442c232ab388352a9cc6f",
+    "proof": "https://github.com/NOELOO6/lean-conjecture-proofs/blob/adff4c590a943ef293b07910df831760d7c4e281/Research/derived_ramanujan/oeis-a192820.lean",
+    "proofBlob": "ff5fd10f60969e8c5a5a2a3eefaa845afa9e2288",
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46571108995"
   }
 ]

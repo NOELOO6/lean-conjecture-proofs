@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **229 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **230 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 LeftToSolve tracks first-solve credit and pull requests separately. The submission index links every numbered entry to its published result, registry status and available proof PR. [Submission index](LEFTTOSOLVE.md)
 
@@ -235,6 +235,7 @@ LeftToSolve tracks first-solve credit and pull requests separately. The submissi
 | #227 | A185005 · Ramanujan primes congruent to 2 modulo 3 | Number theory | Full threshold bound | [Proof and certificates](Research/dyadic_primes/README.md) |
 | #228 | A185006 · Ramanujan primes congruent to 1 modulo 4 | Number theory | Full threshold bound | [Proof and certificates](Research/dyadic_primes/README.md) |
 | #229 | A185007 · Ramanujan primes congruent to 3 modulo 4 | Number theory | Full threshold bound | [Proof and certificates](Research/dyadic_primes/README.md) |
+| #230 | A192820 · Noe’s second-order Ramanujan prime bound | Number theory | Full bound at every positive index | [Proof and certificates](Research/derived_ramanujan/README.md) |
 
 ## Mathematical fields
 
@@ -242,7 +243,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 
 | Mathematical field | Problems |
 | --- | ---: |
-| Number theory | 69 |
+| Number theory | 70 |
 | Enumerative combinatorics | 74 |
 | Graph theory | 17 |
 | Discrete geometry | 13 |

@@ -2,6 +2,8 @@
 
 ## 1 December
 
+Noe’s bound on second-order Ramanujan primes, A192820, has a complete checked Lean proof. The mathematical write-up credits @diptobiswas’s earlier proof and reduction. [Signed proof](Research/derived_ramanujan/oeis-a192820.lean) · [Verification run](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46571108995)
+
 The verified standalone proof of A180493 was filed in the registry. [Proof PR #164462](https://github.com/lefttosolve2/open-math-agents/pull/164462)
 
 The full registered statements of A185004, A185005, A185006, and A185007 have each passed the upstream checker. [Four standalone proofs](Research/dyadic_primes/README.md) · [Verification run](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46558501374)
