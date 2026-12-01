@@ -21,100 +21,37 @@ private theorem bounded_prime_factor {p : ℕ} (hp : p.Prime) (l : List ℕ)
     rcases hp.dvd_mul.mp hd with hn|ht
     · obtain ⟨hl,hu⟩ := all n (by simp); exact (Nat.le_of_dvd hl hn).trans hu
     · exact ih (fun q hq => all q (by simp [hq])) ht
-private def catches (p : ℕ) := decide (p.Prime → p ∣ wheel)
-private theorem cover0 : rows catches 0 80 := by decide +kernel
-private theorem cover80 : rows catches 80 80 := by decide +kernel
-private theorem cover160 : rows catches 160 80 := by decide +kernel
-private theorem cover240 : rows catches 240 80 := by decide +kernel
-private theorem cover320 : rows catches 320 80 := by decide +kernel
-private theorem cover400 : rows catches 400 80 := by decide +kernel
-private theorem cover480 : rows catches 480 80 := by decide +kernel
-private theorem cover560 : rows catches 560 80 := by decide +kernel
-private theorem cover640 : rows catches 640 80 := by decide +kernel
-private theorem cover720 : rows catches 720 80 := by decide +kernel
-private theorem cover800 : rows catches 800 80 := by decide +kernel
-private theorem cover880 : rows catches 880 80 := by decide +kernel
-private theorem cover960 : rows catches 960 80 := by decide +kernel
-private theorem cover1040 : rows catches 1040 80 := by decide +kernel
-private theorem cover1120 : rows catches 1120 80 := by decide +kernel
-private theorem cover1200 : rows catches 1200 80 := by decide +kernel
-private theorem cover1280 : rows catches 1280 80 := by decide +kernel
-private theorem cover1360 : rows catches 1360 80 := by decide +kernel
-private theorem cover1440 : rows catches 1440 80 := by decide +kernel
-private theorem cover1520 : rows catches 1520 80 := by decide +kernel
-private theorem cover1600 : rows catches 1600 80 := by decide +kernel
-private theorem cover1680 : rows catches 1680 80 := by decide +kernel
-private theorem cover1760 : rows catches 1760 80 := by decide +kernel
-private theorem cover1840 : rows catches 1840 80 := by decide +kernel
-private theorem cover1920 : rows catches 1920 80 := by decide +kernel
-private theorem cover2000 : rows catches 2000 49 := by decide +kernel
+private def covers (p : ℕ) := decide (p ≤ 1 ∨ 1 < p.gcd wheel)
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
+private theorem small_factors : rows covers 0 2049 := by decide +kernel
 
 theorem divides_wheel {p : ℕ} (h : p.Prime) : p ∣ wheel ↔ p ≤ 2048 := by
   constructor
   · intro hd; rw [wheel_factors] at hd
     exact bounded_prime_factor h factors (fun n hn => of_decide_eq_true (List.all_eq_true.mp factors_valid n hn)) hd
   · intro hp
-    have c : catches p := by
-      by_cases h0 : p < 80
-      · exact rows_sound cover0 (by omega) (by omega)
-      by_cases h80 : p < 160
-      · exact rows_sound cover80 (by omega) (by omega)
-      by_cases h160 : p < 240
-      · exact rows_sound cover160 (by omega) (by omega)
-      by_cases h240 : p < 320
-      · exact rows_sound cover240 (by omega) (by omega)
-      by_cases h320 : p < 400
-      · exact rows_sound cover320 (by omega) (by omega)
-      by_cases h400 : p < 480
-      · exact rows_sound cover400 (by omega) (by omega)
-      by_cases h480 : p < 560
-      · exact rows_sound cover480 (by omega) (by omega)
-      by_cases h560 : p < 640
-      · exact rows_sound cover560 (by omega) (by omega)
-      by_cases h640 : p < 720
-      · exact rows_sound cover640 (by omega) (by omega)
-      by_cases h720 : p < 800
-      · exact rows_sound cover720 (by omega) (by omega)
-      by_cases h800 : p < 880
-      · exact rows_sound cover800 (by omega) (by omega)
-      by_cases h880 : p < 960
-      · exact rows_sound cover880 (by omega) (by omega)
-      by_cases h960 : p < 1040
-      · exact rows_sound cover960 (by omega) (by omega)
-      by_cases h1040 : p < 1120
-      · exact rows_sound cover1040 (by omega) (by omega)
-      by_cases h1120 : p < 1200
-      · exact rows_sound cover1120 (by omega) (by omega)
-      by_cases h1200 : p < 1280
-      · exact rows_sound cover1200 (by omega) (by omega)
-      by_cases h1280 : p < 1360
-      · exact rows_sound cover1280 (by omega) (by omega)
-      by_cases h1360 : p < 1440
-      · exact rows_sound cover1360 (by omega) (by omega)
-      by_cases h1440 : p < 1520
-      · exact rows_sound cover1440 (by omega) (by omega)
-      by_cases h1520 : p < 1600
-      · exact rows_sound cover1520 (by omega) (by omega)
-      by_cases h1600 : p < 1680
-      · exact rows_sound cover1600 (by omega) (by omega)
-      by_cases h1680 : p < 1760
-      · exact rows_sound cover1680 (by omega) (by omega)
-      by_cases h1760 : p < 1840
-      · exact rows_sound cover1760 (by omega) (by omega)
-      by_cases h1840 : p < 1920
-      · exact rows_sound cover1840 (by omega) (by omega)
-      by_cases h1920 : p < 2000
-      · exact rows_sound cover1920 (by omega) (by omega)
-      exact rows_sound cover2000 (by omega) (by omega)
-    exact of_decide_eq_true c h
+    have H := of_decide_eq_true (show covers p from rows_sound small_factors (Nat.zero_le p) (by omega))
+    change p ≤ 1 ∨ 1 < p.gcd wheel at H
+    rcases H with small|large
+    · exact (h.one_lt.not_ge small).elim
+    by_contra hn
+    have cop := h.coprime_iff_not_dvd.mpr hn
+    rw [cop.gcd_eq_one] at large; omega
+
+private theorem wheel_small : 9699690 ∣ wheel := by decide +kernel
 
 def test (n : ℕ) : Bool :=
-  if n≤2048 then decide n.Prime else decide (Nat.gcd n wheel=1)
+  if n≤2048 then decide n.Prime else decide (Nat.gcd n 9699690=1) && decide (Nat.gcd n wheel=1)
 
 theorem test_spec {n : ℕ} (h : n≤4194304) : test n ↔ n.Prime := by
   by_cases hn : n≤2048
   · simp [test,hn]
-  simp only [test,if_neg hn,decide_eq_true_eq]
+  simp only [test,if_neg hn,Bool.and_eq_true_iff,decide_eq_true_eq]
+  have redundant : n.gcd 9699690=1 ∧ n.gcd wheel=1 ↔ n.gcd wheel=1 :=
+    ⟨And.right, fun h => ⟨(show n.Coprime wheel from h).coprime_dvd_right wheel_small,h⟩⟩
+  rw [redundant]
   change n.Coprime wheel ↔ n.Prime
   constructor
   · intro hc

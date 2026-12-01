@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lane: ["Weights LowerData LowerFast", "Weights UpperData UpperFast"]
+        lane: ["Weights PrimeRow FiniteCount NoeStatement Threshold FiniteCover CountData CoverData", "ProgressionAnalysis FactorialLog Weights Linear UpperForm LowerData UpperData Both NoeStatement Threshold Transfer PrimeMass SharpPsi End"]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -22,7 +22,7 @@ jobs:
           sh /tmp/install-elan.sh -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch compiled dependencies
-        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.List.Basic Mathlib.Data.Rat.BigOperators Mathlib.Tactic.Linarith
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.List.Basic Mathlib.Algebra.Order.Floor.Semifield Mathlib.Analysis.Complex.ExponentialBounds Mathlib.Analysis.SpecialFunctions.Log.Basic Mathlib.Data.Nat.Choose.Bounds Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Rat.BigOperators Mathlib.Data.Rat.Cast.Order Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt Mathlib.NumberTheory.Chebyshev Mathlib.NumberTheory.PrimeCounting Mathlib.Order.Interval.Finset.Nat Mathlib.Order.Lattice.Nat Mathlib.Tactic.FieldSimp Mathlib.Tactic.GCongr Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity
       - name: Verify the selected Lean modules
         env:
           MODULES: ${{ matrix.lane }}
