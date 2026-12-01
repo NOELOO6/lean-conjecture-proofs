@@ -1,0 +1,2124 @@
+{
+ "3267e85fe3207804dfac46a5b73d2dd1a5a4c81b": {
+  "AssembleCount.lean": [
+   "../../../../AssembleCount.lean",
+   "431ab8466b09f1930164cd0b9bd5e0017ef18839"
+  ],
+  "Bands.lean": [
+   "../../../../Bands.lean",
+   "dcdcb9a4ce022b558c3f96a91a6e6a03bcc0b304"
+  ],
+  "BigBuffers.lean": [
+   "../../../../BigBuffers.lean",
+   "21929228d167c73ba6a8ecd0e0098ccec6420bed"
+  ],
+  "Boundary.lean": [
+   "../../../../Boundary.lean",
+   "07b14e0a7cb01e566db686a7cd1fd5073ae3865e"
+  ],
+  "ByteStages.lean": [
+   "../../../../ByteStages.lean",
+   "e103339aad1b539850a28b9666bc94173e97ad65"
+  ],
+  "CacheLoss.lean": [
+   "../../../../CacheLoss.lean",
+   "57e07b10c8fd787dc29d1ef6afe8fb5ffb2158f6"
+  ],
+  "Cached.lean": [
+   "../../../../Cached.lean",
+   "2607bd2627366576190266bb6ee49ac6d13ea404"
+  ],
+  "CheckedLeaves.lean": [
+   "../../../../CheckedLeaves.lean",
+   "65a9cfdec4b0e9a6c08cbaa6a09f0692b954e27d"
+  ],
+  "ClippedHeights.lean": [
+   "../../../../ClippedHeights.lean",
+   "41a6e297aa30f14f936b7f5c33040b768bdb4d8e"
+  ],
+  "ClippedRow.lean": [
+   "../../../../ClippedRow.lean",
+   "a69e8824078da34f75effa487555585f43a9fcfc"
+  ],
+  "ClippedSlice.lean": [
+   "../../../../ClippedSlice.lean",
+   "bc25721dc1d6455f982411ced50c6c9d22b631e8"
+  ],
+  "ClippedSweep.lean": [
+   "../../../../ClippedSweep.lean",
+   "6443519c9bedcb7bbbff1dd1bbf1ed7569e5c3c0"
+  ],
+  "ClusterHint.lean": [
+   "../../../../ClusterHint.lean",
+   "b2296fa5683375aebb6aa4644ed9b2096bd0e21b"
+  ],
+  "ClusteredSlices.lean": [
+   "../../../../ClusteredSlices.lean",
+   "e1c49dcdbfc712623bbd25a4323c67b8fa44d136"
+  ],
+  "CompactRanks.lean": [
+   "../../../../CompactRanks.lean",
+   "8ac0b643bc77128773b27c0f1cdacb915e4ad255"
+  ],
+  "CrossPairs.lean": [
+   "../../../../CrossPairs.lean",
+   "3102f47a78e3b7a88dc6f39f460338fa123b0d22"
+  ],
+  "CubicSurvivors.lean": [
+   "../../../../CubicSurvivors.lean",
+   "1deb0f63a58cc95b8a0b09a4f47b7c20bf815fe8"
+  ],
+  "DagCount.lean": [
+   "../../../../DagCount.lean",
+   "ea1f7f9ce9f5179f26d7d6a8c57b8608b46d2b7c"
+  ],
+  "DagPackets.lean": [
+   "../../../../DagPackets.lean",
+   "421c84d130fc2576df919de37e2837720a664a20"
+  ],
+  "DecadeTable.lean": [
+   "../../../../DecadeTable.lean",
+   "dcfc311b5b372f2f3bafba9a82cd66d47378fd62"
+  ],
+  "DensePrimeRanks.lean": [
+   "../../../../DensePrimeRanks.lean",
+   "cce40533f323b459571e9ddc65b804bb78eb3483"
+  ],
+  "FactorBits.lean": [
+   "../../../../FactorBits.lean",
+   "3d52e5b371ea67b021f93266446832ef6c9a5055"
+  ],
+  "FactorOracle.lean": [
+   "../../../../FactorOracle.lean",
+   "2865a9e8ab62dd97c0a3b5f769d03628714a37b0"
+  ],
+  "FastLevels.lean": [
+   "../../../../FastLevels.lean",
+   "9f9d3f6d7ae313dac0a3bd837bcdba1f0dff4b16"
+  ],
+  "FastPop.lean": [
+   "../../../../FastPop.lean",
+   "2797b3ee4b0f64ccf058dbc58351c125fc6d05a6"
+  ],
+  "FixedWheel.lean": [
+   "../../../../FixedWheel.lean",
+   "5225cd8e6a0be19a109c1e01c5bc398fe8627d63"
+  ],
+  "FlatGlobal.lean": [
+   "../../../../FlatGlobal.lean",
+   "2b4ec2ce49468ebe92fe3c3a4568c7eaad47a570"
+  ],
+  "FlatRank.lean": [
+   "../../../../FlatRank.lean",
+   "81138e0133aaad575eba4117f9e4b7c23eb9a9e0"
+  ],
+  "Frozen.lean": [
+   "../../../../Frozen.lean",
+   "4f7207639866ccc1f3f495d7f398345aca73b1e5"
+  ],
+  "GroupedPairs.lean": [
+   "../../../../GroupedPairs.lean",
+   "01ad98f6c78d7834f95cc570666cb829fcb5bb6b"
+  ],
+  "HighPairs.lean": [
+   "../../../../HighPairs.lean",
+   "e4fec895d4735a2774d19f4f03bc4f9aeba80a79"
+  ],
+  "HintRoot.lean": [
+   "../../../../HintRoot.lean",
+   "bf1253fb58ac10abf57d71fd20a241c71105a0e1"
+  ],
+  "HintedTrace.lean": [
+   "../../../../HintedTrace.lean",
+   "f8f98ba5a620af119ddc953734f1879339b622a4"
+  ],
+  "HyperbolaRow.lean": [
+   "../../../../HyperbolaRow.lean",
+   "64b764d4732a85b97e88cb8e157c28d3ff1bc3a3"
+  ],
+  "HyperbolaSlice.lean": [
+   "../../../../HyperbolaSlice.lean",
+   "9dbd1a7be45b2d4a64b48c265a8b4cb213cf9aa1"
+  ],
+  "IndexWalk.lean": [
+   "../../../../IndexWalk.lean",
+   "a2f0d42a366e9efe41eab7f3bd44753640f5c113"
+  ],
+  "IndexedLeaves.lean": [
+   "../../../../IndexedLeaves.lean",
+   "75e10db952ef686d88f8ddf3b3d4b355e8d03bb9"
+  ],
+  "JumpTrace.lean": [
+   "../../../../JumpTrace.lean",
+   "9b7d169059ab54701f71dd034551e1b3110cd50e"
+  ],
+  "LayerEvaluator.lean": [
+   "../../../../LayerEvaluator.lean",
+   "97b35f59412c9bc9c7ee68b10cee1c032b345367"
+  ],
+  "LayerTotals.lean": [
+   "../../../../LayerTotals.lean",
+   "33d63623b6e92ba144bf45793d12a25870f78cb8"
+  ],
+  "LazyRow.lean": [
+   "../../../../LazyRow.lean",
+   "b651f58f4f5c2a1065227ba07ccc11affac0ce45"
+  ],
+  "Leaves.lean": [
+   "../../../../Leaves.lean",
+   "0b8663ebeea748447996c055bc901919a97f7609"
+  ],
+  "Legendre.lean": [
+   "../../../../Legendre.lean",
+   "c12e75e004c8354b107f7be54557a5e30a37dc34"
+  ],
+  "ListedQueries.lean": [
+   "../../../../ListedQueries.lean",
+   "76a1bd6282af88aeb22129d7036932048e4ea840"
+  ],
+  "Losses.lean": [
+   "../../../../Losses.lean",
+   "2e12992b7906851b2a3bfb67880a08aed5459ed7"
+  ],
+  "Meissel.lean": [
+   "../../../../Meissel.lean",
+   "892a0b8b77a9c822c311171fffb97512e0d22b67"
+  ],
+  "MeisselCounter.lean": [
+   "../../../../MeisselCounter.lean",
+   "af6577ae142f609ac628580d8b04567cc6e52e64"
+  ],
+  "MobiusLeaves.lean": [
+   "../../../../MobiusLeaves.lean",
+   "ab043e837574c1ee2a7e29edeb51a0d26f1f12a0"
+  ],
+  "NumericLayers.lean": [
+   "../../../../NumericLayers.lean",
+   "4c5e7f05036bc436cebf6e95c19b6ad88cd53ed7"
+  ],
+  "Obstruction.lean": [
+   "../../../../Obstruction.lean",
+   "1fd69d9be7d8d569c57f79505e15942c01e1f2ee"
+  ],
+  "Oracle.lean": [
+   "../../../../Oracle.lean",
+   "a20b7e489229c69e7a3cf9b6d9d001b825cbf8a1"
+  ],
+  "PackedPrefixes.lean": [
+   "../../../../PackedPrefixes.lean",
+   "f2c41da64991cb44597cd431dc687c41ef90796e"
+  ],
+  "PackedRange.lean": [
+   "../../../../PackedRange.lean",
+   "9357209f330da048f9fe421a261413199cfe54a7"
+  ],
+  "PackedRank.lean": [
+   "../../../../PackedRank.lean",
+   "592bf64a5ec30d07410ea9958ee4cacbdec71569"
+  ],
+  "PairSuffix.lean": [
+   "../../../../PairSuffix.lean",
+   "a82e8f06966c6202efb777d49ee7da2fcd98ca77"
+  ],
+  "Pairs.lean": [
+   "../../../../Pairs.lean",
+   "7ccdf4e2acd7c960e4f433ab5361aed339ffbeec"
+  ],
+  "PartialPanels.lean": [
+   "../../../../PartialPanels.lean",
+   "663a81e538e06639afaebe1fbebbfacd8b7031ec"
+  ],
+  "Phi.lean": [
+   "../../../../Phi.lean",
+   "43314221446ac9f896e0f8fd0c332217f31eb25b"
+  ],
+  "PhiDag.lean": [
+   "../../../../PhiDag.lean",
+   "1f4ec7878fdf5abebeabf6af6dd80439e3ab6e14"
+  ],
+  "PhiWheel.lean": [
+   "../../../../PhiWheel.lean",
+   "dc8281f7b14b93173bb7d99c1e60a376fc8c2725"
+  ],
+  "PopTotal.lean": [
+   "../../../../PopTotal.lean",
+   "4a6d2772fcd1906107346b4f3babe4c923e8894b"
+  ],
+  "PrimeBits.lean": [
+   "../../../../PrimeBits.lean",
+   "6f7cd812a3dac46d96093a6e8c77586e3f0fb3f8"
+  ],
+  "PrimeFlagRange.lean": [
+   "../../../12/source/PrimeFlagRange.lean",
+   "ac2df2adc94bef98ed1f4102231744db50035399"
+  ],
+  "PrimeHyperbola.lean": [
+   "../../../../PrimeHyperbola.lean",
+   "4de49c32355e3dfb3b85cfae7150155ae939f4bc"
+  ],
+  "PrimeLists.lean": [
+   "../../../../PrimeLists.lean",
+   "dbb78b3cd217bed8262828e0a1d42a70f5512783"
+  ],
+  "PrimeLoss.lean": [
+   "../../../../PrimeLoss.lean",
+   "5339f2cddbf10834f08990404179c04044f8fc5e"
+  ],
+  "PrimePanels.lean": [
+   "../../../../PrimePanels.lean",
+   "21b6ff1330083ce72716cfc85699e283613f25c5"
+  ],
+  "PrimeRowLoss.lean": [
+   "../../../high-ranks/source/76a0d218cdcd/PrimeRowLoss.lean",
+   "76a0d218cdcdecbfba598c9852c0d17da168ba9e"
+  ],
+  "PrimeSegment.lean": [
+   "../../../../PrimeSegment.lean",
+   "3a34b4ef8fc0e601404ed5dd18cd11bbfb9edcab"
+  ],
+  "PrimeSlices.lean": [
+   "../../../../PrimeSlices.lean",
+   "f8951ccb5a3cefed2031de40192d5ae78ac4a8aa"
+  ],
+  "PrimeStart.lean": [
+   "../../../../PrimeStart.lean",
+   "959a0d5e249397690869b809796e33e2ce28fe85"
+  ],
+  "RangeOracle.lean": [
+   "../../../../RangeOracle.lean",
+   "a675bd7b208217df5a4906305629cd7eee5ca2f6"
+  ],
+  "RankTree.lean": [
+   "../../../../RankTree.lean",
+   "d8af51d489eeb92103550a1b4032e042785b6309"
+  ],
+  "RootBound.lean": [
+   "../../../../RootBound.lean",
+   "f92ced72dac9da178c7efb7ba002721bff84a843"
+  ],
+  "RoughBlocks.lean": [
+   "../../../../RoughBlocks.lean",
+   "bec32cae2fd728c8aad26ee4bc8944f0273f08af"
+  ],
+  "RoughGrid.lean": [
+   "../../../../RoughGrid.lean",
+   "3f7df3c1bda045a5fd87190734b09a10d7922ed8"
+  ],
+  "RoughRanges.lean": [
+   "../../../../RoughRanges.lean",
+   "a3d8b3604c4e7f263ab61d680a26d3d93dc44314"
+  ],
+  "RoughRank.lean": [
+   "../../../../RoughRank.lean",
+   "4e26b1efb45dc69fc85ba88c555d0ecb002df26f"
+  ],
+  "RoughTable.lean": [
+   "../../../../RoughTable.lean",
+   "a32c659146853432a63bdebdfd8a8fdddee2e4be"
+  ],
+  "RoughWheel.lean": [
+   "../../../../RoughWheel.lean",
+   "831063dc885225b236eabe1cbafdcd3fd3462bcb"
+  ],
+  "SegmentCounter.lean": [
+   "../../../../SegmentCounter.lean",
+   "623f6f1839099e3d79b7baa53ecda31041c18e73"
+  ],
+  "SegmentedRough.lean": [
+   "../../../../SegmentedRough.lean",
+   "2892edd426269ff8980bb68f7b02f796805b7787"
+  ],
+  "ShiftedStart.lean": [
+   "../../../../ShiftedStart.lean",
+   "cb797a701c3d97c5c56503d68a297242eb4c69a5"
+  ],
+  "SieveWindow.lean": [
+   "../../../../SieveWindow.lean",
+   "567d6a7e0c7935d24ddad074e530999459220f0b"
+  ],
+  "SmallCache.lean": [
+   "../../../../SmallCache.lean",
+   "9eefff257637a9cbb4aaaffb14f4bd3fad94b6e8"
+  ],
+  "SweepFamilies.lean": [
+   "../../../../SweepFamilies.lean",
+   "4632a946550d10518da9f64cf7c354d7e240f6ab"
+  ],
+  "SymmetricCount.lean": [
+   "../../../../SymmetricCount.lean",
+   "17405b70d4fa849b2e1b298bacf784fe2a588e29"
+  ],
+  "TraceAccess.lean": [
+   "../../../../TraceAccess.lean",
+   "8cab185a4cc8daf61ab87c64adec084e3620570f"
+  ],
+  "TriangleCounter.lean": [
+   "../../../../TriangleCounter.lean",
+   "1d7906b6d999f38792cfd3f012ee66bbffeff3ce"
+  ],
+  "Triangular.lean": [
+   "../../../../Triangular.lean",
+   "c5834867426742b5b27d342b404e158d36af79a7"
+  ],
+  "TrivialPairs.lean": [
+   "../../../../TrivialPairs.lean",
+   "24e24eca2842008f0686eef9b68caf7959ab5c06"
+  ],
+  "TrivialTail.lean": [
+   "../../../../TrivialTail.lean",
+   "8d9621a362f086d1821f52fa2c6ce8d3bdebc485"
+  ],
+  "Wheel13.lean": [
+   "../../../../Wheel13.lean",
+   "2a2c4c7906b549f013e9d09056962ed3bb5d6220"
+  ],
+  "WheelBits.lean": [
+   "../../../../WheelBits.lean",
+   "74d5b37eaba812b3e2e38a86b0ef6e2235111830"
+  ],
+  "WheelChain.lean": [
+   "../../../../WheelChain.lean",
+   "af0cd4341d9b93f357edbf1c9f9945eaad3ea8fd"
+  ],
+  "WheelIndex.lean": [
+   "../../../../WheelIndex.lean",
+   "61f98adb0ba06b26223c60da459364ac0dd43d8b"
+  ],
+  "WheelOracle.lean": [
+   "../../../../WheelOracle.lean",
+   "be57ecd4dc78365bf6740756d65d3cdeddde700b"
+  ],
+  "WheelPattern.lean": [
+   "../../../../WheelPattern.lean",
+   "631b7b33d1de595a3f6664cdabf2a611619d30ef"
+  ],
+  "WheelSweep.lean": [
+   "../../../../WheelSweep.lean",
+   "3e544bde38eb57d9e611446bdd738180d4e295af"
+  ],
+  "Wheels.lean": [
+   "../../../../Wheels.lean",
+   "be4e6fbe9d0341df6bfa64dc75ca0be0cec1ebae"
+  ],
+  "adaptive_forest.py": [
+   "../../../high-ranks/source/7b121f8801f7/adaptive_forest.py",
+   "7b121f8801f7a9333e3e3a4bb116c6fe4d9dc15b"
+  ],
+  "atlas_dag_prepare.sh": [
+   "../../../high-ranks/source/9de19cdc4244/atlas_dag_prepare.sh",
+   "9de19cdc42447b5665ac7715ede19b80f38ad41d"
+  ],
+  "endpoint_stage.sh": [
+   "../../../12/source/endpoint_stage.sh",
+   "389a28bfdbb6995e18f345ccd6439b10f7050851"
+  ],
+  "extended_start.sh": [
+   "../../../high-ranks/source/996085f8c4e2/extended_start.sh",
+   "996085f8c4e2b76d3c0ada364b59c49ad41ac445"
+  ],
+  "fast_hyper_stage.sh": [
+   "../../../high-ranks/source/318c4b2fc49b/fast_hyper_stage.sh",
+   "318c4b2fc49b111abe467de3b289216f7e0cb992"
+  ],
+  "forest_stage.sh": [
+   "../../../high-ranks/source/6d3c75cc3f94/forest_stage.sh",
+   "6d3c75cc3f941a7f850f1abb880f434cbf8d6a3d"
+  ],
+  "grid_extension_stage.sh": [
+   "../../../high-ranks/source/769d5636b0be/grid_extension_stage.sh",
+   "769d5636b0be5983f66d4aeec9ce806323638123"
+  ],
+  "grid_stage.sh": [
+   "../../../high-ranks/source/4a1ce8a58052/grid_stage.sh",
+   "4a1ce8a58052953c1231052b2ea1985895784e30"
+  ],
+  "high_anchors.sh": [
+   "../../../12/source/high_anchors.sh",
+   "d421f77aeec63f1bc13e71962008f221a759bbdd"
+  ],
+  "high_hyper_stage.sh": [
+   "../../../high-ranks/source/9fefca851f6a/high_hyper_stage.sh",
+   "9fefca851f6acb159dcff23648931c7f6c6cec6b"
+  ],
+  "high_shift_stage.sh": [
+   "../../../high-ranks/source/f04cd495bc26/high_shift_stage.sh",
+   "f04cd495bc26ab034e488b2ff5279cd9edbc87e8"
+  ],
+  "kernel_order.py": [
+   "../../../12/source/kernel_order.py",
+   "8c0c6d7e546936924f458c897e43dc048270d68d"
+  ],
+  "least_grid.cpp": [
+   "../../../high-ranks/source/fb4f76c5bf1b/least_grid.cpp",
+   "fb4f76c5bf1bc84c09a9674fe6e4c75b82b95551"
+  ],
+  "linked_dag_stage.sh": [
+   "source/9ac8f08f878b/linked_dag_stage.sh",
+   "9ac8f08f878b38eec268b1a899699f06efd1effb"
+  ],
+  "linked_trace.cpp": [
+   "source/b4e27f215b1b/linked_trace.cpp",
+   "b4e27f215b1ba645bdb44a3c9942f1e49aaa738b"
+  ],
+  "middle_row_stage.sh": [
+   "../../../high-ranks/source/e5f48a94d12b/middle_row_stage.sh",
+   "e5f48a94d12b616b36ce578c0e361113bf9cf483"
+  ],
+  "middle_sparse_stage.sh": [
+   "../../../12/source/middle_sparse_stage.sh",
+   "fd4e9eedae54f4e50a3bdd4e69d806abeaf49810"
+  ],
+  "middle_stage.sh": [
+   "../../../12/source/middle_stage.sh",
+   "b5f989566e0b0b7c50107a220cd392ef94f00e4e"
+  ],
+  "pair_dimensions.py": [
+   "../../../high-ranks/source/55a6ab64614d/pair_dimensions.py",
+   "55a6ab64614de59b9283beecf39ba412264a0085"
+  ],
+  "profile_forest.py": [
+   "../../../high-ranks/source/406409646ab1/profile_forest.py",
+   "406409646ab1e14ae2cdc588338310b4cabd2523"
+  ],
+  "render_anchors.py": [
+   "../../../12/source/render_anchors.py",
+   "4731ca982694c69a8318aa5e71aa6b770c4c317f"
+  ],
+  "render_atlas.py": [
+   "../../../high-ranks/source/bc3b5c2f84a1/render_atlas.py",
+   "bc3b5c2f84a1b941bc611abbba20f59d620206ca"
+  ],
+  "render_dag.py": [
+   "source/3273f90e1b90/render_dag.py",
+   "3273f90e1b90123262890c8eae185919807b6315"
+  ],
+  "render_dag_end.py": [
+   "../../../12/source/render_dag_end.py",
+   "4685db2786d545942529944a4c93884bbede4958"
+  ],
+  "render_dense.py": [
+   "../../../12/source/render_dense.py",
+   "3040893ca915e02015c8060c76a0c83890de30d7"
+  ],
+  "render_factor_table.py": [
+   "../../../12/source/render_factor_table.py",
+   "105990a80b7b227d335f39dd3a54d03884756890"
+  ],
+  "render_fast_dense.py": [
+   "../../../high-ranks/source/02647741cdb0/render_fast_dense.py",
+   "02647741cdb04255568fceade454e11285882e14"
+  ],
+  "render_flags.py": [
+   "../../../12/source/render_flags.py",
+   "cd3566d50c4a204438872b018ee29451c9638415"
+  ],
+  "render_forest.py": [
+   "source/401f4aef0334/render_forest.py",
+   "401f4aef03348ea8a539a0905a3a246341889bac"
+  ],
+  "render_frozen.py": [
+   "../../../11/render_frozen.py",
+   "646de94a11a526f323981788b74a51312b01b11e"
+  ],
+  "render_grid_blocks.py": [
+   "source/8d525fb5739f/render_grid_blocks.py",
+   "8d525fb5739fc61b36d0233012d5ff97add97785"
+  ],
+  "render_hyper_rows.py": [
+   "../../../high-ranks/source/836e04c9880e/render_hyper_rows.py",
+   "836e04c9880e710aae9627e129047a3566a6e2ce"
+  ],
+  "render_linked_trace.py": [
+   "../../../high-ranks/source/7184c71943d2/render_linked_trace.py",
+   "7184c71943d2d3766f787cb8843cd68322e7017e"
+  ],
+  "render_lmo.py": [
+   "../../../12/source/render_lmo.py",
+   "5a8b9414d1c94f52d1974ae83c068a88efde1f49"
+  ],
+  "render_middle_row.py": [
+   "../../../high-ranks/source/ff1255a1d15b/render_middle_row.py",
+   "ff1255a1d15b1565943fa1bb39782f58116c337c"
+  ],
+  "render_node_gaps.py": [
+   "../../../12/source/render_node_gaps.py",
+   "452fb5e24adf8387fb4aaa1181dc936982dabcfd"
+  ],
+  "render_prime_index.py": [
+   "../../../12/source/render_prime_index.py",
+   "b32d00ba77ca53a5385e01189068e0c5e4a30ad6"
+  ],
+  "render_ranges.py": [
+   "../../../11/render_ranges.py",
+   "70f02b4cba54c4b98bc68f1e04ff6382acd95bcb"
+  ],
+  "render_rough_ranges.py": [
+   "../../../11/render_rough_ranges.py",
+   "3c617d245867cddc44f195e99c9af96c2fce75dc"
+  ],
+  "render_rough_wheel.py": [
+   "../../../12/source/render_rough_wheel.py",
+   "c32a77e40038fcde75f8bb5d83d1de33838cf5ee"
+  ],
+  "render_shared_dag.py": [
+   "../../../12/source/render_shared_dag.py",
+   "8df1d72e5fc0c0f1f09a8e42df08d0ae9b945468"
+  ],
+  "render_shifted.py": [
+   "../../../high-ranks/source/6ca4f5f32b12/render_shifted.py",
+   "6ca4f5f32b12427977cbe13bf649d06ceb3bf638"
+  ],
+  "render_sparse_rough.py": [
+   "../../../12/source/render_sparse_rough.py",
+   "84f819d4e75e03edd5c9fb843d99b1f0f7c1d1ea"
+  ],
+  "render_wheel.py": [
+   "../../../12/source/render_wheel.py",
+   "b9aebd4bdd5b676fe8e5c4628fe20462f9dc8a08"
+  ],
+  "render_word.py": [
+   "../../../12/source/render_word.py",
+   "8fa06f6455ce684c409b4bd95f2b90a6416c866a"
+  ],
+  "replay_atlas_edges.py": [
+   "../../../high-ranks/source/1963b98a8714/replay_atlas_edges.py",
+   "1963b98a87146fa9c1d55bfca8be5dad50c46042"
+  ],
+  "shared_dag_stage.sh": [
+   "../../../12/source/shared_dag_stage.sh",
+   "f6c750b37d68397fd69abbe43aa69d9895520bfa"
+  ],
+  "upper_schedule.py": [
+   "../../../high-ranks/source/440a90f4beae/upper_schedule.py",
+   "440a90f4beae7040c72366f894d2c5297be23cbb"
+  ],
+  "upper_stage.sh": [
+   "../../../high-ranks/source/3b69630529e6/upper_stage.sh",
+   "3b69630529e6c8e80911e6b2b44b86e3887f1ac5"
+  ],
+  "wheel_hints.cpp": [
+   "../../../12/source/wheel_hints.cpp",
+   "bf9fed534c046586591c6da232079e53d12206a0"
+  ]
+ },
+ "3c925ea3a958e4ac54579616f6828e992b41a5a5": {
+  "AssembleCount.lean": [
+   "../../../../AssembleCount.lean",
+   "431ab8466b09f1930164cd0b9bd5e0017ef18839"
+  ],
+  "Bands.lean": [
+   "../../../../Bands.lean",
+   "dcdcb9a4ce022b558c3f96a91a6e6a03bcc0b304"
+  ],
+  "BigBuffers.lean": [
+   "../../../../BigBuffers.lean",
+   "21929228d167c73ba6a8ecd0e0098ccec6420bed"
+  ],
+  "Boundary.lean": [
+   "../../../../Boundary.lean",
+   "07b14e0a7cb01e566db686a7cd1fd5073ae3865e"
+  ],
+  "ByteStages.lean": [
+   "../../../../ByteStages.lean",
+   "e103339aad1b539850a28b9666bc94173e97ad65"
+  ],
+  "CacheLoss.lean": [
+   "../../../../CacheLoss.lean",
+   "57e07b10c8fd787dc29d1ef6afe8fb5ffb2158f6"
+  ],
+  "Cached.lean": [
+   "../../../../Cached.lean",
+   "2607bd2627366576190266bb6ee49ac6d13ea404"
+  ],
+  "CheckedLeaves.lean": [
+   "../../../../CheckedLeaves.lean",
+   "65a9cfdec4b0e9a6c08cbaa6a09f0692b954e27d"
+  ],
+  "ClippedHeights.lean": [
+   "../../../../ClippedHeights.lean",
+   "41a6e297aa30f14f936b7f5c33040b768bdb4d8e"
+  ],
+  "ClippedRow.lean": [
+   "../../../../ClippedRow.lean",
+   "a69e8824078da34f75effa487555585f43a9fcfc"
+  ],
+  "ClippedSlice.lean": [
+   "../../../../ClippedSlice.lean",
+   "bc25721dc1d6455f982411ced50c6c9d22b631e8"
+  ],
+  "ClippedSweep.lean": [
+   "../../../../ClippedSweep.lean",
+   "6443519c9bedcb7bbbff1dd1bbf1ed7569e5c3c0"
+  ],
+  "ClusterHint.lean": [
+   "../../../../ClusterHint.lean",
+   "b2296fa5683375aebb6aa4644ed9b2096bd0e21b"
+  ],
+  "ClusteredSlices.lean": [
+   "../../../../ClusteredSlices.lean",
+   "e1c49dcdbfc712623bbd25a4323c67b8fa44d136"
+  ],
+  "CompactRanks.lean": [
+   "../../../../CompactRanks.lean",
+   "8ac0b643bc77128773b27c0f1cdacb915e4ad255"
+  ],
+  "CrossPairs.lean": [
+   "../../../../CrossPairs.lean",
+   "3102f47a78e3b7a88dc6f39f460338fa123b0d22"
+  ],
+  "CubicJump.lean": [
+   "../../../../CubicJump.lean",
+   "e403428fbdfd0d46d88dde7cbb81720da808fd6c"
+  ],
+  "CubicSurvivors.lean": [
+   "../../../../CubicSurvivors.lean",
+   "1deb0f63a58cc95b8a0b09a4f47b7c20bf815fe8"
+  ],
+  "DagCount.lean": [
+   "../../../../DagCount.lean",
+   "ea1f7f9ce9f5179f26d7d6a8c57b8608b46d2b7c"
+  ],
+  "DagPackets.lean": [
+   "../../../../DagPackets.lean",
+   "421c84d130fc2576df919de37e2837720a664a20"
+  ],
+  "DecadeTable.lean": [
+   "../../../../DecadeTable.lean",
+   "dcfc311b5b372f2f3bafba9a82cd66d47378fd62"
+  ],
+  "DensePrimeRanks.lean": [
+   "../../../../DensePrimeRanks.lean",
+   "cce40533f323b459571e9ddc65b804bb78eb3483"
+  ],
+  "DirectBases.lean": [
+   "../../../../DirectBases.lean",
+   "6752e21c3c8495decbf29d3987a31a0f83c50c78"
+  ],
+  "DirectLoss.lean": [
+   "../../../../DirectLoss.lean",
+   "c22f53e5f97dc63bb9ba11f31f61921a285c5776"
+  ],
+  "FactorBits.lean": [
+   "../../../../FactorBits.lean",
+   "3d52e5b371ea67b021f93266446832ef6c9a5055"
+  ],
+  "FactorOracle.lean": [
+   "../../../../FactorOracle.lean",
+   "2865a9e8ab62dd97c0a3b5f769d03628714a37b0"
+  ],
+  "FastLevels.lean": [
+   "../../../../FastLevels.lean",
+   "9f9d3f6d7ae313dac0a3bd837bcdba1f0dff4b16"
+  ],
+  "FastPop.lean": [
+   "../../../../FastPop.lean",
+   "2797b3ee4b0f64ccf058dbc58351c125fc6d05a6"
+  ],
+  "FixedWheel.lean": [
+   "../../../../FixedWheel.lean",
+   "5225cd8e6a0be19a109c1e01c5bc398fe8627d63"
+  ],
+  "FlatGlobal.lean": [
+   "../../../../FlatGlobal.lean",
+   "2b4ec2ce49468ebe92fe3c3a4568c7eaad47a570"
+  ],
+  "FlatRank.lean": [
+   "../../../../FlatRank.lean",
+   "81138e0133aaad575eba4117f9e4b7c23eb9a9e0"
+  ],
+  "Frozen.lean": [
+   "../../../../Frozen.lean",
+   "4f7207639866ccc1f3f495d7f398345aca73b1e5"
+  ],
+  "GroupedPairs.lean": [
+   "../../../../GroupedPairs.lean",
+   "01ad98f6c78d7834f95cc570666cb829fcb5bb6b"
+  ],
+  "HighPairs.lean": [
+   "../../../../HighPairs.lean",
+   "e4fec895d4735a2774d19f4f03bc4f9aeba80a79"
+  ],
+  "HintRoot.lean": [
+   "../../../../HintRoot.lean",
+   "bf1253fb58ac10abf57d71fd20a241c71105a0e1"
+  ],
+  "HintedTrace.lean": [
+   "../../../../HintedTrace.lean",
+   "f8f98ba5a620af119ddc953734f1879339b622a4"
+  ],
+  "HyperbolaRow.lean": [
+   "../../../../HyperbolaRow.lean",
+   "64b764d4732a85b97e88cb8e157c28d3ff1bc3a3"
+  ],
+  "HyperbolaSlice.lean": [
+   "../../../../HyperbolaSlice.lean",
+   "9dbd1a7be45b2d4a64b48c265a8b4cb213cf9aa1"
+  ],
+  "IndexWalk.lean": [
+   "../../../../IndexWalk.lean",
+   "a2f0d42a366e9efe41eab7f3bd44753640f5c113"
+  ],
+  "IndexedLeaves.lean": [
+   "../../../../IndexedLeaves.lean",
+   "75e10db952ef686d88f8ddf3b3d4b355e8d03bb9"
+  ],
+  "JumpTrace.lean": [
+   "../../../../JumpTrace.lean",
+   "9b7d169059ab54701f71dd034551e1b3110cd50e"
+  ],
+  "LayerEvaluator.lean": [
+   "../../../../LayerEvaluator.lean",
+   "97b35f59412c9bc9c7ee68b10cee1c032b345367"
+  ],
+  "LayerTotals.lean": [
+   "../../../../LayerTotals.lean",
+   "33d63623b6e92ba144bf45793d12a25870f78cb8"
+  ],
+  "LazyRow.lean": [
+   "../../../../LazyRow.lean",
+   "b651f58f4f5c2a1065227ba07ccc11affac0ce45"
+  ],
+  "Leaves.lean": [
+   "../../../../Leaves.lean",
+   "0b8663ebeea748447996c055bc901919a97f7609"
+  ],
+  "Legendre.lean": [
+   "../../../../Legendre.lean",
+   "c12e75e004c8354b107f7be54557a5e30a37dc34"
+  ],
+  "ListedQueries.lean": [
+   "../../../../ListedQueries.lean",
+   "76a1bd6282af88aeb22129d7036932048e4ea840"
+  ],
+  "LossIntervals.lean": [
+   "../../../../LossIntervals.lean",
+   "1cbb9c98cd5a9a96e0aa6af41ad2577de03380ad"
+  ],
+  "Losses.lean": [
+   "../../../../Losses.lean",
+   "2e12992b7906851b2a3bfb67880a08aed5459ed7"
+  ],
+  "Meissel.lean": [
+   "../../../../Meissel.lean",
+   "892a0b8b77a9c822c311171fffb97512e0d22b67"
+  ],
+  "MeisselCounter.lean": [
+   "../../../../MeisselCounter.lean",
+   "af6577ae142f609ac628580d8b04567cc6e52e64"
+  ],
+  "MobiusLeaves.lean": [
+   "../../../../MobiusLeaves.lean",
+   "ab043e837574c1ee2a7e29edeb51a0d26f1f12a0"
+  ],
+  "NumericLayers.lean": [
+   "../../../../NumericLayers.lean",
+   "4c5e7f05036bc436cebf6e95c19b6ad88cd53ed7"
+  ],
+  "Obstruction.lean": [
+   "../../../../Obstruction.lean",
+   "1fd69d9be7d8d569c57f79505e15942c01e1f2ee"
+  ],
+  "Oracle.lean": [
+   "../../../../Oracle.lean",
+   "a20b7e489229c69e7a3cf9b6d9d001b825cbf8a1"
+  ],
+  "PackedPrefixes.lean": [
+   "../../../../PackedPrefixes.lean",
+   "f2c41da64991cb44597cd431dc687c41ef90796e"
+  ],
+  "PackedRange.lean": [
+   "../../../../PackedRange.lean",
+   "9357209f330da048f9fe421a261413199cfe54a7"
+  ],
+  "PackedRank.lean": [
+   "../../../../PackedRank.lean",
+   "592bf64a5ec30d07410ea9958ee4cacbdec71569"
+  ],
+  "PairSuffix.lean": [
+   "../../../../PairSuffix.lean",
+   "a82e8f06966c6202efb777d49ee7da2fcd98ca77"
+  ],
+  "Pairs.lean": [
+   "../../../../Pairs.lean",
+   "7ccdf4e2acd7c960e4f433ab5361aed339ffbeec"
+  ],
+  "PartialPanels.lean": [
+   "../../../../PartialPanels.lean",
+   "663a81e538e06639afaebe1fbebbfacd8b7031ec"
+  ],
+  "Phi.lean": [
+   "../../../../Phi.lean",
+   "43314221446ac9f896e0f8fd0c332217f31eb25b"
+  ],
+  "PhiDag.lean": [
+   "../../../../PhiDag.lean",
+   "1f4ec7878fdf5abebeabf6af6dd80439e3ab6e14"
+  ],
+  "PhiWheel.lean": [
+   "../../../../PhiWheel.lean",
+   "dc8281f7b14b93173bb7d99c1e60a376fc8c2725"
+  ],
+  "PopTotal.lean": [
+   "../../../../PopTotal.lean",
+   "4a6d2772fcd1906107346b4f3babe4c923e8894b"
+  ],
+  "PrimeBits.lean": [
+   "../../../../PrimeBits.lean",
+   "6f7cd812a3dac46d96093a6e8c77586e3f0fb3f8"
+  ],
+  "PrimeFlagRange.lean": [
+   "../../../12/source/PrimeFlagRange.lean",
+   "ac2df2adc94bef98ed1f4102231744db50035399"
+  ],
+  "PrimeHyperbola.lean": [
+   "../../../../PrimeHyperbola.lean",
+   "4de49c32355e3dfb3b85cfae7150155ae939f4bc"
+  ],
+  "PrimeLists.lean": [
+   "../../../../PrimeLists.lean",
+   "dbb78b3cd217bed8262828e0a1d42a70f5512783"
+  ],
+  "PrimeLoss.lean": [
+   "../../../../PrimeLoss.lean",
+   "5339f2cddbf10834f08990404179c04044f8fc5e"
+  ],
+  "PrimePanels.lean": [
+   "../../../../PrimePanels.lean",
+   "21b6ff1330083ce72716cfc85699e283613f25c5"
+  ],
+  "PrimeRowLoss.lean": [
+   "../../../high-ranks/source/76a0d218cdcd/PrimeRowLoss.lean",
+   "76a0d218cdcdecbfba598c9852c0d17da168ba9e"
+  ],
+  "PrimeSegment.lean": [
+   "../../../../PrimeSegment.lean",
+   "3a34b4ef8fc0e601404ed5dd18cd11bbfb9edcab"
+  ],
+  "PrimeSlices.lean": [
+   "../../../../PrimeSlices.lean",
+   "f8951ccb5a3cefed2031de40192d5ae78ac4a8aa"
+  ],
+  "PrimeStart.lean": [
+   "../../../../PrimeStart.lean",
+   "959a0d5e249397690869b809796e33e2ce28fe85"
+  ],
+  "RangeOracle.lean": [
+   "../../../../RangeOracle.lean",
+   "a675bd7b208217df5a4906305629cd7eee5ca2f6"
+  ],
+  "RankTree.lean": [
+   "../../../../RankTree.lean",
+   "d8af51d489eeb92103550a1b4032e042785b6309"
+  ],
+  "RootBound.lean": [
+   "../../../../RootBound.lean",
+   "f92ced72dac9da178c7efb7ba002721bff84a843"
+  ],
+  "RoughBlocks.lean": [
+   "../../../../RoughBlocks.lean",
+   "bec32cae2fd728c8aad26ee4bc8944f0273f08af"
+  ],
+  "RoughGrid.lean": [
+   "../../../../RoughGrid.lean",
+   "3f7df3c1bda045a5fd87190734b09a10d7922ed8"
+  ],
+  "RoughRanges.lean": [
+   "../../../../RoughRanges.lean",
+   "a3d8b3604c4e7f263ab61d680a26d3d93dc44314"
+  ],
+  "RoughRank.lean": [
+   "../../../../RoughRank.lean",
+   "4e26b1efb45dc69fc85ba88c555d0ecb002df26f"
+  ],
+  "RoughTable.lean": [
+   "../../../../RoughTable.lean",
+   "a32c659146853432a63bdebdfd8a8fdddee2e4be"
+  ],
+  "RoughWheel.lean": [
+   "../../../../RoughWheel.lean",
+   "831063dc885225b236eabe1cbafdcd3fd3462bcb"
+  ],
+  "SegmentCounter.lean": [
+   "../../../../SegmentCounter.lean",
+   "623f6f1839099e3d79b7baa53ecda31041c18e73"
+  ],
+  "SegmentedRough.lean": [
+   "../../../../SegmentedRough.lean",
+   "2892edd426269ff8980bb68f7b02f796805b7787"
+  ],
+  "ShiftedStart.lean": [
+   "../../../../ShiftedStart.lean",
+   "cb797a701c3d97c5c56503d68a297242eb4c69a5"
+  ],
+  "SieveWindow.lean": [
+   "../../../../SieveWindow.lean",
+   "567d6a7e0c7935d24ddad074e530999459220f0b"
+  ],
+  "SmallCache.lean": [
+   "../../../../SmallCache.lean",
+   "9eefff257637a9cbb4aaaffb14f4bd3fad94b6e8"
+  ],
+  "SplitBatches.lean": [
+   "../../../high-ranks/source/d725e1b410f0/SplitBatches.lean",
+   "d725e1b410f077a8ae51ebad7c3dcac906a21551"
+  ],
+  "SweepFamilies.lean": [
+   "../../../../SweepFamilies.lean",
+   "4632a946550d10518da9f64cf7c354d7e240f6ab"
+  ],
+  "SymmetricCount.lean": [
+   "../../../../SymmetricCount.lean",
+   "17405b70d4fa849b2e1b298bacf784fe2a588e29"
+  ],
+  "TraceAccess.lean": [
+   "../../../../TraceAccess.lean",
+   "8cab185a4cc8daf61ab87c64adec084e3620570f"
+  ],
+  "TriangleCounter.lean": [
+   "../../../../TriangleCounter.lean",
+   "1d7906b6d999f38792cfd3f012ee66bbffeff3ce"
+  ],
+  "Triangular.lean": [
+   "../../../../Triangular.lean",
+   "c5834867426742b5b27d342b404e158d36af79a7"
+  ],
+  "TrivialPairs.lean": [
+   "../../../../TrivialPairs.lean",
+   "24e24eca2842008f0686eef9b68caf7959ab5c06"
+  ],
+  "TrivialTail.lean": [
+   "../../../../TrivialTail.lean",
+   "8d9621a362f086d1821f52fa2c6ce8d3bdebc485"
+  ],
+  "Wheel13.lean": [
+   "../../../../Wheel13.lean",
+   "2a2c4c7906b549f013e9d09056962ed3bb5d6220"
+  ],
+  "WheelBits.lean": [
+   "../../../../WheelBits.lean",
+   "74d5b37eaba812b3e2e38a86b0ef6e2235111830"
+  ],
+  "WheelChain.lean": [
+   "../../../../WheelChain.lean",
+   "af0cd4341d9b93f357edbf1c9f9945eaad3ea8fd"
+  ],
+  "WheelIndex.lean": [
+   "../../../../WheelIndex.lean",
+   "61f98adb0ba06b26223c60da459364ac0dd43d8b"
+  ],
+  "WheelOracle.lean": [
+   "../../../../WheelOracle.lean",
+   "be57ecd4dc78365bf6740756d65d3cdeddde700b"
+  ],
+  "WheelPattern.lean": [
+   "../../../../WheelPattern.lean",
+   "631b7b33d1de595a3f6664cdabf2a611619d30ef"
+  ],
+  "WheelSweep.lean": [
+   "../../../../WheelSweep.lean",
+   "3e544bde38eb57d9e611446bdd738180d4e295af"
+  ],
+  "Wheels.lean": [
+   "../../../../Wheels.lean",
+   "be4e6fbe9d0341df6bfa64dc75ca0be0cec1ebae"
+  ],
+  "adaptive_forest.py": [
+   "../../../high-ranks/source/7b121f8801f7/adaptive_forest.py",
+   "7b121f8801f7a9333e3e3a4bb116c6fe4d9dc15b"
+  ],
+  "atlas_dag_prepare.sh": [
+   "../../../high-ranks/source/9de19cdc4244/atlas_dag_prepare.sh",
+   "9de19cdc42447b5665ac7715ede19b80f38ad41d"
+  ],
+  "direct_diagnostics.py": [
+   "../../../high-ranks/source/efd1820db2bc/direct_diagnostics.py",
+   "efd1820db2bc725faacb9424bff1d6f237d005a6"
+  ],
+  "direct_stage.sh": [
+   "../../../high-ranks/source/f17eb9194ef0/direct_stage.sh",
+   "f17eb9194ef0b04b8c94ca41401d2a6a34e4adee"
+  ],
+  "endpoint_stage.sh": [
+   "../../../12/source/endpoint_stage.sh",
+   "389a28bfdbb6995e18f345ccd6439b10f7050851"
+  ],
+  "extended_start.sh": [
+   "../../../high-ranks/source/996085f8c4e2/extended_start.sh",
+   "996085f8c4e2b76d3c0ada364b59c49ad41ac445"
+  ],
+  "fast_hyper_stage.sh": [
+   "../../../high-ranks/source/318c4b2fc49b/fast_hyper_stage.sh",
+   "318c4b2fc49b111abe467de3b289216f7e0cb992"
+  ],
+  "forest_stage.sh": [
+   "../../../high-ranks/source/6d3c75cc3f94/forest_stage.sh",
+   "6d3c75cc3f941a7f850f1abb880f434cbf8d6a3d"
+  ],
+  "grid_extension_stage.sh": [
+   "../../../high-ranks/source/769d5636b0be/grid_extension_stage.sh",
+   "769d5636b0be5983f66d4aeec9ce806323638123"
+  ],
+  "grid_stage.sh": [
+   "../../../high-ranks/source/4a1ce8a58052/grid_stage.sh",
+   "4a1ce8a58052953c1231052b2ea1985895784e30"
+  ],
+  "high_anchors.sh": [
+   "../../../12/source/high_anchors.sh",
+   "d421f77aeec63f1bc13e71962008f221a759bbdd"
+  ],
+  "high_hyper_stage.sh": [
+   "../../../high-ranks/source/9fefca851f6a/high_hyper_stage.sh",
+   "9fefca851f6acb159dcff23648931c7f6c6cec6b"
+  ],
+  "high_shift_stage.sh": [
+   "../../../high-ranks/source/f04cd495bc26/high_shift_stage.sh",
+   "f04cd495bc26ab034e488b2ff5279cd9edbc87e8"
+  ],
+  "kernel_order.py": [
+   "../../../12/source/kernel_order.py",
+   "8c0c6d7e546936924f458c897e43dc048270d68d"
+  ],
+  "least_grid.cpp": [
+   "../../../high-ranks/source/fb4f76c5bf1b/least_grid.cpp",
+   "fb4f76c5bf1bc84c09a9674fe6e4c75b82b95551"
+  ],
+  "linked_dag_stage.sh": [
+   "../../../high-ranks/source/11f8ac324e11/linked_dag_stage.sh",
+   "11f8ac324e1168befb829dd4919d97e9f163c995"
+  ],
+  "linked_trace.cpp": [
+   "source/80c692d04a8e/linked_trace.cpp",
+   "80c692d04a8ebdb499bc61034ddff3bc4c2aff33"
+  ],
+  "middle_row_stage.sh": [
+   "../../../high-ranks/source/e5f48a94d12b/middle_row_stage.sh",
+   "e5f48a94d12b616b36ce578c0e361113bf9cf483"
+  ],
+  "middle_sparse_stage.sh": [
+   "../../../12/source/middle_sparse_stage.sh",
+   "fd4e9eedae54f4e50a3bdd4e69d806abeaf49810"
+  ],
+  "middle_stage.sh": [
+   "../../../12/source/middle_stage.sh",
+   "b5f989566e0b0b7c50107a220cd392ef94f00e4e"
+  ],
+  "pair_dimensions.py": [
+   "../../../high-ranks/source/55a6ab64614d/pair_dimensions.py",
+   "55a6ab64614de59b9283beecf39ba412264a0085"
+  ],
+  "profile_direct.py": [
+   "../../../high-ranks/source/9c4b335944f8/profile_direct.py",
+   "9c4b335944f88dcc16ebfcbd98e81001f632b42c"
+  ],
+  "profile_forest.py": [
+   "../../../high-ranks/source/406409646ab1/profile_forest.py",
+   "406409646ab1e14ae2cdc588338310b4cabd2523"
+  ],
+  "profile_grid_choices.py": [
+   "../../../high-ranks/source/1ab1b078c608/profile_grid_choices.py",
+   "1ab1b078c6080b51f7540f31e36ebab9bc33fc41"
+  ],
+  "profile_shared_sieve.py": [
+   "../../../high-ranks/source/bd8020a7b211/profile_shared_sieve.py",
+   "bd8020a7b211c1559c1b00d96f5417c738cd6bf2"
+  ],
+  "render_anchors.py": [
+   "../../../12/source/render_anchors.py",
+   "4731ca982694c69a8318aa5e71aa6b770c4c317f"
+  ],
+  "render_atlas.py": [
+   "../../../high-ranks/source/bc3b5c2f84a1/render_atlas.py",
+   "bc3b5c2f84a1b941bc611abbba20f59d620206ca"
+  ],
+  "render_dag.py": [
+   "../../../high-ranks/source/9c9af47d3626/render_dag.py",
+   "9c9af47d36263e47a9e5ee592ba7d65d3fb5f097"
+  ],
+  "render_dag_end.py": [
+   "../../../12/source/render_dag_end.py",
+   "4685db2786d545942529944a4c93884bbede4958"
+  ],
+  "render_dense.py": [
+   "../../../12/source/render_dense.py",
+   "3040893ca915e02015c8060c76a0c83890de30d7"
+  ],
+  "render_factor_table.py": [
+   "../../../12/source/render_factor_table.py",
+   "105990a80b7b227d335f39dd3a54d03884756890"
+  ],
+  "render_fast_dense.py": [
+   "../../../high-ranks/source/02647741cdb0/render_fast_dense.py",
+   "02647741cdb04255568fceade454e11285882e14"
+  ],
+  "render_flags.py": [
+   "../../../12/source/render_flags.py",
+   "cd3566d50c4a204438872b018ee29451c9638415"
+  ],
+  "render_forest.py": [
+   "source/8a5780239461/render_forest.py",
+   "8a5780239461f674f28985cbc534a0bfd749f28b"
+  ],
+  "render_frozen.py": [
+   "../../../11/render_frozen.py",
+   "646de94a11a526f323981788b74a51312b01b11e"
+  ],
+  "render_grid_blocks.py": [
+   "source/8d525fb5739f/render_grid_blocks.py",
+   "8d525fb5739fc61b36d0233012d5ff97add97785"
+  ],
+  "render_hyper_rows.py": [
+   "../../../high-ranks/source/836e04c9880e/render_hyper_rows.py",
+   "836e04c9880e710aae9627e129047a3566a6e2ce"
+  ],
+  "render_linked_trace.py": [
+   "../../../high-ranks/source/7184c71943d2/render_linked_trace.py",
+   "7184c71943d2d3766f787cb8843cd68322e7017e"
+  ],
+  "render_lmo.py": [
+   "../../../12/source/render_lmo.py",
+   "5a8b9414d1c94f52d1974ae83c068a88efde1f49"
+  ],
+  "render_middle_row.py": [
+   "../../../high-ranks/source/ff1255a1d15b/render_middle_row.py",
+   "ff1255a1d15b1565943fa1bb39782f58116c337c"
+  ],
+  "render_node_gaps.py": [
+   "../../../12/source/render_node_gaps.py",
+   "452fb5e24adf8387fb4aaa1181dc936982dabcfd"
+  ],
+  "render_prime_index.py": [
+   "../../../12/source/render_prime_index.py",
+   "b32d00ba77ca53a5385e01189068e0c5e4a30ad6"
+  ],
+  "render_ranges.py": [
+   "../../../11/render_ranges.py",
+   "70f02b4cba54c4b98bc68f1e04ff6382acd95bcb"
+  ],
+  "render_rough_ranges.py": [
+   "../../../11/render_rough_ranges.py",
+   "3c617d245867cddc44f195e99c9af96c2fce75dc"
+  ],
+  "render_rough_wheel.py": [
+   "../../../12/source/render_rough_wheel.py",
+   "c32a77e40038fcde75f8bb5d83d1de33838cf5ee"
+  ],
+  "render_shared_dag.py": [
+   "../../../12/source/render_shared_dag.py",
+   "8df1d72e5fc0c0f1f09a8e42df08d0ae9b945468"
+  ],
+  "render_shifted.py": [
+   "../../../high-ranks/source/6ca4f5f32b12/render_shifted.py",
+   "6ca4f5f32b12427977cbe13bf649d06ceb3bf638"
+  ],
+  "render_sparse_rough.py": [
+   "../../../12/source/render_sparse_rough.py",
+   "84f819d4e75e03edd5c9fb843d99b1f0f7c1d1ea"
+  ],
+  "render_wheel.py": [
+   "../../../12/source/render_wheel.py",
+   "b9aebd4bdd5b676fe8e5c4628fe20462f9dc8a08"
+  ],
+  "render_word.py": [
+   "../../../12/source/render_word.py",
+   "8fa06f6455ce684c409b4bd95f2b90a6416c866a"
+  ],
+  "replay_atlas_edges.py": [
+   "../../../high-ranks/source/1963b98a8714/replay_atlas_edges.py",
+   "1963b98a87146fa9c1d55bfca8be5dad50c46042"
+  ],
+  "shared_dag_stage.sh": [
+   "../../../12/source/shared_dag_stage.sh",
+   "f6c750b37d68397fd69abbe43aa69d9895520bfa"
+  ],
+  "split_trace_packets.py": [
+   "../../../high-ranks/source/353b4e96f295/split_trace_packets.py",
+   "353b4e96f2953f2c06dade8d3e4b2d249a6b46c4"
+  ],
+  "upper_schedule.py": [
+   "../../../high-ranks/source/440a90f4beae/upper_schedule.py",
+   "440a90f4beae7040c72366f894d2c5297be23cbb"
+  ],
+  "upper_stage.sh": [
+   "../../../high-ranks/source/3b69630529e6/upper_stage.sh",
+   "3b69630529e6c8e80911e6b2b44b86e3887f1ac5"
+  ],
+  "wheel_hints.cpp": [
+   "../../../12/source/wheel_hints.cpp",
+   "bf9fed534c046586591c6da232079e53d12206a0"
+  ]
+ },
+ "acf523712a1bf519437cb3fce7b078b229f6f168": {
+  "AssembleCount.lean": [
+   "../../../../AssembleCount.lean",
+   "431ab8466b09f1930164cd0b9bd5e0017ef18839"
+  ],
+  "Bands.lean": [
+   "../../../../Bands.lean",
+   "dcdcb9a4ce022b558c3f96a91a6e6a03bcc0b304"
+  ],
+  "BigBuffers.lean": [
+   "../../../../BigBuffers.lean",
+   "21929228d167c73ba6a8ecd0e0098ccec6420bed"
+  ],
+  "Boundary.lean": [
+   "../../../../Boundary.lean",
+   "07b14e0a7cb01e566db686a7cd1fd5073ae3865e"
+  ],
+  "ByteStages.lean": [
+   "../../../../ByteStages.lean",
+   "e103339aad1b539850a28b9666bc94173e97ad65"
+  ],
+  "CacheLoss.lean": [
+   "../../../../CacheLoss.lean",
+   "57e07b10c8fd787dc29d1ef6afe8fb5ffb2158f6"
+  ],
+  "Cached.lean": [
+   "../../../../Cached.lean",
+   "2607bd2627366576190266bb6ee49ac6d13ea404"
+  ],
+  "CapsuleBounds.lean": [
+   "source/63284d9dd0f4/CapsuleBounds.lean",
+   "63284d9dd0f4dd4aca4b54e281a355a0a7addde1"
+  ],
+  "CapsuleCoordinates.lean": [
+   "../../../high-ranks/factor-packets/CapsuleCoordinates.lean",
+   "0107ce13b379e53e671fe57f4c49cfe05b48e075"
+  ],
+  "Census.lean": [
+   "../../../high-ranks/sparse-census/0-128/source/Census.lean",
+   "177759b97fd1279afca428654152d2a4a43ea7e1"
+  ],
+  "CensusFactors.lean": [
+   "../../../high-ranks/sparse-census/0-128/source/CensusFactors.lean",
+   "4d7bfc585c2b296e7c98e6652e9d41d66f60629c"
+  ],
+  "CheckedLeaves.lean": [
+   "../../../../CheckedLeaves.lean",
+   "65a9cfdec4b0e9a6c08cbaa6a09f0692b954e27d"
+  ],
+  "ClippedHeights.lean": [
+   "../../../../ClippedHeights.lean",
+   "41a6e297aa30f14f936b7f5c33040b768bdb4d8e"
+  ],
+  "ClippedRow.lean": [
+   "../../../../ClippedRow.lean",
+   "a69e8824078da34f75effa487555585f43a9fcfc"
+  ],
+  "ClippedSlice.lean": [
+   "../../../../ClippedSlice.lean",
+   "bc25721dc1d6455f982411ced50c6c9d22b631e8"
+  ],
+  "ClippedSweep.lean": [
+   "../../../../ClippedSweep.lean",
+   "6443519c9bedcb7bbbff1dd1bbf1ed7569e5c3c0"
+  ],
+  "ClusterHint.lean": [
+   "../../../../ClusterHint.lean",
+   "b2296fa5683375aebb6aa4644ed9b2096bd0e21b"
+  ],
+  "ClusteredSlices.lean": [
+   "../../../../ClusteredSlices.lean",
+   "e1c49dcdbfc712623bbd25a4323c67b8fa44d136"
+  ],
+  "CompactRanks.lean": [
+   "../../../../CompactRanks.lean",
+   "8ac0b643bc77128773b27c0f1cdacb915e4ad255"
+  ],
+  "CrossPairs.lean": [
+   "../../../../CrossPairs.lean",
+   "3102f47a78e3b7a88dc6f39f460338fa123b0d22"
+  ],
+  "CubicJump.lean": [
+   "../../../../CubicJump.lean",
+   "e403428fbdfd0d46d88dde7cbb81720da808fd6c"
+  ],
+  "CubicSurvivors.lean": [
+   "../../../../CubicSurvivors.lean",
+   "1deb0f63a58cc95b8a0b09a4f47b7c20bf815fe8"
+  ],
+  "DagCount.lean": [
+   "../../../../DagCount.lean",
+   "ea1f7f9ce9f5179f26d7d6a8c57b8608b46d2b7c"
+  ],
+  "DagPackets.lean": [
+   "../../../../DagPackets.lean",
+   "421c84d130fc2576df919de37e2837720a664a20"
+  ],
+  "DecadeTable.lean": [
+   "../../../../DecadeTable.lean",
+   "dcfc311b5b372f2f3bafba9a82cd66d47378fd62"
+  ],
+  "DensePrimeRanks.lean": [
+   "../../../../DensePrimeRanks.lean",
+   "cce40533f323b459571e9ddc65b804bb78eb3483"
+  ],
+  "DirectBases.lean": [
+   "../../../../DirectBases.lean",
+   "6752e21c3c8495decbf29d3987a31a0f83c50c78"
+  ],
+  "DirectLoss.lean": [
+   "../../../../DirectLoss.lean",
+   "c22f53e5f97dc63bb9ba11f31f61921a285c5776"
+  ],
+  "FactorBits.lean": [
+   "../../../../FactorBits.lean",
+   "3d52e5b371ea67b021f93266446832ef6c9a5055"
+  ],
+  "FactorCapsule.lean": [
+   "../../../high-ranks/factor-packets/FactorCapsule.lean",
+   "1fa79cab91facb2fdbf0eab53b51c72d0483dcef"
+  ],
+  "FactorCapsuleSpec.lean": [
+   "../../../high-ranks/factor-packets/FactorCapsuleSpec.lean",
+   "60e5da6d44b3a4706216511cde87ee5594b8f3c3"
+  ],
+  "FactorOracle.lean": [
+   "../../../../FactorOracle.lean",
+   "2865a9e8ab62dd97c0a3b5f769d03628714a37b0"
+  ],
+  "FastLevels.lean": [
+   "../../../../FastLevels.lean",
+   "9f9d3f6d7ae313dac0a3bd837bcdba1f0dff4b16"
+  ],
+  "FastPop.lean": [
+   "../../../../FastPop.lean",
+   "2797b3ee4b0f64ccf058dbc58351c125fc6d05a6"
+  ],
+  "FixedWheel.lean": [
+   "../../../../FixedWheel.lean",
+   "5225cd8e6a0be19a109c1e01c5bc398fe8627d63"
+  ],
+  "FlatGlobal.lean": [
+   "../../../../FlatGlobal.lean",
+   "2b4ec2ce49468ebe92fe3c3a4568c7eaad47a570"
+  ],
+  "FlatRank.lean": [
+   "../../../../FlatRank.lean",
+   "81138e0133aaad575eba4117f9e4b7c23eb9a9e0"
+  ],
+  "FlatWheelView.lean": [
+   "source/31003ce9e0ff/FlatWheelView.lean",
+   "31003ce9e0fff32c282c6dbd3b88462656b7b824"
+  ],
+  "Frozen.lean": [
+   "../../../../Frozen.lean",
+   "4f7207639866ccc1f3f495d7f398345aca73b1e5"
+  ],
+  "GridReceiptRange.lean": [
+   "source/3f7fe88a6b09/GridReceiptRange.lean",
+   "3f7fe88a6b096f340c28741a570b6be9186439f3"
+  ],
+  "GroupedPairs.lean": [
+   "../../../../GroupedPairs.lean",
+   "01ad98f6c78d7834f95cc570666cb829fcb5bb6b"
+  ],
+  "HighPairs.lean": [
+   "../../../../HighPairs.lean",
+   "e4fec895d4735a2774d19f4f03bc4f9aeba80a79"
+  ],
+  "HintRoot.lean": [
+   "../../../../HintRoot.lean",
+   "bf1253fb58ac10abf57d71fd20a241c71105a0e1"
+  ],
+  "HintedTrace.lean": [
+   "../../../../HintedTrace.lean",
+   "f8f98ba5a620af119ddc953734f1879339b622a4"
+  ],
+  "HyperbolaRow.lean": [
+   "../../../../HyperbolaRow.lean",
+   "64b764d4732a85b97e88cb8e157c28d3ff1bc3a3"
+  ],
+  "HyperbolaSlice.lean": [
+   "../../../../HyperbolaSlice.lean",
+   "9dbd1a7be45b2d4a64b48c265a8b4cb213cf9aa1"
+  ],
+  "IndexWalk.lean": [
+   "../../../../IndexWalk.lean",
+   "a2f0d42a366e9efe41eab7f3bd44753640f5c113"
+  ],
+  "IndexedJumps.lean": [
+   "source/359eb4182c5f/IndexedJumps.lean",
+   "359eb4182c5f884cbac3e5ffb7d751db051ab559"
+  ],
+  "IndexedLeaves.lean": [
+   "../../../../IndexedLeaves.lean",
+   "75e10db952ef686d88f8ddf3b3d4b355e8d03bb9"
+  ],
+  "JoinLossBands.lean": [
+   "source/305ec477e1bc/JoinLossBands.lean",
+   "305ec477e1bc538933dddab79e78557da704c49b"
+  ],
+  "JumpTrace.lean": [
+   "../../../../JumpTrace.lean",
+   "9b7d169059ab54701f71dd034551e1b3110cd50e"
+  ],
+  "LayerEvaluator.lean": [
+   "../../../../LayerEvaluator.lean",
+   "97b35f59412c9bc9c7ee68b10cee1c032b345367"
+  ],
+  "LayerTotals.lean": [
+   "../../../../LayerTotals.lean",
+   "33d63623b6e92ba144bf45793d12a25870f78cb8"
+  ],
+  "LazyRow.lean": [
+   "../../../../LazyRow.lean",
+   "b651f58f4f5c2a1065227ba07ccc11affac0ce45"
+  ],
+  "Leaves.lean": [
+   "../../../../Leaves.lean",
+   "0b8663ebeea748447996c055bc901919a97f7609"
+  ],
+  "LedgerLookups.lean": [
+   "../../../high-ranks/ledger-lookups/source/LedgerLookups.lean",
+   "4c049a0548e7b24915cdd13c45d1c3154b3240d6"
+  ],
+  "LedgerParts.lean": [
+   "source/4ed563f4f22e/LedgerParts.lean",
+   "4ed563f4f22e324497a475c521f106dc0380bac2"
+  ],
+  "Legendre.lean": [
+   "../../../../Legendre.lean",
+   "c12e75e004c8354b107f7be54557a5e30a37dc34"
+  ],
+  "ListedQueries.lean": [
+   "../../../../ListedQueries.lean",
+   "76a1bd6282af88aeb22129d7036932048e4ea840"
+  ],
+  "LossIntervals.lean": [
+   "../../../../LossIntervals.lean",
+   "1cbb9c98cd5a9a96e0aa6af41ad2577de03380ad"
+  ],
+  "Losses.lean": [
+   "../../../../Losses.lean",
+   "2e12992b7906851b2a3bfb67880a08aed5459ed7"
+  ],
+  "Meissel.lean": [
+   "../../../../Meissel.lean",
+   "892a0b8b77a9c822c311171fffb97512e0d22b67"
+  ],
+  "MeisselCounter.lean": [
+   "../../../../MeisselCounter.lean",
+   "af6577ae142f609ac628580d8b04567cc6e52e64"
+  ],
+  "MobiusLeaves.lean": [
+   "../../../../MobiusLeaves.lean",
+   "ab043e837574c1ee2a7e29edeb51a0d26f1f12a0"
+  ],
+  "NumericLayers.lean": [
+   "../../../../NumericLayers.lean",
+   "4c5e7f05036bc436cebf6e95c19b6ad88cd53ed7"
+  ],
+  "Obstruction.lean": [
+   "../../../../Obstruction.lean",
+   "1fd69d9be7d8d569c57f79505e15942c01e1f2ee"
+  ],
+  "Oracle.lean": [
+   "../../../../Oracle.lean",
+   "a20b7e489229c69e7a3cf9b6d9d001b825cbf8a1"
+  ],
+  "PackedPrefixes.lean": [
+   "../../../../PackedPrefixes.lean",
+   "f2c41da64991cb44597cd431dc687c41ef90796e"
+  ],
+  "PackedRange.lean": [
+   "../../../../PackedRange.lean",
+   "9357209f330da048f9fe421a261413199cfe54a7"
+  ],
+  "PackedRank.lean": [
+   "../../../../PackedRank.lean",
+   "592bf64a5ec30d07410ea9958ee4cacbdec71569"
+  ],
+  "PairGroups.lean": [
+   "../../../15/semiprimes/source/PairGroups.lean",
+   "a9d4f1b9d225036770e58aa67a122fd8f43c2a56"
+  ],
+  "PairSuffix.lean": [
+   "../../../../PairSuffix.lean",
+   "a82e8f06966c6202efb777d49ee7da2fcd98ca77"
+  ],
+  "Pairs.lean": [
+   "../../../../Pairs.lean",
+   "7ccdf4e2acd7c960e4f433ab5361aed339ffbeec"
+  ],
+  "ParallelFactors.lean": [
+   "../../../high-ranks/sparse-census/0-128/source/ParallelFactors.lean",
+   "378a2a2fc08773b645ad4375c6f15ade8d92e4d2"
+  ],
+  "PartialPanels.lean": [
+   "../../../../PartialPanels.lean",
+   "663a81e538e06639afaebe1fbebbfacd8b7031ec"
+  ],
+  "Phi.lean": [
+   "../../../../Phi.lean",
+   "43314221446ac9f896e0f8fd0c332217f31eb25b"
+  ],
+  "PhiDag.lean": [
+   "../../../../PhiDag.lean",
+   "1f4ec7878fdf5abebeabf6af6dd80439e3ab6e14"
+  ],
+  "PhiWheel.lean": [
+   "../../../../PhiWheel.lean",
+   "dc8281f7b14b93173bb7d99c1e60a376fc8c2725"
+  ],
+  "PopTotal.lean": [
+   "../../../../PopTotal.lean",
+   "4a6d2772fcd1906107346b4f3babe4c923e8894b"
+  ],
+  "PortableJumps.lean": [
+   "../../../high-ranks/eight-losses/source/PortableJumps.lean",
+   "f056774c466d7e8bc15357365ae60cc8d6dff5e3"
+  ],
+  "PrimeBits.lean": [
+   "../../../../PrimeBits.lean",
+   "6f7cd812a3dac46d96093a6e8c77586e3f0fb3f8"
+  ],
+  "PrimeFlagRange.lean": [
+   "../../../12/source/PrimeFlagRange.lean",
+   "ac2df2adc94bef98ed1f4102231744db50035399"
+  ],
+  "PrimeHyperbola.lean": [
+   "../../../../PrimeHyperbola.lean",
+   "4de49c32355e3dfb3b85cfae7150155ae939f4bc"
+  ],
+  "PrimeLists.lean": [
+   "../../../../PrimeLists.lean",
+   "dbb78b3cd217bed8262828e0a1d42a70f5512783"
+  ],
+  "PrimeLoss.lean": [
+   "../../../../PrimeLoss.lean",
+   "5339f2cddbf10834f08990404179c04044f8fc5e"
+  ],
+  "PrimePanels.lean": [
+   "../../../../PrimePanels.lean",
+   "21b6ff1330083ce72716cfc85699e283613f25c5"
+  ],
+  "PrimeRowLoss.lean": [
+   "../../../high-ranks/source/76a0d218cdcd/PrimeRowLoss.lean",
+   "76a0d218cdcdecbfba598c9852c0d17da168ba9e"
+  ],
+  "PrimeSegment.lean": [
+   "../../../../PrimeSegment.lean",
+   "3a34b4ef8fc0e601404ed5dd18cd11bbfb9edcab"
+  ],
+  "PrimeSlices.lean": [
+   "../../../../PrimeSlices.lean",
+   "f8951ccb5a3cefed2031de40192d5ae78ac4a8aa"
+  ],
+  "PrimeStart.lean": [
+   "../../../../PrimeStart.lean",
+   "959a0d5e249397690869b809796e33e2ce28fe85"
+  ],
+  "RangeOracle.lean": [
+   "../../../../RangeOracle.lean",
+   "a675bd7b208217df5a4906305629cd7eee5ca2f6"
+  ],
+  "RankAnchor.lean": [
+   "../../../high-ranks/source/f7394e5c3533/RankAnchor.lean",
+   "f7394e5c353303674f42566223e4dcd133685502"
+  ],
+  "RankTree.lean": [
+   "../../../../RankTree.lean",
+   "d8af51d489eeb92103550a1b4032e042785b6309"
+  ],
+  "ReceiptAssembly.lean": [
+   "source/e2f91ae0a8b9/ReceiptAssembly.lean",
+   "e2f91ae0a8b949e035c85f1134f86817f05c4519"
+  ],
+  "RevealedTrace.lean": [
+   "../../../../RevealedTrace.lean",
+   "7ce18296c04ac849b5db77484e65976a44c06f3a"
+  ],
+  "RootBound.lean": [
+   "../../../../RootBound.lean",
+   "f92ced72dac9da178c7efb7ba002721bff84a843"
+  ],
+  "RoughBlocks.lean": [
+   "../../../../RoughBlocks.lean",
+   "bec32cae2fd728c8aad26ee4bc8944f0273f08af"
+  ],
+  "RoughGrid.lean": [
+   "../../../../RoughGrid.lean",
+   "3f7df3c1bda045a5fd87190734b09a10d7922ed8"
+  ],
+  "RoughRanges.lean": [
+   "../../../../RoughRanges.lean",
+   "a3d8b3604c4e7f263ab61d680a26d3d93dc44314"
+  ],
+  "RoughRank.lean": [
+   "../../../../RoughRank.lean",
+   "4e26b1efb45dc69fc85ba88c555d0ecb002df26f"
+  ],
+  "RoughTable.lean": [
+   "../../../../RoughTable.lean",
+   "a32c659146853432a63bdebdfd8a8fdddee2e4be"
+  ],
+  "RoughWheel.lean": [
+   "../../../../RoughWheel.lean",
+   "831063dc885225b236eabe1cbafdcd3fd3462bcb"
+  ],
+  "SegmentCounter.lean": [
+   "../../../../SegmentCounter.lean",
+   "623f6f1839099e3d79b7baa53ecda31041c18e73"
+  ],
+  "SegmentedRough.lean": [
+   "../../../../SegmentedRough.lean",
+   "2892edd426269ff8980bb68f7b02f796805b7787"
+  ],
+  "ShiftedStart.lean": [
+   "../../../../ShiftedStart.lean",
+   "cb797a701c3d97c5c56503d68a297242eb4c69a5"
+  ],
+  "SieveWindow.lean": [
+   "../../../../SieveWindow.lean",
+   "567d6a7e0c7935d24ddad074e530999459220f0b"
+  ],
+  "SmallCache.lean": [
+   "../../../../SmallCache.lean",
+   "9eefff257637a9cbb4aaaffb14f4bd3fad94b6e8"
+  ],
+  "SplitBatches.lean": [
+   "../../../high-ranks/source/d725e1b410f0/SplitBatches.lean",
+   "d725e1b410f077a8ae51ebad7c3dcac906a21551"
+  ],
+  "SweepFamilies.lean": [
+   "../../../../SweepFamilies.lean",
+   "4632a946550d10518da9f64cf7c354d7e240f6ab"
+  ],
+  "SymmetricCount.lean": [
+   "../../../../SymmetricCount.lean",
+   "17405b70d4fa849b2e1b298bacf784fe2a588e29"
+  ],
+  "TraceAccess.lean": [
+   "../../../../TraceAccess.lean",
+   "8cab185a4cc8daf61ab87c64adec084e3620570f"
+  ],
+  "TriangleCounter.lean": [
+   "../../../../TriangleCounter.lean",
+   "1d7906b6d999f38792cfd3f012ee66bbffeff3ce"
+  ],
+  "Triangular.lean": [
+   "../../../../Triangular.lean",
+   "c5834867426742b5b27d342b404e158d36af79a7"
+  ],
+  "TrivialPairs.lean": [
+   "../../../../TrivialPairs.lean",
+   "24e24eca2842008f0686eef9b68caf7959ab5c06"
+  ],
+  "TrivialTail.lean": [
+   "../../../../TrivialTail.lean",
+   "8d9621a362f086d1821f52fa2c6ce8d3bdebc485"
+  ],
+  "Wheel13.lean": [
+   "../../../../Wheel13.lean",
+   "2a2c4c7906b549f013e9d09056962ed3bb5d6220"
+  ],
+  "WheelBits.lean": [
+   "../../../../WheelBits.lean",
+   "74d5b37eaba812b3e2e38a86b0ef6e2235111830"
+  ],
+  "WheelCensus.lean": [
+   "../../../high-ranks/sparse-census/0-128/source/WheelCensus.lean",
+   "905ccd299f989517a1c59e41d7ddfe242b9f2afb"
+  ],
+  "WheelChain.lean": [
+   "../../../../WheelChain.lean",
+   "af0cd4341d9b93f357edbf1c9f9945eaad3ea8fd"
+  ],
+  "WheelIndex.lean": [
+   "../../../../WheelIndex.lean",
+   "61f98adb0ba06b26223c60da459364ac0dd43d8b"
+  ],
+  "WheelOracle.lean": [
+   "../../../../WheelOracle.lean",
+   "be57ecd4dc78365bf6740756d65d3cdeddde700b"
+  ],
+  "WheelPattern.lean": [
+   "../../../../WheelPattern.lean",
+   "631b7b33d1de595a3f6664cdabf2a611619d30ef"
+  ],
+  "WheelSweep.lean": [
+   "../../../../WheelSweep.lean",
+   "3e544bde38eb57d9e611446bdd738180d4e295af"
+  ],
+  "Wheels.lean": [
+   "../../../../Wheels.lean",
+   "be4e6fbe9d0341df6bfa64dc75ca0be0cec1ebae"
+  ],
+  "adaptive_forest.py": [
+   "../../../high-ranks/source/7b121f8801f7/adaptive_forest.py",
+   "7b121f8801f7a9333e3e3a4bb116c6fe4d9dc15b"
+  ],
+  "atlas_dag_prepare.sh": [
+   "../../../high-ranks/source/9de19cdc4244/atlas_dag_prepare.sh",
+   "9de19cdc42447b5665ac7715ede19b80f38ad41d"
+  ],
+  "billion_grid.py": [
+   "../../../high-ranks/source/ea66cb60fc77/billion_grid.py",
+   "ea66cb60fc778ed7ce1c2746ff4ca5f009e2c9c4"
+  ],
+  "billion_grid_stage.sh": [
+   "../../../high-ranks/source/5d4312a9cb94/billion_grid_stage.sh",
+   "5d4312a9cb94d19825e84fdeac4d7c0fcf65297b"
+  ],
+  "capsule_stage.sh": [
+   "source/be95c4745173/capsule_stage.sh",
+   "be95c4745173b63dd966ff45aa9ef413a1c1a30d"
+  ],
+  "complete_data_stage.sh": [
+   "../../../high-ranks/source/5d6e34b53214/complete_data_stage.sh",
+   "5d6e34b5321419cb7ddbb6f1158461eb7620d9d0"
+  ],
+  "direct_diagnostics.py": [
+   "../../../high-ranks/source/efd1820db2bc/direct_diagnostics.py",
+   "efd1820db2bc725faacb9424bff1d6f237d005a6"
+  ],
+  "direct_stage.sh": [
+   "../../../high-ranks/source/f17eb9194ef0/direct_stage.sh",
+   "f17eb9194ef0b04b8c94ca41401d2a6a34e4adee"
+  ],
+  "endpoint_stage.sh": [
+   "../../../12/source/endpoint_stage.sh",
+   "389a28bfdbb6995e18f345ccd6439b10f7050851"
+  ],
+  "extended_start.sh": [
+   "../../../high-ranks/source/996085f8c4e2/extended_start.sh",
+   "996085f8c4e2b76d3c0ada364b59c49ad41ac445"
+  ],
+  "factor_windows.cpp": [
+   "../../../high-ranks/sparse-census/0-128/source/factor_windows.cpp",
+   "d2c454408399478b2ed4a1d7973a4f575a47034b"
+  ],
+  "fast_hyper_stage.sh": [
+   "../../../high-ranks/source/318c4b2fc49b/fast_hyper_stage.sh",
+   "318c4b2fc49b111abe467de3b289216f7e0cb992"
+  ],
+  "fast_view_stage.sh": [
+   "source/5953d6335d96/fast_view_stage.sh",
+   "5953d6335d9689fc222c7d995cad734b22a33ad4"
+  ],
+  "forest_stage.sh": [
+   "../../../high-ranks/source/6d3c75cc3f94/forest_stage.sh",
+   "6d3c75cc3f941a7f850f1abb880f434cbf8d6a3d"
+  ],
+  "grid_extension_stage.sh": [
+   "../../../high-ranks/source/769d5636b0be/grid_extension_stage.sh",
+   "769d5636b0be5983f66d4aeec9ce806323638123"
+  ],
+  "grid_packets.py": [
+   "../../../high-ranks/source/947de0e8634e/grid_packets.py",
+   "947de0e8634e6e8b35f121cd5bc344f59148c38c"
+  ],
+  "grid_receipts_stage.sh": [
+   "source/2ee10f39c602/grid_receipts_stage.sh",
+   "2ee10f39c602a28e23d37955f8a3141f24537cfc"
+  ],
+  "grid_stage.sh": [
+   "../../../high-ranks/source/4a1ce8a58052/grid_stage.sh",
+   "4a1ce8a58052953c1231052b2ea1985895784e30"
+  ],
+  "high_anchors.sh": [
+   "../../../12/source/high_anchors.sh",
+   "d421f77aeec63f1bc13e71962008f221a759bbdd"
+  ],
+  "high_hyper_stage.sh": [
+   "../../../high-ranks/source/9fefca851f6a/high_hyper_stage.sh",
+   "9fefca851f6acb159dcff23648931c7f6c6cec6b"
+  ],
+  "high_loss_rank_stage.sh": [
+   "../../../high-ranks/eight-losses/source/high_loss_rank_stage.sh",
+   "57ea06e478bbb8f4f876812106fd930ee67a28bb"
+  ],
+  "high_shift_stage.sh": [
+   "../../../high-ranks/source/f04cd495bc26/high_shift_stage.sh",
+   "f04cd495bc26ab034e488b2ff5279cd9edbc87e8"
+  ],
+  "join_direct_bands.sh": [
+   "source/7799fc7cdbed/join_direct_bands.sh",
+   "7799fc7cdbed77576863d71d538d90a63746f1e3"
+  ],
+  "kernel_order.py": [
+   "../../../12/source/kernel_order.py",
+   "8c0c6d7e546936924f458c897e43dc048270d68d"
+  ],
+  "least_grid.cpp": [
+   "../../../high-ranks/source/fb4f76c5bf1b/least_grid.cpp",
+   "fb4f76c5bf1bc84c09a9674fe6e4c75b82b95551"
+  ],
+  "ledger_stage.sh": [
+   "../../../high-ranks/source/7f68c18e4e2c/ledger_stage.sh",
+   "7f68c18e4e2c69625d3368d3ff5deccf61356415"
+  ],
+  "linked_dag_stage.sh": [
+   "../../../high-ranks/source/11f8ac324e11/linked_dag_stage.sh",
+   "11f8ac324e1168befb829dd4919d97e9f163c995"
+  ],
+  "linked_trace.cpp": [
+   "../../numerical/source/linked_trace.cpp",
+   "0303e8de7661635b5a3005c58d0748ff4eb51e9e"
+  ],
+  "lower-partitions16.txt": [
+   "source/f454a1d2f36a/lower-partitions16.txt",
+   "f454a1d2f36a822fbbcad9078a6ed4e980786a59"
+  ],
+  "middle_row_stage.sh": [
+   "../../../high-ranks/source/e5f48a94d12b/middle_row_stage.sh",
+   "e5f48a94d12b616b36ce578c0e361113bf9cf483"
+  ],
+  "middle_sparse_stage.sh": [
+   "../../../12/source/middle_sparse_stage.sh",
+   "fd4e9eedae54f4e50a3bdd4e69d806abeaf49810"
+  ],
+  "middle_stage.sh": [
+   "../../../12/source/middle_stage.sh",
+   "b5f989566e0b0b7c50107a220cd392ef94f00e4e"
+  ],
+  "original_cubic_stage.sh": [
+   "../../../high-ranks/cubic-leaves/source/original_cubic_stage.sh",
+   "e76595937eafcc00eea78e03d893fc76013c3c30"
+  ],
+  "original_grid_stage.sh": [
+   "source/144762e49025/original_grid_stage.sh",
+   "144762e49025d6f6d0548d37a5043774c022faf4"
+  ],
+  "pair_dimensions.py": [
+   "../../../high-ranks/source/55a6ab64614d/pair_dimensions.py",
+   "55a6ab64614de59b9283beecf39ba412264a0085"
+  ],
+  "profile_direct.py": [
+   "../../../high-ranks/source/9c4b335944f8/profile_direct.py",
+   "9c4b335944f88dcc16ebfcbd98e81001f632b42c"
+  ],
+  "profile_forest.py": [
+   "../../../high-ranks/source/406409646ab1/profile_forest.py",
+   "406409646ab1e14ae2cdc588338310b4cabd2523"
+  ],
+  "profile_grid_choices.py": [
+   "../../../high-ranks/source/1ab1b078c608/profile_grid_choices.py",
+   "1ab1b078c6080b51f7540f31e36ebab9bc33fc41"
+  ],
+  "profile_shared_sieve.py": [
+   "../../../high-ranks/source/bd8020a7b211/profile_shared_sieve.py",
+   "bd8020a7b211c1559c1b00d96f5417c738cd6bf2"
+  ],
+  "profile_whole_lower.py": [
+   "source/2e8c73782139/profile_whole_lower.py",
+   "2e8c7378213902f44383034e4bd88eadc8945429"
+  ],
+  "rank_anchor_stage.sh": [
+   "../../../high-ranks/interior-anchors/source/rank_anchor_stage.sh",
+   "25eefb9aead76c3e5c22d150d6dd0543b56d0ef8"
+  ],
+  "receipt_assembly_stage.sh": [
+   "source/3cb84ce9b1a9/receipt_assembly_stage.sh",
+   "3cb84ce9b1a996f336bb6ccc0a915892cd7d3717"
+  ],
+  "render_anchors.py": [
+   "../../../high-ranks/interior-anchors/source/render_anchors.py",
+   "f0856f9c5fd81d8619011ad2c88b4373dbc6dc5a"
+  ],
+  "render_atlas.py": [
+   "../../../high-ranks/source/bc3b5c2f84a1/render_atlas.py",
+   "bc3b5c2f84a1b941bc611abbba20f59d620206ca"
+  ],
+  "render_capsules.py": [
+   "../../../high-ranks/sparse-census/0-128/source/render_capsules.py",
+   "5a1bfa9e4fea77ec5ed156b711afc7086ca85a85"
+  ],
+  "render_census_bounds.py": [
+   "../../../high-ranks/sparse-census/0-128/source/render_census_bounds.py",
+   "131163c608bfecba7be02467cd49007214fb04e8"
+  ],
+  "render_census_packet.py": [
+   "../../../high-ranks/sparse-census/0-128/source/render_census_packet.py",
+   "99c25751ba47ff6d767920d0872bf565b2e2da95"
+  ],
+  "render_dag.py": [
+   "../../../high-ranks/source/9c9af47d3626/render_dag.py",
+   "9c9af47d36263e47a9e5ee592ba7d65d3fb5f097"
+  ],
+  "render_dag_end.py": [
+   "../../../12/source/render_dag_end.py",
+   "4685db2786d545942529944a4c93884bbede4958"
+  ],
+  "render_dense.py": [
+   "../../../12/source/render_dense.py",
+   "3040893ca915e02015c8060c76a0c83890de30d7"
+  ],
+  "render_factor_table.py": [
+   "../../../12/source/render_factor_table.py",
+   "105990a80b7b227d335f39dd3a54d03884756890"
+  ],
+  "render_fast_dense.py": [
+   "../../../high-ranks/source/02647741cdb0/render_fast_dense.py",
+   "02647741cdb04255568fceade454e11285882e14"
+  ],
+  "render_flags.py": [
+   "../../../12/source/render_flags.py",
+   "cd3566d50c4a204438872b018ee29451c9638415"
+  ],
+  "render_flat_wheel.py": [
+   "source/226d87d5252d/render_flat_wheel.py",
+   "226d87d5252dcff7317b3090e00fa29dd0bf6ce1"
+  ],
+  "render_forest.py": [
+   "../../../high-ranks/source/33e60685a5ec/render_forest.py",
+   "33e60685a5ecd852829e5294c51125043fd6a804"
+  ],
+  "render_frozen.py": [
+   "../../../11/render_frozen.py",
+   "646de94a11a526f323981788b74a51312b01b11e"
+  ],
+  "render_full_direct.py": [
+   "source/7e0ee74893e4/render_full_direct.py",
+   "7e0ee74893e437f9e186849ddf48fa2da486baed"
+  ],
+  "render_grid_blocks.py": [
+   "../../../high-ranks/source/b78fd55c2fd9/render_grid_blocks.py",
+   "b78fd55c2fd9bf674f50f26c8f6bc6cd14371068"
+  ],
+  "render_grid_range.py": [
+   "source/8bbca65b79f2/render_grid_range.py",
+   "8bbca65b79f2621e3d194ce50ffbd3646bf0b338"
+  ],
+  "render_grid_receipts.py": [
+   "source/42dbe731b40b/render_grid_receipts.py",
+   "42dbe731b40b9229727172a7c94a4e1230a29d3a"
+  ],
+  "render_hyper_rows.py": [
+   "../../../high-ranks/source/836e04c9880e/render_hyper_rows.py",
+   "836e04c9880e710aae9627e129047a3566a6e2ce"
+  ],
+  "render_last_receipts.py": [
+   "../../../high-ranks/cubic-leaves/source/render_last_receipts.py",
+   "f75fe566b1359b0ae06c23c496c8ad026f785bd3"
+  ],
+  "render_ledger_parts.py": [
+   "source/4fde542cb1ea/render_ledger_parts.py",
+   "4fde542cb1ea664175c972c2b812beff2ead92fb"
+  ],
+  "render_linked_trace.py": [
+   "../../../high-ranks/source/7184c71943d2/render_linked_trace.py",
+   "7184c71943d2d3766f787cb8843cd68322e7017e"
+  ],
+  "render_lmo.py": [
+   "../../../12/source/render_lmo.py",
+   "5a8b9414d1c94f52d1974ae83c068a88efde1f49"
+  ],
+  "render_loss_band.py": [
+   "source/091ce54d11a2/render_loss_band.py",
+   "091ce54d11a274e7be5b81866f4adfb0d381efd0"
+  ],
+  "render_lower_bands.py": [
+   "source/66d98f537bfb/render_lower_bands.py",
+   "66d98f537bfba7584fd5eb4c34fe7d2466a8abd8"
+  ],
+  "render_middle_row.py": [
+   "../../../high-ranks/source/ff1255a1d15b/render_middle_row.py",
+   "ff1255a1d15b1565943fa1bb39782f58116c337c"
+  ],
+  "render_node_gaps.py": [
+   "../../../12/source/render_node_gaps.py",
+   "452fb5e24adf8387fb4aaa1181dc936982dabcfd"
+  ],
+  "render_pair_total.py": [
+   "../../../15/semiprimes/source/render_pair_total.py",
+   "134ba5a0fd471a10a00c183cd1213ab815fe65db"
+  ],
+  "render_prime_index.py": [
+   "../../../12/source/render_prime_index.py",
+   "b32d00ba77ca53a5385e01189068e0c5e4a30ad6"
+  ],
+  "render_ranges.py": [
+   "../../../11/render_ranges.py",
+   "70f02b4cba54c4b98bc68f1e04ff6382acd95bcb"
+  ],
+  "render_receipt_assembly.py": [
+   "source/851759cba8d1/render_receipt_assembly.py",
+   "851759cba8d1ee8641abf01fc4b071a854ddd42e"
+  ],
+  "render_repaired_endpoint.py": [
+   "../../../13/source/f61bb88cb74d/render_repaired_endpoint.py",
+   "f61bb88cb74d21088f7e1b88364f558364b6c5a1"
+  ],
+  "render_revealed.py": [
+   "../../../high-ranks/ledger-lookups/source/render_revealed.py",
+   "26a875390a96d191cee06fbe6d99d59beb322ae9"
+  ],
+  "render_rough_ranges.py": [
+   "../../../11/render_rough_ranges.py",
+   "3c617d245867cddc44f195e99c9af96c2fce75dc"
+  ],
+  "render_rough_wheel.py": [
+   "../../../12/source/render_rough_wheel.py",
+   "c32a77e40038fcde75f8bb5d83d1de33838cf5ee"
+  ],
+  "render_shared_dag.py": [
+   "../../../12/source/render_shared_dag.py",
+   "8df1d72e5fc0c0f1f09a8e42df08d0ae9b945468"
+  ],
+  "render_shifted.py": [
+   "../../../high-ranks/source/6ca4f5f32b12/render_shifted.py",
+   "6ca4f5f32b12427977cbe13bf649d06ceb3bf638"
+  ],
+  "render_small_lookups.py": [
+   "source/0e76f20e0bd3/render_small_lookups.py",
+   "0e76f20e0bd3eec550c90bb48cd4c99405f1c601"
+  ],
+  "render_sparse_rough.py": [
+   "../../../12/source/render_sparse_rough.py",
+   "84f819d4e75e03edd5c9fb843d99b1f0f7c1d1ea"
+  ],
+  "render_wheel.py": [
+   "../../../12/source/render_wheel.py",
+   "b9aebd4bdd5b676fe8e5c4628fe20462f9dc8a08"
+  ],
+  "render_word.py": [
+   "../../../12/source/render_word.py",
+   "8fa06f6455ce684c409b4bd95f2b90a6416c866a"
+  ],
+  "repair_decimal_stage.sh": [
+   "../../../13/source/faa89a247fd8/repair_decimal_stage.sh",
+   "faa89a247fd8a537738447ad84a7ca6747dd90b1"
+  ],
+  "replay_atlas_edges.py": [
+   "../../../high-ranks/source/1963b98a8714/replay_atlas_edges.py",
+   "1963b98a87146fa9c1d55bfca8be5dad50c46042"
+  ],
+  "shared_dag_stage.sh": [
+   "../../../12/source/shared_dag_stage.sh",
+   "f6c750b37d68397fd69abbe43aa69d9895520bfa"
+  ],
+  "small_lookup_stage.sh": [
+   "source/69ec92acd7d1/small_lookup_stage.sh",
+   "69ec92acd7d1ec1383bb285599bd7e6cdf7b1a79"
+  ],
+  "sparse_census_stage.sh": [
+   "source/4dc682d01c5b/sparse_census_stage.sh",
+   "4dc682d01c5b2ecec5e05f364cc1aa217213feb1"
+  ],
+  "sparse_high_counts.cpp": [
+   "../../numerical/source/sparse_high_counts.cpp",
+   "df42ee67b0fec50434218f77f53083b79bd0a3e3"
+  ],
+  "sparse_ledger_stage.sh": [
+   "source/60aec8420e5a/sparse_ledger_stage.sh",
+   "60aec8420e5a44eb809f2a2b132c3fb86985e9e5"
+  ],
+  "split_trace_packets.py": [
+   "../../../high-ranks/source/353b4e96f295/split_trace_packets.py",
+   "353b4e96f2953f2c06dade8d3e4b2d249a6b46c4"
+  ],
+  "upper_schedule.py": [
+   "../../../high-ranks/source/440a90f4beae/upper_schedule.py",
+   "440a90f4beae7040c72366f894d2c5297be23cbb"
+  ],
+  "upper_stage.sh": [
+   "../../../high-ranks/source/3b69630529e6/upper_stage.sh",
+   "3b69630529e6c8e80911e6b2b44b86e3887f1ac5"
+  ],
+  "wheel_hints.cpp": [
+   "../../../12/source/wheel_hints.cpp",
+   "bf9fed534c046586591c6da232079e53d12206a0"
+  ]
+ }
+}
