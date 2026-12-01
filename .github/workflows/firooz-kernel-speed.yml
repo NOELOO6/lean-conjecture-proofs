@@ -1,0 +1,29 @@
+name: Measure kernel replay of batched primality checks
+on:
+  push:
+    branches: [research/firooz-kernel-speed]
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      matrix:
+        depth: [3, 6, 9]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify the benchmark in the kernel
+        env:
+          DEPTH: ${{ matrix.depth }}
+        run: |
+          cp Research/firooz_scratch/FactorBench.lean /tmp/Bench.lean
+          echo "example : Nat.gcd (BatchTest.big (2^1000000+133) $DEPTH 0) (2^1000000+133) > 0 := by decide +kernel" >> /tmp/Bench.lean
+          /usr/bin/time -f 'elapsed=%e memoryKiB=%M' lean -j1 -s 65536 /tmp/Bench.lean
