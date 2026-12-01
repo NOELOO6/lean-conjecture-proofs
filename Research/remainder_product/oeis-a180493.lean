@@ -36,7 +36,7 @@ covered by 178 certified intervals across the 16 unit classes modulo 60.
 namespace RemainderProduct
 open Finset
 
-/-- Pairs `(j,m)` giving `p % ((p-m*q)/j) = m*q` when `q ≡ p [MOD 60]`. -/
+/- Pairs `(j,m)` giving `p % ((p-m*q)/j) = m*q` when `q ≡ p [MOD 60]`. -/
 def witnesses (t : ℕ) : Finset (ℕ × ℕ) :=
   ((Icc 1 t) ×ˢ (Icc 1 t)).filter fun z =>
     z.1 ∣ 60 ∧ z.2 % z.1 = 1 % z.1 ∧ (z.1+1)*z.2 ≤ t
@@ -1660,7 +1660,7 @@ private def intervals : ℕ → {qs : List ℕ // AllPrime qs}
   | 59 => ⟨[59, 239, 1319, 7559, 43499, 253679, 1479539, 8630639, 50345219, 293680319, 1713134699, 9993284579], ⟨p_59, p_239, p_1319, p_7559, p_43499, p_253679, p_1479539, p_8630639, p_50345219, p_293680319, p_1713134699, p_9993284579, trivial⟩⟩
   | _ => ⟨[], trivial⟩
 
-/-- The next certified prime covers the interval from `lo` up to `35*q`. -/
+/- The next certified prime covers the interval from `lo` up to `35*q`. -/
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 2000000 in
 private def checkCover (a bound lo : ℕ) : List ℕ → Bool
@@ -1687,7 +1687,7 @@ set_option maxHeartbeats 2000000 in
 private theorem rows_cover : ∀ a : Fin 60, a.val.Coprime 60 →
     checkCover a.val 64000000000 1000 (intervals a.val).val = true := by decide +kernel
 
-/-- The complete finite certificate for primes above the direct computation. -/
+/- The complete finite certificate for primes above the direct computation. -/
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 2000000 in
 private theorem large_finite {p : ℕ} (hp : p.Prime) (hlo : 1000 ≤ p) (hhi : p < 64000000000) :
@@ -1702,7 +1702,7 @@ private theorem large_finite {p : ℕ} (hp : p.Prime) (hlo : 1000 ≤ p) (hhi : 
   exact cover_sound (intervals a.val).val (intervals a.val).property
     (rows_cover a hcop') hp rfl hlo hhi
 
-/-- The exact one-based set of indices in the registered root. -/
+/- The exact one-based set of indices in the registered root. -/
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 2000000 in
 def listedIndices : Finset ℕ := Icc 1 19 ∪ Icc 21 27 ∪ {29, 30, 35, 38, 39, 40, 53}
@@ -1737,31 +1737,31 @@ private theorem small_0 (p : ℕ) (hp : p.Prime) (hl : 0 ≤ p) (hu : p < 251) :
   by_cases h_48 : p < 48
   · have h := block_0 ⟨p-0, by omega⟩
     have hval : 0 + (p-0) = p := by omega
-    simp only [Fin.val_mk, hval] at h
+    simp only [hval] at h
     exact h hp
   by_cases h_96 : p < 96
   · have h := block_48 ⟨p-48, by omega⟩
     have hval : 48 + (p-48) = p := by omega
-    simp only [Fin.val_mk, hval] at h
+    simp only [hval] at h
     exact h hp
   by_cases h_144 : p < 144
   · have h := block_96 ⟨p-96, by omega⟩
     have hval : 96 + (p-96) = p := by omega
-    simp only [Fin.val_mk, hval] at h
+    simp only [hval] at h
     exact h hp
   by_cases h_192 : p < 192
   · have h := block_144 ⟨p-144, by omega⟩
     have hval : 144 + (p-144) = p := by omega
-    simp only [Fin.val_mk, hval] at h
+    simp only [hval] at h
     exact h hp
   by_cases h_240 : p < 240
   · have h := block_192 ⟨p-192, by omega⟩
     have hval : 192 + (p-192) = p := by omega
-    simp only [Fin.val_mk, hval] at h
+    simp only [hval] at h
     exact h hp
   have h := block_240 ⟨p-240, by omega⟩
   have hval : 240 + (p-240) = p := by omega
-  simp only [Fin.val_mk, hval] at h
+  simp only [hval] at h
   exact h hp
 
 set_option maxRecDepth 12000 in
@@ -1820,84 +1820,84 @@ private theorem small_251 (p : ℕ) (hp : p.Prime) (hl : 251 ≤ p) (hu : p < 10
   by_cases h_299 : p < 299
   · have h := block_251 ⟨p-251, by omega⟩
     have hval : 251 + (p-251) = p := by omega
-    simp only [Fin.val_mk, hval] at h
+    simp only [hval] at h
     exact h hp
   by_cases h_347 : p < 347
   · have h := block_299 ⟨p-299, by omega⟩
     have hval : 299 + (p-299) = p := by omega
-    simp only [Fin.val_mk, hval] at h
+    simp only [hval] at h
     exact h hp
   by_cases h_395 : p < 395
   · have h := block_347 ⟨p-347, by omega⟩
     have hval : 347 + (p-347) = p := by omega
-    simp only [Fin.val_mk, hval] at h
+    simp only [hval] at h
     exact h hp
   by_cases h_443 : p < 443
   · have h := block_395 ⟨p-395, by omega⟩
     have hval : 395 + (p-395) = p := by omega
-    simp only [Fin.val_mk, hval] at h
+    simp only [hval] at h
     exact h hp
   by_cases h_491 : p < 491
   · have h := block_443 ⟨p-443, by omega⟩
     have hval : 443 + (p-443) = p := by omega
-    simp only [Fin.val_mk, hval] at h
+    simp only [hval] at h
     exact h hp
   by_cases h_539 : p < 539
   · have h := block_491 ⟨p-491, by omega⟩
     have hval : 491 + (p-491) = p := by omega
-    simp only [Fin.val_mk, hval] at h
+    simp only [hval] at h
     exact h hp
   by_cases h_587 : p < 587
   · have h := block_539 ⟨p-539, by omega⟩
     have hval : 539 + (p-539) = p := by omega
-    simp only [Fin.val_mk, hval] at h
+    simp only [hval] at h
     exact h hp
   by_cases h_635 : p < 635
   · have h := block_587 ⟨p-587, by omega⟩
     have hval : 587 + (p-587) = p := by omega
-    simp only [Fin.val_mk, hval] at h
+    simp only [hval] at h
     exact h hp
   by_cases h_683 : p < 683
   · have h := block_635 ⟨p-635, by omega⟩
     have hval : 635 + (p-635) = p := by omega
-    simp only [Fin.val_mk, hval] at h
+    simp only [hval] at h
     exact h hp
   by_cases h_731 : p < 731
   · have h := block_683 ⟨p-683, by omega⟩
     have hval : 683 + (p-683) = p := by omega
-    simp only [Fin.val_mk, hval] at h
+    simp only [hval] at h
     exact h hp
   by_cases h_779 : p < 779
   · have h := block_731 ⟨p-731, by omega⟩
     have hval : 731 + (p-731) = p := by omega
-    simp only [Fin.val_mk, hval] at h
+    simp only [hval] at h
     exact h hp
   by_cases h_827 : p < 827
   · have h := block_779 ⟨p-779, by omega⟩
     have hval : 779 + (p-779) = p := by omega
-    simp only [Fin.val_mk, hval] at h
+    simp only [hval] at h
     exact h hp
   by_cases h_875 : p < 875
   · have h := block_827 ⟨p-827, by omega⟩
     have hval : 827 + (p-827) = p := by omega
-    simp only [Fin.val_mk, hval] at h
+    simp only [hval] at h
     exact h hp
   by_cases h_923 : p < 923
   · have h := block_875 ⟨p-875, by omega⟩
     have hval : 875 + (p-875) = p := by omega
-    simp only [Fin.val_mk, hval] at h
+    simp only [hval] at h
     exact h hp
   by_cases h_971 : p < 971
   · have h := block_923 ⟨p-923, by omega⟩
     have hval : 923 + (p-923) = p := by omega
-    simp only [Fin.val_mk, hval] at h
+    simp only [hval] at h
     exact h hp
   have h := block_971 ⟨p-971, by omega⟩
   have hval : 971 + (p-971) = p := by omega
-  simp only [Fin.val_mk, hval] at h
+  simp only [hval] at h
   exact h hp
 
-/-- The registered equivalence holds for every prime below the analytic cutoff. -/
+/- The registered equivalence holds for every prime below the analytic cutoff. -/
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 2000000 in
 theorem finite_classification {p : ℕ} (hp : p.Prime) (hhi : p < 64000000000) :
@@ -1914,7 +1914,7 @@ theorem finite_classification {p : ℕ} (hp : p.Prime) (hhi : p < 64000000000) :
     change dividesFactorial p ↔ _
     simp [listedIndices, hnot] <;> omega
 
-/-- Exact one-based indexing, as in `OMA.S_oeis_a180493.main`. -/
+/- Exact one-based indexing, as in `OMA.S_oeis_a180493.main`. -/
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 2000000 in
 theorem finite_root (n : ℕ) (hn : 1 ≤ n) (hhi : Nat.nth Nat.Prime (n-1) < 64000000000) :
@@ -1974,7 +1974,7 @@ open Finset Real
 namespace ProgressionEstimate
 noncomputable section
 
-/-- Number of terms in the class represented by s in 1,...,60 at most N. -/
+/- Number of terms in the class represented by s in 1,...,60 at most N. -/
 def count (N s : ℕ) : ℕ := (N + 60 - s) / 60
 
 theorem count_endpoint {N s : ℕ} (hs : 1 ≤ s) (hu : s ≤ 60) :
@@ -1989,7 +1989,7 @@ theorem log_le_two_sqrt {y : ℝ} (hy : 0 ≤ y) : Real.log y ≤ 2 * √y := by
   have h := Real.log_le_sub_one_of_pos (Real.sqrt_pos.2 (lt_of_le_of_ne hy (Ne.symm hz)))
   linarith
 
-/-- Uniform error in the logarithmic product of a single residue class. -/
+/- Uniform error in the logarithmic product of a single residue class. -/
 theorem progression_error {X t : ℝ} {N s : ℕ} (hX : 10000 ≤ X)
     (ht : 1 ≤ t) (htX : t ≤ X) (hN₁ : (N:ℝ) ≤ t) (hN₂ : t < (N:ℝ)+1)
     (hs : 1 ≤ s) (hu : s ≤ 60) :
@@ -2116,7 +2116,7 @@ theorem terms_multiples {N s d : ℕ} (hd0 : 0<d) (hd : d.Coprime 60) (hu : s<60
     · have h := (unit_shift hd).2 (show j ≡ inv60 d*s [MOD 60] from hjs)
       simpa [Nat.ModEq, Nat.mod_eq_of_lt hu] using h
 
-/-- Decompose every log in the progression into its von Mangoldt divisor sum. -/
+/- Decompose every log in the progression into its von Mangoldt divisor sum. -/
 theorem convolution {N X s : ℕ} (hNX : N ≤ X) (hs : s.Coprime 60) (hu : s<60) :
     logAP 60 s (count N s) =
       ∑ d ∈ unitsTo X, vonMangoldt d * (count (N/d) ((inv60 d*s)%60) : ℕ) := by
@@ -2525,7 +2525,7 @@ theorem budget_mono {n m : ℕ} (h : n ≤ m) : budget n ≤ budget m := by
   apply sum_le_sum; intro j _
   split_ifs <;> omega
 
-/-- It is enough to check where the positive count jumps, together with the end of the desired window. -/
+/- It is enough to check where the positive count jumps, together with the end of the desired window. -/
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 3000000 in
 theorem finite_majorant {R w : ℕ} (hR : R ≤ 4000) (hw : w.Coprime 60) (hu : w<60) :
@@ -2563,7 +2563,7 @@ open scoped Chebyshev
 namespace ProgressionEstimate
 noncomputable section
 
-/-- Explicit constant in Mathlib's elementary square-root bound. The proof follows
+/- Explicit constant in Mathlib's elementary square-root bound. The proof follows
 Alastair Irving, Terry Tao and Ruben Van de Velde, Mathlib.NumberTheory.Chebyshev. -/
 theorem psi_error {x : ℝ} (hl : Real.log 4 ≤ 7/5) : ψ x - θ x ≤ 17 * √x := by
   rcases le_total x 1 with h | h
@@ -2690,7 +2690,9 @@ theorem upper_estimate (cert : FiniteKernelCertificate) {X a : ℕ} (ha : a.Copr
     have hψ := psi_error (x:=(X:ℝ)/gate j) log_four_upper
     have hθ := (Chebyshev.theta_le_log4_mul_x hnn).trans (mul_le_mul_of_nonneg_right log_four_upper hnn)
     have hr := Real.sqrt_le_sqrt (div_le_self (Nat.cast_nonneg X) hg)
-    linarith only [hψ,hθ,hr]
+    calc
+      _ ≤ (7/5:ℝ)*((X:ℝ)/gate j) + 17*√(X:ℝ) := by linarith only [hψ,hθ,hr]
+      _ = _ := by ring
   have hgs := sum_le_sum (s:=univ) (fun j (_ : j∈(univ : Finset (Fin 26))) => hj j)
   rw [sum_add_distrib, ← mul_sum, sum_const] at hgs
   change _ ≤ (7/5:ℝ)*X*gateMass + _ at hgs
