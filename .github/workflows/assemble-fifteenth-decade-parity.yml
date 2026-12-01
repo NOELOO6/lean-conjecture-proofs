@@ -1,0 +1,151 @@
+name: Prove the fifteenth prime-count decade is odd from every certified partition
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/assemble-fifteenth-decade-parity.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Factorization.Root Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.Nat.Squarefree Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.ArithmeticFunction.Moebius Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-common-modules
+          path: ${{ runner.temp }}/base
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-checked-gate
+          path: ${{ runner.temp }}/gate
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: exact-higher-power-corrections
+          path: ${{ runner.temp }}/powers
+          run-id: 46727321612
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-0
+          path: ${{ runner.temp }}/all/parity-part-0
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-1
+          path: ${{ runner.temp }}/all/parity-part-1
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-2
+          path: ${{ runner.temp }}/all/parity-part-2
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-3
+          path: ${{ runner.temp }}/all/parity-part-3
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-4
+          path: ${{ runner.temp }}/all/parity-part-4
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-5
+          path: ${{ runner.temp }}/all/parity-part-5
+          run-id: 46735665253
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-6
+          path: ${{ runner.temp }}/all/parity-part-6
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-7
+          path: ${{ runner.temp }}/all/parity-part-7
+          run-id: 46735665253
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-8
+          path: ${{ runner.temp }}/all/parity-part-8
+          run-id: 46735665253
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-9
+          path: ${{ runner.temp }}/all/parity-part-9
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-10
+          path: ${{ runner.temp }}/all/parity-part-10
+          run-id: 46737837348
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-11
+          path: ${{ runner.temp }}/all/parity-part-11
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-12
+          path: ${{ runner.temp }}/all/parity-part-12
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-13
+          path: ${{ runner.temp }}/all/parity-part-13
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-14
+          path: ${{ runner.temp }}/all/parity-part-14
+          run-id: 46741038521
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-part-15
+          path: ${{ runner.temp }}/all/parity-part-15
+          run-id: 46727741529
+          github-token: ${{ github.token }}
+      - name: Check audit in the Lean kernel
+        run: bash Research/prime_gaps_concatenation/kernel/finish_parity_stage.sh 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: certified-fifteenth-decade-parity
+          path: ${{ runner.temp }}/decade15-odd.tgz
+          retention-days: 30
+          compression-level: 0
