@@ -1,0 +1,22 @@
+name: Estimate work in the proven partial-sieve recursion
+on:
+  push:
+    branches: [research/firooz-phi-profile]
+permissions:
+  contents: read
+jobs:
+  cost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          c++ -O3 -std=c++17 Research/firooz_scratch/phi-cost.cpp -o /tmp/cost
+          for n in 8 10 12 14 16
+          do
+            /tmp/cost "$n" 1 0
+            /tmp/cost "$n" 1 100000
+            /tmp/cost "$n" 4 100000
+          done
