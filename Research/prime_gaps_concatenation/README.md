@@ -39,3 +39,11 @@ Run `python3 verify.py`. It checks the gap coefficients, sieves the interval by 
 A hosted check recomputed all 16 prime counts using both the Gourdon and the Deleglise–Rivat algorithms. It then reproduced the interval certificate. [Verification run](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46530765255)
 
 Lean checks the argument from the two gap coefficients and the residue cover to a single admissible index where every separator yields a composite concatenation. The theorem `from_counts_and_cover` uses the actual sequence of primes and the recursive decimal concatenation. Its axiom report lists `propext`, `Classical.choice`, and `Quot.sound`. The two finite numerical hypotheses are independently verified outside Lean. Certifying them inside Lean remains the obligation for a full registry submission. [Lean proof](Obstruction.lean)
+
+## Kernel certificates
+
+The decimal-width recurrence now derives the two gap coefficients from the fifteen prime counts at powers of ten from 100 through 10¹⁶. The count at 10 is proved directly. The table still occurs as an explicit hypothesis of `decade_slopes`. [Boundary recurrence](Boundary.lean) · [Count inputs and coefficient calculation](DecadeTable.lean)
+
+A second certificate represents each prime by a recursive Lucas witness and checks the integers between consecutive primes by a common factor or a Fermat witness. Its soundness theorem identifies the checked list with the actual consecutive primes used in the conjectures. The small example replays all 32 primes in (10¹⁶, 10¹⁶ + 1551] and proves the interval contains no others. [Checker](Packets.lean) · [32-prime certificate](PacketPilot.lean)
+
+From this directory, compile `Obstruction`, `Boundary`, `DecadeTable`, `FastPower`, `Pratt`, `Interval`, and `Packets` in that order. Run each as `lean -o Name.olean Name.lean` inside the repository's `lake env` with this directory added to `LEAN_PATH`, then run `lean PacketPilot.lean`. The certificates use Lean 4.33.1 and kernel reduction.
