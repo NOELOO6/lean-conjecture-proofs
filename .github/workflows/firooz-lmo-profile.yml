@@ -1,0 +1,19 @@
+name: Estimate work in the proven partial-sieve recursion
+on:
+  push:
+    branches: [research/firooz-lmo-profile]
+permissions:
+  contents: read
+jobs:
+  cost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          c++ -O3 -std=c++17 Research/firooz_scratch/lmo-profile.cpp -o /tmp/layer-count
+          for n in 12 14 16; do
+            for scale in 1 4 8; do /usr/bin/time -f 'elapsed=%e memoryKiB=%M' /tmp/layer-count "$n" "$scale"; done
+          done
