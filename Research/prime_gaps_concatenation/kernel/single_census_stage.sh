@@ -17,12 +17,20 @@ python3 render_positive_census.py trial
 check CensusTrialProduct
 points="$RUNNER_TEMP/points/upper-points.txt"
 base=11603927040
-for ((start=offset;start<end;start+=32)); do
-  stop=$((start+32)); if ((stop>end)); then stop=$end; fi
-  lo=$((base+122880*start)); hi=$((base+122880*stop))
-  python3 render_packed_census.py "$lo" "$hi" "$points"
-  parallel "positive-$lo-$hi-files.txt"
-done
+if [[ -n ${CENSUS_REUSE_PARTS:-} ]]; then
+  # Each imported leaf carries the same prime-list source that was checked by its worker.
+  mkdir original-leaf-manifests
+  tar xzf "$RUNNER_TEMP/gate/positive-gate.tgz"
+  for ((i=0;i<CENSUS_REUSE_PARTS;i++)); do tar xzf "$RUNNER_TEMP/all/positive-bounds-$i/positive-part-$i.tgz"; done
+  for file in positive-*.sha256;do sha256sum --quiet -c "$file"; mv "$file" original-leaf-manifests/;done
+else
+  for ((start=offset;start<end;start+=32)); do
+    stop=$((start+32)); if ((stop>end)); then stop=$end; fi
+    lo=$((base+122880*start)); hi=$((base+122880*stop))
+    python3 render_packed_census.py "$lo" "$hi" "$points"
+    parallel "positive-$lo-$hi-files.txt"
+  done
+fi
 sha256sum PositiveBatch*.lean > positive-leaves.sha256
 lo=$((base+122880*offset)); hi=$((base+122880*end))
 python3 - "$offset" "$total" "$points" <<'PY'
