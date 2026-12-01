@@ -167,5 +167,14 @@
     },
     "source": "https://github.com/NOELOO6/open-math-agents/blob/7a7373647d88ae0dbd12541ea58c1544d4252613/proofs/oeis-a185007.lean",
     "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46558501374"
+  },
+  {
+    "path": "proofs/oeis-a192820.lean",
+    "blob": "ff5fd10f60969e8c5a5a2a3eefaa845afa9e2288",
+    "dependencies": {
+      "statements/oeis-a192820.lean": "a4d464f475d28535b70442c232ab388352a9cc6f"
+    },
+    "source": "https://github.com/NOELOO6/open-math-agents/blob/df2aa761b1a2d546e8b474764b2f695c7467bf06/proofs/oeis-a192820.lean",
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46571108995"
   }
 ]
