@@ -1,14 +1,14 @@
-import FiniteCount
+import BitSieve
 namespace NoeDyadic.FiniteCheck
 
 structure Chunk (l h : Px) where
   accepts : Px → Bool
   sound : l.sound → (∀ r, accepts r → r.sound) ∧ h.sound
 
-def chunk {l h : Px} (xs : List Px) (hc : chain l xs) (hm : h ∈ xs) : Chunk l h where
+def chunk {l h : Px} (xs : List Px) (hc : Sieve.shortChain l xs) (hm : h ∈ xs) : Chunk l h where
   accepts r := decide (r ∈ xs)
   sound start :=
-    let all := chain_sound start hc
+    let all := Sieve.shortChain_sound start hc
     ⟨fun r hr => all r (of_decide_eq_true hr), all h hm⟩
 
 def joinChunk {l m h : Px} (a : Chunk l m) (b : Chunk m h) : Chunk l h where
