@@ -78,8 +78,11 @@ def generate(e,lookup,rough,capacity,maxprime,alpha=1,shared=None,extra_limits=N
     assert root==len(nodes)-1
     return write_trace(e, lookup, rough, shared, x, y, limit, primes, ph, root, nodes)
 
-def write_trace(e, lookup, rough, shared, x, y, limit, primes, ph, root, nodes):
-    prefix=f'Dag{e}';ns=f'FiroozCount.D{e}';groups={}
+def write_trace(e, lookup, rough, shared, x, y, limit, primes, ph, root, nodes, mixed=False, forest=None):
+    prefix=forest[0] if forest else f'Dag{e}'
+    ns='FiroozCount.'+prefix if forest else f'FiroozCount.D{e}'
+    manifest=prefix if forest else f'dag{e}'
+    groups={}
     def write(label,deps,ls,phase):
         name=prefix+label;groups.setdefault(phase,[]).append(name)
         (w/(name+'.lean')).write_text('\n'.join(['import '+d for d in deps]+['set_option maxHeartbeats 0','set_option maxRecDepth 100000','namespace '+ns]+ls+['end '+ns])+'\n')
@@ -100,26 +103,36 @@ def write_trace(e, lookup, rough, shared, x, y, limit, primes, ph, root, nodes):
     source=lookup+'Cert'+str(e) if lookup=='Word' else 'R'+str(e)
     table_mod=f'{lookup}{e}Table'
     if shared:source,table_mod,limit=shared
-    prev=0
-    for a,b in zip(primes[1:],primes):prev|=b<<(24*a)
-    body=['def pages (j : ℕ) : ℕ := '+page,f'def rows := pagedNode pages {P}',
-          f'def pc := {source}.pc',f'def previous (p : ℕ) := (0x{prev:x} >>> (24*p))%16777216',
-          f'def gate := prevGate previous {y}',f'def quick := instantPhi {rough}.cache pc {limit}',
-          f'theorem ranks : ∀ t≤{limit},pc t=t.primeCounting := {source}.oracle',
-          'theorem admissible : GapSound gate := by',
-          '  apply prevGate_sound ranks',
-          f'  have check : batchCheck (fun p=>decide (previous p=0) || checkedGap pc {limit} p (previous p)) 0 {y+1}=true := by decide +kernel',
-          '  intro p hp ne',
-          f'  have h:=batchCheck_ok _ 0 {y+1} check p (by omega) (by omega)',
-          '  simpa only [ne,decide_false,Bool.false_or] using h',
-          'theorem leaves : ∀ x a v,quick x a=some v → v=phi x a.factorial :=',
-          f'  fun _ _ _ h=>instantPhi_sound {rough}.valid ranks h',
-          'def test := linkedNode quick gate rows']
-    more=[]
-    if shared:
-        from render_node_gaps import build
-        more=[build(w,e,y,primes,source,table_mod,limit)]
-        body=body[:2]+[f'def quick := instantPhi {rough}.cache pc {limit}']+body[body.index('theorem leaves : ∀ x a v,quick x a=some v → v=phi x a.factorial :='):]
+    if forest:
+        prefix,base=forest
+        more=[base+'Input','PrimeLoss']
+        body=['open '+base, 'def pages (j : ℕ) : ℕ := '+page,f'def rows := pagedNode pages {P}',
+              f'def test := mixedNode {base}.quick {base}.gate {base}.pc {limit} rows']
+    else:
+        prev=0
+        for a,b in zip(primes[1:],primes):prev|=b<<(24*a)
+        body=['def pages (j : ℕ) : ℕ := '+page,f'def rows := pagedNode pages {P}',
+              f'def pc := {source}.pc',f'def previous (p : ℕ) := (0x{prev:x} >>> (24*p))%16777216',
+              f'def gate := prevGate previous {y}',f'def quick := instantPhi {rough}.cache pc {limit}',
+              f'theorem ranks : ∀ t≤{limit},pc t=t.primeCounting := {source}.oracle',
+              'theorem admissible : GapSound gate := by',
+              '  apply prevGate_sound ranks',
+              f'  have check : batchCheck (fun p=>decide (previous p=0) || checkedGap pc {limit} p (previous p)) 0 {y+1}=true := by decide +kernel',
+              '  intro p hp ne',
+              f'  have h:=batchCheck_ok _ 0 {y+1} check p (by omega) (by omega)',
+              '  simpa only [ne,decide_false,Bool.false_or] using h',
+              'theorem leaves : ∀ x a v,quick x a=some v → v=phi x a.factorial :=',
+              f'  fun _ _ _ h=>instantPhi_sound {rough}.valid ranks h',
+              'def test := linkedNode quick gate rows']
+        more=[]
+        if shared:
+            from render_node_gaps import build
+            more=[build(w,e,y,primes,source,table_mod,limit)]
+            body=body[:2]+[f'def quick := instantPhi {rough}.cache pc {limit}']+body[body.index('theorem leaves : ∀ x a v,quick x a=some v → v=phi x a.factorial :='):]
+        if mixed:
+            body[-1]=f'def test := mixedNode quick gate pc {limit} rows'
+            more.append('JumpTrace')
+        root_theorem='mixed_root' if mixed else 'phi_dag_root'
     common=write('Table',parts+[table_mod,rough+'Table']+more,body,'table')
     proofs=[];ranges=[];pack=256
     for g in range(0,len(nodes),pack*8):
@@ -157,13 +170,17 @@ def write_trace(e, lookup, rough, shared, x, y, limit, primes, ph, root, nodes):
         proofs,ranges=current,current_ranges
         ls=[]
     lo,hi,proof=paired(ranges,merge)
-    ls += [f'theorem phi_result : phi {x} ({y}:ℕ).factorial={ph} :=',
-           f'  phi_dag_root (index:={root}) (cap:={len(nodes)}) (p:={primes[-1]}) leaves admissible ranks',
+    if forest:
+        ls += [f'theorem sound (i : ℕ) (h : i<{len(nodes)}) : (rows i).val=phi (rows i).x (rows i).p.factorial :=',
+               f'  mixed_sound {base}.leaves {base}.admissible {base}.ranks (fun j hj=>{proof} j (Nat.zero_le _) hj) i h']
+    else:
+        ls += [f'theorem phi_result : phi {x} ({y}:ℕ).factorial={ph} :=',
+           f'  {root_theorem} (index:={root}) (cap:={len(nodes)}) (p:={primes[-1]}) leaves admissible ranks',
            f'    (fun i h=>{proof} i (Nat.zero_le _) h) (by decide) (by decide +kernel)',
            '    (by decide) (by decide) (by decide +kernel)']
     last=write('Phi',proofs,ls,'result')
-    with (w/(last+'.lean')).open('a') as f:f.write(f'#print axioms {ns}.phi_result\n')
-    for phase,l in groups.items():(w/f'dag{e}-{phase}.txt').write_text('\n'.join(l)+'\n')
+    with (w/(last+'.lean')).open('a') as f:f.write(f"#print axioms {ns}.{'sound' if forest else 'phi_result'}\n")
+    for phase,l in groups.items():(w/f'{manifest}-{phase}.txt').write_text('\n'.join(l)+'\n')
     print(f'x={x}, cutoff={y}, phi={ph}, rows={len(nodes)}, maximum prime={primes[-1]}',flush=True)
     return ph
 if __name__=='__main__':generate(int(sys.argv[1]),sys.argv[2],sys.argv[3],int(sys.argv[4]),int(sys.argv[5]))

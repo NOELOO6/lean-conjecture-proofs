@@ -5,6 +5,7 @@
 #include <cassert>
 #include <cstdint>
 #include <cstdio>
+#include <cmath>
 #include <cstdlib>
 #include <fstream>
 #include <limits>
@@ -47,12 +48,14 @@ public:
         return before[i]+std::popcount(words[i]&mask);
     }
 };
-struct Node { U64 x; U32 i,left,right; };
+struct Node { U64 x; U32 i,previous,left,right; bool jump; };
 struct QueryList {std::vector<U32> xs,answers;};
 constexpr U32 terminal=std::numeric_limits<U32>::max();
 class Trace {
     U32 rank_limit;
-    U32 wheel_cut, max_nodes;
+    U32 wheel_cut, max_nodes, cubic_budget;
+    bool allow_jumps;
+    U64 jump_count=0;
     RankBits pi;
     std::vector<U32> ps,caps;
     std::vector<QueryList> requests;
@@ -61,16 +64,41 @@ class Trace {
     std::vector<Node> nodes;
     std::vector<U64> values;
     bool easy(U64 x,U32 p)const{return x<=rank_limit && x<U64(p+1)*(p+1);}
+    bool cubic(U64 x,U32 i)const{
+        if(!cubic_budget || x>rank_limit)return false;
+        U64 p=ps[i], next=p+1;
+        if(x/next/next>=next)return false;
+        U32 s=static_cast<U32>(std::sqrt(static_cast<long double>(x)));
+        if(s>ps.back())return false;
+        return pi.count(s)<=i+1+cubic_budget;
+    }
+    U64 cubic_value(U32 x,U32 i)const{
+        U32 s=static_cast<U32>(std::sqrt(static_cast<long double>(x)));
+        U32 end=pi.count(s);U64 val=1+pi.count(x)-(i+1);
+        for(U32 j=i+1;j<end;++j)val+=pi.count(x/ps[j])-j;
+        return val;
+    }
     U32 visit(U64 x,U32 i){
         U32 p=ps[i];
         if(x<=p||easy(x,p)||p==13||(p==17&&caps[i]>=510510))return terminal;
         if(x<=caps[i]){requests[i].xs.push_back(x);return terminal;}
-        if(p<=wheel_cut)return terminal;
+        if(p<=wheel_cut||cubic(x,i))return terminal;
         Key key{x,i};auto hit=seen.find(key);if(hit!=seen.end())return hit->second;
-        auto left=visit(x,i-1);auto right=visit(x/p,i-1);
+        U32 prior=i-1;
+        if(allow_jumps&&x>rank_limit&&x<U64(p+1)*(p+1)){
+            U64 root=std::sqrt(static_cast<long double>(x));
+            while((root+1)<=x/(root+1))++root;
+            while(root>x/root)--root;
+            U32 first=std::lower_bound(ps.begin(),ps.begin()+i,root)-ps.begin();
+            if(first+1<i)prior=first;
+        }
+        bool jump=prior+1<i;
+        auto left=visit(x,prior);
+        auto right=jump?terminal:visit(x/p,prior);
+        jump_count+=jump;
         if(nodes.size()>=max_nodes)throw std::overflow_error("trace exceeds configured row budget");
         U32 id=nodes.size();
-        nodes.push_back({x,i,left,right});seen.emplace(key,id);return id;
+        nodes.push_back({x,i,prior,left,right,jump});seen.emplace(key,id);return id;
     }
     void resolve_requests(){
         U32 last=0;
@@ -110,12 +138,13 @@ class Trace {
         if(easy(x,p))return pi.count(x)+1-(i+1);
         if(p==13||p==17){const auto& w=wheels[p==17];U32 period=w.size()-1;return x/period*w.back()+w[x%period];}
         if(p<=wheel_cut&&x>caps[i])return fixed_wheel(x,i);
+        if(x>caps[i]&&cubic(x,i))return cubic_value(static_cast<U32>(x),i);
         const auto& q=requests[i];auto iter=std::lower_bound(q.xs.begin(),q.xs.end(),x);
         if(iter==q.xs.end()||*iter!=x)throw std::logic_error("missing numeric leaf");
         return q.answers[iter-q.xs.begin()];
     }
 public:
-    Trace(U32 bound,U32 y,std::istream& levels,U32 cut,U32 budget):rank_limit(bound),wheel_cut(cut),max_nodes(budget),pi(bound){
+    Trace(U32 bound,U32 y,std::istream& levels,U32 cut,U32 budget,bool jumps,U32 cubic_work=0):rank_limit(bound),wheel_cut(cut),max_nodes(budget),cubic_budget(cubic_work),allow_jumps(jumps),pi(bound){
         if(y>bound)throw std::invalid_argument("rank too short");
         pi.clear(1);
         for(U32 p=2;p<=bound/p;++p)if(pi.test(p))
@@ -133,26 +162,53 @@ public:
             for(U32 k=1;k<=period;++k)w[k]=w[k-1]+(std::gcd(k,period)==1);
         }
     }
-    void write(U64 x,const std::string& path){
-        U32 root=visit(x,ps.size()-1);
-        if(root==terminal||root+1!=nodes.size())throw std::logic_error("trivial root");
+    void emit_nodes(const std::string& path){
         seen.clear();seen.rehash(0);resolve_requests();values.reserve(nodes.size());
         std::ofstream out(path,std::ios::binary);
         auto emit=[&](U64 a,U32 bytes){for(U32 i=0;i<bytes;++i){out.put(static_cast<char>(a&255));a>>=8;}if(a)throw std::overflow_error("row field");};
         for(auto n:nodes){
-            U32 p=ps[n.i];auto a=value(n.x,n.i-1,n.left),b=value(n.x/p,n.i-1,n.right);
+            U32 p=ps[n.i];auto a=value(n.x,n.previous,n.left);
+            U64 b=n.jump?n.i-n.previous:value(n.x/p,n.previous,n.right);
             if(b>a)throw std::logic_error("negative sieve count");
             values.push_back(a-b);
-            emit(n.x,7);emit(p,3);emit(ps[n.i-1],3);emit(a-b,7);
-            emit(n.left==terminal?0:n.left,4);emit(n.right==terminal?0:n.right,4);
+            emit(n.x,7);emit(p,3);emit(ps[n.previous],3);emit(a-b,7);
+            emit(n.left==terminal?0:n.left,4);emit(n.jump?terminal:(n.right==terminal?0:n.right),4);
         }
         if(!out)throw std::runtime_error("cannot write trace");
+        std::fprintf(stderr,"verified hints to check: %llu square-root jumps\n",static_cast<unsigned long long>(jump_count));
+    }
+    void write(U64 x,const std::string& path){
+        U32 root=visit(x,ps.size()-1);
+        if(root==terminal||root+1!=nodes.size())throw std::logic_error("trivial root");
+        emit_nodes(path);
         std::printf("%llu %zu\n",static_cast<unsigned long long>(values.back()),nodes.size());
+    }
+    void forest(const std::string& queries,const std::string& path,const std::string& answers){
+        struct Root{U64 x;U32 i,ref;};
+        std::ifstream in(queries);if(!in)throw std::runtime_error("cannot open roots");
+        std::vector<Root> roots;U64 x;U32 p;
+        while(in>>x>>p){
+            auto it=std::lower_bound(ps.begin(),ps.end(),p);
+            if(it==ps.end()||*it!=p||p<13)throw std::logic_error("invalid root cutoff");
+            auto i=static_cast<U32>(it-ps.begin());roots.push_back({x,i,visit(x,i)});
+        }
+        if(!in.eof()||roots.empty())throw std::runtime_error("invalid root list");
+        emit_nodes(path);
+        std::ofstream out(answers);
+        for(auto r:roots)out<<r.x<<' '<<ps[r.i]<<' '<<r.ref<<' '<<value(r.x,r.i,r.ref)<<'\n';
+        if(!out)throw std::runtime_error("cannot write root results");
+        std::printf("%zu queries, %zu trace nodes\n",roots.size(),nodes.size());
     }
 };
 int main(int argc,char** argv){
-    if(argc<6||argc>8)return 2;
+    if(argc==12&&std::string(argv[1])=="forest"){
+        std::ifstream levels(argv[4]);if(!levels)throw std::runtime_error("cannot read limits");
+        Trace trace(std::stoul(argv[3]),std::stoul(argv[2]),levels,std::stoul(argv[8]),std::stoul(argv[9]),
+                    std::string(argv[10])=="jumps",std::stoul(argv[11]));
+        trace.forest(argv[5],argv[6],argv[7]);return 0;
+    }
+    if(argc<6||argc>9)return 2;
     std::ifstream levels(argv[4]);if(!levels)throw std::runtime_error("cannot read limits");
-    Trace trace(std::stoul(argv[3]),std::stoul(argv[2]),levels,argc>=7?std::stoul(argv[6]):13,argc==8?std::stoul(argv[7]):terminal);
+    Trace trace(std::stoul(argv[3]),std::stoul(argv[2]),levels,argc>=7?std::stoul(argv[6]):13,argc>=8?std::stoul(argv[7]):terminal,argc==9&&std::string(argv[8])=="jumps");
     trace.write(std::stoull(argv[1]),argv[5]);
 }

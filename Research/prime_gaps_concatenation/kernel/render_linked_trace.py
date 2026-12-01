@@ -19,7 +19,7 @@ class Rows:
         assert stride==1
         return [int.from_bytes(self.data[i*28:(i+1)*28],'little') for i in range(begin,end)]
 
-def make(w,e,compiler,fixed_sample=False):
+def make(w,e,compiler,fixed_sample=False,mixed=False):
     w=Path(w).resolve()
     render_dag.w=w
     alpha=4 if e==5 else 2
@@ -54,11 +54,11 @@ def make(w,e,compiler,fixed_sample=False):
     limits=w/'linked-limits.txt'
     limits.write_text(''.join(f'{p} {c}\n' for p,c in sorted(caps.items())))
     binary=w/f'linked-{e}.bin'
-    out=sp.check_output([str(Path(compiler).resolve()),str(x),str(y),str(shared[2]),str(limits),str(binary)]+(['37','35000000'] if e==14 or fixed_sample else []),text=True)
+    out=sp.check_output([str(Path(compiler).resolve()),str(x),str(y),str(shared[2]),str(limits),str(binary)]+(['37','35000000'] if e==14 or fixed_sample or mixed else [])+(['jumps'] if mixed else []),text=True)
     ph,length=map(int,out.split())
     with binary.open('rb') as f,mmap(f.fileno(),0,access=ACCESS_READ) as data:
         rows=Rows(data);assert length==len(rows)
-        render_dag.write_trace(e,'Word',name,shared,x,y,shared[2],primes,ph,length-1,rows)
+        render_dag.write_trace(e,'Word',name,shared,x,y,shared[2],primes,ph,length-1,rows,mixed=mixed)
     old=(w/f'Lmo{e}End.lean').read_text()
     assert re.search(fr'theorem final_sum : {ph}\+',old)
     out=old.replace(f'import Lmo{e}Phi',f'import Dag{e}Phi').replace(f'FiroozCount.Lmo{e}',f'FiroozCount.Transfer{e}').replace(' phi_result ',f' D{e}.phi_result ')
