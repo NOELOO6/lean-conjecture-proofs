@@ -1,0 +1,113 @@
+name: Certify the complete transposed prime sum on 99,521,946 positions
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/certify-weighted-prime-planes.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 270
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Algebra.BigOperators.Group.List.Lemmas Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Count Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Factorization.Root Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.Nat.Squarefree Mathlib.Data.ZMod.Basic Mathlib.FieldTheory.Finite.Basic Mathlib.NumberTheory.ArithmeticFunction.Moebius Mathlib.NumberTheory.LucasPrimality Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.FinCases Mathlib.Tactic.IntervalCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-lower-numerical
+          path: ${{ runner.temp }}
+          run-id: 46752784256
+          github-token: ${{ github.token }}
+      - name: Verify the prime masks and weighted sums with pinned Lean
+        run: bash Research/prime_gaps_concatenation/kernel/weighted_planes_stage.sh prepare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-prime-plane-base
+          path: ${{ runner.temp }}/weighted-plane-base.tgz
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transposed-weight-source-data
+          path: ${{ runner.temp }}/prime-weight-source-data.tgz
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+  pages:
+    needs: prepare
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5,6,7]
+    runs-on: ubuntu-latest
+    timeout-minutes: 270
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Algebra.BigOperators.Group.List.Lemmas Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Count Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Factorization.Root Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.Nat.Squarefree Mathlib.Data.ZMod.Basic Mathlib.FieldTheory.Finite.Basic Mathlib.NumberTheory.ArithmeticFunction.Moebius Mathlib.NumberTheory.LucasPrimality Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.FinCases Mathlib.Tactic.IntervalCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-prime-plane-base
+          path: ${{ runner.temp }}
+      - name: Verify the prime masks and weighted sums with pinned Lean
+        run: bash Research/prime_gaps_concatenation/kernel/weighted_planes_stage.sh shard ${{ matrix.part }} 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-prime-plane-part-${{ matrix.part }}
+          path: ${{ runner.temp }}/weighted-plane-${{ matrix.part }}.tgz
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+  audit:
+    needs: pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 270
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Algebra.BigOperators.Group.List.Lemmas Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Count Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Factorization.Root Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.Nat.Squarefree Mathlib.Data.ZMod.Basic Mathlib.FieldTheory.Finite.Basic Mathlib.NumberTheory.ArithmeticFunction.Moebius Mathlib.NumberTheory.LucasPrimality Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.FinCases Mathlib.Tactic.IntervalCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-prime-plane-base
+          path: ${{ runner.temp }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: checked-prime-plane-part-*
+          path: ${{ runner.temp }}/parts
+      - name: Verify the prime masks and weighted sums with pinned Lean
+        run: bash Research/prime_gaps_concatenation/kernel/weighted_planes_stage.sh audit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-transposed-prime-sum
+          path: ${{ runner.temp }}/weighted-prime-rank-sum.tgz
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
