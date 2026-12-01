@@ -1,8 +1,8 @@
-# Lean conjecture proofs
+# Lean Conjecture Proofs
 
-Lean-verified results for **230 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Machine-checked proofs and disproofs in Lean 4 for **230 problems** (207 OEIS sequences and 23 MathOverflow questions). Each entry links to a standalone write-up covering the exact claim proved, the mathematical argument, the Lean source, and attribution for prior work.
 
-LeftToSolve tracks first-solve credit and pull requests separately. The submission index links every numbered entry to its published result, registry status and available proof PR. [Submission index](LEFTTOSOLVE.md)
+Upstream registry status, first-solve credits, and pull request links for LeftToSolve are tracked separately in [LEFTTOSOLVE.md](LEFTTOSOLVE.md). See the [field breakdown](#mathematical-fields) below for distribution by area.
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
@@ -239,22 +239,22 @@ LeftToSolve tracks first-solve credit and pull requests separately. The submissi
 
 ## Mathematical fields
 
-Each problem has one primary field, chosen for the question it asks. Related entries with a shared proof each count once.
+Each problem is assigned one primary field based on the question it asks; related entries sharing a proof are counted individually.
 
 | Mathematical field | Problems |
 | --- | ---: |
-| Number theory | 70 |
 | Enumerative combinatorics | 74 |
+| Number theory | 70 |
 | Graph theory | 17 |
 | Discrete geometry | 13 |
 | Analysis | 12 |
-| Combinatorics on words | 10 |
 | Algebra | 11 |
+| Combinatorics on words | 10 |
 | Discrete dynamics | 8 |
 | Linear algebra | 6 |
 | Probability | 6 |
 | Theoretical computer science | 3 |
-| **Total** | **225** |
+| **Total** | **230** |
 
 ## Related work
 
@@ -274,15 +274,15 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 | MO 510477 · Waiting for a new prime gap | Number theory | [Disproof of the proposed waiting-time bound](solutions/MO510477.md) |
 | A400888 · Surjectivity of corrected Stern-vector contents | Combinatorics on words | [All values outside one residue class modulo 333330](solutions/A400888.md) |
 
-The odd perfect number problem has a formal reduction in A345005. The wild-number project has exact results for specific graph orders. Both general questions remain open. [A345005 reduction](solutions/A345005.md) · [Wild-number results](solutions/wild-numbers.md)
+Additional open-problem reductions and finite-order results are documented in [A345005 (odd perfect numbers)](solutions/A345005.md) and [wild-number graph orders](solutions/wild-numbers.md).
 
 ## Verification
 
-The project pins Lean 4.33.1 and Mathlib. To check every proof locally, run the following commands from the repository root.
+This repository pins Lean `v4.33.1` and Mathlib (see [`lean-toolchain`](lean-toolchain) and [`lakefile.toml`](lakefile.toml)). To build and verify the `Conjectures` library locally:
 
 ```sh
 lake exe cache get
 LEAN_NUM_THREADS=1 MIMALLOC_PURGE_DELAY=0 lake build
 ```
 
-Lean checked [catalogue entries #1–#203](https://github.com/NOELOO6/lean-conjecture-proofs/tree/fcb85abe926bb96b9b838051ce18695621b52659) together. Each solution also links to its own verification record. [Full Lean build log](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46341433955) · [LeftToSolve submission history](LEFTTOSOLVE.md)
+Standalone proofs under `Research/` and individual LeftToSolve submissions link to their verification runs in each write-up and in [LEFTTOSOLVE.md](LEFTTOSOLVE.md).
