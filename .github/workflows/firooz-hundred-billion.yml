@@ -1,0 +1,84 @@
+name: Certify the hundred-billion endpoint using a topologically checked sieve computation
+on:
+  push:
+    branches: [research/firooz-hundred-billion]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - name: Compile the generic kernel proofs
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for m in Obstruction Boundary DecadeTable Phi Meissel Pairs PhiWheel Legendre PackedRank SieveWindow PrimeSegment SegmentCounter PrimeBits RankTree Oracle MeisselCounter FastLevels Frozen Losses BigBuffers RoughRank Cached Wheels Wheel13 FlatRank FlatGlobal CacheLoss RoughTable SmallCache PrimeLists Triangular RangeOracle TriangleCounter Leaves HighPairs Bands PackedPrefixes PackedRange RoughRanges PhiDag DagPackets AssembleCount DagCount; do echo "$m"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 7000 -j1 -s 65536 -o "$m.olean" "$m.lean"; done
+      - name: Generate the untrusted sieve graph and integer tables
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          python3 render_ranges.py 11
+          python3 render_rough_ranges.py MillionRough 1048576 32768 1021
+          python3 render_dag.py 11 Range MillionRough 1048576 1021
+          python3 render_dag_end.py 11 Range
+      - name: Check every prime-counting interval
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for m in Range11Base; do echo "$m"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 7000 -j1 -s 65536 -o "$m.olean" "$m.lean"; done
+          xargs -P 2 -n 1 bash -c 'set -eu; m="$1"; echo "$m"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 6300 -j1 -s 65536 -o "$m.olean" "$m.lean"' _ <range11-rows.txt
+          for m in Range11Table; do echo "$m"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 7000 -j1 -s 65536 -o "$m.olean" "$m.lean"; done
+      - name: Check the semiprime correction
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          xargs -P 2 -n 1 bash -c 'set -eu; m="$1"; echo "$m"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 6300 -j1 -s 65536 -o "$m.olean" "$m.lean"' _ <range11-pairs.txt
+      - name: Check bounded partial-sieve lookup tables
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          xargs -P 2 -n 1 bash -c 'set -eu; m="$1"; echo "$m"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 6300 -j1 -s 65536 -o "$m.olean" "$m.lean"' _ <MillionRough-rows.txt
+          for m in MillionRoughTable; do echo "$m"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 7000 -j1 -s 65536 -o "$m.olean" "$m.lean"; done
+      - name: Load the untrusted graph pages
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          xargs -P 2 -n 1 bash -c 'set -eu; m="$1"; echo "$m"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 6300 -j1 -s 65536 -o "$m.olean" "$m.lean"' _ <dag11-data.txt
+          for m in Dag11Table; do echo "$m"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 7000 -j1 -s 65536 -o "$m.olean" "$m.lean"; done
+      - name: Check every node against its earlier dependencies
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          xargs -P 2 -n 1 bash -c 'set -eu; m="$1"; echo "$m"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 6300 -j1 -s 65536 -o "$m.olean" "$m.lean"' _ <dag11-checks.txt
+      - name: Certify the final prime count and audit axioms
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for m in Dag11Phi Dag11End; do echo "$m"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 7000 -j1 -s 65536 -o "$m.olean" "$m.lean"; done
