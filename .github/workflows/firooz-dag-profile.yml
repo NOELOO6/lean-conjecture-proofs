@@ -1,0 +1,21 @@
+name: Estimate work in the proven partial-sieve recursion
+on:
+  push:
+    branches: [research/firooz-dag-profile]
+permissions:
+  contents: read
+jobs:
+  cost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          c++ -O3 -std=c++17 Research/firooz_scratch/phi-dag.cpp -o /tmp/dag
+          for n in 9 10 11 12 13 14 15 16; do
+            /tmp/dag "$n" 8192 13
+            /tmp/dag "$n" 131072 17
+            /tmp/dag "$n" 1048576 17
+          done
