@@ -1050,5 +1050,12 @@
     "proof": "https://github.com/NOELOO6/lean-conjecture-proofs/blob/adff4c590a943ef293b07910df831760d7c4e281/Research/derived_ramanujan/oeis-a192820.lean",
     "proofBlob": "ff5fd10f60969e8c5a5a2a3eefaa845afa9e2288",
     "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46571108995"
+  },
+  {
+    "id": "oeis-a180493",
+    "parentBlob": "460b73ba2e736157b6e527d96b2483369ef7393a",
+    "proof": "https://github.com/NOELOO6/open-math-agents/blob/00cb30811d8e3ef823c2631dfe3012b9a6708600/proofs/oeis-a180493.lean",
+    "proofBlob": "5020f355eecb4ca850c6d7e32cad7f741bce8a00",
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46545497594"
   }
 ]
