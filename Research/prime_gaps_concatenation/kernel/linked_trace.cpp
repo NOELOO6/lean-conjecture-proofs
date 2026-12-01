@@ -34,30 +34,31 @@ class RankBits {
     std::vector<U64> words;
     std::vector<U32> before;
 public:
-    explicit RankBits(U32 max) : words(U64(max)/64+1,~U64(0)), before(words.size()+1) {
+    explicit RankBits(U64 max) : words(U64(max)/64+1,~U64(0)), before(words.size()+1) {
         clear(0);
     }
     void clear(U64 n){words[n/64]&=~(U64(1)<<(n%64));}
     bool test(U64 n)const{return words[n/64]&(U64(1)<<(n%64));}
-    void index(U32 max){
+    void index(U64 max){
         before[0]=0;
         for(U64 i=0;i<=max/64;++i)before[i+1]=before[i]+std::popcount(words[i]);
     }
-    U32 count(U32 n)const{
+    U32 count(U64 n)const{
         auto i=n/64; U64 mask=~U64(0)>>(63-(n%64));
         return before[i]+std::popcount(words[i]&mask);
     }
 };
-struct Node { U64 x; U32 i,previous,left,right; bool jump; };
+enum class Jump { ordinary, square, cube };
+struct Node { U64 x; U32 i,previous,left,right; Jump jump; };
 struct QueryList {std::vector<U32> xs,answers;};
 constexpr U32 terminal=std::numeric_limits<U32>::max();
 class Trace {
     U64 rank_limit;
     U32 node_count=0;
     bool profile_only;
-    U32 wheel_cut, max_nodes, cubic_budget;
+    U32 wheel_cut, max_nodes, cubic_budget, jump_budget;
     bool allow_jumps;
-    U64 jump_count=0;
+    U64 jump_count=0, cube_count=0, compressed_terms=0;
     RankBits pi;
     std::vector<U32> ps,caps;
     std::vector<QueryList> requests;
@@ -74,7 +75,7 @@ class Trace {
         if(s>ps.back())return false;
         return pi.count(s)<=i+1+cubic_budget;
     }
-    U64 cubic_value(U32 x,U32 i)const{
+    U64 cubic_value(U64 x,U32 i)const{
         U32 s=static_cast<U32>(std::sqrt(static_cast<long double>(x)));
         U32 end=pi.count(s);U64 val=1+pi.count(x)-(i+1);
         for(U32 j=i+1;j<end;++j)val+=pi.count(x/ps[j])-j;
@@ -94,10 +95,20 @@ class Trace {
             U32 first=std::lower_bound(ps.begin(),ps.begin()+i,root)-ps.begin();
             if(first+1<i)prior=first;
         }
-        bool jump=prior+1<i;
+        Jump jump=prior+1<i ? Jump::square : Jump::ordinary;
+        if(jump==Jump::ordinary && jump_budget>=2 && i>=7){
+            U32 low=std::max<U32>(5,i-std::min(i,jump_budget)),high=i;
+            while(low<high){
+                U32 j=low+(high-low)/2;
+                U64 start=U64(ps[j])+1,query=x/start;
+                if(query<=rank_limit && query<start*start)high=j;
+                else low=j+1;
+            }
+            if(low+1<i){prior=low;jump=Jump::cube;++cube_count;compressed_terms+=i-prior;}
+        }
         auto left=visit(x,prior);
-        auto right=jump?terminal:visit(x/p,prior);
-        jump_count+=jump;
+        auto right=jump==Jump::ordinary?visit(x/p,prior):terminal;
+        jump_count+=jump==Jump::square;
         if(node_count>=max_nodes)throw std::overflow_error("trace exceeds configured row budget");
         U32 id=node_count++;
         if(!profile_only)nodes.push_back({x,i,prior,left,right,jump});
@@ -141,16 +152,16 @@ class Trace {
         if(easy(x,p))return pi.count(x)+1-(i+1);
         if(p==13||p==17){const auto& w=wheels[p==17];U32 period=w.size()-1;return x/period*w.back()+w[x%period];}
         if(p<=wheel_cut&&x>caps[i])return fixed_wheel(x,i);
-        if(x>caps[i]&&cubic(x,i))return cubic_value(static_cast<U32>(x),i);
+        if(x>caps[i]&&cubic(x,i))return cubic_value(x,i);
         const auto& q=requests[i];auto iter=std::lower_bound(q.xs.begin(),q.xs.end(),x);
         if(iter==q.xs.end()||*iter!=x)throw std::logic_error("missing numeric leaf");
         return q.answers[iter-q.xs.begin()];
     }
 public:
-    Trace(U64 bound,U32 y,std::istream& levels,U32 cut,U32 budget,bool jumps,U32 cubic_work=0,bool dimensions=false):
-        rank_limit(bound),profile_only(dimensions),wheel_cut(cut),max_nodes(budget),cubic_budget(cubic_work),allow_jumps(jumps),pi(dimensions?y:static_cast<U32>(bound)){
-        if(!dimensions&&bound>terminal)throw std::invalid_argument("exact native rank exceeds 32 bits");
-        U32 sieve_bound=dimensions?y:static_cast<U32>(bound);
+    Trace(U64 bound,U32 y,std::istream& levels,U32 cut,U32 budget,bool jumps,U32 cubic_work=0,bool dimensions=false,U32 jump_work=0):
+        rank_limit(bound),profile_only(dimensions),wheel_cut(cut),max_nodes(budget),cubic_budget(cubic_work),jump_budget(jump_work),allow_jumps(jumps),pi(dimensions?y:bound){
+        if(!dimensions&&bound>15000000000ULL)throw std::invalid_argument("exact rank exceeds the configured sieve memory limit");
+        U64 sieve_bound=dimensions?y:bound;
         if(y>bound)throw std::invalid_argument("rank too short");
         pi.clear(1);
         for(U32 p=2;p<=sieve_bound/p;++p)if(pi.test(p))
@@ -169,16 +180,23 @@ public:
         }
     }
     void emit_nodes(const std::string& path){
+        std::fprintf(stderr,"cubic jumps: %llu over %llu prime terms\n",(unsigned long long)cube_count,(unsigned long long)compressed_terms);
         seen.clear();seen.rehash(0);resolve_requests();values.reserve(nodes.size());
         std::ofstream out(path,std::ios::binary);
         auto emit=[&](U64 a,U32 bytes){for(U32 i=0;i<bytes;++i){out.put(static_cast<char>(a&255));a>>=8;}if(a)throw std::overflow_error("row field");};
         for(auto n:nodes){
             U32 p=ps[n.i];auto a=value(n.x,n.previous,n.left);
-            U64 b=n.jump?n.i-n.previous:value(n.x/p,n.previous,n.right);
+            U64 b=0;
+            if(n.jump==Jump::ordinary)b=value(n.x/p,n.previous,n.right);
+            else if(n.jump==Jump::square)b=n.i-n.previous;
+            else for(U32 j=n.previous+1;j<=n.i;++j){
+                U64 t=n.x/ps[j];
+                if(t){U32 rank=pi.count(t); b+=1+(rank>j?rank-j:0);}
+            }
             if(b>a)throw std::logic_error("negative sieve count");
             values.push_back(a-b);
             emit(n.x,7);emit(p,3);emit(ps[n.previous],3);emit(a-b,7);
-            emit(n.left==terminal?0:n.left,4);emit(n.jump?terminal:(n.right==terminal?0:n.right),4);
+            emit(n.left==terminal?0:n.left,4);emit(n.jump==Jump::square?terminal:(n.jump==Jump::cube?terminal-1:(n.right==terminal?0:n.right)),4);
         }
         if(!out)throw std::runtime_error("cannot write trace");
         std::fprintf(stderr,"verified hints to check: %llu square-root jumps\n",static_cast<unsigned long long>(jump_count));
@@ -199,7 +217,7 @@ public:
             auto i=static_cast<U32>(it-ps.begin());roots.push_back({x,i,visit(x,i)});
         }
         if(!in.eof()||roots.empty())throw std::runtime_error("invalid root list");
-        if(profile_only){std::printf("%zu queries, %u trace nodes, %llu square jumps\n",roots.size(),node_count,static_cast<unsigned long long>(jump_count));return;}
+        if(profile_only){std::printf("%zu queries, %u trace nodes, %llu square jumps, %llu cubic jumps over %llu prime terms\n",roots.size(),node_count,(unsigned long long)jump_count,(unsigned long long)cube_count,(unsigned long long)compressed_terms);return;}
         emit_nodes(path);
         std::ofstream out(answers);
         for(auto r:roots)out<<r.x<<' '<<ps[r.i]<<' '<<r.ref<<' '<<value(r.x,r.i,r.ref)<<'\n';
@@ -208,10 +226,10 @@ public:
     }
 };
 int main(int argc,char** argv){
-    if(argc==12&&(std::string(argv[1])=="forest"||std::string(argv[1])=="sizes")){
+    if((argc==12||argc==13)&&(std::string(argv[1])=="forest"||std::string(argv[1])=="sizes")){
         std::ifstream levels(argv[4]);if(!levels)throw std::runtime_error("cannot read limits");
         Trace trace(std::stoull(argv[3]),std::stoul(argv[2]),levels,std::stoul(argv[8]),std::stoul(argv[9]),
-                    std::string(argv[10])=="jumps",std::stoul(argv[11]),std::string(argv[1])=="sizes");
+                    std::string(argv[10])=="jumps",std::stoul(argv[11]),std::string(argv[1])=="sizes",argc==13?std::stoul(argv[12]):0);
         trace.forest(argv[5],argv[6],argv[7]);return 0;
     }
     if(argc<6||argc>9)return 2;

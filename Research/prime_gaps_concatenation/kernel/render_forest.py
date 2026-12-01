@@ -61,6 +61,11 @@ def inputs(w,e):
         f'def quick := knownQuick cache pc Lmo{e}.primeBit {cap} {y}',
         f'theorem leaves : ∀ x a v,quick x a=some v → v=phi x a.factorial := fun _ _ _ h=>known_quick_ok valid ranks Lmo{e}.primeBit_ok h',
         ]
+    if os.environ.get('LOSS_DIRECT'):
+        ls+= [f'def gate := tableGap {rank} Lmo{e}.primeBit {y}',
+              f'theorem admissible : GapSound gate := table_gap_ok {good} Lmo{e}.primeBit_ok']
+        emit(w,pre+'Input',pre,['DirectLoss','HintedTrace','CubicSurvivors',atlas+'Table',module,mod,f'Lmo{e}Index'],ls)
+        return
     small_ps=[q for q,flag in enumerate(prime_counts(p)) if flag]
     previous=dict(zip(small_ps[1:],small_ps))
     slabs=[(i//64,hex(sum(previous.get(q,0)<<(16*(q-i)) for q in range(i,min(i+64,p+1)))))
@@ -90,6 +95,9 @@ def generate(w,e,binary,lo,hi,profile=False,row=None,cutoff=None):
     x,y,a,p,cap,oracle,mod,atlas=settings(e)
     ps=[j for j,b in enumerate(prime_counts(y)) if b]
     tag=f'Loss{e}'
+    if os.environ.get('LOSS_DIRECT'):
+        assert row is None and cutoff is None
+        p=y;tag+='Direct'
     if cutoff is not None:
         assert isqrt(y)<=cutoff<=p
         p=cutoff;tag+=f'Cut{cutoff}'
@@ -104,7 +112,8 @@ def generate(w,e,binary,lo,hi,profile=False,row=None,cutoff=None):
     caps=configuration(e,ps)
     limits.write_text(''.join(f'{q} {c}\n' for q,c in sorted(caps.items())))
     queries.write_text(''.join(f'{x//q} {b}\n' for q,b in zip(ps[lo:hi],before)))
-    sp.run([str(binary),'forest',str(y),str(cap),str(limits),str(queries),str(data),str(answers),'37','14000000','jumps','16'],check=True)
+    jump=int(os.environ.get('LOSS_JUMP_BUDGET','0'))
+    sp.run([str(binary),'forest',str(y),str(cap),str(limits),str(queries),str(data),str(answers),'37','14000000','jumps','16']+([str(jump)] if jump else []),check=True)
     records=[tuple(map(int,l.split())) for l in answers.read_text().splitlines()]
     total=sum(r[3] for r in records);n=data.stat().st_size//28
     assert len(records)==hi-lo and all(r[0]==x//ps[lo+i] and r[1]==before[i] for i,r in enumerate(records))
@@ -113,7 +122,7 @@ def generate(w,e,binary,lo,hi,profile=False,row=None,cutoff=None):
     if n:
         render_dag.w=w
         with data.open('rb') as f,mmap(f.fileno(),0,access=ACCESS_READ) as mapped:
-            render_dag.write_trace(e,'Word',atlas,(oracle,mod,cap),x,y,cap,ps,0,0,Rows(mapped),mixed=True,forest=(ns,base))
+            render_dag.write_trace(e,'Word',atlas,(oracle,mod,cap),x,y,cap,ps,0,0,Rows(mapped),mixed=True,forest=(ns,base),compressed=bool(jump))
     else:
         emit(w,ns+'Phi',ns,[base+'Input'],['def rows (_ : ℕ) : PhiNode := ⟨0,0,0,0,0,0⟩',
             'theorem sound (i : ℕ) (h : i<0) : (rows i).val=phi (rows i).x (rows i).p.factorial := by omega'])

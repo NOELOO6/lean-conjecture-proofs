@@ -78,7 +78,7 @@ def generate(e,lookup,rough,capacity,maxprime,alpha=1,shared=None,extra_limits=N
     assert root==len(nodes)-1
     return write_trace(e, lookup, rough, shared, x, y, limit, primes, ph, root, nodes)
 
-def write_trace(e, lookup, rough, shared, x, y, limit, primes, ph, root, nodes, mixed=False, forest=None):
+def write_trace(e, lookup, rough, shared, x, y, limit, primes, ph, root, nodes, mixed=False, forest=None, compressed=False):
     prefix=forest[0] if forest else f'Dag{e}'
     ns='FiroozCount.'+prefix if forest else f'FiroozCount.D{e}'
     manifest=prefix if forest else f'dag{e}'
@@ -108,6 +108,10 @@ def write_trace(e, lookup, rough, shared, x, y, limit, primes, ph, root, nodes, 
         more=[base+'Input','PrimeLoss','HintedTrace']
         body=['open '+base, 'def pages (j : ℕ) : ℕ := '+page,f'def rows := pagedNode pages {P}',
               f'def test := hintNode {base}.quick {base}.gate {base}.pc {limit} rows']
+        if compressed:
+            more.append('CubicJump')
+            body[-1]=f'def test := compressedNode {base}.quick {base}.gate {base}.pc Lmo{e}.atPrime {limit} {y} rows'
+
     else:
         prev=0
         for a,b in zip(primes[1:],primes):prev|=b<<(24*a)
@@ -173,6 +177,9 @@ def write_trace(e, lookup, rough, shared, x, y, limit, primes, ph, root, nodes, 
     if forest:
         ls += [f'theorem sound (i : ℕ) (h : i<{len(nodes)}) : (rows i).val=phi (rows i).x (rows i).p.factorial :=',
                f'  hint_sound {base}.leaves {base}.admissible {base}.ranks (fun j hj=>{proof} j (Nat.zero_le _) hj) i h']
+        if compressed:
+            ls[-1]=f'  compressed_sound {base}.leaves {base}.admissible {base}.ranks Lmo{e}.index_actual (fun j hj=>{proof} j (Nat.zero_le _) hj) i h'
+
     else:
         ls += [f'theorem phi_result : phi {x} ({y}:ℕ).factorial={ph} :=',
            f'  {root_theorem} (index:={root}) (cap:={len(nodes)}) (p:={primes[-1]}) leaves admissible ranks',
