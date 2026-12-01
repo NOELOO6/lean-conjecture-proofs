@@ -1,0 +1,40 @@
+name: Certify Meissel decimal boundaries in checked chunks
+on:
+  push:
+    branches: [research/firooz-frozen-counts]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [Freeze9, Freeze10]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Data.Nat.Digits.Lemmas Mathlib.NumberTheory.PrimeCounting Mathlib.Data.ZMod.Basic Mathlib.Tactic.Ring Mathlib.Tactic.Linarith Mathlib.Data.Nat.Prime.Factorial Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Tactic.Eval Mathlib.Data.Nat.Bitwise
+      - name: Compile the soundness theorems
+        run: |
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for name in Obstruction Boundary DecadeTable Phi Meissel Pairs PhiWheel Legendre PackedRank SieveWindow PrimeSegment SegmentCounter PrimeBits RankTree Oracle MeisselCounter FastLevels Span BoundaryMeissel Frozen Losses BigBuffers
+          do lean -j1 -s 65536 -o "$name.olean" "$name.lean"; done
+      - name: Audit the exact decimal prime count
+        env:
+          MODULE: ${{ matrix.module }}
+        run: |
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          /usr/bin/time -f 'elapsed=%e memoryKiB=%M' lean -j1 -s 65536 "$MODULE.lean"
