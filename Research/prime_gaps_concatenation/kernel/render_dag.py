@@ -105,9 +105,9 @@ def write_trace(e, lookup, rough, shared, x, y, limit, primes, ph, root, nodes, 
     if shared:source,table_mod,limit=shared
     if forest:
         prefix,base=forest
-        more=[base+'Input','PrimeLoss']
+        more=[base+'Input','PrimeLoss','HintedTrace']
         body=['open '+base, 'def pages (j : ℕ) : ℕ := '+page,f'def rows := pagedNode pages {P}',
-              f'def test := mixedNode {base}.quick {base}.gate {base}.pc {limit} rows']
+              f'def test := hintNode {base}.quick {base}.gate {base}.pc {limit} rows']
     else:
         prev=0
         for a,b in zip(primes[1:],primes):prev|=b<<(24*a)
@@ -172,7 +172,7 @@ def write_trace(e, lookup, rough, shared, x, y, limit, primes, ph, root, nodes, 
     lo,hi,proof=paired(ranges,merge)
     if forest:
         ls += [f'theorem sound (i : ℕ) (h : i<{len(nodes)}) : (rows i).val=phi (rows i).x (rows i).p.factorial :=',
-               f'  mixed_sound {base}.leaves {base}.admissible {base}.ranks (fun j hj=>{proof} j (Nat.zero_le _) hj) i h']
+               f'  hint_sound {base}.leaves {base}.admissible {base}.ranks (fun j hj=>{proof} j (Nat.zero_le _) hj) i h']
     else:
         ls += [f'theorem phi_result : phi {x} ({y}:ℕ).factorial={ph} :=',
            f'  {root_theorem} (index:={root}) (cap:={len(nodes)}) (p:={primes[-1]}) leaves admissible ranks',

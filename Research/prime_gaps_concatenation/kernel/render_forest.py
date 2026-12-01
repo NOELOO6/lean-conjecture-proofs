@@ -4,6 +4,7 @@ from bisect import bisect_left,bisect_right
 from math import isqrt
 from mmap import mmap,ACCESS_READ
 from pathlib import Path
+import os
 import subprocess as sp
 from render_wheel import parameters
 from render_frozen import prime_counts
@@ -17,13 +18,15 @@ def settings(e):
     if e==5:
         return x,y,17,73,316,'InnerCert5','Inner5Table','Atlas5'
     if e in (15,16):
-        return x,y,37,isqrt(isqrt(x)),1077203149,'WordCert14','Word14Table','LossAtlas'
+        r=15 if os.environ.get('LOSS_RANK')=='15' else 14
+        return x,y,37,isqrt(isqrt(x)),(2499993750 if r==15 else 1077203149),f'WordCert{r}',f'Word{r}Table','LossAtlas'
     raise ValueError(e)
 
 def configuration(e,ps):
     if e==5:
         return {p:2880 for p in ps if p<=43}
-    caps={p:50380800 for p in ps if p<=7071}
+    grid=201523200 if os.environ.get('LOSS_GRID')=='200' else 50380800
+    caps={p:grid for p in ps if p<=7071}
     x,y,_,lim=parameters(13,2)
     for i,p in enumerate(ps[:-1]):
         if p>isqrt(isqrt(x))+74:break
@@ -39,9 +42,13 @@ def inputs(w,e):
     w=Path(w);x,y,a,p,cap,oracle,mod,atlas=settings(e)
     pre='Loss'+str(e)
     if e!=5:
-        emit(w,'LossAtlasTable','LossAtlas',['TraceAccess','FixedWheel','Grid50Table','Extra13Table','SegmentRoughTable'],[
-            'def cache := cascadeCache Grid50.cache (cascadeCache Extra13.cache (extendedWheel SegmentRough.wheel17))',
-            'theorem valid : CacheSound cache := cascade_sound Grid50.valid (cascade_sound Extra13.valid (extended_wheel_ok SegmentRough.wheel17_ok))'])
+        large=os.environ.get('LOSS_GRID')=='200'
+        g='Grid200' if large else 'Grid50';span=201523200 if large else 50380800
+        emit(w,'LossAtlasTable','LossAtlas',['HintedTrace','FixedWheel',g+'Table','Extra13Table','SegmentRoughTable'],[
+            f'def mainGrid := guardedCache {span} {g}.cache',
+            'def sparse := guardedCache 300000000 Extra13.cache',
+            'def cache := cascadeCache mainGrid (cascadeCache sparse (extendedWheel SegmentRough.wheel17))',
+            f'theorem valid : CacheSound cache := cascade_sound (guarded_cache_ok _ {g}.valid) (cascade_sound (guarded_cache_ok _ Extra13.valid) (extended_wheel_ok SegmentRough.wheel17_ok))'])
     rank='Lmo'+str(e)+'.smallRank' if e==5 else f'Lmo{e}.numericRank'
     good='Lmo'+str(e)+'.small_rank_ok' if e==5 else f'Lmo{e}.numeric_rank_ok'
     module=f'Lmo{e}Density' if e==5 else f'Quick{e}Rank'
@@ -51,8 +58,8 @@ def inputs(w,e):
         f'theorem more_ok : CacheSound more := fun p n v _ h=>cubic_cache_ok ranks Lmo{e}.index_actual 16 p n v h',
         f'def cache := cascadeCache {atlas}.cache more',
         f'theorem valid : CacheSound cache := cascade_sound {atlas}.valid more_ok',
-        f'def quick := instantPhi cache pc {cap}',
-        f'theorem leaves : ∀ x a v,quick x a=some v → v=phi x a.factorial := fun _ _ _ h=>instantPhi_sound valid ranks h',
+        f'def quick := knownQuick cache pc Lmo{e}.primeBit {cap} {y}',
+        f'theorem leaves : ∀ x a v,quick x a=some v → v=phi x a.factorial := fun _ _ _ h=>known_quick_ok valid ranks Lmo{e}.primeBit_ok h',
         ]
     small_ps=[q for q,flag in enumerate(prime_counts(p)) if flag]
     previous=dict(zip(small_ps[1:],small_ps))
@@ -76,15 +83,22 @@ def inputs(w,e):
            f'  apply prevGate_sound {good}', '  intro q h active',
            f'  have t:={proof} q (Nat.zero_le _) (by omega)',
            '  simpa only [gapTest,active,decide_false,Bool.false_or] using t']
-    emit(w,pre+'Input',pre,['PrimeLoss','CubicSurvivors',atlas+'Table',module,mod,f'Lmo{e}Index'],ls)
+    emit(w,pre+'Input',pre,['PrimeLoss','HintedTrace','CubicSurvivors',atlas+'Table',module,mod,f'Lmo{e}Index'],ls)
 
-def generate(w,e,binary,lo,hi,profile=False):
+def generate(w,e,binary,lo,hi,profile=False,row=None,cutoff=None):
     w=Path(w).resolve();binary=Path(binary).resolve()
     x,y,a,p,cap,oracle,mod,atlas=settings(e)
     ps=[j for j,b in enumerate(prime_counts(y)) if b]
+    tag=f'Loss{e}'
+    if cutoff is not None:
+        assert isqrt(y)<=cutoff<=p
+        p=cutoff;tag+=f'Cut{cutoff}'
+    if row is not None:
+        assert row in ps and isqrt(y)<row<=p
+        x//=row;p=row-1;a=row;tag+=f'Row{row}'
     lo=max(lo,bisect_right(ps,a));hi=min(len(ps),hi)
     assert lo<hi
-    ns=f'Loss{e}From{lo}To{hi}';base=f'Loss{e}'
+    ns=f'{tag}From{lo}To{hi}';base=f'Loss{e}'
     before=[ps[bisect_right(ps,min(p,q-1))-1] for q in ps[lo:hi]]
     limits=w/(ns+'.limits');queries=w/(ns+'.queries');answers=w/(ns+'.answers');data=w/(ns+'.bin')
     caps=configuration(e,ps)
