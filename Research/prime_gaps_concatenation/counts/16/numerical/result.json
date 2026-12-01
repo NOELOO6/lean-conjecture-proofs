@@ -1,0 +1,15 @@
+{
+  "bound": 9999999999999999,
+  "wheel_survivors": 1487210121622571,
+  "lower_queries": 19232,
+  "lower_loss": 1026744500436148,
+  "upper_queries": 49229,
+  "upper_loss": 46811866351027,
+  "rough_count": 413653754835396,
+  "y": 861772,
+  "primes_at_y": 68473,
+  "primes_at_sqrt": 5761455,
+  "semiprime_rank_sum": 151010248606100,
+  "semiprime_correction": 134415413869943,
+  "prime_count": 279238341033925
+}
