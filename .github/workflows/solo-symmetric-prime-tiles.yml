@@ -1,0 +1,43 @@
+name: Test centrally symmetric prime-square tilings
+on:
+  push:
+    branches: [research/solo-symmetric-prime-tiles]
+permissions:
+  contents: read
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: g++ -O3 -march=native -std=c++17 Research/young_prime_tiles/young_sym.cpp -o /tmp/search
+      - name: Exact square-board orbit cover
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          /tmp/search 9 2 1 1 40000
+          /tmp/search 9 4 1 1 40000
+          /tmp/search 15 2 2 1 40000
+          for n in 11 13 17 19 23; do
+            for w in 1 2 3 4 5 6 7 8; do
+              for ((h=1;h<=w;h++)); do
+                if ((2*w+1>n || (2*w+1)*(2*h+1)<n)); then continue; fi
+                cases=$(python -c "from math import comb;print(comb(((2*$w+1)*(2*$h+1)-3)//2,($n-3)//2))")
+                if ((${#cases} < 8 && cases < 1700000)); then /tmp/search "$n" 2 "$w" "$h" 80000 "$LANE" 4; fi
+              done
+            done
+          done
+          for n in 17 41; do
+            for ((w=2;w<=n/2;w++)); do
+              if (((2*w+1)*(2*w+1)<n)); then continue; fi
+              cases=$(python -c "from math import comb;print(comb(((2*$w+1)**2-1)//4-1,($n-1)//4-1))")
+              if ((${#cases}>7)); then break; fi
+              if ((cases<1400000)); then /tmp/search "$n" 4 "$w" "$w" 80000 "$LANE" 4; fi
+            done
+          done
