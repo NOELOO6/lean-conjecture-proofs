@@ -8,12 +8,12 @@ permissions:
 jobs:
   divisors:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 110
     strategy:
       max-parallel: 2
       fail-fast: false
       matrix:
-        witness: ['808730 12337379 5','2206940 36046111 5','6895042 120995711 10','7508512 132436979 10']
+        witness: ['14502202 265934341 16','48630670 954119141 10']
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,6 +22,7 @@ jobs:
         working-directory: Research/prime_gaps_concatenation/kernel
         run: |
           set -euo pipefail
+          ulimit -v 6800000
           g++ -O3 -Wall -o /tmp/affine-gcd affine_gcd.cpp -lgmp
           /tmp/affine-gcd 189 1129 1
           /usr/bin/time -f 'elapsed=%e memoryKiB=%M' /tmp/affine-gcd ${{ matrix.witness }}

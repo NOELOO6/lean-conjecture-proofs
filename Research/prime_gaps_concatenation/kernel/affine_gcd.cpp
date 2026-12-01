@@ -12,7 +12,7 @@
 int main(int argc,char** argv){
     if(argc!=4)return 2;
     unsigned n=std::stoul(argv[1]),last=std::stoul(argv[2]),d=std::stoul(argv[3]);
-    if(n<2||d==0||d>26||last<3||last>200000000)throw std::invalid_argument("out of range");
+    if(n<2||d==0||d>26||last<3||last>1000000000)throw std::invalid_argument("out of range");
     std::vector<unsigned> small;
     for(unsigned q=2;q<=last/q;++q){
         bool prime=true;for(unsigned r:small){if(r>q/r)break;if(q%r==0){prime=false;break;}}
@@ -35,9 +35,12 @@ int main(int argc,char** argv){
         }
     }
     if(count!=n||final_prime!=last)throw std::runtime_error("wrong prime index");
+    // The full decimal buffers dominate memory. Release each immediately after conversion.
     mpz_t A,B,g;mpz_inits(A,B,g,nullptr);
-    if(mpz_set_str(A,a.c_str(),10)||mpz_set_str(B,b.c_str(),10))return 3;
-    a.clear();a.shrink_to_fit();b.clear();b.shrink_to_fit();
+    if(mpz_set_str(A,a.c_str(),10))return 3;
+    a.clear();a.shrink_to_fit();
+    if(mpz_set_str(B,b.c_str(),10))return 3;
+    b.clear();b.shrink_to_fit();
     mpz_gcd(g,A,B);
     std::printf("n=%u prime=%u width=%u gcd_bits=%zu ",n,last,d,mpz_sizeinbase(g,2));
     if(mpz_sizeinbase(g,2)<256)gmp_printf("gcd=%Zd\n",g);
