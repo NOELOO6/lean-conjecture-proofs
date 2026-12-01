@@ -1,7 +1,6 @@
 name: Verify the trillion endpoint from saved inputs and sparse partial-sieve tables
 on:
-  push:
-    branches: [research/firooz-sparse-trillion]
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read

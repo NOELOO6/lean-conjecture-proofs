@@ -1,0 +1,23 @@
+name: Preserve verified sparse trillion inputs for independent kernel replay
+on:
+  push:
+    branches: [research/firooz-sparse-trillion]
+    paths: ['.github/workflows/checkpoint-transfer.yml']
+permissions:
+  contents: read
+jobs:
+  checkpoint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/cache/restore@v4
+        with:
+          key: signed-252e11a8934f7c19337c82279dfa3d6c0826c9d1-inputs
+          path: ${{ runner.temp }}/sieve-inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-sparse-trillion-inputs
+          path: ${{ runner.temp }}/sieve-inputs.tgz
+          compression-level: 0
+          retention-days: 7
