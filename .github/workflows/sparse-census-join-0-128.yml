@@ -1,4 +1,4 @@
-name: Certify every sparse high prime quotient in 128 consecutive tiles from tile 0
+name: Certify every sparse high prime quotient in 128 consecutive tiles from tile 0 with balanced interval sums
 on:
   push:
     branches: [research/firooz-middle-endpoints]
@@ -64,7 +64,7 @@ jobs:
           path: ${{ runner.temp }}/census
           run-id: 46694884702
           github-token: ${{ github.token }}
-      - name: Restore complete Lean packet modules and certify all 83 sparse prime counts
+      - name: Certify every sparse high prime quotient in 128 consecutive tiles from tile 0 with balanced interval sums
         run: bash Research/prime_gaps_concatenation/kernel/sparse_census_stage.sh join 0 128
       - uses: actions/upload-artifact@v4
         with:

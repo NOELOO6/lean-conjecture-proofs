@@ -11,7 +11,7 @@ for f in inputs sieve-inputs high-inputs-15 grid-certified fast-15; do tar xzf "
 width=32768
 for m in FactorCapsuleSpec FactorCapsule CapsuleCoordinates; do check "$m"; done
 python3 kernel_order.py CapsuleBounds >census-order.txt
-while read -r m; do if [[ ! -s "$m.olean" ]]; then check "$m"; fi; done <census-order.txt
+while read -r m; do if [[ $m == CapsuleBounds || ! -s "$m.olean" ]]; then check "$m"; fi; done <census-order.txt
 if [[ $op == parts ]]; then
   python3 render_capsules.py ordinal "$width"
   check "CapsuleOrd$width"
@@ -57,7 +57,7 @@ else
   check DirectAtlasGrid50Table;check DirectIn15Rank14Grid50Input
   lo=$((11603927040+offset*122880));hi=$((lo+total*122880))
   rank=$(python3 -c 'import re,sys;from pathlib import Path;p=Path("PrimeCensusAnchors15End.lean").read_text();print(re.search(r"theorem tile"+sys.argv[1]+r" : \([0-9]+:ℕ\)\.primeCounting=([0-9]+)",p)[1])' "$offset")
-  python3 render_census_bounds.py join "$lo" "$hi" "$rank" "$RUNNER_TEMP/points/upper-points.txt"
+  python3 render_census_tree.py "$lo" "$hi" "$rank" "$RUNNER_TEMP/points/upper-points.txt"
   ns=ConfirmedCensus${lo}To$hi
   check "$ns"
   tar czf "$RUNNER_TEMP/confirmed-census-$offset-$total.tgz" -- "$ns.lean" "$ns.olean" PrimeCensusAnchors15End.lean CensusBounds*At*.json

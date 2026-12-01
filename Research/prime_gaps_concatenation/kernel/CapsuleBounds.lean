@@ -46,5 +46,27 @@ theorem anchor_squeeze {p a b v u w : ℕ}
     (l : Nat.count Nat.Prime p≤a+u) (r : b≤Nat.count Nat.Prime p+w)
     (top : a+u=v) (bot : b=v+w) : Nat.count Nat.Prime p=v := by omega
 
+
+/-- Use a separate arithmetic equality so conversion never evaluates a large closed prime count
+while normalizing the sum of two small interval lengths. -/
+theorem join_count_delta {a b c u v w : ℕ}
+    (l : Nat.count Nat.Prime b ≤ Nat.count Nat.Prime a+u)
+    (r : Nat.count Nat.Prime c ≤ Nat.count Nat.Prime b+v) (add : u+v=w) :
+    Nat.count Nat.Prime c ≤ Nat.count Nat.Prime a+w := by
+  rw [←add]
+  exact join_capsule_bounds l r
+
+/-- Two adjacent prime-count upper bounds must both be sharp when their sum
+is exactly the observed change between the endpoints. -/
+theorem midpoint_count {a b c lo mid hi u v : ℕ}
+    (l : Nat.count Nat.Prime b ≤ Nat.count Nat.Prime a + u)
+    (r : Nat.count Nat.Prime c ≤ Nat.count Nat.Prime b + v)
+    (start : Nat.count Nat.Prime a=lo) (stop : Nat.count Nat.Prime c=hi)
+    (leftSum : lo+u=mid) (rightSum : mid+v=hi) :
+    Nat.count Nat.Prime b=mid := by
+  rw [start] at l
+  rw [stop] at r
+  exact anchor_squeeze l r leftSum rightSum.symm
+
 end FiroozCount.Wheel30
 #print axioms FiroozCount.Wheel30.capsule_bound
