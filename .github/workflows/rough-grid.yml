@@ -1,0 +1,150 @@
+name: Certify every partial prime sieve through fifty million
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/rough-grid.yml']
+permissions:
+  contents: read
+jobs:
+  extremes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-13-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - name: Replay the exact first and last sieve grids and every prime row
+        run: bash Research/prime_gaps_concatenation/kernel/grid_stage.sh prepare
+      - uses: actions/cache/save@v4
+        with:
+          key: grid50-${{ github.sha }}-base
+          path: ${{ runner.temp }}/grid-base.tgz
+  grids:
+    needs: extremes
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-${{ github.sha }}-base
+          path: ${{ runner.temp }}/grid-base.tgz
+          fail-on-cache-miss: true
+      - name: Certify the least-factor planes and every survivor count
+        run: bash Research/prime_gaps_concatenation/kernel/grid_stage.sh shard ${{ matrix.part }} 12
+      - uses: actions/cache/save@v4
+        with:
+          key: grid50-${{ github.sha }}-part-${{ matrix.part }}
+          path: ${{ runner.temp }}/grid-${{ matrix.part }}.tgz
+  audit:
+    needs: grids
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-${{ github.sha }}-base
+          path: ${{ runner.temp }}/grid-base.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-${{ github.sha }}-part-0
+          path: ${{ runner.temp }}/grid-0.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-${{ github.sha }}-part-1
+          path: ${{ runner.temp }}/grid-1.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-${{ github.sha }}-part-2
+          path: ${{ runner.temp }}/grid-2.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-${{ github.sha }}-part-3
+          path: ${{ runner.temp }}/grid-3.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-${{ github.sha }}-part-4
+          path: ${{ runner.temp }}/grid-4.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-${{ github.sha }}-part-5
+          path: ${{ runner.temp }}/grid-5.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-${{ github.sha }}-part-6
+          path: ${{ runner.temp }}/grid-6.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-${{ github.sha }}-part-7
+          path: ${{ runner.temp }}/grid-7.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-${{ github.sha }}-part-8
+          path: ${{ runner.temp }}/grid-8.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-${{ github.sha }}-part-9
+          path: ${{ runner.temp }}/grid-9.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-${{ github.sha }}-part-10
+          path: ${{ runner.temp }}/grid-10.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-${{ github.sha }}-part-11
+          path: ${{ runner.temp }}/grid-11.tgz
+          fail-on-cache-miss: true
+      - name: Audit the exact partial prime-count oracle
+        run: bash Research/prime_gaps_concatenation/kernel/grid_stage.sh audit 12
+      - uses: actions/cache/save@v4
+        with:
+          key: grid50-${{ github.sha }}-final
+          path: ${{ runner.temp }}/grid-certified.tgz
