@@ -1,0 +1,31 @@
+name: Certify high prime flags by parallel factor products at both interval ends
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/high-rank-factors.yml']
+permissions:
+  contents: read
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - name: Kernel-check sixteen full wheel tiles and measure their exported proof size
+        run: bash Research/prime_gaps_concatenation/kernel/capsule_stage.sh 32768 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-high-factor-packets
+          path: ${{ runner.temp }}/actual-factor-capsules.tgz
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
