@@ -1,8 +1,6 @@
 # Lean Conjecture Proofs
 
-Machine-checked proofs and disproofs in Lean 4 for **230 problems** (207 OEIS sequences and 23 MathOverflow questions). Each entry links to a standalone write-up covering the exact claim proved, the mathematical argument, the Lean source, and attribution for prior work.
-
-Upstream registry status, first-solve credits, and pull request links for LeftToSolve are tracked separately in [LEFTTOSOLVE.md](LEFTTOSOLVE.md). See the [field breakdown](#mathematical-fields) below for distribution by area.
+Machine-checked proofs and disproofs in Lean 4 for **230 problems** (207 OEIS sequences and 23 MathOverflow questions). Each entry links to a standalone write-up covering the exact claim proved, the mathematical argument, the Lean source, and attribution for prior work. See the [field breakdown](#mathematical-fields) below for distribution by area.
 
 | # | Problem | Mathematical field | Result | Solution |
 | ---: | --- | --- | --- | --- |
