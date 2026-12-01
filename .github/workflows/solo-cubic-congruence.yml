@@ -12,9 +12,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {digits: 20, ordinary: 2000, exceptional: 10000000, orders: 1200}
-          - {digits: 29, ordinary: 211, exceptional: 2000000, orders: 400}
-          - {digits: 38, ordinary: 83, exceptional: 1000000, orders: 250}
+          - {digits: 24, ordinary: 1100, exceptional: 1000000, orders: 250}
+          - {digits: 36, ordinary: 151, exceptional: 200000, orders: 100}
+          - {digits: 60, ordinary: 53, exceptional: 200000, orders: 100}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,3 +26,25 @@ jobs:
         with:
           name: cubic-results-${{ matrix.digits }}
           path: cubic-results.txt
+  factors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {prime: 100000000, ord: 1000000, third: 400}
+          - {prime: 20000000, ord: 50000, third: 10000}
+          - {prime: 200000000, ord: 2000, third: 50000}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          c++ -O3 Research/cubic-power/factors.cpp -o /tmp/cubic-factors
+          /tmp/cubic-factors ${{ matrix.prime }} ${{ matrix.ord }} ${{ matrix.third }} | tee factor-results.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: factor-results-${{ matrix.prime }}
+          path: factor-results.txt

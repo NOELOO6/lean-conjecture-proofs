@@ -33,6 +33,13 @@ def run(cap,obound,qbound,sbound):
  def visit(u,j):
   nonlocal total,eligible,screen
   total+=1
+  n=2*u+1
+  if n>3 and n%4==3:
+   m=3*n; k=pow(2,n-1,m)-1; z=2*(k+1)%m
+   if k%n and k*(z*z-z+1)%m==0:
+    g=pow(2,n-1,n-1)-1;b=2*(g+1)
+    if 2*g*(b*b-b+1)%(n-1)==0:
+     print('COUNTEREXAMPLE exponent exception',n,'ordinary predecessor',u,flush=True);return True
   for s,qs in exc.items():
    if (2*u+1)%s or ((2*u+1)//s)%3==0:continue
    for q in qs:
