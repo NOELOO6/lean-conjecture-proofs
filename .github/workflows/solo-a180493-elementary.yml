@@ -1,0 +1,23 @@
+name: Check elementary A180493 certificate
+on:
+  push:
+    branches: [research/solo-a180493-elementary]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.NumberTheory.Chebyshev Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity Mathlib.Tactic.FieldSimp Mathlib.NumberTheory.LucasPrimality Mathlib.Tactic.NormNum.Prime Mathlib.Data.Rat.BigOperators
+      - name: Verify the arithmetic progression certificate
+        run: lake env lean -j1 Research/remainder_product/ElementaryCheck.lean
