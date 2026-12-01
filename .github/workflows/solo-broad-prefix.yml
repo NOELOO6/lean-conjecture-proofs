@@ -1,0 +1,20 @@
+name: Search all small prime suffixes for a decimal-prefix covering
+on:
+  push:
+    branches: [research/solo-broad-prefix-covers]
+permissions:
+  contents: read
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        digit: [1, 2, 3, 5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          g++ -O3 -std=c++17 Research/decimal_prefix/prefix_sieve.cpp -o /tmp/prefix-sieve
+          /tmp/prefix-sieve ${{ matrix.digit }} 2000000 900 16000
