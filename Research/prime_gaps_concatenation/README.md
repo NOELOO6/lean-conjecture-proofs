@@ -180,3 +180,7 @@ Lean proves all 83 requested values of `Nat.primeCounting` at the quotients of (
 ### A complete 339-prime contribution at ten quadrillion
 
 For prime indices 67,799 through 68,137, counting the prime 2 at index zero, the sieve deletes exactly **179,145,311,343** entries in total. The Lean theorem sums the actual least-prime-factor losses at `Nat.nth Nat.Prime i`. Its inputs include 339 exact counts of primes at the quotients, obtained from certified prime counts at both endpoints and 512 tiles of checked factors. Run `bash replay-high-ranks.sh --sparse-census 512 512` to reproduce the 339 counts and the complete sum. [Lean theorem](counts/high-ranks/sparse-census/512-512/losses/ConfirmedUpper67799To68138Total.lean) · [Hosted kernel verdict](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46708920154/job/142862683677)
+
+### All 674 requested prime counts in the first 1,024 tiles
+
+The intervening 384 tiles add **252 exact prime counts**. Together with the 83 and 339 counts on either side, Lean now covers every requested quotient in the first 125,829,120 consecutive integers of the high-rank sieve. The middle proof joins 636 interval bounds between two independently computed endpoint counts. Run `bash replay-high-ranks.sh --sparse-census 128 384` to reproduce it. [252 Lean theorems](counts/high-ranks/sparse-census/128-384/ConfirmedCensus11619655680To11666841600.lean) · [Hosted kernel verdict](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46708920021/job/142862683333)
