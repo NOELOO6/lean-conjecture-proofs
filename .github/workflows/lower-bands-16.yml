@@ -1,0 +1,56 @@
+name: Reproduce all lower partial-sieve values and the complete ten-quadrillion rough count
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/lower-bands-16.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  lower:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Regenerate and hash the assigned exact mathematical traces
+        run: |
+          cd Research/prime_gaps_concatenation/kernel
+          g++ -std=c++20 -O3 -Wall -Wextra linked_trace.cpp -o linked-trace
+          python3 render_lower_bands.py run lower-partitions16.txt ./linked-trace ${{ matrix.part }} 8 "$RUNNER_TEMP/lower"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ten-quadrillion-lower-${{ matrix.part }}
+          path: |
+            ${{ runner.temp }}/lower/*.queries
+            ${{ runner.temp }}/lower/*.answers
+            ${{ runner.temp }}/lower/*.txt
+          if-no-files-found: error
+          retention-days: 7
+  join:
+    needs: lower
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ten-quadrillion-lower-*
+          path: ${{ runner.temp }}/lower
+      - uses: actions/download-artifact@v4
+        with:
+          name: ten-quadrillion-sparse-rank-hints
+          run-id: 46683205633
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/upper
+      - name: Check coverage and combine all prime losses
+        run: |
+          cd Research/prime_gaps_concatenation/kernel
+          python3 render_lower_bands.py join lower-partitions16.txt "$RUNNER_TEMP/lower" "$RUNNER_TEMP/upper/upper-points.txt"
