@@ -2,7 +2,7 @@
 from pathlib import Path
 from array import array
 from itertools import accumulate
-import math,sys
+import math,sys,os
 from render_frozen import prime_counts
 from render_ranges import paired
 w=Path(__file__).parent
@@ -138,7 +138,8 @@ def write_trace(e, lookup, rough, shared, x, y, limit, primes, ph, root, nodes, 
             more.append('JumpTrace')
         root_theorem='mixed_root' if mixed else 'phi_dag_root'
     common=write('Table',parts+[table_mod,rough+'Table']+more,body,'table')
-    proofs=[];ranges=[];pack=256
+    proofs=[];ranges=[];pack=int(os.environ.get("DAG_PACKET_SIZE","256"))
+    assert 1<=pack<=256
     for g in range(0,len(nodes),pack*8):
         ls=[]
         for lo in range(g,min(g+pack*8,len(nodes)),pack):

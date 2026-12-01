@@ -11,6 +11,7 @@ parallel() { xargs -r -P 2 -n 1 bash -c 'set -eu; m=$1; lean -j1 -M 5600 -s 6553
 for f in inputs sieve-inputs "high-inputs-$e" grid-certified "fast-$e"; do tar xzf "$RUNNER_TEMP/$f.tgz"; done
 for m in ShiftedStart TraceAccess FixedWheel JumpTrace HintedTrace HintRoot CubicSurvivors PrimeStart PrimeLoss CubicJump DirectLoss; do check "$m"; done
 export LOSS_DIRECT=1 LOSS_JUMP_BUDGET=32
+export DAG_PACKET_SIZE=${DAG_PACKET_SIZE:-32}
 python3 render_forest.py inputs "$e"
 check LossAtlasTable;check "Loss${e}Input"
 g++ -std=c++20 -O3 -Wall -Wextra linked_trace.cpp -o linked-trace
@@ -18,6 +19,10 @@ python3 render_forest.py generate "$e" ./linked-trace "$lo" "$hi"
 root="Loss${e}DirectFrom${lo}To${hi}"
 for phase in data table checks join0 join1 result; do
   if [[ -s "$root-$phase.txt" ]]; then parallel "$root-$phase.txt"; fi
+  if [[ "$phase" == table && "${DIRECT_DIAG:-0}" == 1 ]]; then
+    python3 direct_diagnostics.py "$root" "Loss$e" "$e"
+    lean -j1 -M 5000 -s 65536 DirectDiagnostics.lean || echo 'Interpreted diagnostic unavailable; continuing with the kernel proofs.'
+  fi
 done
 while read -r m; do check "$m"; done <"$root-losses.txt"
 tail -n 4 "${root}Total.lean"
