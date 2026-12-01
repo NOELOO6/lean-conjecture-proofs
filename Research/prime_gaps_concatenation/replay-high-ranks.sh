@@ -58,11 +58,47 @@ case "${1:-}" in
     CENSUS_ANCHOR_TILES=8192,12288,16384,24576,32768,49152,65536,98304,131072,196608,245760,283295 bash "$kernel/rank_anchor_stage.sh" 15 0 0
     (cd "$kernel" && sha256sum --quiet -c "$released/SHA256SUMS")
     ;;
-  --interior-anchors|--sparse-census)
+  --interior-anchors|--sparse-census|--prime-lists)
+    tiles=0,128,512,1024,4096,8192
     released="$proof_dir/counts/high-ranks/interior-anchors"
+    if [[ $1 == --prime-lists && ${2:-} =~ ^[0-9]+$ ]] && ((10#$2 >= 8192)); then
+      tiles=8192,12288,16384,24576,32768,49152,65536,98304,131072,196608,245760,283295
+      released="$proof_dir/counts/high-ranks/extended-anchors"
+    fi
     cp "$released/source/"* "$kernel/"
-    CENSUS_ANCHOR_TILES=0,128,512,1024,4096,8192 bash "$kernel/rank_anchor_stage.sh" 15 0 0
+    CENSUS_ANCHOR_TILES="$tiles" bash "$kernel/rank_anchor_stage.sh" 15 0 0
     (cd "$kernel" && sha256sum --quiet -c "$released/SHA256SUMS")
+    if [[ $1 == --prime-lists ]]; then
+      offset=${2:?supply the first published tile}; count=${3:?supply its tile count}
+      [[ $offset =~ ^[0-9]+$ && $count =~ ^[1-9][0-9]*$ ]]
+      published="$proof_dir/counts/high-ranks/prime-lists/$offset-$count"
+      mkdir -p "$RUNNER_TEMP/points" "$RUNNER_TEMP/anchors" "$RUNNER_TEMP/gate" "$RUNNER_TEMP/all"
+      cp "$published/upper-points.txt" "$RUNNER_TEMP/points/"
+      cp "$RUNNER_TEMP/rank-anchors.tgz" "$RUNNER_TEMP/anchors/"
+      cp "$published/source/"* "$kernel/"
+      stage=positive_band_stage.sh
+      if [[ -f "$published/source/packed_census_stage.sh" ]]; then stage=packed_census_stage.sh; fi
+      bash "$kernel/$stage" prepare "$offset" "$count" 8
+      cp "$RUNNER_TEMP/positive-gate.tgz" "$RUNNER_TEMP/gate/"
+      for part in {0..7}; do
+        # The hosted leaf jobs have independent workspaces.
+        shard=$(mktemp -d "$scratch/shard.XXXXXXXX")
+        mkdir -p "$shard/$(dirname "$kernel")"
+        ln -s "$repo_dir/.lake" "$shard/.lake"
+        for f in lakefile.toml lakefile.lean lean-toolchain lake-manifest.json; do
+          if [[ -f "$f" ]]; then cp "$f" "$shard/"; fi
+        done
+        mkdir "$shard/$kernel"
+        cp "$published/source/"* "$shard/$kernel/"
+        (cd "$shard" && bash "$kernel/$stage" shard "$offset" "$count" 8 "$part")
+        mkdir -p "$RUNNER_TEMP/all/positive-bounds-$part"
+        mv "$RUNNER_TEMP/positive-part-$part.tgz" "$RUNNER_TEMP/all/positive-bounds-$part/"
+        rm -rf -- "$shard"
+      done
+      if [[ -f "$published/source/bounded_$stage" ]]; then stage="bounded_$stage"; fi
+      bash "$kernel/$stage" audit "$offset" "$count" 8
+      (cd "$kernel" && sha256sum --quiet -c "$published/leaf-SHA256SUMS" && sha256sum --quiet -c "$published/SHA256SUMS")
+    fi
     if [[ $1 == --sparse-census ]]; then
       offset=${2:?supply the first published tile}; count=${3:?supply its tile count}
       [[ $offset =~ ^[0-9]+$ && $count =~ ^[1-9][0-9]*$ ]]
