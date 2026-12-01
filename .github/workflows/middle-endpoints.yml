@@ -1,0 +1,208 @@
+name: Verify the two intermediate prime counts with saved signed-sieve inputs
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+permissions:
+  contents: read
+jobs:
+  inputs13:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - name: Generate and verify common arithmetic
+        run: bash Research/prime_gaps_concatenation/kernel/middle_stage.sh prepare 13
+      - name: Verify least factors and prime indices
+        run: bash Research/prime_gaps_concatenation/kernel/middle_stage.sh factor 13
+      - name: Verify the compact prime ranks
+        run: bash Research/prime_gaps_concatenation/kernel/middle_stage.sh rank 13
+      - name: Verify the semiprime correction
+        run: bash Research/prime_gaps_concatenation/kernel/middle_stage.sh pairs 13
+      - name: Verify all segmented partial-sieve levels
+        run: bash Research/prime_gaps_concatenation/kernel/middle_stage.sh rough 13
+      - name: Freeze the checked inputs
+        run: bash Research/prime_gaps_concatenation/kernel/middle_stage.sh freeze 13
+      - uses: actions/cache/save@v4
+        with:
+          key: middle-${{ github.sha }}-13-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+  leaves13:
+    needs: inputs13
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        part: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-${{ github.sha }}-13-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - name: Verify signed prime layers
+        run: bash Research/prime_gaps_concatenation/kernel/middle_stage.sh leaves 13 ${{ matrix.part }} 3
+      - uses: actions/cache/save@v4
+        with:
+          key: middle-${{ github.sha }}-13-leaves-${{ matrix.part }}
+          path: ${{ runner.temp }}/leaves-${{ matrix.part }}.tgz
+  audit13:
+    needs: leaves13
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-${{ github.sha }}-13-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-${{ github.sha }}-13-leaves-0
+          path: ${{ runner.temp }}/leaves-0.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-${{ github.sha }}-13-leaves-1
+          path: ${{ runner.temp }}/leaves-1.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-${{ github.sha }}-13-leaves-2
+          path: ${{ runner.temp }}/leaves-2.tgz
+          fail-on-cache-miss: true
+      - name: Audit the exact prime count
+        run: bash Research/prime_gaps_concatenation/kernel/middle_stage.sh audit 13 3
+  inputs14:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - name: Generate and verify common arithmetic
+        run: bash Research/prime_gaps_concatenation/kernel/middle_stage.sh prepare 14
+      - name: Verify least factors and prime indices
+        run: bash Research/prime_gaps_concatenation/kernel/middle_stage.sh factor 14
+      - name: Verify the compact prime ranks
+        run: bash Research/prime_gaps_concatenation/kernel/middle_stage.sh rank 14
+      - name: Verify the semiprime correction
+        run: bash Research/prime_gaps_concatenation/kernel/middle_stage.sh pairs 14
+      - name: Verify all segmented partial-sieve levels
+        run: bash Research/prime_gaps_concatenation/kernel/middle_stage.sh rough 14
+      - name: Freeze the checked inputs
+        run: bash Research/prime_gaps_concatenation/kernel/middle_stage.sh freeze 14
+      - uses: actions/cache/save@v4
+        with:
+          key: middle-${{ github.sha }}-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+  leaves14:
+    needs: inputs14
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        part: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-${{ github.sha }}-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - name: Verify signed prime layers
+        run: bash Research/prime_gaps_concatenation/kernel/middle_stage.sh leaves 14 ${{ matrix.part }} 4
+      - uses: actions/cache/save@v4
+        with:
+          key: middle-${{ github.sha }}-14-leaves-${{ matrix.part }}
+          path: ${{ runner.temp }}/leaves-${{ matrix.part }}.tgz
+  audit14:
+    needs: leaves14
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-${{ github.sha }}-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-${{ github.sha }}-14-leaves-0
+          path: ${{ runner.temp }}/leaves-0.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-${{ github.sha }}-14-leaves-1
+          path: ${{ runner.temp }}/leaves-1.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-${{ github.sha }}-14-leaves-2
+          path: ${{ runner.temp }}/leaves-2.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-${{ github.sha }}-14-leaves-3
+          path: ${{ runner.temp }}/leaves-3.tgz
+          fail-on-cache-miss: true
+      - name: Audit the exact prime count
+        run: bash Research/prime_gaps_concatenation/kernel/middle_stage.sh audit 14 4
