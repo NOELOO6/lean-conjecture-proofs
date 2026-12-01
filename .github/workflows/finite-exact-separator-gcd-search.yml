@@ -1,0 +1,31 @@
+name: Search finite separator bounds using unrestricted common divisors
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/finite-exact-separator-gcd-search.yml']
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: Research/prime_gaps_concatenation/kernel/finite_separator_gcd.cpp
+          sparse-checkout-cone-mode: false
+      - name: Search small prime indices and remove candidates with probable-prime separators
+        run: |
+          set -euo pipefail
+          g++ -std=c++20 -O3 -Wall -Wextra Research/prime_gaps_concatenation/kernel/finite_separator_gcd.cpp -lgmpxx -lgmp -o /tmp/firooz-gcd
+          /tmp/firooz-gcd 256 4 5 | tee pilot.txt
+          grep -F 'complete large-width gcd covers=2 with a probable prime separator=2 survivors=0' pilot.txt
+          /tmp/firooz-gcd 50000 5 720 | tee complete.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: finite-separator-exact-gcd
+          path: |
+            pilot.txt
+            complete.txt
+          if-no-files-found: error
