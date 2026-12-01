@@ -1,0 +1,37 @@
+name: Verify the signed tree method and its link to the final modulo-eleven conjecture test
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/replay-signed-sieve-tree-and-global-modulus.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 160
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 7afb0f7db438b16ca89d09c1ecab3023bb01f370
+          path: history
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        working-directory: history
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Algebra.BigOperators.Group.List.Lemmas Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Count Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Factorization.Root Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.Nat.Squarefree Mathlib.Data.ZMod.Basic Mathlib.FieldTheory.Finite.Basic Mathlib.NumberTheory.ArithmeticFunction.Moebius Mathlib.NumberTheory.LucasPrimality Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.FinCases Mathlib.Tactic.IntervalCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - name: Replay all dependencies and both terminal theorems from source
+        run: |
+          set -euo pipefail
+          proof=Research/prime_gaps_concatenation
+          cp -r "$proof/counts/16/signed-tree" "history/$proof/counts/16/"
+          cp "$proof/replay-signed-sieve.sh" "history/$proof/"
+          bash "history/$proof/replay-signed-sieve.sh"
