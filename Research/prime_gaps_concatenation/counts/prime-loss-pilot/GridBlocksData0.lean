@@ -1,0 +1,10 @@
+import GridBlocksFamily
+namespace FiroozCount.GridBlocks
+open Wheel30
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+def bits0 (i : ℕ) := greaterPlanes [0xa150e103420c988118a00244242cc11120124815088190220640240881102aaa,0x28488185004910104086200408206201410018100420800a0482204100000ccc,0x5ea7de7dbfb2e76eef5bddbbf3d73cee9efda7ebf35e6fd5f93ddbb67eefd0f1,0x56a61e78bd92676aa559dd3bd3d30ce69eeda6eaf31e4fd5f93ddbb67eefdf01] i 0
+def start0 := counts 0x0
+def end0 := counts 0x95000000960000009700000098000000990000009c000000a2000000ab000000b6000000c7000000db00000100
+def test0 := nextTest (lanes:=16) family 0 bits0 start0 end0
+end FiroozCount.GridBlocks
