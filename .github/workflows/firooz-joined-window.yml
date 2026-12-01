@@ -18,7 +18,7 @@ jobs:
           sh /tmp/install-elan.sh -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch compiled dependencies
-        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.List.Lemmas Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.FieldTheory.Finite.Basic Mathlib.NumberTheory.LucasPrimality Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.FinCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Algebra.BigOperators.Group.List.Lemmas Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.FieldTheory.Finite.Basic Mathlib.NumberTheory.LucasPrimality Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.FinCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
       - name: Compile the prime and residue soundness theorems
         run: |
           set -euo pipefail
@@ -40,6 +40,17 @@ jobs:
           do
             echo "Verifying $name"
             /usr/bin/time -f 'elapsed=%e memoryKiB=%M' lean -j1 -s 65536 -o "$name.olean" "$name.lean" | tee "$name.log"
+          done
+      - name: Bind the previously proved small decimal counts
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for name in Phi Meissel Pairs PhiWheel Legendre LowCounts FirstMillion PackedRank SieveWindow PrimeSegment SegmentCounter PrimeBits RankTree Oracle MeisselCounter FastLevels Span BoundaryMeissel Decimal7 Quotient8 FiveChecks LowSlope
+          do
+            echo "Verifying $name"
+            /usr/bin/time -f 'elapsed=%e memoryKiB=%M' lean -j1 -s 65536 -o "$name.olean" "$name.lean"
           done
       - name: Certify the first 18856 primes and every intervening composite
         run: |
@@ -69,10 +80,12 @@ jobs:
           base="$PWD/Research/prime_gaps_concatenation/kernel"
           export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
           cd "$base"
-          for name in UniversalResult
+          for name in UniversalResult FiveRoots
           do
             echo "Verifying $name"
             /usr/bin/time -f 'elapsed=%e memoryKiB=%M' lean -j1 -s 65536 -o "$name.olean" "$name.lean" | tee "$name.log"
           done
           grep -F "'FiroozCert.Long.a083677' depends on axioms: [propext, Classical.choice, Quot.sound]" UniversalResult.log
           grep -F "'FiroozCert.Long.a083684' depends on axioms: [propext, Classical.choice, Quot.sound]" UniversalResult.log
+          grep -F "'FiroozCert.Reduced.a083677' depends on axioms: [propext, Classical.choice, Quot.sound]" FiveRoots.log
+          grep -F "'FiroozCert.Reduced.a083684' depends on axioms: [propext, Classical.choice, Quot.sound]" FiveRoots.log
