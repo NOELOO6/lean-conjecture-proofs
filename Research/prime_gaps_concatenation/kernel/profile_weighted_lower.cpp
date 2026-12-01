@@ -108,9 +108,21 @@ int main(int argc,char** argv) {
         for (size_t m=p*p;m<=maxUsed;m+=p) sieve[m]=false;
     unsigned check=rankConstant,pi=0;
     for (size_t t=0;t<=maxUsed;++t) {
-        pi+=sieve[t];check=(check+rankWeights[t]*(pi%11))%11;
+        pi+=sieve[t];
+        if (t<rankWeights.size()) check=(check+rankWeights[t]*(pi%11))%11;
     }
     if (check!=rankExpected) throw std::runtime_error("independent prime rank expansion disagreed");
+    unsigned suffix=0, suffixCheck=rankConstant;
+    size_t nonzeroPrimeWeights=0;
+    for (size_t t=maxUsed+1;t-- > 0;) {
+        if (t<rankWeights.size()) suffix=(suffix+rankWeights[t])%11;
+        if (sieve[t]) {
+            nonzeroPrimeWeights+=suffix!=0;
+            suffixCheck=(suffixCheck+suffix)%11;
+        }
+    }
+    if (suffixCheck!=rankExpected) throw std::runtime_error("prime suffix weights disagreed");
+    std::cout<<"nonzero suffix weights on primes "<<nonzeroPrimeWeights<<"/"<<pi<<" sum including constant "<<suffixCheck<<"\n";
     std::sort(grid.begin(),grid.end());
     size_t keys=0,nonzero=0;
     for (size_t i=0;i<grid.size();) {

@@ -1,0 +1,39 @@
+name: Check the transposed prime-weight sum against every original cubic deletion
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/check-weighted-prime-suffix-sum.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: Research/prime_gaps_concatenation/kernel
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-lower-numerical
+          run-id: 46752784256
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}
+      - name: Expand the original root into weighted prime ranks and grid values
+        run: |
+          set -euo pipefail
+          ulimit -c 0
+          ulimit -v 6800000
+          mkdir -p "$RUNNER_TEMP/measure"
+          cd "$RUNNER_TEMP/measure"
+          tar xzf "$RUNNER_TEMP/full-lower-numerical.tgz"
+          sha256sum --quiet -c raw.sha256
+          g++ -std=c++20 -O3 -Wall -Wextra "$GITHUB_WORKSPACE/Research/prime_gaps_concatenation/kernel/profile_weighted_lower.cpp" -o weighted
+          /usr/bin/time -f 'elapsed=%e memory_KiB=%M' ./weighted . 215443 | tee result.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-prime-suffix-sum
+          path: ${{ runner.temp }}/measure/result.txt
+          if-no-files-found: error
