@@ -12,33 +12,45 @@ def balanced_choices(entries,argument,default):
     k=len(entries)//2;t=entries[k][0]
     return f'(if {argument}<{t} then {balanced_choices(entries[:k],argument,default)} else {balanced_choices(entries[k:],argument,default)})'
 
-def generate(e,lookup,rough,capacity,maxprime):
+def generate(e,lookup,rough,capacity,maxprime,alpha=1,shared=None,extra_limits=None):
     x=10**e-1
     y=round(x**(1/3))
     while x>=(y+1)**3:y+=1
-    limit=max(math.isqrt(x),x//(y+1))
-    sieve=prime_counts(limit);pc=array('I',accumulate(sieve))
+    y*=alpha
+    limit=shared[2] if shared else max(math.isqrt(x),x//(y+1))
+    sieve=prime_counts(limit)
+    rank_step=256
+    ranks=array('I',[0])
+    for start in range(0,limit+1,rank_step):
+        ranks.append(ranks[-1]+sieve.count(1,start,start+rank_step))
+    def prime_rank(t):
+        j=t//rank_step
+        return ranks[j]+sieve.count(1,j*rank_step,t+1)
     primes=[q for q in range(2,y+1) if sieve[q]]
     width=256;mask=[(1<<(8*j))-1 for j in range(width+1)]
-    active=bytearray(b'\1')*(capacity+1);active[0]=0
+    bounds={p:capacity for p in primes if p<=maxprime}
+    for p,cap in (extra_limits or {}).items():bounds[p]=max(bounds.get(p,0),cap)
+    extent=max(bounds.values())
+    active=bytearray([1])*(extent+1);active[0]=0
     caches={};periods={}
     for p in primes:
-        if p>maxprime:break
-        active[p::p]=b'\0'*(capacity//p)
-        if p<7:continue
+        if p>max(bounds):break
+        active[p::p]=bytes(extent//p)
+        if p<7 or p not in bounds:continue
+        cap=bounds[p]
         counts=array('I',[0]);blocks=[]
-        for lo in range(0,capacity,width):
-            block=int.from_bytes(active[lo+1:lo+width+1],'little')
+        for lo in range(0,cap,width):
+            block=int.from_bytes(active[lo+1:min(cap+1,lo+width+1)],'little')
             blocks.append(block);counts.append(counts[-1]+block.bit_count())
         caches[p]=(blocks,counts)
         if p in (13,17):
             period=30030 if p==13 else 510510
-            if period<=capacity:periods[p]=(period,sum(active[1:period+1]))
+            if period<=cap:periods[p]=(period,sum(active[1:period+1]))
     def cached(p,n):
-        if p in periods and n>capacity:
+        if p in periods and n>bounds[p]:
             period,total=periods[p];k,n=divmod(n,period)
         else:k=total=0
-        if n>capacity or p not in caches:return None
+        if p not in caches or n>bounds[p]:return None
         a,b=divmod(n,width);blocks,counts=caches[p]
         return k*total+counts[a]+((blocks[a]&mask[b]).bit_count() if b else 0)
     wheel13=[0]
@@ -49,7 +61,7 @@ def generate(e,lookup,rough,capacity,maxprime):
         p=primes[i]
         if n==0:return (0,0)
         if n<=p:return (1,0)
-        if n<=limit and n<(p+1)**2:return (1+pc[n]-pc[p],0)
+        if n<=limit and n<(p+1)**2:return (1+prime_rank(n)-prime_rank(p),0)
         val=cached(p,n)
         if val is not None:return (val,0)
         if p==13:
@@ -82,7 +94,9 @@ def generate(e,lookup,rough,capacity,maxprime):
         parts.append(write('Data'+str(start//(P*32)),['DagCount'],[f'def {name} (j : ℕ) : ℕ := '+balanced_choices(entries,'j','0')],'data'))
     page=balanced_choices([(a,f'{v} j') for a,v in blobs],'j','0')
     source=lookup+'Cert'+str(e) if lookup=='Word' else 'R'+str(e)
-    table_mod=f'{lookup}{e}Table';prev=0
+    table_mod=f'{lookup}{e}Table'
+    if shared:source,table_mod,limit=shared
+    prev=0
     for a,b in zip(primes[1:],primes):prev|=b<<(24*a)
     body=['def pages (j : ℕ) : ℕ := '+page,f'def rows := pagedNode pages {P}',
           f'def pc := {source}.pc',f'def previous (p : ℕ) := (0x{prev:x} >>> (24*p))%16777216',
@@ -97,7 +111,12 @@ def generate(e,lookup,rough,capacity,maxprime):
           'theorem leaves : ∀ x a v,quick x a=some v → v=phi x a.factorial :=',
           f'  fun _ _ _ h=>instantPhi_sound {rough}.valid ranks h',
           'def test := linkedNode quick gate rows']
-    common=write('Table',parts+[table_mod,rough+'Table'],body,'table')
+    more=[]
+    if shared:
+        from render_node_gaps import build
+        more=[build(w,e,y,primes,source,table_mod,limit)]
+        body=body[:2]+[f'def quick := instantPhi {rough}.cache pc {limit}']+body[body.index('theorem leaves : ∀ x a v,quick x a=some v → v=phi x a.factorial :='):]
+    common=write('Table',parts+[table_mod,rough+'Table']+more,body,'table')
     proofs=[];ranges=[];pack=256
     for g in range(0,len(nodes),pack*8):
         ls=[]
