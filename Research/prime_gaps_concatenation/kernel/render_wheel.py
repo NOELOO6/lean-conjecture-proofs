@@ -11,7 +11,7 @@ def parameters(e,alpha):
     while z>0 and (z-1)**3>x:z-=1
     y=alpha*z;r=math.isqrt(x)
     return x,y,r,max(r,x//(y+1))
-def generate(e,alpha,compact=False):
+def generate(e,alpha,compact=False,use_panels=False):
     x,y,r,lim=parameters(e,alpha);small=e<=6;W=256 if small else 32768
     stride=4 if small else 8
     lim_file=w/f'wheel{e}-hints.txt'
@@ -32,10 +32,14 @@ def generate(e,alpha,compact=False):
         return name
     wide=W*stride
     row='sweepRow' if compact else 'wheelRow'; bits='sweepBits' if compact else 'wheelBits'; sound='sweep_prime' if compact else 'wheel_bits_spec'
-    base=write('Base',['WheelSweep' if compact else 'WheelChain','TriangleCounter','DecadeTable'],[
-        f'def psBase : List ℕ := eval% fastList {depth}',f'theorem psBase_ok : psBase=fastList {depth} := by decide +kernel',
-        f'def sieveRows := eval% (wheelPrimes psBase).map ({row} {wide})',f'theorem sieveRows_ok : (wheelPrimes psBase).map ({row} {wide})=sieveRows := by decide +kernel',
-        'def flagsBase := eval% smallMask psBase','theorem flags_ok : smallMask psBase=flagsBase := by decide +kernel'],'base')
+    if use_panels:
+        from render_panels import panels
+        base=panels(depth,wide,write,page=(12 if small else 512))
+    else:
+        base=write('Base',['WheelSweep' if compact else 'WheelChain','TriangleCounter','DecadeTable'],[
+            f'def psBase : List ℕ := eval% fastList {depth}',f'theorem psBase_ok : psBase=fastList {depth} := by decide +kernel',
+            f'def sieveRows := eval% (wheelPrimes psBase).map ({row} {wide})',f'theorem sieveRows_ok : (wheelPrimes psBase).map ({row} {wide})=sieveRows := by decide +kernel',
+            'def flagsBase := eval% smallMask psBase','theorem flags_ok : smallMask psBase=flagsBase := by decide +kernel'],'base')
     leaves=[];deps=[]
     def combine(a,b):
         l,m,h=a;n,r,t=b;assert m==n
@@ -48,10 +52,16 @@ def generate(e,alpha,compact=False):
                 a=j*W;label=j//stride;expr=f'{bits} {wide} {a} sieveRows flagsBase'
                 # The last wide mask may extend past cap; only the used subslices require soundness.
                 used=min(stride,rows-j)*W
-                ls.extend([f'def wide{label} : ℕ := eval% {expr}',f'theorem checked{label} : {expr}=wide{label} := by decide +kernel',
-                    f'theorem whole{label} (i : ℕ) (bound : i<{used}) : (wide{label}).testBit i=true ↔ (value ({a}+i)).Prime := by',
-                    f'  have h : {bits} {wide} {a} ((wheelPrimes psBase).map ({row} {wide})) (smallMask psBase)=wide{label} := by rw [sieveRows_ok,flags_ok];exact checked{label}',
-                    f'  rw [←h,psBase_ok,fastList_spec]; exact {sound} (by decide) (by omega) (fit_block (base:={a}) (width:={used}) (ceiling:={ceiling}) (by decide) (by decide) i bound)'])
+                if use_panels:
+                    expr=f'panel.bits {a}'
+                    ls.extend([f'def wide{label} : ℕ := eval% {expr}',f'theorem checked{label} : {expr}=wide{label} := by decide +kernel',
+                        f'theorem whole{label} (i : ℕ) (bound : i<{used}) : (wide{label}).testBit i=true ↔ (value ({a}+i)).Prime := by',
+                        f'  rw [←checked{label}];exact panel_prime panel (by decide) (by omega) (fit_block (base:={a}) (width:={used}) (ceiling:={ceiling}) (by decide) (by decide) i bound)'])
+                else:
+                    ls.extend([f'def wide{label} : ℕ := eval% {expr}',f'theorem checked{label} : {expr}=wide{label} := by decide +kernel',
+                        f'theorem whole{label} (i : ℕ) (bound : i<{used}) : (wide{label}).testBit i=true ↔ (value ({a}+i)).Prime := by',
+                        f'  have h : {bits} {wide} {a} ((wheelPrimes psBase).map ({row} {wide})) (smallMask psBase)=wide{label} := by rw [sieveRows_ok,flags_ok];exact checked{label}',
+                        f'  rw [←h,psBase_ok,fastList_spec]; exact {sound} (by decide) (by omega) (fit_block (base:={a}) (width:={used}) (ceiling:={ceiling}) (by decide) (by decide) i bound)'])
             a=j*W;off=j%stride*W
             prefixExpr=f"compactWords bits{j} {W//16}" if compact else f"packedWords bits{j} 0 {W//16}"
             flag=",true" if compact else ",false"
@@ -101,4 +111,4 @@ def generate(e,alpha,compact=False):
         parts.append(write('Q'+str((base_q-y-1)//(step*8)),[common]+(['ListedQueries'] if compact else []),body,'pairs'))
     for phase,l in groups.items():(w/f'word{e}-{phase}.txt').write_text('\n'.join(l)+'\n')
     print(f'Wheel {e}, alpha {alpha}, {rows} tiles, {rank_y} inner primes, {rank_r} primes to root, sum {sum_}',flush=True)
-if __name__=='__main__':generate(int(sys.argv[1]),int(sys.argv[2]),len(sys.argv)>3 and sys.argv[3]=="compact")
+if __name__=='__main__':generate(int(sys.argv[1]),int(sys.argv[2]),len(sys.argv)>3 and sys.argv[3] in ("compact","panels"),len(sys.argv)>3 and sys.argv[3]=="panels")

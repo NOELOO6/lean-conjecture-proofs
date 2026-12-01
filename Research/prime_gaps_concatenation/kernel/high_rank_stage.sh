@@ -14,11 +14,15 @@ check() {
 }
 case "$op" in
  prepare)
-  python3 kernel_order.py WheelSweep ListedQueries TriangleCounter DecadeTable > rank-kernel.txt
+  python3 kernel_order.py PrimePanels ListedQueries TriangleCounter DecadeTable > rank-kernel.txt
   while read -r m; do check "$m"; done <rank-kernel.txt
   g++ -O3 -Wall -o wheel-hints wheel_hints.cpp
-  python3 render_wheel.py "$exponent" "$scale" compact
+  python3 render_wheel.py "$exponent" "$scale" panels
+  while read -r m; do check "$m"; done <"word${exponent}-panel-seed.txt"
+  xargs -P 2 -n 1 bash -c 'set -eu; m=$1; echo "$m"; lean -j1 -M 6200 -s 65536 -o "$m.olean" "$m.lean" || exit 255' _ <"word${exponent}-panels.txt"
   check "Word${exponent}Base"
+  check "$(head -n 1 "word${exponent}-rows.txt")"
+  check "$(tail -n 1 "word${exponent}-rows.txt")"
   tar czf "$RUNNER_TEMP/rank-setup.tgz" -- *.olean Word"${exponent}"*.lean word"${exponent}"-*.txt wheel"${exponent}"-hints.txt
   ;;
  shard)
@@ -27,7 +31,7 @@ case "$op" in
   tar xzf "$RUNNER_TEMP/rank-setup.tgz"
   awk -v shard="$shard" -v parts="$parts" '(NR-1)%parts==shard' "word${exponent}-rows.txt" > groups.txt
   test -s groups.txt
-  xargs -P 2 -n 1 bash -c 'set -eu; m=$1; echo "$m"; lean -j1 -M 6200 -s 65536 -o "$m.olean" "$m.lean" || exit 255' _ <groups.txt
+  xargs -P 2 -n 1 bash -c 'set -eu; m=$1; if [[ -s $m.olean ]]; then exit 0; fi; echo "$m"; lean -j1 -M 6200 -s 65536 -o "$m.olean" "$m.lean" || exit 255' _ <groups.txt
   sed 's/$/.olean/' groups.txt > compiled-files.txt
   tar czf "$RUNNER_TEMP/rank-${shard}.tgz" -T compiled-files.txt
   ;;
