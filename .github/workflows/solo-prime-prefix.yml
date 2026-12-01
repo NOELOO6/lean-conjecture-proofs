@@ -1,0 +1,25 @@
+name: Test modular covers of prime suffixes with repeated decimal prefixes
+on:
+  push:
+    branches: [research/solo-prime-prefix-covers]
+permissions:
+  contents: read
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        digit: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          curl -fsSL --retry 2 https://homes.cerias.purdue.edu/~ssw/cun/pmain1126a.txt -o /tmp/cunningham.txt
+          python3 Research/decimal_prefix/prefixes.py /tmp/cunningham.txt ${{ matrix.digit }} | tee screening.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prime-prefix-${{ matrix.digit }}
+          path: screening.txt
