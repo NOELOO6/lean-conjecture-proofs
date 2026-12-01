@@ -1,0 +1,41 @@
+name: Certify the first large decimal prime counts by Legendre sieving
+on:
+  push:
+    branches: [research/firooz-decimal-counts]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix:
+        exponent: [6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Data.Nat.Digits.Lemmas Mathlib.NumberTheory.PrimeCounting Mathlib.Data.ZMod.Basic Mathlib.Tactic.Ring Mathlib.Tactic.Linarith Mathlib.Data.Nat.Prime.Factorial Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+      - name: Compile the soundness theorems
+        run: |
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for name in Obstruction Boundary DecadeTable Phi Meissel Pairs PhiWheel Legendre LowCounts
+          do lean -j1 -s 65536 -o "$name.olean" "$name.lean"; done
+      - name: Prove the exact count in the kernel
+        env:
+          EXPONENT: ${{ matrix.exponent }}
+        run: |
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          printf 'import LowCounts\nset_option maxHeartbeats 0\nset_option maxRecDepth 100000\ntheorem exact_boundary : Firoozbakht.below %s = Firoozbakht.tabulated %s := FiroozCount.boundary_via_legendre _ _ (by decide +kernel)\n#print axioms exact_boundary\n' "$EXPONENT" "$EXPONENT" > Numeric.lean
+          /usr/bin/time -f 'elapsed=%e memoryKiB=%M' lean -j1 -s 65536 Numeric.lean
