@@ -1,0 +1,137 @@
+name: Certify the full common arithmetic graph for the lower ten-quadrillion sieve
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/verify-whole-lower-structure.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  numerical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/checkout@v4
+        with:
+          ref: ea971e886051ea9e3c87ae8540be43f0250bdb3b
+          path: reference
+          sparse-checkout: Research/prime_gaps_concatenation/counts/16/numerical
+          persist-credentials: false
+      - name: Construct the single graph and independently compare its result against the original 79 bands
+        run: |
+          export LOWER_INPUTS="$GITHUB_WORKSPACE/reference/Research/prime_gaps_concatenation/counts/16/numerical"
+          bash Research/prime_gaps_concatenation/kernel/shared_lower_structure.sh prepare 1077203149 128
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-lower-numerical
+          path: ${{ runner.temp }}/full-lower-numerical.tgz
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+  base:
+    needs: numerical
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-lower-numerical
+          path: ${{ runner.temp }}
+      - name: Check original coordinates and representative arithmetic files
+        run: bash Research/prime_gaps_concatenation/kernel/shared_lower_structure.sh base
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lower-graph-base
+          path: ${{ runner.temp }}/lower-graph-base.tgz
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+  arithmetic:
+    needs: base
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      max-parallel: 3
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: lower-graph-base
+          path: ${{ runner.temp }}
+      - name: Prove the assigned references and arithmetic in Lean
+        run: bash Research/prime_gaps_concatenation/kernel/shared_lower_structure.sh shard ${{ matrix.part }} 16
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lower-graph-${{ matrix.part }}
+          path: ${{ runner.temp }}/lower-graph-${{ matrix.part }}.tgz
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+  audit:
+    needs: arithmetic
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: lower-graph-base
+          path: ${{ runner.temp }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lower-graph-[0-9]*
+          path: ${{ runner.temp }}/parts
+      - name: Join the entire conditional lower sieve from all checked graph rows
+        run: bash Research/prime_gaps_concatenation/kernel/shared_lower_structure.sh audit 16
+      - uses: actions/upload-artifact@v4
+        with:
+          name: complete-verified-lower-graph
+          path: ${{ runner.temp }}/lower-graph-verified.tgz
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
