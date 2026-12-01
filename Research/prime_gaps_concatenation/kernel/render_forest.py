@@ -14,7 +14,10 @@ from render_dag import balanced_choices
 import render_dag
 
 def grid_name():
-    return 'Grid200' if os.environ.get('LOSS_GRID')=='200' else 'Grid50'
+    return 'Grid'+os.environ.get('LOSS_GRID','50')
+
+def grid_extent():
+    return {'Grid50':50380800,'Grid200':201523200,'Grid1000':1006141440}[grid_name()]
 
 def input_name(e):
     if e!=5 and os.environ.get('LOSS_SCOPED'):
@@ -39,7 +42,7 @@ def settings(e):
 def configuration(e,ps):
     if e==5:
         return {p:2880 for p in ps if p<=43}
-    grid=201523200 if os.environ.get('LOSS_GRID')=='200' else 50380800
+    grid=grid_extent()
     caps={p:grid for p in ps if p<=7071}
     x,y,_,lim=parameters(13,2)
     for i,p in enumerate(ps[:-1]):
@@ -56,8 +59,7 @@ def inputs(w,e):
     w=Path(w);x,y,a,p,cap,oracle,mod,atlas=settings(e)
     pre=input_name(e)
     if e!=5:
-        large=os.environ.get('LOSS_GRID')=='200'
-        g='Grid200' if large else 'Grid50';span=201523200 if large else 50380800
+        g=grid_name();span=grid_extent()
         emit(w,atlas+'Table',atlas,['HintedTrace','FixedWheel',g+'Table','Extra13Table','SegmentRoughTable'],[
             f'def mainGrid := guardedCache {span} {g}.cache',
             'def sparse := guardedCache 300000000 Extra13.cache',

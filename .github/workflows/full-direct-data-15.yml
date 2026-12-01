@@ -1,0 +1,38 @@
+name: Generate the complete quadrillion sieve trace and check its Lean data pages
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/full-direct-data-15.yml']
+permissions:
+  contents: read
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - name: Compute every sieve value and compile the packed trace pages
+        run: bash Research/prime_gaps_concatenation/kernel/complete_data_stage.sh 15
+      - uses: actions/upload-artifact@v4
+        with:
+          name: complete-quadrillion-sieve-data
+          path: ${{ runner.temp }}/full-direct-15.tgz
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-quadrillion-sieve-trace
+          path: |
+            ${{ runner.temp }}/trace-15.bin.gz
+            ${{ runner.temp }}/trace-15.sha256
+          retention-days: 7
+          compression-level: 0
