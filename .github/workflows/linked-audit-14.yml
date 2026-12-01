@@ -1,0 +1,239 @@
+name: Certify the hundred-trillion prime count using linked sieve values
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/linked-audit-14.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  TRACE_EXPONENT: 14
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: sparse13-24aa391cd95e62cb293cc1b6c00b9f76b0672169-inputs
+          path: ${{ runner.temp }}/sieve-inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: linked14-3ee55b83e85b1b165cb0067928324216c0de96c6-data
+          path: ${{ runner.temp }}/linked-14.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-a3156134cb194cd412034116bf16550719ba8358-final
+          path: ${{ runner.temp }}/grid-certified.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: complete-certified-prime-rank-15
+          run-id: 46652717283
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}
+      - name: Verify the combined sieve, prime gaps and the extreme trace pages
+        run: bash Research/prime_gaps_concatenation/kernel/linked_dag_stage.sh prepare
+      - uses: actions/cache/save@v4
+        with:
+          key: cert14-${{ github.sha }}-base
+          path: ${{ runner.temp }}/linked-base.tgz
+  trace:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-base
+          path: ${{ runner.temp }}/linked-base.tgz
+          fail-on-cache-miss: true
+      - name: Verify the linked partial-sieve values
+        run: bash Research/prime_gaps_concatenation/kernel/linked_dag_stage.sh shard ${{ matrix.part }} 24
+      - uses: actions/cache/save@v4
+        with:
+          key: cert14-${{ github.sha }}-part-${{ matrix.part }}
+          path: ${{ runner.temp }}/linked-${{ matrix.part }}-checked.tgz
+  audit:
+    needs: trace
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-base
+          path: ${{ runner.temp }}/linked-base.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-0
+          path: ${{ runner.temp }}/linked-0-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-1
+          path: ${{ runner.temp }}/linked-1-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-2
+          path: ${{ runner.temp }}/linked-2-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-3
+          path: ${{ runner.temp }}/linked-3-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-4
+          path: ${{ runner.temp }}/linked-4-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-5
+          path: ${{ runner.temp }}/linked-5-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-6
+          path: ${{ runner.temp }}/linked-6-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-7
+          path: ${{ runner.temp }}/linked-7-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-8
+          path: ${{ runner.temp }}/linked-8-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-9
+          path: ${{ runner.temp }}/linked-9-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-10
+          path: ${{ runner.temp }}/linked-10-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-11
+          path: ${{ runner.temp }}/linked-11-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-12
+          path: ${{ runner.temp }}/linked-12-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-13
+          path: ${{ runner.temp }}/linked-13-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-14
+          path: ${{ runner.temp }}/linked-14-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-15
+          path: ${{ runner.temp }}/linked-15-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-16
+          path: ${{ runner.temp }}/linked-16-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-17
+          path: ${{ runner.temp }}/linked-17-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-18
+          path: ${{ runner.temp }}/linked-18-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-19
+          path: ${{ runner.temp }}/linked-19-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-20
+          path: ${{ runner.temp }}/linked-20-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-21
+          path: ${{ runner.temp }}/linked-21-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-22
+          path: ${{ runner.temp }}/linked-22-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-${{ github.sha }}-part-23
+          path: ${{ runner.temp }}/linked-23-checked.tgz
+          fail-on-cache-miss: true
+      - name: Check the assembled hundred-trillion theorem and its axioms
+        run: bash Research/prime_gaps_concatenation/kernel/linked_dag_stage.sh audit 24
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hundred-trillion-verified-theorems
+          path: |
+            Research/prime_gaps_concatenation/kernel/Dag14Phi.lean
+            Research/prime_gaps_concatenation/kernel/Dag14Phi.olean
+            Research/prime_gaps_concatenation/kernel/Transfer14End.lean
+            Research/prime_gaps_concatenation/kernel/Transfer14End.olean
+          retention-days: 7

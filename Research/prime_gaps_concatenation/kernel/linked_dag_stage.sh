@@ -2,7 +2,7 @@
 set -euo pipefail
 ulimit -c 0
 ulimit -s 65536
-op=$1;e=13
+op=$1;e=${TRACE_EXPONENT:-13}
 kernel="$PWD/Research/prime_gaps_concatenation/kernel"
 export LEAN_PATH="$kernel:$(lake env printenv LEAN_PATH)"
 cd "$kernel"
@@ -17,9 +17,19 @@ case "$op" in
   tar czf "$RUNNER_TEMP/linked-$e.tgz" -- Dag"$e"*.lean Dag"${e}"Data*.olean dag"$e"-*.txt Transfer"${e}"End.lean
   ;;
  prepare)
+  if [[ "$e" == 14 ]]; then
+    # The prime table is from a distinct build, so restore its generic dependencies first.
+    tar xzf "$RUNNER_TEMP/pair-inputs-15.tgz" --wildcards '*.olean'
+  fi
   tar xzf "$RUNNER_TEMP/inputs.tgz"
   tar xzf "$RUNNER_TEMP/sieve-inputs.tgz"
   tar xzf "$RUNNER_TEMP/linked-$e.tgz"
+  if [[ "$e" == 14 ]]; then
+    tar xzf "$RUNNER_TEMP/grid-certified.tgz"
+    for m in ShiftedStart TraceAccess FixedWheel; do check "$m"; done
+    python3 -c 'from pathlib import Path; from render_atlas import make; make(Path.cwd(),14)'
+    check Atlas14Table
+  fi
   check "Dag${e}GapBase"
   parallel "dag${e}-gap-checks.txt"
   check "Dag${e}GapResult"
