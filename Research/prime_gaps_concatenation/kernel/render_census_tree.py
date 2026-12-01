@@ -3,7 +3,7 @@ import json,re,sys
 from pathlib import Path
 from render_census_bounds import points
 
-def write(w,low,end,total,table,anchor_module='PrimeCensusAnchors15End',anchor_ns='PrimeCensusAnchors15',base=11603927040,span=122880):
+def write(w,low,end,total,table,anchor_module='PrimeCensusAnchors15End',anchor_ns='FiroozCount.PrimeCensusAnchors15',base=11603927040,span=122880):
     w=Path(w)
     rows=sorted((r for f in w.glob('CensusBounds*At*.json') for r in json.loads(f.read_text()) if low<=r[0] and r[1]<=end),key=lambda r:r[0])
     assert rows and rows[0][0]==low and rows[-1][1]==end and all(a[1]==b[0] for a,b in zip(rows,rows[1:]))
