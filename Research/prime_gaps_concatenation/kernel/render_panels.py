@@ -64,3 +64,37 @@ def sector_wide(wide,base,label,used,ends):
            f'theorem whole{label} (i : ℕ) (bound : i<{used}) : (wide{label}).testBit i=true ↔ (value ({base}+i)).Prime := by',
            f'  rw [←checked{label}];exact panel_prime tier{t} (by decide) (by omega) (fit_block (base:={base}) (width:={used}) (ceiling:={ceiling}) (by decide) (by decide) i bound)']
     return body
+
+def isolated_wide(wide,base,label,used,ends,write,common):
+    ceiling=(base+used+7)//8
+    top=next(j for j,hi in enumerate(ends) if 30*ceiling<=hi**2)
+    names=[];recipe=[];inlines=[]
+    for start in range(0,top+1,4):
+        body=[]
+        for j in range(start,min(start+4,top+1)):
+            m=f'part{label}_{j}';names.append(m)
+            body += [f'def {m} : ℕ := eval% (sector{j}.bad {base})',
+                     f'theorem ok_{m} : sector{j}.bad {base}={m} := by decide +kernel']
+        if top<4:inlines=body
+        else:recipe.append(write(f'Mark{label}S{start//4}',[common],body,'mask-parts'))
+    join=lambda xs:paired(xs,lambda a,b:f'({a} ||| {b})')
+    proof=paired(['ok_'+m for m in names],lambda a,b:f'(maskJoin {a} {b})')
+    marked=f'marked{label}'
+    body=inlines+[f'def {marked} : ℕ := eval% {join(names)}',
+        f'theorem sum_ok{label} : {join(names)}={marked} := by decide +kernel',
+        f'theorem bad_ok{label} : tier{top}.bad {base}={marked} :=',
+        f'  ({proof}).trans sum_ok{label}']
+    cert=f'(fit_block (base:={base}) (width:={used}) (ceiling:={ceiling}) (by decide) (by decide) i bound)'
+    goal=f'theorem whole{label} (i : ℕ) (bound : i<{used}) : (wide{label}).testBit i=true ↔ (value ({base}+i)).Prime := '
+    if ends[top]-1 < 30*(base//8):
+        formula=f'(2^{wide}-1) ^^^ ({marked}%2^{wide})'
+        body += [f'def wide{label} : ℕ := eval% ({formula})',f'theorem result{label} : {formula}=wide{label} := by decide +kernel',
+                 goal+f'far_panel_prime tier{top} (by decide) (by decide) (by omega) {cert} bad_ok{label} result{label}']
+    else:
+        formula=f'(((2^{wide}-1) ^^^ (({marked} ||| (1>>>{base}))%2^{wide})) ||| ((restore{top}>>>{base})%2^{wide}))'
+        body += [f'def wide{label} : ℕ := eval% {formula}',f'theorem result{label} : {formula}=wide{label} := by decide +kernel',
+                 f'theorem checked{label} : tier{top}.bits {base}=wide{label} := by',
+                 f'  unfold PrimePanel.bits;rw [bad_ok{label},restore_ok{top}];exact result{label}',
+                 goal+f'by rw [←checked{label}];exact panel_prime tier{top} (by decide) (by omega) {cert}']
+    last=write(f'Mask{label}',[common,'FarPanel']+recipe,body,'mask')
+    return last,recipe+[last]

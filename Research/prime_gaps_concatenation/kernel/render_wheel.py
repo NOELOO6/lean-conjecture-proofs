@@ -11,7 +11,7 @@ def parameters(e,alpha):
     while z>0 and (z-1)**3>x:z-=1
     y=alpha*z;r=math.isqrt(x)
     return x,y,r,max(r,x//(y+1))
-def generate(e,alpha,compact=False,use_panels=False,partition=False):
+def generate(e,alpha,compact=False,use_panels=False,partition=False,inner=False,isolated=False):
     x,y,r,lim=parameters(e,alpha);small=e<=6;W=256 if small else 32768
     stride=4 if small else 8
     lim_file=w/f'wheel{e}-hints.txt'
@@ -21,11 +21,14 @@ def generate(e,alpha,compact=False,use_panels=False,partition=False):
         lim2,rank_y,rank_r,sum_,rank_lim,natural=map(int,f.readline().split())
         prefix=[int(v) for v in f]
     assert lim==lim2 and prefix[0]==0
+    if inner:
+        lim=r;rank_lim=rank_r
+        prefix=prefix[:r//natural+2]
     rows=len(prefix)-1
     ceiling=(rows*W+7)//8
     # Squaring this bound also covers the padding on the last tile.
     depth=math.isqrt(30*ceiling-1)
-    ns=f'WordCert{e}';pre=f'Word{e}';groups={}
+    ns=('InnerCert' if inner else 'WordCert')+str(e);pre=('Inner' if inner else 'Word')+str(e);groups={}
     def write(label,deps,ls,phase):
         name=pre+label;groups.setdefault(phase,[]).append(name)
         (w/(name+'.lean')).write_text('\n'.join(['import '+d for d in deps]+['set_option maxHeartbeats 0','set_option maxRecDepth 100000','namespace FiroozCount.'+ns,'open Wheel30']+ls+['end FiroozCount.'+ns])+'\n')
@@ -34,7 +37,7 @@ def generate(e,alpha,compact=False,use_panels=False,partition=False):
     row='sweepRow' if compact else 'wheelRow'; bits='sweepBits' if compact else 'wheelBits'; sound='sweep_prime' if compact else 'wheel_bits_spec'
     sectors=[]
     if use_panels:
-        from render_panels import panels,sector_wide
+        from render_panels import panels,sector_wide,isolated_wide
         base=panels(depth,wide,write,page=(12 if small else 512),sectors=sectors if partition else None)
     else:
         base=write('Base',['WheelSweep' if compact else 'WheelChain','TriangleCounter','DecadeTable'],[
@@ -45,15 +48,18 @@ def generate(e,alpha,compact=False,use_panels=False,partition=False):
     def combine(a,b):
         l,m,h=a;n,r,t=b;assert m==n
         return l,r,f'(joinTiles {h} {t} (by decide) (by decide))'
-    batch=32
+    batch=32;recipes=[]
     for g in range(0,rows,batch):
-        names=[];ls=[]
+        names=[];ls=[];extra=[];recipe=[]
         for j in range(g,min(g+batch,rows)):
             if j%stride==0:
                 a=j*W;label=j//stride;expr=f'{bits} {wide} {a} sieveRows flagsBase'
                 # The last wide mask may extend past cap; only the used subslices require soundness.
                 used=min(stride,rows-j)*W
-                if partition:
+                if isolated:
+                    mask,ms=isolated_wide(wide,a,label,used,sectors,write,base)
+                    extra.append(mask);recipe.extend(ms)
+                elif partition:
                     ls+=sector_wide(wide,a,label,used,sectors)
                 elif use_panels:
                     expr=f'panel.bits {a}'
@@ -77,7 +83,9 @@ def generate(e,alpha,compact=False,use_panels=False,partition=False):
             names.append((j,j+1,'leaf'+str(j)))
         l,rgt,tree=paired(names,combine);name='group'+str(g//batch)
         ls.append(f'def {name} : TileChain {W//16} {l} {rgt} {prefix[l]} {prefix[rgt]} := {tree}')
-        deps.append(write('Rows'+str(g//batch),[base],ls,'rows'));leaves.append((l,rgt,name))
+        rowModule=write('Rows'+str(g//batch),[base]+extra,ls,'rows');deps.append(rowModule);leaves.append((l,rgt,name))
+        recipes.append(' '.join(recipe+[rowModule]))
+    if isolated:(w/f'word{e}-recipes.txt').write_text('\n'.join(recipes)+'\n')
     _,_,tree=paired(leaves,combine)
     body=[f'def chain : TileChain {W//16} 0 {rows} 0 {prefix[-1]} := {tree}',
         f'def table : CountRange 0 {lim+1} 0 {rank_lim} := asRange chain (by decide) (by decide) (by decide +kernel) (by decide +kernel)',
@@ -87,6 +95,11 @@ def generate(e,alpha,compact=False,use_panels=False,partition=False):
         f'theorem sel_ok (n : ℕ) (h : n≤{lim}) : sel n=decide n.Prime := table.bit_ok n (Nat.zero_le _) (by omega)',
         f'def valAt (p : ℕ) := pc ({x}/p)']
     common=write('Table',deps,body,'table');parts=[]
+    if inner:
+        for phase,ls in groups.items():(w/f'inner{e}-{phase}.txt').write_text('\n'.join(ls)+'\n')
+        print(f'Inner oracle {e}, natural bound {lim}, {rows} tiles',flush=True)
+        return
+
     step=4096 if compact else 1024
     (w/f'word{e}-query-width.txt').write_text(str(step)+'\n')
     if compact:
@@ -114,4 +127,4 @@ def generate(e,alpha,compact=False,use_panels=False,partition=False):
         parts.append(write('Q'+str((base_q-y-1)//(step*8)),[common]+(['ListedQueries'] if compact else []),body,'pairs'))
     for phase,l in groups.items():(w/f'word{e}-{phase}.txt').write_text('\n'.join(l)+'\n')
     print(f'Wheel {e}, alpha {alpha}, {rows} tiles, {rank_y} inner primes, {rank_r} primes to root, sum {sum_}',flush=True)
-if __name__=='__main__':generate(int(sys.argv[1]),int(sys.argv[2]),len(sys.argv)>3 and sys.argv[3] in ("compact","panels","sectors"),len(sys.argv)>3 and sys.argv[3] in ("panels","sectors"),len(sys.argv)>3 and sys.argv[3]=="sectors")
+if __name__=='__main__':generate(int(sys.argv[1]),int(sys.argv[2]),len(sys.argv)>3 and sys.argv[3] in ("compact","panels","sectors","inner","isolated"),len(sys.argv)>3 and sys.argv[3] in ("panels","sectors","inner","isolated"),len(sys.argv)>3 and sys.argv[3] in ("sectors","inner","isolated"),len(sys.argv)>3 and sys.argv[3]=="inner",len(sys.argv)>3 and sys.argv[3]=="isolated")
