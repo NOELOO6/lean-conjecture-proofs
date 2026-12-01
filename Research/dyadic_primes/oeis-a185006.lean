@@ -78,7 +78,7 @@ open Finset Real
 namespace ProgressionEstimate
 noncomputable section
 
-/-- Number of terms in the class represented by s in 1,...,4 at most N. -/
+/- Number of terms in the class represented by s in 1,...,4 at most N. -/
 def count (N s : ℕ) : ℕ := (N + 4 - s) / 4
 
 theorem count_endpoint {N s : ℕ} (hs : 1 ≤ s) (hu : s ≤ 4) :
@@ -93,7 +93,7 @@ theorem log_le_two_sqrt {y : ℝ} (hy : 0 ≤ y) : Real.log y ≤ 2 * √y := by
   have h := Real.log_le_sub_one_of_pos (Real.sqrt_pos.2 (lt_of_le_of_ne hy (Ne.symm hz)))
   linarith
 
-/-- A logarithmic error, uniform over the scales used in the certificate. -/
+/- A logarithmic error, uniform over the scales used in the certificate. -/
 theorem progression_error {X t : ℝ} {N s : ℕ} (hX : 65536 ≤ X)
     (ht : 1 ≤ t) (htX : t ≤ X) (hN₁ : (N:ℝ) ≤ t) (hN₂ : t < (N:ℝ)+1)
     (hs : 1 ≤ s) (hu : s ≤ 4) :
@@ -222,7 +222,7 @@ theorem terms_multiples {N s d : ℕ} (hd0 : 0<d) (hd : d.Coprime 4) (hu : s<4) 
     · have h := (unit_shift hd).2 (show j ≡ inv4 d*s [MOD 4] from hjs)
       simpa [Nat.ModEq, Nat.mod_eq_of_lt hu] using h
 
-/-- Decompose every log in the progression into its von Mangoldt divisor sum. -/
+/- Decompose every log in the progression into its von Mangoldt divisor sum. -/
 theorem convolution {N X s : ℕ} (hNX : N ≤ X) (hs : s.Coprime 4) (hu : s<4) :
     logAP 4 s (count N s) =
       ∑ d ∈ unitsTo X, vonMangoldt d * (count (N/d) ((inv4 d*s)%4) : ℕ) := by
@@ -255,32 +255,72 @@ end ProgressionEstimate
 
 open Finset
 namespace ProgressionEstimate
-set_option maxRecDepth 8192
-set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
 def scale (j : Fin 98) : ℕ := (#[(1 : ℕ),1,2,2,3,3,5,5,6,6,7,7,10,10,11,13,13,14,14,15,15,17,18,19,19,21,21,22,23,24,25,29,30,30,31,32,34,34,35,35,37,37,38,39,39,40,41,42,42,43,45,46,47,50,51,53,54,54,57,57,65,66,67,69,70,71,75,77,78,79,82,83,83,85,86,89,91,93,94,94,95,96,97,99,103,105,109,113,114,115,116,118,122,123,123,126,127,140])[j.val]!
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
 def shift (j : Fin 98) : ℕ := (#[(1 : ℕ),3,1,3,1,3,1,3,1,3,1,3,1,3,3,1,3,1,3,1,3,1,3,1,3,1,3,1,1,3,3,3,1,3,3,1,1,3,1,3,1,3,3,1,3,1,1,1,3,1,1,1,1,1,3,1,1,3,1,3,1,3,1,3,3,3,1,1,3,3,3,1,3,1,3,3,3,1,1,3,3,3,3,3,3,1,3,3,3,1,3,1,1,1,3,1,1,3])[j.val]!
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
 def idx (j : Fin 98) : ℤ := (#[(1000000 : ℤ),(-550000 : ℤ),(-500002 : ℤ),275000,183333,(-333333 : ℤ),(-200000 : ℤ),110000,(-91667 : ℤ),166667,78571,(-142857 : ℤ),100000,(-55000 : ℤ),(-90909 : ℤ),(-34615 : ℤ),42308,(-39286 : ℤ),71429,(-36667 : ℤ),66667,(-58824 : ℤ),5173,28947,(-28585 : ℤ),43859,(-26190 : ℤ),(-21410 : ℤ),23913,(-4278 : ℤ),(-17894 : ℤ),18966,18333,(-42428 : ℤ),(-23457 : ℤ),(-2087 : ℤ),(-9044 : ℤ),(-16176 : ℤ),(-2933 : ℤ),28571,11554,14865,26316,(-6372 : ℤ),11470,(-7081 : ℤ),(-12654 : ℤ),(-23810 : ℤ),2444,12791,(-2241 : ℤ),(-9764 : ℤ),8642,(-5543 : ℤ),326,(-10925 : ℤ),(-1724 : ℤ),(-344 : ℤ),9528,(-956 : ℤ),6923,5726,4535,(-6137 : ℤ),(-11362 : ℤ),(-9192 : ℤ),(-13812 : ℤ),15702,(-1309 : ℤ),(-11365 : ℤ),(-6707 : ℤ),(-9625 : ℤ),(-12048 : ℤ),6421,11628,5134,4945,19544,5410,10638,5717,696,5670,3438,678,(-29 : ℤ),1124,7193,5517,(-4783 : ℤ),659,(-4638 : ℤ),7286,903,2677,2811,733,(-1318 : ℤ)])[j.val]!
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
 def loexp (j : Fin 98) : ℕ := (#[(0 : ℕ),0,512,512,811,811,1188,1188,1323,1323,1437,1437,1700,1700,1771,1894,1894,1949,1949,2000,2000,2092,2135,2174,2174,2248,2248,2283,2316,2347,2377,2487,2512,2512,2536,2560,2604,2604,2626,2626,2667,2667,2686,2706,2706,2724,2743,2760,2760,2778,2811,2828,2843,2889,2904,2932,2946,2946,2986,2986,3083,3094,3105,3127,3138,3148,3189,3208,3218,3227,3255,3264,3264,3281,3290,3315,3331,3348,3355,3355,3363,3371,3379,3394,3423,3437,3465,3491,3498,3504,3511,3523,3548,3554,3554,3572,3578,3650])[j.val]!
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
 def gate (j : Fin 15) : ℕ := (#[(3 : ℕ),101,107,113,114,133,158,457,857,866,1495,1586,1591,1594,5001])[j.val]!
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
 def gweight (j : Fin 15) : ℕ := (#[(1000 : ℕ),999000,1000,346000,1000000,1000,16000,408000,10000,36000,177000,244000,1154000,550000,49676493])[j.val]!
 
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
 def weight (j : Fin 98) : ℤ := (scale j:ℤ)*idx j
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
 def logScore (j : Fin 98) : ℤ := -(idx j) * ((loexp j : ℤ) + if 0 < idx j then 1 else 0)
 
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
 theorem scale_spec : ∀ j : Fin 98, 0 < scale j ∧ scale j ≤ 65536 ∧ (shift j).Coprime 4 ∧ shift j < 4 ∧
     2 ^ loexp j ≤ scale j ^ 512 ∧ scale j ^ 512 ≤ 2 ^ (loexp j+1) := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
 theorem gate_spec : ∀ j : Fin 15, 0 < gate j ∧ gate j ≤ 5001 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
 theorem density_zero : ∑ j : Fin 98, idx j = 0 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
 theorem weight_sum : ∑ j : Fin 98, |weight j| ≤ 55000000 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
 theorem logScore_sum : 262373578 ≤ ∑ j : Fin 98, logScore j := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
 theorem far_budget : (∑ j : Fin 98, |weight j|) ≤ ∑ j : Fin 15, (gweight j:ℤ) := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
 theorem gate_cost : (7/5:ℚ)*(∑ j : Fin 15, (gweight j:ℚ)/(gate j:ℚ)) ≤ 48200 := by decide +kernel
 
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
 def countRaw (R u : ℕ) := (R+4-u)/4
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
 def kernelZ (R u : ℕ) : ℤ := ∑ j : Fin 98, weight j * (countRaw (R/scale j) (u*shift j%4) : ℕ)
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
 def budgetZ (R : ℕ) : ℤ := ∑ j : Fin 15, if gate j ≤ R then (gweight j : ℤ) else 0
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
 def wantedZ (R u : ℕ) : ℤ := if R=1 then (if u=1 then 1000000 else -550000) else 0
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
 def raw (R u : ℕ) : Prop := kernelZ R u ≤ wantedZ R u + budgetZ R
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
 instance (R u : ℕ) : Decidable (raw R u) := inferInstanceAs (Decidable (kernelZ R u ≤ wantedZ R u + budgetZ R))
 end ProgressionEstimate
 
@@ -706,7 +746,7 @@ end ProgressionEstimate
 open Finset Nat
 namespace DyadicAP
 
-/-- The operand for all finite trial divisions is the same. -/
+/- The operand for all finite trial divisions is the same. -/
 def wheel : ℕ := 857817775342842654119082271681232625157781520279485619859655650377269452553147589377440291360451408450375885342336584306157196834693696475322289288497426025679637332563368786442675207626794560187968867971521143307702077526646451464709187326100832876325702818980773671781454170250523018608495319068138257481070252817559459476987034665712738139286205234756808218860701203611083152093501947437109101726968262861606263662435022840944191408424615936000000000000000000000000000000000000000000000000000000000000000
 private theorem wheel_eq : wheel = Nat.factorial 256 := by decide +kernel
 
@@ -831,34 +871,86 @@ theorem covered {q a : ℕ} {rs : List Row} (hs : ∀ r ∈ rs, r.sound q a) {st
 end DyadicAP
 
 namespace DyadicAP.Finite41
-set_option maxRecDepth 8192
-set_option maxHeartbeats 5000000
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 def rows0 : List Row := [⟨0,0,0⟩,⟨1,0,0⟩,⟨2,1,0⟩,⟨3,2,0⟩,⟨4,2,0⟩,⟨5,3,1⟩,⟨6,3,1⟩,⟨7,4,1⟩,⟨10,4,1⟩,⟨11,5,1⟩,⟨12,5,1⟩,⟨13,6,2⟩,⟨15,6,2⟩,⟨18,7,3⟩,⟨21,8,3⟩,⟨22,8,3⟩,⟨23,9,3⟩,⟨28,9,3⟩,⟨29,10,4⟩,⟨30,10,4⟩,⟨31,11,4⟩,⟨33,11,4⟩,⟨36,11,4⟩,⟨37,12,5⟩,⟨40,12,5⟩,⟨41,13,6⟩,⟨45,14,6⟩,⟨46,14,6⟩,⟨48,15,6⟩,⟨56,16,7⟩,⟨57,16,7⟩,⟨58,16,7⟩,⟨66,18,8⟩,⟨67,19,8⟩,⟨69,19,8⟩,⟨78,21,9⟩,⟨79,22,9⟩,⟨81,22,9⟩,⟨82,22,9⟩,⟨95,24,10⟩,⟨96,24,10⟩,⟨97,25,11⟩,⟨108,28,12⟩,⟨109,29,13⟩,⟨112,29,13⟩,⟨113,30,14⟩,⟨120,30,14⟩,⟨128,31,14⟩,⟨138,33,15⟩,⟨139,34,15⟩,⟨140,34,15⟩,⟨157,37,17⟩,⟨158,37,17⟩,⟨162,37,17⟩,⟨163,38,17⟩,⟨186,42,19⟩,⟨190,42,19⟩,⟨191,43,19⟩,⟨216,47,21⟩,⟨217,47,21⟩]
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 def rows1 : List Row := [⟨218,47,21⟩,⟨239,52,23⟩,⟨240,52,23⟩,⟨241,53,24⟩,⟨256,54,24⟩,⟨280,59,27⟩,⟨281,60,28⟩,⟨316,65,30⟩,⟨317,66,31⟩,⟨325,66,31⟩,⟨326,66,31⟩,⟨363,72,34⟩,⟨372,73,34⟩,⟨373,74,35⟩,⟨384,76,35⟩,⟨408,79,38⟩,⟨409,80,39⟩,⟨432,83,40⟩,⟨433,84,41⟩,⟨460,88,43⟩,⟨461,89,44⟩,⟨478,91,44⟩,⟨479,92,44⟩,⟨512,97,45⟩,⟨524,99,46⟩,⟨562,102,48⟩,⟨563,103,48⟩,⟨606,110,52⟩,⟨607,111,52⟩,⟨633,115,54⟩,⟨634,115,54⟩,⟨640,115,54⟩,⟨690,124,59⟩,⟨691,125,59⟩,⟨726,128,61⟩,⟨727,129,61⟩,⟨768,135,64⟩,⟨785,137,66⟩,⟨817,141,68⟩,⟨818,141,68⟩,⟨880,151,73⟩,⟨881,152,74⟩,⟨896,154,74⟩,⟨921,157,74⟩,⟨922,157,74⟩,⟨1014,170,82⟩,⟨1024,172,83⟩,⟨1048,175,84⟩,⟨1049,176,85⟩,⟨1152,190,92⟩,⟨1153,191,93⟩,⟨1213,198,97⟩,⟨1214,198,97⟩,⟨1280,207,102⟩,⟨1308,214,105⟩,⟨1381,221,109⟩,⟨1382,221,109⟩,⟨1408,222,109⟩,⟨1488,236,114⟩,⟨1489,237,115⟩]
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 def rows2 : List Row := [⟨1536,242,116⟩,⟨1570,247,118⟩,⟨1571,248,118⟩,⟨1664,261,125⟩,⟨1694,264,127⟩,⟨1761,274,133⟩,⟨1762,274,133⟩,⟨1792,278,135⟩,⟨1920,293,142⟩,⟨1932,294,142⟩,⟨1933,295,143⟩,⟨2028,307,148⟩,⟨2029,308,149⟩,⟨2048,309,149⟩,⟨2176,326,159⟩,⟨2223,331,161⟩,⟨2304,342,167⟩,⟨2305,342,167⟩,⟨2306,342,167⟩,⟨2432,360,176⟩,⟨2542,371,181⟩,⟨2543,372,181⟩,⟨2560,375,183⟩,⟨2616,379,185⟩,⟨2617,380,186⟩,⟨2688,390,190⟩,⟨2816,409,201⟩,⟨2891,418,205⟩,⟨2944,424,208⟩,⟨2977,429,211⟩,⟨2978,429,211⟩,⟨3072,439,216⟩,⟨3200,452,222⟩,⟨3299,463,228⟩,⟨3328,468,230⟩,⟨3388,476,233⟩,⟨3389,477,234⟩,⟨3456,482,237⟩,⟨3584,502,246⟩,⟨3712,518,255⟩,⟨3744,522,256⟩,⟨3840,532,262⟩,⟨3865,536,263⟩,⟨3866,536,263⟩,⟨3968,549,268⟩,⟨4096,564,276⟩,⟨4224,578,283⟩,⟨4269,585,287⟩,⟨4352,594,292⟩,⟨4446,603,298⟩,⟨4447,604,298⟩,⟨4480,607,299⟩,⟨4608,623,306⟩,⟨4736,639,314⟩,⟨4864,651,320⟩,⟨4870,651,320⟩,⟨4871,652,320⟩,⟨4992,667,328⟩,⟨5085,679,333⟩,⟨5086,679,333⟩]
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 def rows3 : List Row := [⟨5120,685,335⟩,⟨5248,697,341⟩,⟨5376,708,347⟩,⟨5504,727,356⟩,⟨5535,732,357⟩,⟨5632,739,361⟩,⟨5760,757,372⟩,⟨5782,758,372⟩,⟨5783,759,372⟩,⟨5888,775,380⟩,⟨6016,785,383⟩,⟨6144,801,392⟩,⟨6272,816,399⟩,⟨6322,822,402⟩,⟨6323,823,402⟩,⟨6400,834,409⟩,⟨6528,843,415⟩,⟨6598,852,420⟩,⟨6599,853,420⟩,⟨6656,857,422⟩,⟨6784,873,431⟩,⟨6912,889,437⟩,⟨7040,905,444⟩,⟨7168,916,449⟩,⟨7242,925,454⟩,⟨7243,926,454⟩,⟨7296,929,455⟩,⟨7424,941,463⟩,⟨7488,948,467⟩,⟨7489,949,468⟩,⟨7552,958,473⟩,⟨7680,973,481⟩,⟨7808,987,488⟩,⟨7936,1002,496⟩,⟨8064,1013,502⟩,⟨8192,1028,509⟩,⟨8240,1034,513⟩,⟨8320,1044,518⟩,⟨8448,1057,524⟩,⟨8538,1064,529⟩,⟨8539,1065,529⟩,⟨8576,1068,530⟩,⟨8704,1084,540⟩,⟨8832,1100,546⟩,⟨8960,1113,553⟩,⟨9088,1127,559⟩,⟨9216,1142,567⟩,⟨9344,1157,575⟩,⟨9390,1160,577⟩,⟨9391,1161,577⟩,⟨9472,1173,583⟩,⟨9600,1184,587⟩,⟨9728,1199,596⟩,⟨9741,1201,597⟩,⟨9742,1201,597⟩,⟨9856,1215,603⟩,⟨9984,1229,609⟩,⟨10112,1242,614⟩,⟨10240,1254,620⟩,⟨10368,1271,629⟩]
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 def rows4 : List Row := [⟨10496,1283,635⟩,⟨10624,1295,642⟩,⟨10738,1309,646⟩,⟨10739,1310,646⟩,⟨10752,1310,646⟩,⟨10880,1322,652⟩,⟨11008,1336,659⟩,⟨11070,1341,661⟩,⟨11071,1342,661⟩,⟨11136,1349,664⟩,⟨11264,1362,672⟩,⟨11392,1374,678⟩,⟨11520,1389,682⟩,⟨11648,1399,688⟩,⟨11776,1409,694⟩,⟨11904,1426,701⟩,⟨12032,1440,707⟩,⟨12160,1455,717⟩,⟨12258,1465,721⟩,⟨12288,1469,724⟩,⟨12416,1482,732⟩,⟨12544,1498,740⟩,⟨12645,1510,748⟩,⟨12646,1510,748⟩,⟨12672,1514,749⟩,⟨12800,1526,755⟩,⟨12928,1540,763⟩,⟨13056,1555,771⟩,⟨13184,1569,775⟩,⟨13312,1580,781⟩,⟨13440,1592,787⟩,⟨13568,1605,794⟩,⟨13696,1619,802⟩,⟨13824,1633,809⟩,⟨13952,1648,817⟩,⟨14028,1654,819⟩,⟨14080,1659,822⟩,⟨14208,1671,828⟩,⟨14336,1681,833⟩,⟨14464,1696,840⟩,⟨14485,1697,840⟩,⟨14486,1697,840⟩,⟨14592,1709,846⟩,⟨14720,1722,855⟩,⟨14848,1739,861⟩,⟨14976,1753,866⟩,⟨15104,1764,873⟩,⟨15232,1777,880⟩,⟨15360,1794,888⟩,⟨15488,1808,895⟩,⟨15616,1820,901⟩,⟨15744,1836,907⟩,⟨15872,1848,913⟩,⟨16000,1862,920⟩,⟨16029,1864,921⟩,⟨16128,1877,927⟩,⟨16256,1889,934⟩,⟨16384,1900,941⟩,⟨16480,1909,946⟩,⟨16481,1910,947⟩]
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 def rows5 : List Row := [⟨16512,1912,948⟩,⟨16640,1924,953⟩,⟨16768,1938,960⟩,⟨16896,1948,962⟩,⟨17024,1962,968⟩,⟨17152,1975,976⟩,⟨17280,1986,979⟩,⟨17408,2002,988⟩,⟨17536,2016,994⟩,⟨17664,2029,1000⟩,⟨17792,2042,1008⟩,⟨17920,2053,1011⟩,⟨18048,2068,1019⟩,⟨18176,2082,1028⟩,⟨18252,2091,1032⟩,⟨18253,2092,1033⟩,⟨18304,2097,1037⟩,⟨18432,2110,1044⟩,⟨18560,2125,1053⟩,⟨18688,2133,1057⟩,⟨18781,2142,1062⟩,⟨18782,2142,1062⟩,⟨18816,2146,1064⟩,⟨18944,2154,1067⟩,⟨19072,2165,1073⟩,⟨19200,2176,1079⟩,⟨19328,2190,1086⟩,⟨19456,2205,1094⟩,⟨19584,2222,1102⟩,⟨19712,2231,1108⟩,⟨19840,2243,1114⟩,⟨19968,2257,1122⟩,⟨20096,2271,1128⟩,⟨20224,2286,1137⟩,⟨20352,2298,1144⟩,⟨20480,2312,1151⟩,⟨20608,2323,1156⟩,⟨20736,2334,1160⟩,⟨20823,2344,1165⟩,⟨20864,2346,1167⟩,⟨20992,2360,1172⟩,⟨21120,2373,1178⟩,⟨21248,2388,1184⟩,⟨21376,2397,1189⟩,⟨21477,2407,1193⟩,⟨21478,2407,1193⟩,⟨21504,2413,1195⟩,⟨21632,2429,1205⟩,⟨21760,2441,1212⟩,⟨21888,2455,1217⟩,⟨22016,2466,1224⟩,⟨22144,2482,1230⟩,⟨22272,2493,1235⟩,⟨22400,2507,1241⟩,⟨22528,2517,1248⟩,⟨22656,2531,1254⟩,⟨22784,2546,1262⟩,⟨22912,2557,1267⟩,⟨23040,2571,1275⟩,⟨23168,2585,1280⟩]
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 def rows6 : List Row := [⟨23296,2597,1287⟩,⟨23424,2608,1293⟩,⟨23552,2618,1298⟩,⟨23680,2635,1307⟩,⟨23753,2642,1310⟩,⟨23808,2647,1314⟩,⟨23936,2663,1323⟩,⟨24064,2676,1331⟩,⟨24192,2692,1340⟩,⟨24320,2701,1344⟩,⟨24448,2714,1349⟩,⟨24516,2719,1353⟩,⟨24517,2720,1354⟩,⟨24576,2725,1355⟩,⟨24704,2735,1358⟩,⟨24832,2745,1365⟩,⟨24960,2757,1370⟩,⟨25088,2769,1377⟩,⟨25216,2781,1383⟩,⟨25344,2795,1390⟩,⟨25472,2810,1397⟩,⟨25600,2818,1402⟩,⟨25728,2832,1410⟩,⟨25856,2845,1416⟩,⟨25984,2858,1422⟩,⟨26112,2870,1428⟩,⟨26240,2883,1436⟩,⟨26368,2896,1444⟩,⟨26496,2909,1449⟩,⟨26624,2918,1456⟩,⟨26752,2936,1466⟩,⟨26880,2948,1473⟩,⟨27008,2961,1479⟩,⟨27016,2962,1479⟩,⟨27017,2963,1480⟩,⟨27136,2975,1484⟩,⟨27264,2984,1487⟩,⟨27392,2993,1492⟩,⟨27520,3005,1499⟩,⟨27648,3016,1503⟩,⟨27776,3031,1512⟩,⟨27904,3045,1517⟩,⟨28032,3059,1523⟩,⟨28056,3060,1523⟩,⟨28057,3061,1524⟩,⟨28160,3070,1528⟩,⟨28288,3080,1532⟩,⟨28416,3092,1538⟩,⟨28544,3104,1546⟩,⟨28672,3124,1554⟩,⟨28800,3136,1559⟩,⟨28928,3149,1565⟩,⟨29056,3159,1572⟩,⟨29184,3172,1578⟩,⟨29312,3185,1583⟩,⟨29440,3199,1588⟩,⟨29568,3208,1592⟩,⟨29696,3221,1599⟩,⟨29824,3230,1604⟩,⟨29952,3242,1610⟩]
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 def rows7 : List Row := [⟨30080,3251,1613⟩,⟨30208,3267,1623⟩,⟨30336,3279,1628⟩,⟨30464,3288,1631⟩,⟨30592,3301,1640⟩,⟨30720,3314,1648⟩,⟨30848,3325,1655⟩,⟨30858,3327,1656⟩,⟨30859,3328,1656⟩,⟨30976,3338,1662⟩,⟨31104,3350,1667⟩,⟨31232,3365,1673⟩,⟨31360,3380,1681⟩,⟨31488,3388,1686⟩,⟨31616,3401,1692⟩,⟨31744,3414,1697⟩,⟨31872,3423,1701⟩,⟨32000,3432,1705⟩,⟨32058,3438,1708⟩,⟨32059,3439,1708⟩,⟨32128,3447,1712⟩,⟨32256,3459,1718⟩,⟨32384,3476,1728⟩,⟨32512,3489,1733⟩,⟨32640,3503,1741⟩,⟨32767,3512,1746⟩,⟨32768,3512,1746⟩,⟨32896,3525,1751⟩,⟨33024,3540,1759⟩,⟨33152,3553,1766⟩,⟨33280,3562,1768⟩,⟨33408,3577,1775⟩,⟨33536,3590,1784⟩,⟨33664,3607,1794⟩,⟨33792,3619,1800⟩,⟨33920,3631,1806⟩,⟨34048,3642,1811⟩,⟨34176,3652,1816⟩,⟨34304,3666,1823⟩,⟨34432,3678,1830⟩,⟨34560,3692,1836⟩,⟨34688,3705,1840⟩,⟨34816,3716,1845⟩,⟨34944,3728,1850⟩,⟨35072,3738,1855⟩,⟨35200,3751,1862⟩,⟨35328,3764,1867⟩,⟨35456,3776,1873⟩,⟨35584,3788,1880⟩,⟨35712,3795,1884⟩,⟨35840,3808,1890⟩,⟨35968,3819,1893⟩,⟨36096,3833,1901⟩,⟨36224,3844,1907⟩,⟨36352,3857,1914⟩,⟨36480,3868,1921⟩,⟨36505,3870,1923⟩,⟨36506,3870,1923⟩,⟨36608,3882,1925⟩,⟨36736,3894,1933⟩]
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 def rows8 : List Row := [⟨36864,3908,1941⟩,⟨36992,3922,1946⟩,⟨37120,3934,1954⟩,⟨37248,3945,1958⟩,⟨37376,3958,1968⟩,⟨37504,3969,1974⟩,⟨37632,3985,1981⟩,⟨37760,3995,1986⟩,⟨37888,4006,1990⟩,⟨38016,4018,1995⟩,⟨38144,4025,1998⟩,⟨38272,4038,2006⟩,⟨38400,4052,2014⟩,⟨38528,4059,2018⟩,⟨38656,4072,2025⟩,⟨38784,4087,2032⟩,⟨38912,4098,2036⟩,⟨39040,4109,2042⟩,⟨39168,4124,2049⟩,⟨39296,4136,2056⟩,⟨39424,4150,2063⟩,⟨39552,4161,2067⟩,⟨39680,4172,2069⟩,⟨39808,4183,2074⟩,⟨39936,4197,2082⟩,⟨40064,4209,2088⟩,⟨40192,4222,2094⟩,⟨40320,4231,2101⟩,⟨40448,4240,2105⟩,⟨40576,4252,2107⟩,⟨40704,4263,2113⟩,⟨40832,4275,2117⟩,⟨40960,4288,2123⟩,⟨41088,4300,2130⟩,⟨41216,4314,2139⟩,⟨41344,4326,2146⟩,⟨41472,4337,2151⟩,⟨41600,4349,2156⟩,⟨41646,4356,2160⟩,⟨41647,4357,2160⟩,⟨41728,4363,2162⟩,⟨41856,4375,2170⟩,⟨41984,4391,2177⟩,⟨42112,4403,2183⟩,⟨42240,4417,2190⟩,⟨42368,4428,2195⟩,⟨42496,4446,2203⟩,⟨42624,4455,2209⟩,⟨42752,4471,2217⟩,⟨42880,4483,2224⟩,⟨43008,4495,2230⟩,⟨43136,4506,2236⟩,⟨43264,4515,2241⟩,⟨43392,4523,2243⟩,⟨43520,4535,2248⟩,⟨43648,4547,2255⟩,⟨43776,4557,2261⟩,⟨43904,4568,2268⟩,⟨44032,4583,2277⟩,⟨44160,4596,2282⟩]
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 def rows9 : List Row := [⟨44288,4611,2290⟩,⟨44416,4618,2294⟩,⟨44544,4631,2301⟩,⟨44672,4643,2307⟩,⟨44800,4656,2315⟩,⟨44928,4668,2319⟩,⟨45056,4678,2322⟩,⟨45184,4690,2328⟩,⟨45312,4700,2333⟩,⟨45440,4714,2342⟩,⟨45568,4723,2348⟩,⟨45696,4735,2354⟩,⟨45824,4746,2359⟩,⟨45952,4756,2365⟩,⟨46080,4767,2371⟩,⟨46208,4780,2376⟩,⟨46336,4791,2382⟩,⟨46464,4802,2387⟩,⟨46592,4815,2392⟩,⟨46720,4827,2396⟩,⟨46848,4840,2400⟩,⟨46976,4849,2407⟩,⟨47104,4858,2413⟩,⟨47232,4870,2419⟩,⟨47360,4883,2426⟩,⟨47488,4893,2430⟩,⟨47506,4896,2432⟩,⟨47507,4897,2432⟩,⟨47616,4908,2438⟩,⟨47744,4923,2447⟩,⟨47872,4934,2453⟩,⟨48000,4946,2459⟩,⟨48128,4956,2465⟩,⟨48256,4966,2469⟩,⟨48384,4977,2474⟩,⟨48512,4990,2482⟩,⟨48640,5002,2486⟩,⟨48768,5014,2493⟩,⟨48896,5029,2500⟩,⟨49024,5038,2504⟩,⟨49152,5051,2512⟩,⟨49280,5065,2520⟩,⟨49408,5075,2524⟩,⟨49536,5089,2531⟩,⟨49664,5100,2536⟩,⟨49792,5113,2542⟩,⟨49920,5124,2545⟩,⟨50048,5137,2551⟩,⟨50176,5152,2558⟩,⟨50304,5162,2562⟩,⟨50432,5175,2568⟩,⟨50560,5186,2573⟩,⟨50688,5196,2575⟩,⟨50816,5204,2580⟩,⟨50944,5216,2588⟩,⟨51072,5229,2594⟩,⟨51200,5239,2601⟩,⟨51328,5249,2605⟩,⟨51456,5265,2613⟩,⟨51584,5279,2620⟩]
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 def rows10 : List Row := [⟨51712,5291,2624⟩,⟨51840,5304,2631⟩,⟨51968,5315,2638⟩,⟨52096,5327,2645⟩,⟨52224,5339,2651⟩,⟨52352,5349,2658⟩,⟨52480,5358,2663⟩,⟨52608,5371,2670⟩,⟨52736,5384,2676⟩,⟨52864,5394,2682⟩,⟨52992,5407,2688⟩,⟨53120,5420,2696⟩,⟨53248,5432,2704⟩,⟨53376,5442,2708⟩,⟨53504,5453,2714⟩,⟨53632,5466,2721⟩,⟨53760,5477,2727⟩,⟨53888,5489,2734⟩,⟨54016,5503,2739⟩,⟨54033,5503,2739⟩,⟨54034,5503,2739⟩,⟨54144,5512,2744⟩,⟨54272,5520,2748⟩,⟨54400,5532,2752⟩,⟨54528,5548,2763⟩,⟨54656,5562,2769⟩,⟨54784,5573,2774⟩,⟨54912,5582,2779⟩,⟨55040,5593,2786⟩,⟨55168,5605,2792⟩,⟨55296,5616,2797⟩,⟨55424,5627,2802⟩,⟨55552,5637,2808⟩,⟨55680,5650,2814⟩,⟨55808,5662,2820⟩,⟨55936,5679,2830⟩,⟨56064,5688,2835⟩,⟨56192,5700,2840⟩,⟨56320,5711,2845⟩,⟨56448,5722,2852⟩,⟨56576,5737,2860⟩,⟨56704,5749,2865⟩,⟨56832,5763,2871⟩,⟨56960,5777,2880⟩,⟨57088,5788,2886⟩,⟨57216,5802,2891⟩,⟨57344,5814,2896⟩,⟨57472,5825,2902⟩,⟨57600,5835,2906⟩,⟨57728,5848,2915⟩,⟨57856,5862,2922⟩,⟨57984,5872,2927⟩,⟨58112,5885,2933⟩,⟨58240,5900,2941⟩,⟨58368,5908,2945⟩,⟨58496,5922,2952⟩,⟨58624,5932,2957⟩,⟨58752,5943,2962⟩,⟨58880,5949,2964⟩,⟨59008,5963,2972⟩]
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 def rows11 : List Row := [⟨59136,5979,2980⟩,⟨59264,5993,2986⟩,⟨59392,6003,2993⟩,⟨59520,6018,3001⟩,⟨59648,6028,3007⟩,⟨59776,6042,3011⟩,⟨59904,6050,3014⟩,⟨60032,6060,3021⟩,⟨60160,6073,3028⟩,⟨60288,6083,3033⟩,⟨60416,6094,3041⟩,⟨60544,6104,3047⟩,⟨60672,6116,3053⟩,⟨60800,6129,3060⟩,⟨60928,6141,3066⟩,⟨61056,6151,3070⟩,⟨61184,6160,3076⟩,⟨61312,6168,3079⟩,⟨61440,6179,3084⟩,⟨61568,6194,3089⟩,⟨61696,6208,3095⟩,⟨61717,6210,3096⟩,⟨61718,6210,3096⟩,⟨61824,6217,3100⟩,⟨61952,6226,3105⟩,⟨62080,6240,3110⟩,⟨62208,6253,3116⟩,⟨62336,6263,3120⟩,⟨62464,6270,3122⟩,⟨62592,6283,3129⟩,⟨62720,6294,3134⟩,⟨62848,6304,3138⟩,⟨62976,6316,3145⟩,⟨63104,6328,3150⟩,⟨63232,6336,3153⟩,⟨63360,6348,3160⟩,⟨63488,6363,3167⟩,⟨63616,6377,3174⟩,⟨63744,6393,3181⟩,⟨63872,6406,3189⟩,⟨64000,6413,3195⟩,⟨64128,6424,3200⟩,⟨64256,6434,3205⟩,⟨64384,6444,3209⟩,⟨64512,6453,3212⟩,⟨64640,6465,3220⟩,⟨64768,6474,3224⟩,⟨64896,6485,3230⟩,⟨65024,6495,3235⟩,⟨65152,6510,3242⟩,⟨65280,6521,3246⟩,⟨65408,6532,3252⟩,⟨65535,6542,3257⟩]
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 def table := rows0 ++ (rows1 ++ (rows2 ++ (rows3 ++ (rows4 ++ (rows5 ++ (rows6 ++ (rows7 ++ (rows8 ++ (rows9 ++ (rows10 ++ (rows11)))))))))))
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 def windows : List Span := [⟨⟨0,0,0⟩,⟨3,2,0⟩,⟨0,0,0⟩,⟨1,0,0⟩⟩,⟨⟨4,2,0⟩,⟨6,3,1⟩,⟨2,1,0⟩,⟨3,2,0⟩⟩,⟨⟨7,4,1⟩,⟨10,4,1⟩,⟨3,2,0⟩,⟨5,3,1⟩⟩,⟨⟨11,5,1⟩,⟨12,5,1⟩,⟨5,3,1⟩,⟨6,3,1⟩⟩,⟨⟨13,6,2⟩,⟨21,8,3⟩,⟨6,3,1⟩,⟨10,4,1⟩⟩,⟨⟨22,8,3⟩,⟨30,10,4⟩,⟨11,5,1⟩,⟨15,6,2⟩⟩,⟨⟨31,11,4⟩,⟨36,11,4⟩,⟨15,6,2⟩,⟨18,7,3⟩⟩,⟨⟨37,12,5⟩,⟨45,14,6⟩,⟨18,7,3⟩,⟨22,8,3⟩⟩,⟨⟨46,14,6⟩,⟨57,16,7⟩,⟨23,9,3⟩,⟨28,9,3⟩⟩,⟨⟨58,16,7⟩,⟨66,18,8⟩,⟨29,10,4⟩,⟨33,11,4⟩⟩,⟨⟨67,19,8⟩,⟨81,22,9⟩,⟨33,11,4⟩,⟨40,12,5⟩⟩,⟨⟨82,22,9⟩,⟨96,24,10⟩,⟨41,13,6⟩,⟨48,15,6⟩⟩,⟨⟨97,25,11⟩,⟨112,29,13⟩,⟨48,15,6⟩,⟨56,16,7⟩⟩,⟨⟨113,30,14⟩,⟨138,33,15⟩,⟨56,16,7⟩,⟨69,19,8⟩⟩,⟨⟨139,34,15⟩,⟨157,37,17⟩,⟨69,19,8⟩,⟨78,21,9⟩⟩,⟨⟨158,37,17⟩,⟨190,42,19⟩,⟨79,22,9⟩,⟨95,24,10⟩⟩,⟨⟨191,43,19⟩,⟨217,47,21⟩,⟨95,24,10⟩,⟨108,28,12⟩⟩,⟨⟨218,47,21⟩,⟨240,52,23⟩,⟨109,29,13⟩,⟨120,30,14⟩⟩,⟨⟨241,53,24⟩,⟨280,59,27⟩,⟨120,30,14⟩,⟨140,34,15⟩⟩,⟨⟨281,60,28⟩,⟨325,66,31⟩,⟨140,34,15⟩,⟨162,37,17⟩⟩,⟨⟨326,66,31⟩,⟨372,73,34⟩,⟨163,38,17⟩,⟨186,42,19⟩⟩,⟨⟨373,74,35⟩,⟨432,83,40⟩,⟨186,42,19⟩,⟨216,47,21⟩⟩,⟨⟨433,84,41⟩,⟨478,91,44⟩,⟨216,47,21⟩,⟨239,52,23⟩⟩,⟨⟨479,92,44⟩,⟨562,102,48⟩,⟨239,52,23⟩,⟨281,60,28⟩⟩,⟨⟨563,103,48⟩,⟨633,115,54⟩,⟨281,60,28⟩,⟨316,65,30⟩⟩,⟨⟨634,115,54⟩,⟨726,128,61⟩,⟨317,66,31⟩,⟨363,72,34⟩⟩,⟨⟨727,129,61⟩,⟨817,141,68⟩,⟨363,72,34⟩,⟨408,79,38⟩⟩,⟨⟨818,141,68⟩,⟨921,157,74⟩,⟨409,80,39⟩,⟨460,88,43⟩⟩,⟨⟨922,157,74⟩,⟨1048,175,84⟩,⟨461,89,44⟩,⟨524,99,46⟩⟩,⟨⟨1049,176,85⟩,⟨1213,198,97⟩,⟨524,99,46⟩,⟨606,110,52⟩⟩,⟨⟨1214,198,97⟩,⟨1381,221,109⟩,⟨607,111,52⟩,⟨690,124,59⟩⟩,⟨⟨1382,221,109⟩,⟨1570,247,118⟩,⟨691,125,59⟩,⟨785,137,66⟩⟩,⟨⟨1571,248,118⟩,⟨1761,274,133⟩,⟨785,137,66⟩,⟨880,151,73⟩⟩,⟨⟨1762,274,133⟩,⟨2028,307,148⟩,⟨881,152,74⟩,⟨1014,170,82⟩⟩,⟨⟨2029,308,149⟩,⟨2305,342,167⟩,⟨1014,170,82⟩,⟨1152,190,92⟩⟩,⟨⟨2306,342,167⟩,⟨2616,379,185⟩,⟨1153,191,93⟩,⟨1308,214,105⟩⟩,⟨⟨2617,380,186⟩,⟨2977,429,211⟩,⟨1308,214,105⟩,⟨1488,236,114⟩⟩,⟨⟨2978,429,211⟩,⟨3388,476,233⟩,⟨1489,237,115⟩,⟨1694,264,127⟩⟩,⟨⟨3389,477,234⟩,⟨3865,536,263⟩,⟨1694,264,127⟩,⟨1932,294,142⟩⟩,⟨⟨3866,536,263⟩,⟨4446,603,298⟩,⟨1933,295,143⟩,⟨2223,331,161⟩⟩,⟨⟨4447,604,298⟩,⟨5085,679,333⟩,⟨2223,331,161⟩,⟨2542,371,181⟩⟩,⟨⟨5086,679,333⟩,⟨5782,758,372⟩,⟨2543,372,181⟩,⟨2891,418,205⟩⟩,⟨⟨5783,759,372⟩,⟨6598,852,420⟩,⟨2891,418,205⟩,⟨3299,463,228⟩⟩,⟨⟨6599,853,420⟩,⟨7488,948,467⟩,⟨3299,463,228⟩,⟨3744,522,256⟩⟩,⟨⟨7489,949,468⟩,⟨8538,1064,529⟩,⟨3744,522,256⟩,⟨4269,585,287⟩⟩,⟨⟨8539,1065,529⟩,⟨9741,1201,597⟩,⟨4269,585,287⟩,⟨4870,651,320⟩⟩,⟨⟨9742,1201,597⟩,⟨11070,1341,661⟩,⟨4871,652,320⟩,⟨5535,732,357⟩⟩,⟨⟨11071,1342,661⟩,⟨12645,1510,748⟩,⟨5535,732,357⟩,⟨6322,822,402⟩⟩,⟨⟨12646,1510,748⟩,⟨14485,1697,840⟩,⟨6323,823,402⟩,⟨7242,925,454⟩⟩,⟨⟨14486,1697,840⟩,⟨16480,1909,946⟩,⟨7243,926,454⟩,⟨8240,1034,513⟩⟩,⟨⟨16481,1910,947⟩,⟨18781,2142,1062⟩,⟨8240,1034,513⟩,⟨9390,1160,577⟩⟩,⟨⟨18782,2142,1062⟩,⟨21477,2407,1193⟩,⟨9391,1161,577⟩,⟨10738,1309,646⟩⟩,⟨⟨21478,2407,1193⟩,⟨24516,2719,1353⟩,⟨10739,1310,646⟩,⟨12258,1465,721⟩⟩,⟨⟨24517,2720,1354⟩,⟨28056,3060,1523⟩,⟨12258,1465,721⟩,⟨14028,1654,819⟩⟩,⟨⟨28057,3061,1524⟩,⟨32058,3438,1708⟩,⟨14028,1654,819⟩,⟨16029,1864,921⟩⟩,⟨⟨32059,3439,1708⟩,⟨36505,3870,1923⟩,⟨16029,1864,921⟩,⟨18252,2091,1032⟩⟩,⟨⟨36506,3870,1923⟩,⟨41646,4356,2160⟩,⟨18253,2092,1033⟩,⟨20823,2344,1165⟩⟩,⟨⟨41647,4357,2160⟩,⟨47506,4896,2432⟩,⟨20823,2344,1165⟩,⟨23753,2642,1310⟩⟩,⟨⟨47507,4897,2432⟩,⟨54033,5503,2739⟩,⟨23753,2642,1310⟩,⟨27016,2962,1479⟩⟩,⟨⟨54034,5503,2739⟩,⟨61717,6210,3096⟩,⟨27017,2963,1480⟩,⟨30858,3327,1656⟩⟩,⟨⟨61718,6210,3096⟩,⟨65535,6542,3257⟩,⟨30859,3328,1656⟩,⟨32767,3512,1746⟩⟩]
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem block0 : rowChain 4 1 ⟨0,0,0⟩ rows0 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem block1 : rowChain 4 1 ⟨217,47,21⟩ rows1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem block2 : rowChain 4 1 ⟨1489,237,115⟩ rows2 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem block3 : rowChain 4 1 ⟨5086,679,333⟩ rows3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem block4 : rowChain 4 1 ⟨10368,1271,629⟩ rows4 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem block5 : rowChain 4 1 ⟨16481,1910,947⟩ rows5 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem block6 : rowChain 4 1 ⟨23168,2585,1280⟩ rows6 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem block7 : rowChain 4 1 ⟨29952,3242,1610⟩ rows7 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem block8 : rowChain 4 1 ⟨36736,3894,1933⟩ rows8 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem block9 : rowChain 4 1 ⟨44160,4596,2282⟩ rows9 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem block10 : rowChain 4 1 ⟨51584,5279,2620⟩ rows10 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem block11 : rowChain 4 1 ⟨59008,5963,2972⟩ rows11 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem good : ∀ r ∈ table, r.sound 4 1 := by
   have h0 := rows_sound (l:=⟨0,0,0⟩) (by simp [Row.sound, rank]) block0
   have p1 : (⟨217,47,21⟩ : Row).sound 4 1 := h0 _ (by decide +kernel)
@@ -898,7 +990,11 @@ private theorem good : ∀ r ∈ table, r.sound 4 1 := by
   · exact h9 r h
   · exact h10 r h
   · exact h11 r h
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem cover : coverTest table 0 windows := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 theorem bound {x : ℕ} (hx : x<65536) :
   rank primeTest x - rank primeTest (x/2) ≤ 3*(rank (qual 4 1) x - rank (qual 4 1) (x/2))+2 :=
   covered good cover (Nat.zero_le _) hx
@@ -946,87 +1042,245 @@ end ProgressionEstimate
 
 open Finset
 namespace ProgressionEstimate
-set_option maxRecDepth 8192
-set_option maxHeartbeats 5000000
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_0 : ∀ j : Fin 64, raw (0+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_64 : ∀ j : Fin 64, raw (64+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_128 : ∀ j : Fin 64, raw (128+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_192 : ∀ j : Fin 64, raw (192+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_256 : ∀ j : Fin 64, raw (256+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_320 : ∀ j : Fin 64, raw (320+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_384 : ∀ j : Fin 64, raw (384+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_448 : ∀ j : Fin 64, raw (448+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_512 : ∀ j : Fin 64, raw (512+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_576 : ∀ j : Fin 64, raw (576+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_640 : ∀ j : Fin 64, raw (640+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_704 : ∀ j : Fin 64, raw (704+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_768 : ∀ j : Fin 64, raw (768+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_832 : ∀ j : Fin 64, raw (832+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_896 : ∀ j : Fin 64, raw (896+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_960 : ∀ j : Fin 64, raw (960+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_1024 : ∀ j : Fin 64, raw (1024+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_1088 : ∀ j : Fin 64, raw (1088+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_1152 : ∀ j : Fin 64, raw (1152+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_1216 : ∀ j : Fin 64, raw (1216+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_1280 : ∀ j : Fin 64, raw (1280+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_1344 : ∀ j : Fin 64, raw (1344+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_1408 : ∀ j : Fin 64, raw (1408+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_1472 : ∀ j : Fin 64, raw (1472+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_1536 : ∀ j : Fin 64, raw (1536+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_1600 : ∀ j : Fin 64, raw (1600+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_1664 : ∀ j : Fin 64, raw (1664+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_1728 : ∀ j : Fin 64, raw (1728+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_1792 : ∀ j : Fin 64, raw (1792+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_1856 : ∀ j : Fin 64, raw (1856+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_1920 : ∀ j : Fin 64, raw (1920+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_1984 : ∀ j : Fin 64, raw (1984+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_2048 : ∀ j : Fin 64, raw (2048+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_2112 : ∀ j : Fin 64, raw (2112+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_2176 : ∀ j : Fin 64, raw (2176+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_2240 : ∀ j : Fin 64, raw (2240+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_2304 : ∀ j : Fin 64, raw (2304+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_2368 : ∀ j : Fin 64, raw (2368+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_2432 : ∀ j : Fin 64, raw (2432+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_2496 : ∀ j : Fin 64, raw (2496+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_2560 : ∀ j : Fin 64, raw (2560+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_2624 : ∀ j : Fin 64, raw (2624+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_2688 : ∀ j : Fin 64, raw (2688+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_2752 : ∀ j : Fin 64, raw (2752+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_2816 : ∀ j : Fin 64, raw (2816+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_2880 : ∀ j : Fin 64, raw (2880+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_2944 : ∀ j : Fin 64, raw (2944+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_3008 : ∀ j : Fin 64, raw (3008+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_3072 : ∀ j : Fin 64, raw (3072+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_3136 : ∀ j : Fin 64, raw (3136+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_3200 : ∀ j : Fin 64, raw (3200+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_3264 : ∀ j : Fin 64, raw (3264+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_3328 : ∀ j : Fin 64, raw (3328+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_3392 : ∀ j : Fin 64, raw (3392+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_3456 : ∀ j : Fin 64, raw (3456+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_3520 : ∀ j : Fin 64, raw (3520+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_3584 : ∀ j : Fin 64, raw (3584+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_3648 : ∀ j : Fin 64, raw (3648+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_3712 : ∀ j : Fin 64, raw (3712+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_3776 : ∀ j : Fin 64, raw (3776+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_3840 : ∀ j : Fin 64, raw (3840+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_3904 : ∀ j : Fin 64, raw (3904+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_3968 : ∀ j : Fin 64, raw (3968+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_4032 : ∀ j : Fin 64, raw (4032+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_4096 : ∀ j : Fin 64, raw (4096+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_4160 : ∀ j : Fin 64, raw (4160+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_4224 : ∀ j : Fin 64, raw (4224+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_4288 : ∀ j : Fin 64, raw (4288+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_4352 : ∀ j : Fin 64, raw (4352+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_4416 : ∀ j : Fin 64, raw (4416+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_4480 : ∀ j : Fin 64, raw (4480+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_4544 : ∀ j : Fin 64, raw (4544+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_4608 : ∀ j : Fin 64, raw (4608+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_4672 : ∀ j : Fin 64, raw (4672+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_4736 : ∀ j : Fin 64, raw (4736+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_4800 : ∀ j : Fin 64, raw (4800+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_4864 : ∀ j : Fin 64, raw (4864+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_4928 : ∀ j : Fin 64, raw (4928+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_1_4992 : ∀ j : Fin 9, raw (4992+j.val) 1 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem bounded_1 {R : ℕ} (h : R<5001) : raw R 1 := by
   by_cases h0 : R < 64
   · have hh := row_1_0 ⟨R-0,by omega⟩
@@ -1264,85 +1518,245 @@ private theorem bounded_1 {R : ℕ} (h : R<5001) : raw R 1 := by
     simpa only [show 4928+(R-4928)=R by omega] using hh
   have hh := row_1_4992 ⟨R-4992,by omega⟩
   simpa only [show 4992+(R-4992)=R by omega] using hh
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_0 : ∀ j : Fin 64, raw (0+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_64 : ∀ j : Fin 64, raw (64+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_128 : ∀ j : Fin 64, raw (128+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_192 : ∀ j : Fin 64, raw (192+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_256 : ∀ j : Fin 64, raw (256+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_320 : ∀ j : Fin 64, raw (320+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_384 : ∀ j : Fin 64, raw (384+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_448 : ∀ j : Fin 64, raw (448+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_512 : ∀ j : Fin 64, raw (512+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_576 : ∀ j : Fin 64, raw (576+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_640 : ∀ j : Fin 64, raw (640+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_704 : ∀ j : Fin 64, raw (704+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_768 : ∀ j : Fin 64, raw (768+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_832 : ∀ j : Fin 64, raw (832+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_896 : ∀ j : Fin 64, raw (896+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_960 : ∀ j : Fin 64, raw (960+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_1024 : ∀ j : Fin 64, raw (1024+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_1088 : ∀ j : Fin 64, raw (1088+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_1152 : ∀ j : Fin 64, raw (1152+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_1216 : ∀ j : Fin 64, raw (1216+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_1280 : ∀ j : Fin 64, raw (1280+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_1344 : ∀ j : Fin 64, raw (1344+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_1408 : ∀ j : Fin 64, raw (1408+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_1472 : ∀ j : Fin 64, raw (1472+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_1536 : ∀ j : Fin 64, raw (1536+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_1600 : ∀ j : Fin 64, raw (1600+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_1664 : ∀ j : Fin 64, raw (1664+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_1728 : ∀ j : Fin 64, raw (1728+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_1792 : ∀ j : Fin 64, raw (1792+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_1856 : ∀ j : Fin 64, raw (1856+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_1920 : ∀ j : Fin 64, raw (1920+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_1984 : ∀ j : Fin 64, raw (1984+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_2048 : ∀ j : Fin 64, raw (2048+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_2112 : ∀ j : Fin 64, raw (2112+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_2176 : ∀ j : Fin 64, raw (2176+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_2240 : ∀ j : Fin 64, raw (2240+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_2304 : ∀ j : Fin 64, raw (2304+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_2368 : ∀ j : Fin 64, raw (2368+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_2432 : ∀ j : Fin 64, raw (2432+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_2496 : ∀ j : Fin 64, raw (2496+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_2560 : ∀ j : Fin 64, raw (2560+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_2624 : ∀ j : Fin 64, raw (2624+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_2688 : ∀ j : Fin 64, raw (2688+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_2752 : ∀ j : Fin 64, raw (2752+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_2816 : ∀ j : Fin 64, raw (2816+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_2880 : ∀ j : Fin 64, raw (2880+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_2944 : ∀ j : Fin 64, raw (2944+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_3008 : ∀ j : Fin 64, raw (3008+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_3072 : ∀ j : Fin 64, raw (3072+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_3136 : ∀ j : Fin 64, raw (3136+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_3200 : ∀ j : Fin 64, raw (3200+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_3264 : ∀ j : Fin 64, raw (3264+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_3328 : ∀ j : Fin 64, raw (3328+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_3392 : ∀ j : Fin 64, raw (3392+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_3456 : ∀ j : Fin 64, raw (3456+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_3520 : ∀ j : Fin 64, raw (3520+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_3584 : ∀ j : Fin 64, raw (3584+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_3648 : ∀ j : Fin 64, raw (3648+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_3712 : ∀ j : Fin 64, raw (3712+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_3776 : ∀ j : Fin 64, raw (3776+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_3840 : ∀ j : Fin 64, raw (3840+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_3904 : ∀ j : Fin 64, raw (3904+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_3968 : ∀ j : Fin 64, raw (3968+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_4032 : ∀ j : Fin 64, raw (4032+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_4096 : ∀ j : Fin 64, raw (4096+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_4160 : ∀ j : Fin 64, raw (4160+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_4224 : ∀ j : Fin 64, raw (4224+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_4288 : ∀ j : Fin 64, raw (4288+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_4352 : ∀ j : Fin 64, raw (4352+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_4416 : ∀ j : Fin 64, raw (4416+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_4480 : ∀ j : Fin 64, raw (4480+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_4544 : ∀ j : Fin 64, raw (4544+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_4608 : ∀ j : Fin 64, raw (4608+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_4672 : ∀ j : Fin 64, raw (4672+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_4736 : ∀ j : Fin 64, raw (4736+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_4800 : ∀ j : Fin 64, raw (4800+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_4864 : ∀ j : Fin 64, raw (4864+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_4928 : ∀ j : Fin 64, raw (4928+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem row_3_4992 : ∀ j : Fin 9, raw (4992+j.val) 3 := by decide +kernel
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 private theorem bounded_3 {R : ℕ} (h : R<5001) : raw R 3 := by
   by_cases h0 : R < 64
   · have hh := row_3_0 ⟨R-0,by omega⟩
@@ -1580,6 +1994,8 @@ private theorem bounded_3 {R : ℕ} (h : R<5001) : raw R 3 := by
     simpa only [show 4928+(R-4928)=R by omega] using hh
   have hh := row_3_4992 ⟨R-4992,by omega⟩
   simpa only [show 4992+(R-4992)=R by omega] using hh
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
 theorem bounded_kernel {R u : ℕ} (hR : R<5001) (hu : u.Coprime 4) (h : u<4) : raw R u := by
   have units : ∀ a : Fin 4, a.val.Coprime 4 → a.val=1 ∨ a.val=3 := by decide +kernel
   rcases units ⟨u,h⟩ hu with h1|h2
