@@ -1,0 +1,20 @@
+name: Search prime pairs representing the two Pell equations in A225835
+on:
+  push:
+    branches: [research/solo-prime-pell-pair]
+permissions:
+  contents: read
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        parameter: [6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          g++ -O3 -std=c++17 Research/pell_prime_search/pell_pair.cpp -lgmpxx -lgmp -o /tmp/pell
+          /tmp/pell ${{ matrix.parameter }}
