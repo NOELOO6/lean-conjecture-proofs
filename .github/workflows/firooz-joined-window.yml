@@ -1,0 +1,34 @@
+name: Verify both registered negations from the decimal prime counts
+on:
+  push:
+    branches: [research/firooz-joined-window]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib
+      - name: Compile and verify each module in dependency order
+        run: |
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          set -o pipefail
+          for name in Obstruction Boundary DecadeTable FastPower Pratt Interval Packets CoverTools End RegisteredForms FullRows FactorBench BatchProof FactorTree BatchRows ActualMod GapHints FullCover BatchChecks BatchHoles FullResult
+          do
+            echo "Verifying $name"
+            /usr/bin/time -f 'elapsed=%e memoryKiB=%M' lean -j1 -s 65536 -o "$name.olean" "$name.lean" | tee "$name.log"
+          done
+          grep -F "'FiroozCert.Full.a083677' depends on axioms: [propext, Classical.choice, Quot.sound]" FullResult.log
+          grep -F "'FiroozCert.Full.a083684' depends on axioms: [propext, Classical.choice, Quot.sound]" FullResult.log
