@@ -48,7 +48,7 @@ jobs:
           path: ${{ runner.temp }}/evidence
           run-id: 46670871454
           github-token: ${{ github.token }}
-      - name: Verify the first and last real prime sums and wheel packets
+      - name: Preserve the indexed low-rank and wheel certificates before replay
         run: bash Research/prime_gaps_concatenation/kernel/sparse_ledger_stage.sh prepare
       - uses: actions/upload-artifact@v4
         with:
@@ -64,8 +64,44 @@ jobs:
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
-  Cubes:
+  gateCubes:
     needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: high-4b064ad949c48eb045d2157af3e431dc4156a177-inputs-15
+          path: ${{ runner.temp }}/high-inputs-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: fast-terms-3f3a030bedd07d49882ad2a2e7eae051f2ca1b44-15
+          path: ${{ runner.temp }}/fast-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: independent-quadrillion-parts
+          path: ${{ runner.temp }}
+      - name: Check both ends of the interval before dispatch
+        run: bash Research/prime_gaps_concatenation/kernel/sparse_ledger_stage.sh gate Cubes
+  Cubes:
+    needs: gateCubes
     runs-on: ubuntu-latest
     timeout-minutes: 345
     strategy:
@@ -112,8 +148,44 @@ jobs:
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
-  Wheels:
+  gateWheels:
     needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: high-4b064ad949c48eb045d2157af3e431dc4156a177-inputs-15
+          path: ${{ runner.temp }}/high-inputs-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: fast-terms-3f3a030bedd07d49882ad2a2e7eae051f2ca1b44-15
+          path: ${{ runner.temp }}/fast-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: independent-quadrillion-parts
+          path: ${{ runner.temp }}
+      - name: Check both ends of the interval before dispatch
+        run: bash Research/prime_gaps_concatenation/kernel/sparse_ledger_stage.sh gate Wheels
+  Wheels:
+    needs: gateWheels
     runs-on: ubuntu-latest
     timeout-minutes: 345
     strategy:

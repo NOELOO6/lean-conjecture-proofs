@@ -59,7 +59,7 @@ def make(w,e):
                   f'def wjTest (i : ℕ) := wheelTest {wheel}.wheel17 (wj i)']
         emit(w,m,ns,['LedgerParts',*extra,*mods],[pages,*body]);roots.append(m)
         label='Cubes' if low else 'Wheels';test='cjTest' if low else 'wjTest'
-        end=checks(w,ns,label,test,n,[m],tile=512 if low else 1024,packet=8 if low else 16)
+        end=checks(w,ns,label,test,n,[m],tile=64 if low else 512,packet=4 if low else 16)
         claim=ns+group+'Verified'
         if low:
             ls=[f'theorem small_cubes (i : ℕ) (h : i<{n}) : (cj i).loss=jumpLoss Nat.primeCounting Lmo{e}.atPrime (cj i).x (cj i).a (cj i).p :=',

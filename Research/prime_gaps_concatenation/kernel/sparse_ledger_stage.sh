@@ -24,14 +24,15 @@ case "$op" in
   check SmallJumpRank15Input
   parallel "$n-digits.txt"
   while read -r m; do check "$m"; done <"$n-sources.txt"
-  for kind in Cubes Wheels; do
-    first=$(head -1 "$n-$kind-checks.txt");last=$(tail -1 "$n-$kind-checks.txt")
-    check "$first"
-    if [[ "$first" != "$last" ]]; then check "$last"; fi
-  done
   cat new-parts.txt "$n-digits.txt" "$n-sources.txt" | sed 's/$/.olean/' >compact-list.txt
   tar czf "$RUNNER_TEMP/parts-base.tgz" -T compact-list.txt -- SmallJumpRank15Input.olean "$n"*.lean "$n"-*.txt ledger-statistics.txt
   tar czf "$RUNNER_TEMP/parts-indices.tgz" -- lowC.bin highC.bin wheel.bin rank.bin cubic.bin ledger-statistics.txt
+  ;;
+ gate)
+  kind=$2;tar xzf "$RUNNER_TEMP/parts-base.tgz"
+  first=$(head -1 "$n-$kind-checks.txt");last=$(tail -1 "$n-$kind-checks.txt")
+  check "$first"
+  if [[ "$first" != "$last" ]]; then check "$last"; fi
   ;;
  shard)
   kind=$2;id=$3;parts=$4;tar xzf "$RUNNER_TEMP/parts-base.tgz"
