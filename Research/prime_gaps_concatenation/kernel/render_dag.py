@@ -76,6 +76,9 @@ def generate(e,lookup,rough,capacity,maxprime,alpha=1,shared=None,extra_limits=N
         return (v,ref)
     ph,root=process(x,len(primes)-1)
     assert root==len(nodes)-1
+    return write_trace(e, lookup, rough, shared, x, y, limit, primes, ph, root, nodes)
+
+def write_trace(e, lookup, rough, shared, x, y, limit, primes, ph, root, nodes):
     prefix=f'Dag{e}';ns=f'FiroozCount.D{e}';groups={}
     def write(label,deps,ls,phase):
         name=prefix+label;groups.setdefault(phase,[]).append(name)
@@ -132,6 +135,26 @@ def generate(e,lookup,rough,capacity,maxprime,alpha=1,shared=None,extra_limits=N
         z=f'b{l}_{r}'
         ls.append(f'theorem {z} : (i : ℕ) → ({l} ≤ i) → (i < {r}) → test i=true := check_join {h} {t}')
         return l,r,z
+    # Bound the number of declarations in each intermediate module. Each
+    # join preserves the complete closed-open interval of row indices.
+    if len(proofs)>128:
+        current=proofs
+        current_ranges=ranges
+        group=64
+        level=0
+        per_module=8
+        while len(current)>64:
+            merged_names=[];merged_ranges=[]
+            for j in range(0,len(current),group):
+                ls=[]
+                chunk=current_ranges[j*per_module:(j+group)*per_module]
+                joined=paired(chunk,merge)
+                merged_names.append(write(f'Join{level}At{j}',current[j:j+group],ls,f'join{level}'))
+                merged_ranges.append(joined)
+            current,current_ranges=merged_names,merged_ranges
+            level+=1;per_module=1
+        proofs,ranges=current,current_ranges
+        ls=[]
     lo,hi,proof=paired(ranges,merge)
     ls += [f'theorem phi_result : phi {x} ({y}:ℕ).factorial={ph} :=',
            f'  phi_dag_root (index:={root}) (cap:={len(nodes)}) (p:={primes[-1]}) leaves admissible ranks',
