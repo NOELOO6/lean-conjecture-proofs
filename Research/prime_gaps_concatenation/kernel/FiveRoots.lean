@@ -11,9 +11,13 @@ open Firoozbakht FiroozCount
 theorem at_eight : coefficient 8=8 :=
   starting_slope count2 count3 count4 count5 exact_boundary Decimal7.certified exact_count_8
 
-theorem final_gap (check : ResidueChecks) : (initial From 2).gap=0 := by
-  rw [start_boundary]
-  exact last_coefficient at_eight check
+private theorem transport_coefficient (e n : ℕ) (v : coefficient e=0) (point : n=below e) :
+    (initial n 2).gap=0 := by
+  subst n
+  exact v
+
+theorem final_gap (check : ResidueChecks) : (initial From 2).gap=0 :=
+  transport_coefficient 16 From (last_coefficient at_eight check) start_boundary
 
 open OMA.S_oeis_a083677 in
 theorem a083677 (check : ResidueChecks) :

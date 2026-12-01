@@ -8,7 +8,8 @@ namespace FiroozCert.Long
 open Firoozbakht BatchTest
 theorem counterexample (gap : (initial From 2).gap=0 ∨ (initial From 2).gap= -1) :
     ∃ k : ℕ, 1≤k ∧ k≠3 ∧ k%3≠1 ∧ ∀ m, ¬(primeConcat k m).Prime :=
-  certified_window (by decide) (walk367 Full.complete Extra.complete) all_classes gap
+  certified_window (span:=1295209) (v:=s367) (by decide)
+    (walk367 Full.complete Extra.complete) all_classes gap
 open OMA.S_oeis_a083677 in
 theorem a083677 (gap : (initial From 2).gap=0 ∨ (initial From 2).gap= -1) :
     ¬ (∀ n : ℕ, 1≤n → n≠3 → ¬(n%3=1 ∧ sumFirstPrimes n%3=0) →
