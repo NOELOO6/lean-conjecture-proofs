@@ -17,7 +17,7 @@ jobs:
     steps:
       - name: Check and submit staged proofs
         env:
-          LTS_PR_TOKEN: ${{ secrets.LTS_PR_TOKEN }}
+          LTS_PR_TOKEN: ${{ secrets.LTS_PR || secrets.LTS_PR_TOKEN }}
         run: |
           python3 - <<'PY'
           import json
