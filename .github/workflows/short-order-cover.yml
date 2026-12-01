@@ -1,7 +1,7 @@
 name: Check additional decimal-period obstructions below ten billion
 on:
   push:
-    branches: [research/firooz-width-search]
+    branches: [research/firooz-middle-endpoints]
     paths: ['.github/workflows/short-order-cover.yml']
 permissions:
   contents: read
