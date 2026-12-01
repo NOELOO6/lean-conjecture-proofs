@@ -1,0 +1,27 @@
+name: Search finite separator bounds for smaller independent certificates
+on:
+  push:
+    branches: [research/firooz-width-search]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile the segmented prime and width search
+        run: g++ -O3 -march=native -Wall -o /tmp/width-search Research/prime_gaps_concatenation/kernel/width_search.cpp
+      - name: Cross-check phase sums against direct prime-by-prime updates
+        run: python3 Research/prime_gaps_concatenation/kernel/test_width_search.py /tmp/width-search
+      - name: Test separator widths at each eligible index through ten billion
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v /tmp/width-search 10000000000 199 3 | tee width-candidates.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: finite-separator-widths
+          path: width-candidates.txt
+          if-no-files-found: warn
