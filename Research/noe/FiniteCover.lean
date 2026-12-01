@@ -11,17 +11,17 @@ structure Span where
   zh : Px
   top : ℕ
 
-def validSpan (tab : List Px) (start prior : ℕ) (s : Span) : Bool := decide (
-  s.l ∈ tab ∧ s.h ∈ tab ∧ s.hh ∈ tab ∧ s.z ∈ tab ∧ s.zh ∈ tab ∧
+def validSpan (tab : Px → Bool) (start prior : ℕ) (s : Span) : Bool := decide (
+  tab s.l = true ∧ tab s.h = true ∧ tab s.hh = true ∧ tab s.z = true ∧ tab s.zh = true ∧
   s.l.x = start ∧ s.l.x ≤ s.h.x ∧ s.hh.x = s.h.x/2 ∧ s.zh.x = s.z.x/2 ∧
   s.hh.x ≤ s.z.x ∧ prior ≤ s.top ∧
   s.z.p - s.zh.p + s.h.p/7 ≤ s.top ∧ s.top ≤ s.l.p-s.hh.p)
 
-def validCover (tab : List Px) (start prior : ℕ) : List Span → Bool
+def validCover (tab : Px → Bool) (start prior : ℕ) : List Span → Bool
   | [] => decide (4194304 ≤ start ∧ prior ≤ 127466)
   | s::rs => validSpan tab start prior s && validCover tab (s.h.x+1) s.top rs
 
-theorem cover_sound {tab : List Px} (trusted : ∀ r ∈ tab, r.sound)
+theorem cover_sound {tab : Px → Bool} (trusted : ∀ r, tab r → r.sound)
     (tail : ∀ y : ℕ, 4194304 ≤ y → 127466 ≤ halfCount y)
     {start prior : ℕ} {ss : List Span} (hc : validCover tab start prior ss) :
     (∀ y : ℕ, start ≤ y → prior ≤ halfCount y) ∧
@@ -64,12 +64,12 @@ structure PiSpan where
   l : ℕ
   h : Px
 
-def validPi (tab : List Px) (start : ℕ) : List PiSpan → Bool
+def validPi (tab : Px → Bool) (start : ℕ) : List PiSpan → Bool
   | [] => decide (2097152 ≤ start)
-  | s::rs => decide (s.h∈tab ∧ s.l=start ∧ s.h.p*(21*694) ≤ 1180*s.l) &&
+  | s::rs => decide (tab s.h = true ∧ s.l=start ∧ s.h.p*(21*694) ≤ 1180*s.l) &&
       validPi tab (s.h.x+1) rs
 
-theorem piBase_sound {tab : List Px} (trusted : ∀ r ∈ tab, r.sound)
+theorem piBase_sound {tab : Px → Bool} (trusted : ∀ r, tab r → r.sound)
     {start : ℕ} {ss : List PiSpan} (hc : validPi tab start ss) {x : ℕ}
     (hl : start ≤ x) (hu : x < 2097152) : x.primeCounting*(21*694) ≤ 1180*x := by
   induction ss generalizing start with
