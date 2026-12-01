@@ -1,0 +1,127 @@
+name: Prove the contiguous ten-quadrillion prime losses through 311
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/ten-quadrillion-direct-through-311.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  intervals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      max-parallel: 2
+      fail-fast: true
+      matrix:
+        include:
+          - { lo: 32, hi: 40 }
+          - { lo: 40, hi: 48 }
+          - { lo: 48, hi: 52 }
+          - { lo: 52, hi: 56 }
+          - { lo: 56, hi: 60 }
+          - { lo: 60, hi: 64 }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: sparse13-24aa391cd95e62cb293cc1b6c00b9f76b0672169-inputs
+          path: ${{ runner.temp }}/sieve-inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: high-4b064ad949c48eb045d2157af3e431dc4156a177-inputs-16
+          path: ${{ runner.temp }}/high-inputs-16.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-a3156134cb194cd412034116bf16550719ba8358-final
+          path: ${{ runner.temp }}/grid-certified.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: fast-terms-3267e85fe3207804dfac46a5b73d2dd1a5a4c81b-16
+          path: ${{ runner.temp }}/fast-16.tgz
+          fail-on-cache-miss: true
+      - name: Check the next direct prime interval in the Lean kernel
+        env:
+          DAG_PACKET_SIZE: 32
+        run: bash Research/prime_gaps_concatenation/kernel/direct_stage.sh 16 ${{ matrix.lo }} ${{ matrix.hi }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: direct-16-${{ matrix.lo }}-${{ matrix.hi }}
+          path: ${{ runner.temp }}/direct-16-${{ matrix.lo }}-${{ matrix.hi }}.tgz
+          retention-days: 7
+          compression-level: 0
+  audit:
+    needs: intervals
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: sparse13-24aa391cd95e62cb293cc1b6c00b9f76b0672169-inputs
+          path: ${{ runner.temp }}/sieve-inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: high-4b064ad949c48eb045d2157af3e431dc4156a177-inputs-16
+          path: ${{ runner.temp }}/high-inputs-16.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-a3156134cb194cd412034116bf16550719ba8358-final
+          path: ${{ runner.temp }}/grid-certified.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: fast-terms-3267e85fe3207804dfac46a5b73d2dd1a5a4c81b-16
+          path: ${{ runner.temp }}/fast-16.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: direct-16-12-32
+          run-id: 46663699397
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/earlier
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: direct-16-*
+          path: ${{ runner.temp }}/later
+      - name: Combine all 52 consecutive prime losses
+        run: bash Research/prime_gaps_concatenation/kernel/join_direct_bands.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: complete-direct-losses-12-64
+          path: ${{ runner.temp }}/complete-direct-losses-12-64.tgz
+          if-no-files-found: error
+          retention-days: 7
