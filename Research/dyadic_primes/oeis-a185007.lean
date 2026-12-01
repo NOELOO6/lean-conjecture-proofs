@@ -848,7 +848,7 @@ def spanTest (rs : List Row) (start : ℕ) (s : Span) : Bool := decide (
   s.lh.x=s.l.x/2 ∧ s.hh.x=s.h.x/2 ∧ s.h.allCount-s.lh.allCount≤3*(s.l.classCount-s.hh.classCount)+2)
 
 def coverTest (rs : List Row) (start : ℕ) : List Span → Bool
-  | [] => decide (65536≤start)
+  | [] => decide (65536 ≤ start)
   | s::rest => spanTest rs start s && coverTest rs (s.h.x+1) rest
 
 theorem covered {q a : ℕ} {rs : List Row} (hs : ∀ r ∈ rs, r.sound q a) {start x : ℕ} {sp : List Span}
@@ -858,7 +858,7 @@ theorem covered {q a : ℕ} {rs : List Row} (hs : ∀ r ∈ rs, r.sound q a) {st
   | nil => have := of_decide_eq_true hc; omega
   | cons s t ih =>
     obtain ⟨hstep,hrest⟩ := Bool.and_eq_true_iff.mp hc
-    by_cases h : x≤s.h.x
+    by_cases h : x ≤ s.h.x
     · obtain ⟨m1,m2,m3,m4,e1,e2,e3,b⟩ := of_decide_eq_true hstep
       have l : s.l.x≤x := by omega
       have low := Nat.div_le_div_right (c:=2) l
