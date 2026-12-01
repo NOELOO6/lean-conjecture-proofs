@@ -19,8 +19,9 @@ import Mathlib.Order.Lattice.Nat
 /-!
 # The progression Ramanujan-prime conjecture A185007
 
-Conjecture and OEIS sequence by Vladimir Shevelev and Peter J. C. Moses.
-Proof by @NOELOO6 with Codex. The original paper argument by @NOELOO6 used the
+The registered statement credits Sudharsan Rajendiran for the formalization.
+Conjecture attributed there to Vladimir Shevelev and Peter J. C. Moses.
+Credit: @NOELOO6, with Codex. The original paper argument by @NOELOO6 used the
 Bennett–Martin–O’Bryant–Rechnitzer estimates. The elementary proof below uses
 logarithmic products, the binomial theorem and finite integer certificates.
 @josephabickel proposed reductions for A185005 and A185007 in #149205 and #130706.
@@ -2007,8 +2008,8 @@ open ProgressionEstimate
 
 private theorem dyadic_threshold (n x : ℕ) (hx : ordinaryThreshold (3*n)≤x) : n≤(classSet x 3).card :=
   threshold_bound (a:=3) DyadicAP.Finite43.bound
-    (fun h => large_balance bounded_kernel h (by decide : 3.Coprime 4) (by decide))
-    (class_eventually bounded_kernel (by decide : 3.Coprime 4) (by decide)) n x hx
+    (fun h => large_balance bounded_kernel h (by decide : Nat.Coprime 3 4) (by decide))
+    (class_eventually bounded_kernel (by decide : Nat.Coprime 3 4) (by decide)) n x hx
 
 private theorem registry_all (x : ℕ) : OMA.S_oeis_a185007.cnt (fun _ => True) x = (allSet x).card := by
   unfold OMA.S_oeis_a185007.cnt allSet
