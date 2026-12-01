@@ -4,7 +4,7 @@ import struct
 from render_ranges import paired
 from render_dag import balanced_choices
 
-def blocks(w,source,name,backup,pilot=False):
+def blocks(w,source,name,backup,pilot=False,prior=None):
     w=Path(w)
     w.mkdir(exist_ok=True)
     stream=Path(source).open('rb')
@@ -14,10 +14,11 @@ def blocks(w,source,name,backup,pilot=False):
     ps=nums(levels);m=levels-1
     assert width%16==0 and ps[0]==5
     span=width//8*30; groups={}
+    opening=('open '+prior[0]+'\n') if prior else ''
     def write(tail,deps,ls,phase):
         mod=name+tail
         groups.setdefault(phase,[]).append(mod)
-        (w/(mod+'.lean')).write_text('\n'.join('import '+s for s in deps)+f'\nnamespace FiroozCount.{name}\nopen Wheel30\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\n'+ '\n'.join(ls)+f'\nend FiroozCount.{name}\n')
+        (w/(mod+'.lean')).write_text('\n'.join('import '+s for s in deps)+f'\nnamespace FiroozCount.{name}\nopen Wheel30\n{opening}set_option maxRecDepth 100000\nset_option maxHeartbeats 0\n'+ '\n'.join(ls)+f'\nend FiroozCount.{name}\n')
         return mod
     def check_range(test,tag,lo,end,size):
         ls=[];items=[]
@@ -33,43 +34,53 @@ def blocks(w,source,name,backup,pilot=False):
             ls.append(f'theorem {nm} : ∀ i, {lo} ≤ i → i < {hi} → {test} i=true := check_join {lh} {rh}')
             return lo,hi,nm
         return paired(items,merge)
-    frozen=[]; selectors=[]
-    for lo in range(0,m,24):
-        vals=ps[lo+1:min(lo+25,m+1)];sym='row'+str(lo)
-        frozen.append(write('Rows'+str(lo),['RoughBlocks'],[
-            f'def {sym} : Array SweepRow := eval% ((#['+','.join(map(str,vals))+f'] : Array ℕ).map (sweepRow {width}))'],'families'))
-        selectors.append((lo,f'({sym}[i-{lo}]?.getD (.dense 1 0))'))
-    prime_pages=[]
-    for lo in range(0,len(ps),16):
-        value=sum(p<<(16*j) for j,p in enumerate(ps[lo:lo+16]))
-        prime_pages.append((lo//16,hex(value)))
-    base=write('Base',frozen,[
-        'def primeWord (j : ℕ) : ℕ := '+balanced_choices(prime_pages,'j','0'),
-        'def level (i : ℕ) := readField (primeWord (i/16)) (16*(i%16)) 16',
-        'def row (i : ℕ) := '+balanced_choices(selectors,'i','(.dense 1 0)'),
-        f'def familyTest (i : ℕ) := decide (level i<level (i+1) ∧ fastPrime (level (i+1))=true ∧ 5<level (i+1) ∧ emptyGap (level i) (level (i+1))=true ∧ row i=sweepRow {width} (level (i+1)))',
-        'def counts (packed i : ℕ) := readField packed (32*i) 32'],'base')
-    family_parts=[]; intervals=[]
-    for low in range(0,m,24):
-        ls,items=check_range('familyTest','ff',low,min(low+24,m),4)
-        intervals.append(join(items,'familyTest','ff',ls))
-        family_parts.append(write('VerifyRows'+str(low),[base],ls,'family-checks'))
-    ls=[]
-    fit=join(intervals,'familyTest','ff',ls)[2]
-    facts=(f'theorem facts (i : ℕ) (h : i<{m}) : level i<level (i+1) ∧ '
-           f'fastPrime (level (i+1))=true ∧ 5<level (i+1) ∧ emptyGap (level i) (level (i+1))=true ∧ '
-           f'row i=sweepRow {width} (level (i+1)) := of_decide_eq_true ({fit} i (Nat.zero_le _) h)')
-    ls += [facts,f'def family : SweepFamily {width} where','  level := level','  row := row',f'  size := {m}',
-           '  first := by decide','  grows i h := (facts i h).1','  prime i h := (fastPrime_spec _).mp (facts i h).2.1',
-           '  above i h := (facts i h).2.2.1','  gap i h := (facts i h).2.2.2.1','  exact_row i h := (facts i h).2.2.2.2']
-    family=write('Family',family_parts,ls,'family-end')
-    offset_before=0;last=0;all_blocks=[]
+    if prior:
+        prior_name,skip=prior
+        assert 1<skip<tiles
+        family=prior_name+'Family'
+    else:
+        skip=0
+        frozen=[]; selectors=[]
+        for lo in range(0,m,24):
+            vals=ps[lo+1:min(lo+25,m+1)];sym='row'+str(lo)
+            frozen.append(write('Rows'+str(lo),['RoughBlocks'],[
+                f'def {sym} : Array SweepRow := eval% ((#['+','.join(map(str,vals))+f'] : Array ℕ).map (sweepRow {width}))'],'families'))
+            selectors.append((lo,f'({sym}[i-{lo}]?.getD (.dense 1 0))'))
+        prime_pages=[]
+        for lo in range(0,len(ps),16):
+            value=sum(p<<(16*j) for j,p in enumerate(ps[lo:lo+16]))
+            prime_pages.append((lo//16,hex(value)))
+        base=write('Base',frozen,[
+            'def primeWord (j : ℕ) : ℕ := '+balanced_choices(prime_pages,'j','0'),
+            'def level (i : ℕ) := readField (primeWord (i/16)) (16*(i%16)) 16',
+            'def row (i : ℕ) := '+balanced_choices(selectors,'i','(.dense 1 0)'),
+            f'def familyTest (i : ℕ) := decide (level i<level (i+1) ∧ fastPrime (level (i+1))=true ∧ 5<level (i+1) ∧ emptyGap (level i) (level (i+1))=true ∧ row i=sweepRow {width} (level (i+1)))',
+            'def counts (packed i : ℕ) := readField packed (32*i) 32'],'base')
+        family_parts=[]; intervals=[]
+        for low in range(0,m,24):
+            ls,items=check_range('familyTest','ff',low,min(low+24,m),4)
+            intervals.append(join(items,'familyTest','ff',ls))
+            family_parts.append(write('VerifyRows'+str(low),[base],ls,'family-checks'))
+        ls=[]
+        fit=join(intervals,'familyTest','ff',ls)[2]
+        facts=(f'theorem facts (i : ℕ) (h : i<{m}) : level i<level (i+1) ∧ '
+               f'fastPrime (level (i+1))=true ∧ 5<level (i+1) ∧ emptyGap (level i) (level (i+1))=true ∧ '
+               f'row i=sweepRow {width} (level (i+1)) := of_decide_eq_true ({fit} i (Nat.zero_le _) h)')
+        ls += [facts,f'def family : SweepFamily {width} where','  level := level','  row := row',f'  size := {m}',
+               '  first := by decide','  grows i h := (facts i h).1','  prime i h := (fastPrime_spec _).mp (facts i h).2.1',
+               '  above i h := (facts i h).2.2.1','  gap i h := (facts i h).2.2.2.1','  exact_row i h := (facts i h).2.2.2.2']
+        family=write('Family',family_parts,ls,'family-end')
+    offset_before=0;last=0
+    all_blocks=[(0,skip,f'{prior_name}.b0_{skip}',prior_name+'Table')] if prior else []
     tests_per_module=128
     for j in range(tiles):
         lo=j*span;hi=lo+span;start=j*width
         cols=[hex(int.from_bytes(stream.read(width//8),'little')) for _ in range(num_planes)]
         after=nums(levels)
         last=sum(v<<(32*i) for i,v in enumerate(after))
+        if j<skip:
+            offset_before=last
+            continue
         mask=f'bits{j}';enter=f'start{j}';leave=f'end{j}';test=f'test{j}'
         data=write('Data'+str(j),[family],[
             f'def {mask} (i : ℕ) := greaterPlanes ['+','.join(cols)+'] i 0',
