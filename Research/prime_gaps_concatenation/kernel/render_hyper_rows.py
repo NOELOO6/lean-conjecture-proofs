@@ -9,7 +9,7 @@ from render_wheel import parameters
 
 
 def generate(directory, exponent, alpha, tile_terms=256, module_terms=8192, *, clipped=False,
-             interval=None, label=None, lookup=None):
+             interval=None, label=None, lookup=None, fast_dense=False, max_primes=None):
     x, y, _, _ = parameters(exponent, alpha)
     z = y // alpha
     cut = max(isqrt(x // y), isqrt(isqrt(x)), isqrt(y))
@@ -28,6 +28,9 @@ def generate(directory, exponent, alpha, tile_terms=256, module_terms=8192, *, c
     prefix = label or f'Hyper{exponent}'
     namespace = f'FiroozCount.Lmo{exponent}'
     deps = [f'Lmo{exponent}Index', f'Lmo{exponent}Density', 'HyperbolaRow', 'LayerTotals']
+    small='numericRank' if fast_dense else 'smallRank'
+    proof_small='numeric_rank_ok' if fast_dense else 'small_rank_ok'
+    if fast_dense:deps.append(f'Quick{exponent}Rank')
     out = Path(directory)
     if clipped:
         assert lookup is not None
@@ -36,10 +39,10 @@ def generate(directory, exponent, alpha, tile_terms=256, module_terms=8192, *, c
         deps += ['ClippedRow',mod]
         source=prefix+'Lookup'
         text=['import '+m for m in deps]+['set_option maxHeartbeats 0','namespace '+namespace,
-            f'def {prefix}Rank := preferDense smallRank {pc}.pc {y}',
+            f'def {prefix}Rank := preferDense {small} {pc}.pc {y}',
             f'theorem {prefix}Rank_ok : ∀ t≤{cap},{prefix}Rank t=t.primeCounting := by',
             f'  apply preferDense_ok (cut:={y}) _ {pc}.oracle',
-            '  intro t h;apply small_rank_ok;omega',
+            f'  intro t h;apply {proof_small};omega',
             f'end {namespace}']
         (out/(source+'.lean')).write_text('\n'.join(text)+'\n')
         deps=[source]
@@ -93,12 +96,12 @@ def generate(directory, exponent, alpha, tile_terms=256, module_terms=8192, *, c
         n = len(primes) - a
         first = ranks[X // p] - a
         assert p <= s <= y <= X and X // p <= max_query and X // p < p*p and y < p*p
-        if accum + k > module_terms and leaves:
+        if leaves and (accum + k > module_terms or (max_primes and len(leaves)>=max_primes)):
             freeze()
         segments = []
         f='heightSum' if short else 'clippedSum'
         join='height_join' if short else 'clipped_join'
-        rank='smallRank' if short else prefix+'Rank'
+        rank=small if short else prefix+'Rank'
         args=f'{rank} atPrime {X} {a}'+('' if short else f' {n}')
         scope='h'+prefix if clipped else 'h' 
         page_lines=[]
@@ -135,7 +138,7 @@ def generate(directory, exponent, alpha, tile_terms=256, module_terms=8192, *, c
             assert brute == v
         row=scope+'x'+str(p)
         layer=scope+'l'+str(p)
-        rank_proof='(fun t h=>small_rank_ok t (by omega))' if short else prefix+'Rank_ok (by decide)'
+        rank_proof=f'(fun t h=>{proof_small} t (by omega))' if short else prefix+'Rank_ok (by decide)'
         index='(fun t h hp=>index_actual t (by omega) hp)'
         endp=' (by decide)' if short else ''
         method='numerical_hyperbola' if short else 'numerical_clipped'
