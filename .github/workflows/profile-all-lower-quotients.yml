@@ -1,0 +1,31 @@
+name: Measure exact reuse across all lower prime-count quotient queries
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/profile-all-lower-quotients.yml']
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: Research/prime_gaps_concatenation/kernel
+      - uses: actions/checkout@v4
+        with:
+          ref: ea971e886051ea9e3c87ae8540be43f0250bdb3b
+          path: reference
+          sparse-checkout: Research/prime_gaps_concatenation/counts/16/numerical
+          persist-credentials: false
+      - name: Count distinct ranks in the original 79 prime-index intervals
+        run: |
+          export LOWER_INPUTS="$GITHUB_WORKSPACE/reference/Research/prime_gaps_concatenation/counts/16/numerical"
+          python3 Research/prime_gaps_concatenation/kernel/profile_lower_quotients.py "$RUNNER_TEMP/measure"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lower-quotient-reuse
+          path: ${{ runner.temp }}/measure/*.txt
+          if-no-files-found: error
