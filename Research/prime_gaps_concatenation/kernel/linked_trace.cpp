@@ -48,7 +48,7 @@ public:
         return before[i]+std::popcount(words[i]&mask);
     }
 };
-enum class Jump { ordinary, square, cube };
+enum class Jump { ordinary, square, cube, grid };
 struct Node { U64 x; U32 i,previous,left,right; Jump jump; };
 struct QueryList {std::vector<U32> xs,answers;};
 constexpr U32 terminal=std::numeric_limits<U32>::max();
@@ -58,6 +58,8 @@ class Trace {
     bool profile_only;
     U32 wheel_cut, max_nodes, cubic_budget, jump_budget;
     bool allow_jumps;
+    U32 grid_budget=0;
+    U64 grid_jumps=0, grid_terms=0;
     U64 jump_count=0, cube_count=0, compressed_terms=0;
     RankBits pi;
     std::vector<U32> ps,caps;
@@ -105,6 +107,19 @@ class Trace {
                 else low=j+1;
             }
             if(low+1<i){prior=low;jump=Jump::cube;++cube_count;compressed_terms+=i-prior;}
+        }
+        if(jump==Jump::ordinary && grid_budget>=2 && i>=7 && p<=7071){
+            auto low=i;
+            while(low>0 && ps[low]>wheel_cut && i-low<grid_budget){
+                if(x/ps[low]>caps[low-1])break;
+                --low;
+            }
+            if(low+1<i){
+                prior=low;jump=Jump::grid;++grid_jumps;grid_terms+=i-low;
+                if(!profile_only){
+                    for(U32 k=low+1;k<=i;++k)requests[k-1].xs.push_back(x/ps[k]);
+                }
+            }
         }
         auto left=visit(x,prior);
         auto right=jump==Jump::ordinary?visit(x/p,prior):terminal;
@@ -160,6 +175,7 @@ class Trace {
 public:
     Trace(U64 bound,U32 y,std::istream& levels,U32 cut,U32 budget,bool jumps,U32 cubic_work=0,bool dimensions=false,U32 jump_work=0):
         rank_limit(bound),profile_only(dimensions),wheel_cut(cut),max_nodes(budget),cubic_budget(cubic_work),jump_budget(jump_work),allow_jumps(jumps),pi(dimensions?y:bound){
+        if(const char *v=std::getenv("GRID_JUMP_BUDGET"))grid_budget=std::stoul(v);
         if(!dimensions&&bound>15000000000ULL)throw std::invalid_argument("exact rank exceeds the configured sieve memory limit");
         U64 sieve_bound=dimensions?y:bound;
         if(y>bound)throw std::invalid_argument("rank too short");
@@ -181,6 +197,7 @@ public:
     }
     void emit_nodes(const std::string& path){
         std::fprintf(stderr,"cubic jumps: %llu over %llu prime terms\n",(unsigned long long)cube_count,(unsigned long long)compressed_terms);
+        if(grid_budget)std::fprintf(stderr,"grid jumps: %llu over %llu prime terms\n",(unsigned long long)grid_jumps,(unsigned long long)grid_terms);
         seen.clear();seen.rehash(0);resolve_requests();values.reserve(nodes.size());
         std::ofstream out(path,std::ios::binary);
         const char* ledger=std::getenv("PHI_LEDGER");
@@ -200,7 +217,7 @@ public:
             if(ref!=terminal)return ref;
             constexpr U32 flag=U32(1)<<31;
             auto [it,inserted]=term_ids.try_emplace({x,i},static_cast<U32>(term_ids.size()));
-            if(it->second>=flag-2)throw std::overflow_error("terminal ledger too large");
+            if(it->second>=flag-3)throw std::overflow_error("terminal ledger too large");
             if(inserted){
                 U32 p=ps[i];
                 U32 kind=x<=p?0:(easy(x,p)?1:(p<=wheel_cut?2:(x<=caps[i]?3:4)));
@@ -215,6 +232,9 @@ public:
             U64 b=0;
             if(n.jump==Jump::ordinary)b=value(n.x/p,n.previous,n.right);
             else if(n.jump==Jump::square)b=n.i-n.previous;
+            else if(n.jump==Jump::grid){
+                for(U32 j=n.previous+1;j<=n.i;++j)b+=value(n.x/ps[j],j-1,terminal);
+            }
             else for(U32 j=n.previous+1;j<=n.i;++j){
                 U64 t=n.x/ps[j];
                 if(t){U32 rank=pi.count(t); b+=1+(rank>j?rank-j:0);}
@@ -222,12 +242,12 @@ public:
             if(b>a)throw std::logic_error("negative sieve count");
             if(ledger){
                 field(links,reference(n.x,n.previous,n.left,a),4);
-                U32 right=n.jump==Jump::square?terminal:(n.jump==Jump::cube?terminal-1:reference(n.x/p,n.previous,n.right,b));
+                U32 right=n.jump==Jump::grid?terminal-2:n.jump==Jump::square?terminal:(n.jump==Jump::cube?terminal-1:reference(n.x/p,n.previous,n.right,b));
                 field(links,right,4);
             }
             values.push_back(a-b);
             emit(n.x,7);emit(p,3);emit(ps[n.previous],3);emit(a-b,7);
-            emit(n.left==terminal?0:n.left,4);emit(n.jump==Jump::square?terminal:(n.jump==Jump::cube?terminal-1:(n.right==terminal?0:n.right)),4);
+            emit(n.left==terminal?0:n.left,4);emit(n.jump==Jump::grid?terminal-2:n.jump==Jump::square?terminal:(n.jump==Jump::cube?terminal-1:(n.right==terminal?0:n.right)),4);
         }
         if(!out)throw std::runtime_error("cannot write trace");
         if(ledger){
@@ -254,7 +274,7 @@ public:
             auto i=static_cast<U32>(it-ps.begin());roots.push_back({x,i,visit(x,i)});
         }
         if(!in.eof()||roots.empty())throw std::runtime_error("invalid root list");
-        if(profile_only){std::printf("%zu queries, %u trace nodes, %llu square jumps, %llu cubic jumps over %llu prime terms\n",roots.size(),node_count,(unsigned long long)jump_count,(unsigned long long)cube_count,(unsigned long long)compressed_terms);return;}
+        if(profile_only){if(grid_budget)std::printf("grid %llu jumps, %llu terms; ",(unsigned long long)grid_jumps,(unsigned long long)grid_terms);std::printf("%zu queries, %u trace nodes, %llu square jumps, %llu cubic jumps over %llu prime terms\n",roots.size(),node_count,(unsigned long long)jump_count,(unsigned long long)cube_count,(unsigned long long)compressed_terms);return;}
         emit_nodes(path);
         std::ofstream out(answers);
         for(auto r:roots)out<<r.x<<' '<<ps[r.i]<<' '<<r.ref<<' '<<value(r.x,r.i,r.ref)<<'\n';

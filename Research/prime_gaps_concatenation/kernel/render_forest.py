@@ -129,7 +129,7 @@ def generate(w,e,binary,lo,hi,profile=False,row=None,cutoff=None):
     limits.write_text(''.join(f'{q} {c}\n' for q,c in sorted(caps.items())))
     queries.write_text(''.join(f'{x//q} {b}\n' for q,b in zip(ps[lo:hi],before)))
     jump=int(os.environ.get('LOSS_JUMP_BUDGET','0'))
-    sp.run([str(binary),'forest',str(y),str(cap),str(limits),str(queries),str(data),str(answers),'37','14000000','jumps','16']+([str(jump)] if jump else []),check=True)
+    sp.run([str(binary),'forest',str(y),str(cap),str(limits),str(queries),str(data),str(answers),os.environ.get('LOSS_WHEEL_CUT','37'),'14000000','jumps','16']+([str(jump)] if jump else []),check=True)
     records=[tuple(map(int,l.split())) for l in answers.read_text().splitlines()]
     total=sum(r[3] for r in records);n=data.stat().st_size//28
     assert len(records)==hi-lo and all(r[0]==x//ps[lo+i] and r[1]==before[i] for i,r in enumerate(records))
@@ -138,7 +138,7 @@ def generate(w,e,binary,lo,hi,profile=False,row=None,cutoff=None):
     if n:
         render_dag.w=w
         with data.open('rb') as f,mmap(f.fileno(),0,access=ACCESS_READ) as mapped:
-            render_dag.write_trace(e,'Word',atlas,(oracle,mod,cap),x,y,cap,ps,0,0,Rows(mapped),mixed=True,forest=(ns,base),compressed=bool(jump))
+            render_dag.write_trace(e,'Word',atlas,(oracle,mod,cap),x,y,cap,ps,0,0,Rows(mapped),mixed=True,forest=(ns,base),compressed=bool(jump),grid_compressed=int(os.environ.get('GRID_JUMP_BUDGET','0'))>=2)
     else:
         emit(w,ns+'Phi',ns,[base+'Input'],['def rows (_ : ℕ) : PhiNode := ⟨0,0,0,0,0,0⟩',
             'theorem sound (i : ℕ) (h : i<0) : (rows i).val=phi (rows i).x (rows i).p.factorial := by omega'])

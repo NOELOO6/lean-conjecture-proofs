@@ -78,7 +78,7 @@ def generate(e,lookup,rough,capacity,maxprime,alpha=1,shared=None,extra_limits=N
     assert root==len(nodes)-1
     return write_trace(e, lookup, rough, shared, x, y, limit, primes, ph, root, nodes)
 
-def write_trace(e, lookup, rough, shared, x, y, limit, primes, ph, root, nodes, mixed=False, forest=None, compressed=False):
+def write_trace(e, lookup, rough, shared, x, y, limit, primes, ph, root, nodes, mixed=False, forest=None, compressed=False, grid_compressed=False):
     prefix=forest[0] if forest else f'Dag{e}'
     ns='FiroozCount.'+prefix if forest else f'FiroozCount.D{e}'
     manifest=prefix if forest else f'dag{e}'
@@ -111,6 +111,9 @@ def write_trace(e, lookup, rough, shared, x, y, limit, primes, ph, root, nodes, 
         if compressed:
             more.append('CubicJump')
             body[-1]=f'def test := compressedNode {base}.quick {base}.gate {base}.pc Lmo{e}.atPrime {limit} {y} rows'
+        if grid_compressed:
+            more.append('GridPrimeJump')
+            body[-1]=f'def test := gridNode {base}.quick {rough}.cache {base}.gate {base}.pc Lmo{e}.atPrime {limit} {y} rows' 
 
     else:
         prev=0
@@ -180,6 +183,8 @@ def write_trace(e, lookup, rough, shared, x, y, limit, primes, ph, root, nodes, 
                f'  hint_sound {base}.leaves {base}.admissible {base}.ranks (fun j hj=>{proof} j (Nat.zero_le _) hj) i h']
         if compressed:
             ls[-1]=f'  compressed_sound {base}.leaves {base}.admissible {base}.ranks Lmo{e}.index_actual (fun j hj=>{proof} j (Nat.zero_le _) hj) i h'
+        if grid_compressed:
+            ls[-1]=f'  grid_sound {base}.leaves {rough}.valid {base}.admissible {base}.ranks Lmo{e}.index_actual (fun j hj=>{proof} j (Nat.zero_le _) hj) i h' 
 
     else:
         ls += [f'theorem phi_result : phi {x} ({y}:ℕ).factorial={ph} :=',
