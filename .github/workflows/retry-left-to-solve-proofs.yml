@@ -34,6 +34,26 @@ jobs:
           HOST_REPO = "NOELOO6/lean-conjecture-proofs"
           TOKEN = os.environ.get("LTS_PR_TOKEN", "")
           TARGETS = {
+              "oeis-a397059": {
+                  "branch": "codex/lts-oeis-a397059-20261201",
+                  "expected_head": "cf3561152bebe2cf1869f23c92a155c72b270153",
+                  "path": "proofs/oeis-a397059.lean",
+                  "dependencies": {
+                      "statements/oeis-a397059.lean": "a358a5c92cc4eefda932f098d1b19fd4d5f2009d"
+                  },
+                  "receipt": "46351751428",
+                  "summary": "Disproves equal exponential growth of tree and unrestricted polyplets by counting triangle decorations. The registered statement is in #108259."
+              },
+              "oeis-a354387": {
+                  "branch": "codex/lts-oeis-a354387-20261201",
+                  "expected_head": "54b0f78974f80edf2d200ee9150820858be36090",
+                  "path": "proofs/oeis-a354387.lean",
+                  "dependencies": {
+                      "statements/oeis-a354387.lean": "06908cb8289362b85eb99364a575d02db91b77e1"
+                  },
+                  "receipt": "46351751428",
+                  "summary": "Proves Roger Ford’s two concentric arch conjectures via an explicit bijection and a weighted counting argument. The registered statement is in #110114."
+              },
               "oeis-a185004": {
                   "branch": "proof-oeis-a185004-ready",
                   "expected_head": "f2dde55f91c120ccdec3dfd229b3eb85954955f3",
