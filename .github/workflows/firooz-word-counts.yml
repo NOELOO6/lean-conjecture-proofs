@@ -1,0 +1,80 @@
+name: Certify the one-trillion prime count using packed prefix sums
+on:
+  push:
+    branches: [research/firooz-word-counts]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - name: Compile reusable arithmetic
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for name in Obstruction Boundary DecadeTable Phi Meissel Pairs PhiWheel Legendre PackedRank SieveWindow PrimeSegment SegmentCounter PrimeBits RankTree Oracle MeisselCounter FastLevels Frozen Losses BigBuffers RoughRank Cached Wheels Wheel13 FlatRank FlatGlobal CacheLoss RoughTable SmallCache PrimeLists Triangular RangeOracle TriangleCounter PackedPrefixes PackedRange
+          do
+            echo "Verifying $name"
+            /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -j1 -s 65536 -o "$name.olean" "$name.lean"
+          done
+      - name: Generate the arithmetic certificates
+        run: python3 Research/prime_gaps_concatenation/kernel/render_word.py 12
+      - name: Certify the base primes
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for name in Word12Base
+          do
+            echo "Verifying $name"
+            /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -j1 -s 65536 -o "$name.olean" "$name.lean"
+          done
+      - name: Verify all contiguous packed sieve tiles
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          xargs -P 2 -n 1 bash -c 'set -eu; name="$1"; echo "$name"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 6400 -j1 -s 65536 -o "$name.olean" "$name.lean"' _ <word12-rows.txt
+      - name: Assemble their balanced prime-counting table
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          while read -r name; do echo "$name"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -j1 -s 65536 -o "$name.olean" "$name.lean"; done <word12-table.txt
+      - name: Verify the semiprime correction
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          xargs -P 2 -n 1 bash -c 'set -eu; name="$1"; echo "$name"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 6400 -j1 -s 65536 -o "$name.olean" "$name.lean"' _ <word12-pairs.txt
+      - name: Verify the partial-sieve contributions
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          xargs -P 2 -n 1 bash -c 'set -eu; name="$1"; echo "$name"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 6400 -j1 -s 65536 -o "$name.olean" "$name.lean"' _ <word12-sieve.txt
+      - name: Check the final count and audit its axioms
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          while read -r name; do echo "$name"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -j1 -s 65536 -o "$name.olean" "$name.lean"; done <word12-result.txt
