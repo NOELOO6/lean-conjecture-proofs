@@ -15,7 +15,10 @@ jobs:
       - run: |
           g++ -O3 -std=c++17 Research/firooz_scratch/universal_window.cpp -o /tmp/universal_window
           /tmp/universal_window
+      - run: python3 Research/firooz_scratch/universal_hints.py
       - uses: actions/upload-artifact@v4
         with:
           name: universal-window-data
-          path: universal-primes.txt
+          path: |
+            universal-primes.txt
+            universal-factors.json
