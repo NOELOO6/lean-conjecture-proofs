@@ -19,7 +19,7 @@ jobs:
     steps:
       - name: Check and submit staged proofs
         env:
-          LTS_PR_TOKEN: ${{ secrets.LTS_PR_TOKEN }}
+          LTS_PR_TOKEN: ${{ secrets.LTS_PR || secrets.LTS_PR_TOKEN }}
         run: |
           python3 - <<'PY'
           import json
@@ -246,10 +246,10 @@ jobs:
 
           def main():
               if not TOKEN:
-                  print("::warning::Set the LTS_PR_TOKEN Actions secret to enable submission.")
+                  print("::warning::Set the LTS_PR or LTS_PR_TOKEN Actions secret to enable submission.")
                   return 0
               if github("user")["login"].lower() != OWNER.lower():
-                  print(f"::error::LTS_PR_TOKEN must authenticate as {OWNER}.")
+                  print(f"::error::The Actions token must authenticate as {OWNER}.")
                   return 1
               blocked = False
               for problem, target in TARGETS.items():
