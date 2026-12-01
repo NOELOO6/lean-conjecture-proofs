@@ -1,0 +1,360 @@
+{
+ "divisor-parity": {
+  "AssembleCount.lean": [
+   "../../AssembleCount.lean",
+   "431ab8466b09f1930164cd0b9bd5e0017ef18839"
+  ],
+  "Bands.lean": [
+   "../../Bands.lean",
+   "dcdcb9a4ce022b558c3f96a91a6e6a03bcc0b304"
+  ],
+  "BigBuffers.lean": [
+   "../../BigBuffers.lean",
+   "21929228d167c73ba6a8ecd0e0098ccec6420bed"
+  ],
+  "Boundary.lean": [
+   "../../Boundary.lean",
+   "07b14e0a7cb01e566db686a7cd1fd5073ae3865e"
+  ],
+  "ByteStages.lean": [
+   "../../ByteStages.lean",
+   "e103339aad1b539850a28b9666bc94173e97ad65"
+  ],
+  "CacheLoss.lean": [
+   "../../CacheLoss.lean",
+   "57e07b10c8fd787dc29d1ef6afe8fb5ffb2158f6"
+  ],
+  "Cached.lean": [
+   "../../Cached.lean",
+   "2607bd2627366576190266bb6ee49ac6d13ea404"
+  ],
+  "CapsuleCoordinates.lean": [
+   "../high-ranks/factor-packets/CapsuleCoordinates.lean",
+   "0107ce13b379e53e671fe57f4c49cfe05b48e075"
+  ],
+  "CheckedLeaves.lean": [
+   "../../CheckedLeaves.lean",
+   "65a9cfdec4b0e9a6c08cbaa6a09f0692b954e27d"
+  ],
+  "ClusteredSlices.lean": [
+   "../../ClusteredSlices.lean",
+   "e1c49dcdbfc712623bbd25a4323c67b8fa44d136"
+  ],
+  "CrossPairs.lean": [
+   "../../CrossPairs.lean",
+   "3102f47a78e3b7a88dc6f39f460338fa123b0d22"
+  ],
+  "DagCount.lean": [
+   "../../DagCount.lean",
+   "ea1f7f9ce9f5179f26d7d6a8c57b8608b46d2b7c"
+  ],
+  "DagPackets.lean": [
+   "../../DagPackets.lean",
+   "421c84d130fc2576df919de37e2837720a664a20"
+  ],
+  "DecadeTable.lean": [
+   "../../DecadeTable.lean",
+   "dcfc311b5b372f2f3bafba9a82cd66d47378fd62"
+  ],
+  "FactorCapsule.lean": [
+   "../high-ranks/factor-packets/FactorCapsule.lean",
+   "1fa79cab91facb2fdbf0eab53b51c72d0483dcef"
+  ],
+  "FactorCapsuleSpec.lean": [
+   "../high-ranks/factor-packets/FactorCapsuleSpec.lean",
+   "60e5da6d44b3a4706216511cde87ee5594b8f3c3"
+  ],
+  "FactorOracle.lean": [
+   "../../FactorOracle.lean",
+   "2865a9e8ab62dd97c0a3b5f769d03628714a37b0"
+  ],
+  "FastLevels.lean": [
+   "../../FastLevels.lean",
+   "9f9d3f6d7ae313dac0a3bd837bcdba1f0dff4b16"
+  ],
+  "FastPop.lean": [
+   "../../FastPop.lean",
+   "2797b3ee4b0f64ccf058dbc58351c125fc6d05a6"
+  ],
+  "FlatGlobal.lean": [
+   "../../FlatGlobal.lean",
+   "2b4ec2ce49468ebe92fe3c3a4568c7eaad47a570"
+  ],
+  "FlatRank.lean": [
+   "../../FlatRank.lean",
+   "81138e0133aaad575eba4117f9e4b7c23eb9a9e0"
+  ],
+  "Frozen.lean": [
+   "../../Frozen.lean",
+   "4f7207639866ccc1f3f495d7f398345aca73b1e5"
+  ],
+  "GroupedPairs.lean": [
+   "../../GroupedPairs.lean",
+   "01ad98f6c78d7834f95cc570666cb829fcb5bb6b"
+  ],
+  "HighPairs.lean": [
+   "../../HighPairs.lean",
+   "e4fec895d4735a2774d19f4f03bc4f9aeba80a79"
+  ],
+  "IndexedLeaves.lean": [
+   "../../IndexedLeaves.lean",
+   "75e10db952ef686d88f8ddf3b3d4b355e8d03bb9"
+  ],
+  "LayerEvaluator.lean": [
+   "../../LayerEvaluator.lean",
+   "97b35f59412c9bc9c7ee68b10cee1c032b345367"
+  ],
+  "LayerTotals.lean": [
+   "../../LayerTotals.lean",
+   "33d63623b6e92ba144bf45793d12a25870f78cb8"
+  ],
+  "LazyRow.lean": [
+   "../../LazyRow.lean",
+   "b651f58f4f5c2a1065227ba07ccc11affac0ce45"
+  ],
+  "Leaves.lean": [
+   "../../Leaves.lean",
+   "0b8663ebeea748447996c055bc901919a97f7609"
+  ],
+  "Legendre.lean": [
+   "../../Legendre.lean",
+   "c12e75e004c8354b107f7be54557a5e30a37dc34"
+  ],
+  "Losses.lean": [
+   "../../Losses.lean",
+   "2e12992b7906851b2a3bfb67880a08aed5459ed7"
+  ],
+  "Meissel.lean": [
+   "../../Meissel.lean",
+   "892a0b8b77a9c822c311171fffb97512e0d22b67"
+  ],
+  "MeisselCounter.lean": [
+   "../../MeisselCounter.lean",
+   "af6577ae142f609ac628580d8b04567cc6e52e64"
+  ],
+  "MobiusLeaves.lean": [
+   "../../MobiusLeaves.lean",
+   "ab043e837574c1ee2a7e29edeb51a0d26f1f12a0"
+  ],
+  "NumericLayers.lean": [
+   "../../NumericLayers.lean",
+   "4c5e7f05036bc436cebf6e95c19b6ad88cd53ed7"
+  ],
+  "Obstruction.lean": [
+   "../../Obstruction.lean",
+   "1fd69d9be7d8d569c57f79505e15942c01e1f2ee"
+  ],
+  "Oracle.lean": [
+   "../../Oracle.lean",
+   "a20b7e489229c69e7a3cf9b6d9d001b825cbf8a1"
+  ],
+  "PackedCandidates.lean": [
+   "source/PackedCandidates.lean",
+   "a79a97ae3da0b64f915a1481218782fe01491e97"
+  ],
+  "PackedCoordinates.lean": [
+   "source/PackedCoordinates.lean",
+   "2bde0cf13e42b33573e34e5399a4ac9c127a9b41"
+  ],
+  "PackedCounts.lean": [
+   "source/PackedCounts.lean",
+   "b046ac0fdf38fe20d50a66e5efcdf091a92be379"
+  ],
+  "PackedDivision.lean": [
+   "source/PackedDivision.lean",
+   "6df5e6c01a5e41260924a9f04da046d3c20d13a1"
+  ],
+  "PackedFloorSum.lean": [
+   "source/PackedFloorSum.lean",
+   "48584bb574ef8f5c73f4c30fe8a8738beef3d695"
+  ],
+  "PackedLaneCover.lean": [
+   "source/PackedLaneCover.lean",
+   "dbcd71ca2f45d1565c79840a6411a59c3a3a0b74"
+  ],
+  "PackedPrefixes.lean": [
+   "../../PackedPrefixes.lean",
+   "f2c41da64991cb44597cd431dc687c41ef90796e"
+  ],
+  "PackedProducts.lean": [
+   "source/PackedProducts.lean",
+   "617cde85f11320fd60eac3bd10a83611f832c963"
+  ],
+  "PackedRange.lean": [
+   "../../PackedRange.lean",
+   "9357209f330da048f9fe421a261413199cfe54a7"
+  ],
+  "PackedRank.lean": [
+   "../../PackedRank.lean",
+   "592bf64a5ec30d07410ea9958ee4cacbdec71569"
+  ],
+  "PairSuffix.lean": [
+   "../../PairSuffix.lean",
+   "a82e8f06966c6202efb777d49ee7da2fcd98ca77"
+  ],
+  "Pairs.lean": [
+   "../../Pairs.lean",
+   "7ccdf4e2acd7c960e4f433ab5361aed339ffbeec"
+  ],
+  "ParityFold.lean": [
+   "source/ParityFold.lean",
+   "dab762e6451c889123a0636196b13ddea3ceee26"
+  ],
+  "ParityGroups.lean": [
+   "source/ParityGroups.lean",
+   "d096bbdcde43f5e4cbf69a5a908362636f16604d"
+  ],
+  "ParityLedger.lean": [
+   "source/ParityLedger.lean",
+   "2acf0e475b892b12c33fc856f61a36fe65b81913"
+  ],
+  "ParityPackets.lean": [
+   "source/ParityPackets.lean",
+   "5d829d0d843c2a5568ad96fddb1962e54ff6444a"
+  ],
+  "Phi.lean": [
+   "../../Phi.lean",
+   "43314221446ac9f896e0f8fd0c332217f31eb25b"
+  ],
+  "PhiDag.lean": [
+   "../../PhiDag.lean",
+   "1f4ec7878fdf5abebeabf6af6dd80439e3ab6e14"
+  ],
+  "PhiWheel.lean": [
+   "../../PhiWheel.lean",
+   "dc8281f7b14b93173bb7d99c1e60a376fc8c2725"
+  ],
+  "PopTotal.lean": [
+   "../../PopTotal.lean",
+   "4a6d2772fcd1906107346b4f3babe4c923e8894b"
+  ],
+  "PowerColumns.lean": [
+   "source/PowerColumns.lean",
+   "7a6ae8cfd500ce1a1f37d3fb955cfa5468e5fa52"
+  ],
+  "PrimeBits.lean": [
+   "../../PrimeBits.lean",
+   "6f7cd812a3dac46d96093a6e8c77586e3f0fb3f8"
+  ],
+  "PrimeLists.lean": [
+   "../../PrimeLists.lean",
+   "dbb78b3cd217bed8262828e0a1d42a70f5512783"
+  ],
+  "PrimeParityHyperbola.lean": [
+   "source/PrimeParityHyperbola.lean",
+   "a72dcebe34fff9366577a3603861c815aec4fa10"
+  ],
+  "PrimeParityIdentity.lean": [
+   "source/PrimeParityIdentity.lean",
+   "f3b02c36a360cf1dec91ed2d2491d6956088551c"
+  ],
+  "PrimeParityPowers.lean": [
+   "source/PrimeParityPowers.lean",
+   "73790c0997376ad86d4a6555a91a6a5a1aaded2e"
+  ],
+  "PrimePowerParity.lean": [
+   "source/PrimePowerParity.lean",
+   "3f06e0318562cd30328e399f9840a74b4671c943"
+  ],
+  "PrimeSegment.lean": [
+   "../../PrimeSegment.lean",
+   "3a34b4ef8fc0e601404ed5dd18cd11bbfb9edcab"
+  ],
+  "PrimeSlices.lean": [
+   "../../PrimeSlices.lean",
+   "f8951ccb5a3cefed2031de40192d5ae78ac4a8aa"
+  ],
+  "RangeOracle.lean": [
+   "../../RangeOracle.lean",
+   "a675bd7b208217df5a4906305629cd7eee5ca2f6"
+  ],
+  "RankTree.lean": [
+   "../../RankTree.lean",
+   "d8af51d489eeb92103550a1b4032e042785b6309"
+  ],
+  "RoughRank.lean": [
+   "../../RoughRank.lean",
+   "4e26b1efb45dc69fc85ba88c555d0ecb002df26f"
+  ],
+  "RoughTable.lean": [
+   "../../RoughTable.lean",
+   "a32c659146853432a63bdebdfd8a8fdddee2e4be"
+  ],
+  "SieveWindow.lean": [
+   "../../SieveWindow.lean",
+   "567d6a7e0c7935d24ddad074e530999459220f0b"
+  ],
+  "SmallPilot.lean": [
+   "../lmo-pilot/SmallPilot.lean",
+   "7ef5f59c78de0aba652db187a5c53644eff34e44"
+  ],
+  "SquarefreeWindow.lean": [
+   "source/SquarefreeWindow.lean",
+   "962d6c04242bbcc92523fa047bce05db05b4ab15"
+  ],
+  "SymmetricCount.lean": [
+   "../../SymmetricCount.lean",
+   "17405b70d4fa849b2e1b298bacf784fe2a588e29"
+  ],
+  "TriangleCounter.lean": [
+   "../../TriangleCounter.lean",
+   "1d7906b6d999f38792cfd3f012ee66bbffeff3ce"
+  ],
+  "Triangular.lean": [
+   "../../Triangular.lean",
+   "c5834867426742b5b27d342b404e158d36af79a7"
+  ],
+  "TrivialPairs.lean": [
+   "../../TrivialPairs.lean",
+   "24e24eca2842008f0686eef9b68caf7959ab5c06"
+  ],
+  "TrivialTail.lean": [
+   "../../TrivialTail.lean",
+   "8d9621a362f086d1821f52fa2c6ce8d3bdebc485"
+  ],
+  "Wheel13.lean": [
+   "../../Wheel13.lean",
+   "2a2c4c7906b549f013e9d09056962ed3bb5d6220"
+  ],
+  "WheelIndex.lean": [
+   "../../WheelIndex.lean",
+   "61f98adb0ba06b26223c60da459364ac0dd43d8b"
+  ],
+  "WheelPattern.lean": [
+   "../../WheelPattern.lean",
+   "631b7b33d1de595a3f6664cdabf2a611619d30ef"
+  ],
+  "Wheels.lean": [
+   "../../Wheels.lean",
+   "be4e6fbe9d0341df6bfa64dc75ca0be0cec1ebae"
+  ],
+  "Word5Base.lean": [
+   "../lmo-pilot/Word5Base.lean",
+   "a53de03bf29fcf5904c2c43f1413ab96dde0e2cf"
+  ],
+  "Word5Rows0.lean": [
+   "../lmo-pilot/Word5Rows0.lean",
+   "22e8c372b7aace5352adedc6448e235621f043e5"
+  ],
+  "Word5Table.lean": [
+   "../lmo-pilot/Word5Table.lean",
+   "d695c434b6f833e0ad4076d055739821c4f544ff"
+  ],
+  "parity_group_hints.cpp": [
+   "source/parity_group_hints.cpp",
+   "4c5fab0287bcf2a906b156b978af6c8d2a89858a"
+  ],
+  "parity_source_order.py": [
+   "source/parity_source_order.py",
+   "77bef1009de0b8fa7bc23c06b91d2ae971adffae"
+  ],
+  "render_parity_ledger.py": [
+   "source/render_parity_ledger.py",
+   "f86ce4fcc38477708b0b402ecbfd6cdc689cb1e3"
+  ],
+  "render_power_columns.py": [
+   "source/render_power_columns.py",
+   "34259c17afa51277a6643345249b3358fcac2fb1"
+  ]
+ }
+}
