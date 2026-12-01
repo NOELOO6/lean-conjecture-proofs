@@ -1,5 +1,10 @@
 # A counterexample to Firoozbakht’s prime concatenation conjecture
 
+> [!IMPORTANT]
+> **Owner’s next action for the local Codex session**
+>
+> At the next safe stopping point, handle [issue #44](https://github.com/NOELOO6/lean-conjecture-proofs/issues/44) before another research batch. The five verified proofs **A185004–A185007 and A192820** have priority. Use the local GitHub login to check for duplicates and open the one-file proof PRs. Verify that each live PR targets `lefttosolve2/open-math-agents:main` and changes the exact `proofs/<id>.lean`, then post the PR URLs or exact blockers on #44. [Branches and verification receipts](https://github.com/NOELOO6/lean-conjecture-proofs/issues/44#issuecomment-7306943578)
+
 Let $p_n$ denote the $n$th prime, starting at $p_1=2$. Write $F(n,k)$ for the decimal concatenation of the first $n$ primes, with the same nonnegative integer $k$ inserted in every gap. The separator $0$ has one digit. There is an index
 
 $$279238341033927\le n\le279238341052781$$
