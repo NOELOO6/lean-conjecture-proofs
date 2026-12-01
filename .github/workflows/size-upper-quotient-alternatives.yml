@@ -1,0 +1,27 @@
+name: Measure direct alternatives to the two remaining high prime-count tables
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/size-upper-quotient-alternatives.yml']
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: Research/prime_gaps_concatenation/kernel
+      - name: Size the full endpoint and four real upper-prime bands at each cutoff
+        run: |
+          ulimit -c 0
+          ulimit -s 262144
+          ulimit -v 6800000
+          python3 Research/prime_gaps_concatenation/kernel/profile_compact_upper.py "$RUNNER_TEMP/measure"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: upper-quotient-alternatives
+          path: ${{ runner.temp }}/measure/measurements.json
+          if-no-files-found: error
