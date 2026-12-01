@@ -1,0 +1,45 @@
+name: Certify the trillion count with independently checked factor pages
+on:
+  push:
+    branches: [research/firooz-staged-trillion]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - name: Compile generic soundness proofs
+        run: bash Research/prime_gaps_concatenation/kernel/endpoint_stage.sh generic 12 2
+      - name: Generate the signed numerical inputs
+        run: bash Research/prime_gaps_concatenation/kernel/endpoint_stage.sh generate 12 2
+      - name: Certify least factors and the inverse prime index
+        run: bash Research/prime_gaps_concatenation/kernel/endpoint_stage.sh factor 12 2
+      - name: Certify the compact 30-wheel ranks
+        run: bash Research/prime_gaps_concatenation/kernel/endpoint_stage.sh rank 12 2
+      - name: Check the semiprime correction
+        run: bash Research/prime_gaps_concatenation/kernel/endpoint_stage.sh pairs 12 2
+      - name: Certify the bounded partial sieve
+        run: bash Research/prime_gaps_concatenation/kernel/endpoint_stage.sh rough 12 2
+      - name: Save checked numerical dependencies
+        run: bash Research/prime_gaps_concatenation/kernel/endpoint_stage.sh checkpoint 12 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-trillion-inputs
+          path: ${{ runner.temp }}/checked-inputs.tgz
+          retention-days: 7
+          compression-level: 0
+      - name: Verify all signed special leaves
+        run: bash Research/prime_gaps_concatenation/kernel/endpoint_stage.sh layers 12 2
+      - name: Audit the exact prime count
+        run: bash Research/prime_gaps_concatenation/kernel/endpoint_stage.sh audit 12 2
