@@ -18,7 +18,7 @@ jobs:
           sh /tmp/install-elan.sh -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch compiled dependencies
-        run: lake exe cache get Mathlib.Data.Nat.Digits.Lemmas Mathlib.NumberTheory.PrimeCounting Mathlib.NumberTheory.LucasPrimality Mathlib.FieldTheory.Finite.Basic Mathlib.Tactic.FinCases Mathlib.Tactic.Eval Mathlib.Tactic.Ring Mathlib.Tactic.Linarith Mathlib.Algebra.BigOperators.Group.List.Lemmas
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.List.Lemmas Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.FieldTheory.Finite.Basic Mathlib.NumberTheory.LucasPrimality Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.FinCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
       - name: Compile the prime and residue soundness theorems
         run: |
           set -euo pipefail
