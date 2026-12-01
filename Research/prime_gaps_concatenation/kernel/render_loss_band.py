@@ -21,7 +21,7 @@ def make(w,e,edges):
     def combine(left,right):
         lo,mid,v,first=left;m,hi,z,second=right;assert m==mid
         name=f'band{lo}To{hi}'
-        body.append(f'theorem {name} : linearSum {func} {lo} {hi-lo}={v+z} := join_loss_bands (n:={mid-lo}) (m:={hi-mid}) {first} {second}')
+        body.append(f'theorem {name} : linearSum {func} {lo} {hi-lo}={v+z} := join_loss_values (n:={mid-lo}) (m:={hi-mid}) (by decide) (by decide) (by decide) {first} {second}')
         return lo,hi,v+z,name
     lo,hi,v,statement=paired(blocks,combine)
     emit(w,ns,ns,['JoinLossBands',*modules],body)

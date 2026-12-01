@@ -1,0 +1,75 @@
+name: Join the checked ten-quadrillion prime losses at indices 64 through 95
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/join-lower-prime-losses-64-96.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: sparse13-24aa391cd95e62cb293cc1b6c00b9f76b0672169-inputs
+          path: ${{ runner.temp }}/sieve-inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: high-4b064ad949c48eb045d2157af3e431dc4156a177-inputs-16
+          path: ${{ runner.temp }}/high-inputs-16.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-a3156134cb194cd412034116bf16550719ba8358-final
+          path: ${{ runner.temp }}/grid-certified.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: fast-terms-3267e85fe3207804dfac46a5b73d2dd1a5a4c81b-16
+          path: ${{ runner.temp }}/fast-16.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-grid-through-201523200
+          path: ${{ runner.temp }}/grid200
+          run-id: 46654279394
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: direct-16-*
+          run-id: 46719846371
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/direct
+      - uses: actions/download-artifact@v4
+        with:
+          name: ten-quadrillion-lower-0
+          run-id: 46685970304
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/ref
+      - name: Check the assembled interval against the original prime-loss indices
+        run: bash Research/prime_gaps_concatenation/kernel/join_lower_prime_partitions.sh 64 66 70 74 78 82 86 90 94 96
+      - uses: actions/upload-artifact@v4
+        with:
+          name: joined-lower-prime-losses-64-96
+          path: ${{ runner.temp }}/joined-lower-prime-losses-64-96.tgz
+          if-no-files-found: error
+          retention-days: 30
