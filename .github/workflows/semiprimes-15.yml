@@ -1,0 +1,152 @@
+name: Certify the complete semiprime correction at exponent 15
+on:
+  push:
+    branches: [research/firooz-large-ranks]
+    paths: ['.github/workflows/semiprimes-15.yml']
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: firooz-b716b50b1cca191ddb727d2babe0b8a4bb1bf61d-checked-15-setup
+          path: ${{ runner.temp }}/rank-setup.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: firooz-b716b50b1cca191ddb727d2babe0b8a4bb1bf61d-checked-15-part-0
+          path: ${{ runner.temp }}/rank-0.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: firooz-b716b50b1cca191ddb727d2babe0b8a4bb1bf61d-checked-15-part-1
+          path: ${{ runner.temp }}/rank-1.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: firooz-b716b50b1cca191ddb727d2babe0b8a4bb1bf61d-checked-15-part-2
+          path: ${{ runner.temp }}/rank-2.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: firooz-b716b50b1cca191ddb727d2babe0b8a4bb1bf61d-checked-15-table
+          path: ${{ runner.temp }}/rank-table.tgz
+          fail-on-cache-miss: true
+      - name: Check the first and last query intervals
+        run: bash Research/prime_gaps_concatenation/kernel/high_pairs_stage.sh 15 prepare 3
+      - uses: actions/cache/save@v4
+        with:
+          key: semiprimes-${{ github.sha }}-15-base
+          path: ${{ runner.temp }}/pair-inputs-15.tgz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: complete-certified-prime-rank-15
+          path: ${{ runner.temp }}/pair-inputs-15.tgz
+          retention-days: 7
+          compression-level: 0
+  queries:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: semiprimes-${{ github.sha }}-15-base
+          path: ${{ runner.temp }}/pair-inputs-15.tgz
+          fail-on-cache-miss: true
+      - name: Verify all prime lists and their rank sums
+        run: bash Research/prime_gaps_concatenation/kernel/high_pairs_stage.sh 15 shard 3 ${{ matrix.part }} 6
+      - uses: actions/cache/save@v4
+        with:
+          key: semiprimes-${{ github.sha }}-15-part-${{ matrix.part }}
+          path: ${{ runner.temp }}/pair-${{ matrix.part }}.tgz
+  audit:
+    needs: queries
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: semiprimes-${{ github.sha }}-15-base
+          path: ${{ runner.temp }}/pair-inputs-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: semiprimes-${{ github.sha }}-15-part-0
+          path: ${{ runner.temp }}/pair-0.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: semiprimes-${{ github.sha }}-15-part-1
+          path: ${{ runner.temp }}/pair-1.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: semiprimes-${{ github.sha }}-15-part-2
+          path: ${{ runner.temp }}/pair-2.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: semiprimes-${{ github.sha }}-15-part-3
+          path: ${{ runner.temp }}/pair-3.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: semiprimes-${{ github.sha }}-15-part-4
+          path: ${{ runner.temp }}/pair-4.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: semiprimes-${{ github.sha }}-15-part-5
+          path: ${{ runner.temp }}/pair-5.tgz
+          fail-on-cache-miss: true
+      - name: Audit the exact semiprime contribution
+        run: bash Research/prime_gaps_concatenation/kernel/high_pairs_stage.sh 15 audit 3 6
+      - uses: actions/cache/save@v4
+        with:
+          key: semiprimes-${{ github.sha }}-15-final
+          path: ${{ runner.temp }}/pair-certified-15.tgz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-semiprimes-15
+          path: ${{ runner.temp }}/pair-certified-15.tgz
+          retention-days: 7
+          compression-level: 0
