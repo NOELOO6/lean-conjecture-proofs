@@ -48,7 +48,7 @@ open WordCert15
 theorem count : ({x}:ℕ).primeCounting=Firoozbakht.tabulated 15 :=
   count_frozen_root (x:={x}) (y:={y}) (r:={r}) (ph:={value}) (val:=Firoozbakht.tabulated 15)
     (sums:=15839624880369) (pc:=WordCert15.pc) (sel:=WordCert15.sel) WordCert15.oracle
-    (Nat.eq_sqrt.mpr ⟨by decide,by decide⟩) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by symm; apply Nat.eq_sqrt.mpr; constructor <;> decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
     WordCert15.primes_match {ns}.phi_result WordCert15.total_queries (by decide +kernel)
 theorem verified : Firoozbakht.below 15=Firoozbakht.tabulated 15 :=
   count_boundary 15 {x} (Firoozbakht.tabulated 15) (by decide) count
