@@ -1,0 +1,29 @@
+name: Check the full prime product against every trial divisor
+on:
+  push:
+    branches: [research/firooz-real-batch]
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify the benchmark in the kernel
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          cat Research/firooz_scratch/FactorBench.lean Research/firooz_scratch/ActualMod.lean > /tmp/Bench.lean
+          echo "example : Nat.gcd (BatchTest.big BatchTest.actual 6 $PART) BatchTest.actual = 1 := by decide +kernel" >> /tmp/Bench.lean
+          /usr/bin/time -f 'elapsed=%e memoryKiB=%M' lean -j1 -s 65536 /tmp/Bench.lean
