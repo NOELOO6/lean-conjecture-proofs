@@ -32,7 +32,7 @@ jobs:
           OWNER = "NOELOO6"
           UPSTREAM = "lefttosolve2/open-math-agents"
           HOST_REPO = "NOELOO6/lean-conjecture-proofs"
-          TOKEN = os.environ.get("LTS_PR_TOKEN", "")
+          TOKEN = "".join(os.environ.get("LTS_PR_TOKEN", "").split())
           TARGETS = {
               "oeis-a397059": {
                   "branch": "codex/lts-oeis-a397059-20261201",
@@ -248,7 +248,18 @@ jobs:
               if not TOKEN:
                   print("::warning::Set the LTS_PR or LTS_PR_TOKEN Actions secret to enable submission.")
                   return 0
-              if github("user")["login"].lower() != OWNER.lower():
+              if not TOKEN.isascii() or not TOKEN.replace("_", "").isalnum():
+                  print("::error::The Actions secret contains characters outside a GitHub token.")
+                  return 1
+              try:
+                  account = github("user")["login"]
+              except HTTPError as error:
+                  print(f"::error::GitHub token validation returned HTTP {error.code}.")
+                  return 1
+              except (URLError, TimeoutError, ValueError, KeyError) as error:
+                  print(f"::error::GitHub token validation failed ({type(error).__name__}).")
+                  return 1
+              if account.lower() != OWNER.lower():
                   print(f"::error::The Actions token must authenticate as {OWNER}.")
                   return 1
               blocked = False
