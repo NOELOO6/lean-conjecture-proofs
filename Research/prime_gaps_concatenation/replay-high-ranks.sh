@@ -59,6 +59,18 @@ case "${1:-}" in
     (cd "$kernel" && sha256sum --quiet -c "$released/SHA256SUMS")
     ;;
   --interior-anchors|--sparse-census|--prime-lists)
+    if [[ $1 == --prime-lists && ${2:-} =~ ^[0-9]+$ && ${3:-} =~ ^[1-9][0-9]*$ ]]; then
+      offset=$2; count=$3
+      published="$proof_dir/counts/high-ranks/prime-lists/$offset-$count"
+      if [[ -f "$published/source/single_census_stage.sh" ]]; then
+        mkdir -p "$RUNNER_TEMP/points"
+        cp "$published/upper-points.txt" "$RUNNER_TEMP/points/"
+        cp "$published/source/"* "$kernel/"
+        bash "$kernel/single_census_stage.sh" "$offset" "$((offset+count))"
+        (cd "$kernel" && sha256sum --quiet -c "$published/anchors/SHA256SUMS" && sha256sum --quiet -c "$published/leaf-SHA256SUMS" && sha256sum --quiet -c "$published/SHA256SUMS")
+        exit 0
+      fi
+    fi
     tiles=0,128,512,1024,4096,8192
     released="$proof_dir/counts/high-ranks/interior-anchors"
     if [[ $1 == --prime-lists && ${2:-} =~ ^[0-9]+$ ]] && ((10#$2 >= 8192)); then
