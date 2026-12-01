@@ -1,0 +1,31 @@
+name: Size one shared certificate for the complete lower ten-quadrillion sieve
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/size-whole-lower-root.yml']
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: Research/prime_gaps_concatenation/kernel
+      - uses: actions/checkout@v4
+        with:
+          ref: ea971e886051ea9e3c87ae8540be43f0250bdb3b
+          path: reference
+          sparse-checkout: Research/prime_gaps_concatenation/counts/16/numerical
+          persist-credentials: false
+      - name: Measure the full shared graph at three certified rank bounds
+        run: |
+          export LOWER_INPUTS="$GITHUB_WORKSPACE/reference/Research/prime_gaps_concatenation/counts/16/numerical"
+          python3 Research/prime_gaps_concatenation/kernel/profile_compact_lower_root.py "$RUNNER_TEMP/measure" "$LOWER_INPUTS/lower.limits"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: whole-lower-sieve-dimensions
+          path: ${{ runner.temp }}/measure/*.txt
+          if-no-files-found: error
