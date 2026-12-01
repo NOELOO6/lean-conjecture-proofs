@@ -1,3 +1,4 @@
+import Mathlib.Tactic.FinCases
 import BatchRows
 import ActualMod
 namespace FiroozCert.Full

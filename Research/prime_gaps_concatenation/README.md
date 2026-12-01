@@ -73,3 +73,11 @@ The checked table now also includes π(10⁷) = 664,579 and π(10⁸) = 5,761,45
 `Leaves.lean` proves the ordinary and special leaf decomposition of Legendre's sieve underlying the Lagarias–Miller–Odlyzko method. Each retained divisor carries its inclusion–exclusion sign. A newly formed product exceeding the cutoff contributes immediately through the partial sieve for the remaining primes. The theorem applies to every cutoff and every endpoint. `RoughRank.lean`, `Cached.lean` and `Wheels.lean` connect packed survivor counts and periodic tables to that partial sieve. `Wheel13.lean` checks the period of 30,030 and its 5,760 survivors in Lean.
 
 The independent segmented replay in `Decimal8.lean` also verifies the 5,761,455 primes below one hundred million. Both the segmented count and the Meissel count passed [the hosted kernel replay](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46590854983).
+
+### Decimal residues and partial sieve tables
+
+The verified 18,856-prime interval also gives the counterexamples from weaker arithmetic inputs. `ModCounts.lean` proves that, for both separator widths, the boundary calculation depends only on the prime counts modulo 22. `ModEnd.lean` combines these residues and the final index modulo 3 with the original 121 prefix witnesses.
+
+For a larger interval that covers both admissible index classes for each offset and pair of sums, the even-separator coefficient is sufficient. Write `D(j)` for the number of primes with exactly `j` digits. Using the certified counts through one hundred million, `FiveChecks.lean` and `LowSlope.lean` reduce the vanishing of this coefficient to five congruences. They require that `D(9)+D(11)` be odd, `D(13)+D(15)` be even, `D(10)` and `D(14)` each be divisible by 11, and `D(12)+D(16)` be 9 modulo 11. Those high congruences still require verification.
+
+`FlatRank.lean` proves a byte-prefix lookup table correct against the mathematical population count. `RangeOracle.lean` assembles checked intervals into a prime-counting function. `TriangleCounter.lean` proves the one-query-per-prime form of Meissel's semiprime correction, and `LeafRanges.lean` proves that signed partial-sieve contributions from consecutive intervals can be checked independently and combined.
