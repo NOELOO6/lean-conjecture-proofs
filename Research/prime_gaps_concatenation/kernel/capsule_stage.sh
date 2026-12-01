@@ -7,7 +7,7 @@ kernel="$PWD/Research/prime_gaps_concatenation/kernel"
 export LEAN_PATH="$kernel:$(lake env printenv LEAN_PATH)"
 cd "$kernel"
 check() { local m=$1; echo "$m"; /usr/bin/time -f 'elapsed=%e memoryKiB=%M' lean -j1 -M 6200 -s 65536 -o "$m.olean" "$m.lean"; }
-for m in FactorCapsuleSpec FactorCapsule; do check "$m"; done
+for m in FactorCapsuleSpec FactorCapsule CapsuleCoordinates; do check "$m"; done
 python3 render_capsules.py ordinal "$width"
 check "CapsuleOrd$width"
 g++ -O3 -Wall -Wextra -std=c++20 factor_windows.cpp -o factor-windows

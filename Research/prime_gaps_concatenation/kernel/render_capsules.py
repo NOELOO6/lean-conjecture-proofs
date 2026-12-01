@@ -3,25 +3,24 @@ from pathlib import Path
 import re,sys
 from render_census_packet import planes,lit,residues,tile
 def ordinal(w,width):
-    coords=[30*(i//8)+residues[i%8] for i in range(width)]
+    assert width>=8 and width&(width-1)==0
     ns=f'CapsuleOrd{width}'
-    code=(Path(__file__).parent/'DagPackets.lean').read_text()
-    code=code[code.index('def batchCheck '):code.index('end FiroozCount')]
-    lines=['module','public import FactorCapsule','set_option maxHeartbeats 0','set_option maxRecDepth 100000',f'namespace {ns}','open FiroozCapsule',
-           '@[expose] public def coord : List ℕ := '+lit(planes(coords)),code,'private def test (i : ℕ) := decide (read coord i=wheel i)']
-    intervals=[]
-    for lo in range(0,width,64):
-        hi=min(width,lo+64);name=f'v{lo}'
-        lines.append(f'private theorem {name} : ∀ i, {lo}≤i → i<{hi} → test i=true := batchCheck_ok _ {lo} {hi-lo} (by decide +kernel)')
-        intervals.append((lo,hi,name))
-    while len(intervals)>1:
-        out=[]
-        for j in range(0,len(intervals),2):
-            if j+1==len(intervals):out.append(intervals[j]);continue
-            lo,mid,a=intervals[j];m,hi,b=intervals[j+1];assert mid==m
-            name=f'v{lo}_{hi}';lines.append(f'private theorem {name} : ∀ i, {lo}≤i → i<{hi} → test i=true := check_join {a} {b}');out.append((lo,hi,name))
-        intervals=out
-    lines += [f'public theorem actual (i : ℕ) (h : i<{width}) : read coord i=wheel i := of_decide_eq_true ({intervals[0][2]} i (Nat.zero_le _) h)',f'end {ns}']
+    lines=['module','public import CapsuleCoordinates','set_option maxHeartbeats 0','set_option maxRecDepth 100000',f'namespace {ns}','open FiroozCapsule']
+    size=8
+    while size<=width:
+        coords=[30*(i//8)+residues[i%8] for i in range(size)]
+        root='coord' if size==width else f'coord{size}'
+        proof='actual' if size==width else f'actual{size}'
+        expose='@[expose] public' if size==width else 'private'
+        public='public' if size==width else 'private'
+        lines += [f'{expose} def {root} : List ℕ := '+lit(planes(coords)),
+                  f'{public} theorem {proof} (i : ℕ) (h : i<{size}) : read {root} i=wheel i := by']
+        if size==8:
+            lines+= [f'  have t : ∀ j : Fin 8, read {root} j.val=wheel j.val := by decide +kernel','  exact t ⟨i,h⟩']
+        else:
+            lines+= [f'  exact double_coords (k:={size//16}) actual{size//2} (by decide) (by decide +kernel) i h']
+        size*=2
+    lines.append(f'end {ns}')
     (w/(ns+'.lean')).write_text('\n'.join(lines)+'\n')
 def pack(w,width,starts,where=None):
     out=f'FactorPacket{width}At{starts[0]}';on=f'CapsuleOrd{width}'
