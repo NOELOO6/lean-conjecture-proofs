@@ -8,7 +8,7 @@ from render_factor_table import make as make_factors
 from render_prime_index import make as make_index
 w=Path(__file__).parent
 endpoint=[0,4,25,168,1229,9592,78498,664579,5761455,50847534,455052511,4118054813,37607912018,346065536839,3204941750802,29844570422669,279238341033925]
-def generate(e,rough,alpha=1):
+def generate(e,rough,alpha=1,optimized=False):
     x=10**e-1
     z=round(x**(1/3))
     while x>=(z+1)**3:z+=1
@@ -41,13 +41,23 @@ def generate(e,rough,alpha=1):
          f'theorem index_ok (n : ℕ) (fit : n≤{y}) (hp : n.Prime) : atPrime (pc n-1)=n := by',
          f'  rw [ranks n (by omega)];exact index_actual n fit hp',
          f'theorem topRank : pc {y}={len(ps)} := by decide +kernel']
-    common=write('Table',['LazyRow',f'{prefix}Factors',indexed,f'Word{e}Table',rough+'Table','DagCount'],pre,'base')
-    def aggregate(body,key,lower,end,expression,joiner):
+    extra=[]
+    if optimized:
+        from render_dense import make as make_dense
+        extra=[make_dense(w,prefix,y,ps),'ClusterHint']
+        pre[0]=f'def pc := preferDense smallRank {look}.pc {y}'
+        pre[2]=f'theorem ranks : ∀ t≤{limit},pc t=t.primeCounting := preferDense_ok small_rank_ok {look}.oracle'
+        pre.append(f'theorem actual_top : ({y}:ℕ).primeCounting={len(ps)} := (ranks {y} (by decide)).symm.trans topRank')
+    common=write('Table',['LazyRow',f'{prefix}Factors',indexed,f'Word{e}Table',rough+'Table','DagCount']+extra,pre,'base')
+    def aggregate(body,key,lower,end,expression,joiner,leaf=None,block=256):
         chunks=[]
-        starts=list(range(lower,end,256)) or [lower]
+        starts=list(range(lower,end,block)) or [lower]
         for lo in starts:
-            num=min(256,end-lo);idx=key+str(lo);term=expression(lo,num)
-            body += [f'def v{idx} : ℤ := eval% {term}',f'theorem c{idx} : {term}=v{idx} := by decide +kernel']
+            num=min(block,end-lo);idx=key+str(lo);term=expression(lo,num)
+            if leaf:
+                body.extend(leaf(lo,num,idx,term))
+            else:
+                body += [f'def v{idx} : ℤ := eval% {term}',f'theorem c{idx} : {term}=v{idx} := by decide +kernel']
             chunks.append((lo,num,'v'+idx,'c'+idx))
         def merge(a,b):
             lo,num,v,h=a;lo2,n2,u,k=b;assert lo+num==lo2
@@ -83,7 +93,11 @@ def generate(e,rough,alpha=1):
                 def expr(lo,n):return f'sliceValues atPrime {f} {lo} {n}'
                 def join(l,a,b,v,u,h,k):return f'sliceValues_join atPrime {f} {l} {a} {b} {v} {u} {h} {k}'
                 cut=max(p,min(y,x//(p*p)));mid=bisect.bisect_right(ps,cut)
-                v,h=aggregate(body,f'p{p}x',i+1,mid,expr,join);val=f'(-({v}+({len(ps)-mid}:ℤ)))'
+                def cluster(lo,n,idx,term):
+                    cv=f'(clusterValue smallRank atPrime {field} {x} {y} {p} {lo} {n}:ℤ)'
+                    return [f'def v{idx} : ℤ := eval% {cv}',f'theorem ec{idx} : {cv}=v{idx} := by decide +kernel',
+                      f'theorem c{idx} : {term}=v{idx} := computed_cluster index_actual rs{p} (by decide) actual_top {lo} {n} (by decide) ec{idx}']
+                v,h=aggregate(body,f'p{p}x',i+1,mid,expr,join,cluster if optimized else None,1024 if optimized and not frozen else 256);val=f'(-({v}+({len(ps)-mid}:ℤ)))'
                 proof=f'split_pair_row (pc:=pc) (sel:=sel) (cut:={cut}) (base:={i+1}) (mid:={mid}) (top:={len(ps)}) {field} ranks (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) topRank bit_ok index_ok rs{p} {h}'
             body += [f'def rv{p} : ℤ := {val}',f'theorem cr{p} : crossed {x} {y} {p}=rv{p} := {proof}',
                 f'theorem sl{p} : layerSum {x} {y} {prev+1} {p-prev}=rv{p} := single_layer (by decide +kernel) cr{p}']
@@ -107,4 +121,4 @@ def generate(e,rough,alpha=1):
     with (w/(end+'.lean')).open('a') as f:f.write(f'#print axioms {ns}.phi_result\n')
     for phase,mods in groups.items():(w/f'{prefix}-{phase}.txt').write_text('\n'.join(mods)+'\n')
     print(f'{prefix}: x={x} y={y} phi={ph} prime layers={len(rows)}')
-if __name__=='__main__':generate(int(sys.argv[1]),sys.argv[2],int(sys.argv[3]) if len(sys.argv)>3 else 1)
+if __name__=='__main__':generate(int(sys.argv[1]),sys.argv[2],int(sys.argv[3]) if len(sys.argv)>3 else 1,len(sys.argv)>4 and sys.argv[4]=='cluster')

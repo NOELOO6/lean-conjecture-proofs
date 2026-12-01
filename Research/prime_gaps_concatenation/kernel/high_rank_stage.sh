@@ -17,12 +17,13 @@ case "$op" in
   python3 kernel_order.py PrimePanels ListedQueries TriangleCounter DecadeTable > rank-kernel.txt
   while read -r m; do check "$m"; done <rank-kernel.txt
   g++ -O3 -Wall -o wheel-hints wheel_hints.cpp
-  python3 render_wheel.py "$exponent" "$scale" panels
+  python3 render_wheel.py "$exponent" "$scale" sectors
   while read -r m; do check "$m"; done <"word${exponent}-panel-seed.txt"
   xargs -P 2 -n 1 bash -c 'set -eu; m=$1; echo "$m"; lean -j1 -M 6200 -s 65536 -o "$m.olean" "$m.lean" || exit 255' _ <"word${exponent}-panels.txt"
   check "Word${exponent}Base"
   check "$(head -n 1 "word${exponent}-rows.txt")"
   check "$(tail -n 1 "word${exponent}-rows.txt")"
+  du -h "Word${exponent}Rows0.olean" "$(tail -n 1 "word${exponent}-rows.txt").olean"
   tar czf "$RUNNER_TEMP/rank-setup.tgz" -- *.olean Word"${exponent}"*.lean word"${exponent}"-*.txt wheel"${exponent}"-hints.txt
   ;;
  shard)
