@@ -183,6 +183,32 @@ public:
         std::fprintf(stderr,"cubic jumps: %llu over %llu prime terms\n",(unsigned long long)cube_count,(unsigned long long)compressed_terms);
         seen.clear();seen.rehash(0);resolve_requests();values.reserve(nodes.size());
         std::ofstream out(path,std::ios::binary);
+        const char* ledger=std::getenv("PHI_LEDGER");
+        std::ofstream terms,links;
+        std::unordered_map<Key,U32,Hash> term_ids;
+        std::array<U64,5> term_counts{};
+        if(ledger){
+            terms.open(std::string(ledger)+".terms",std::ios::binary);
+            links.open(std::string(ledger)+".links",std::ios::binary);
+            if(!terms||!links)throw std::runtime_error("cannot open the terminal ledger");
+        }
+        auto field=[](std::ostream& f,U64 z,U32 bytes){
+            for(U32 j=0;j<bytes;++j){f.put(static_cast<char>(z&255));z>>=8;}
+            if(z)throw std::overflow_error("ledger field");
+        };
+        auto reference=[&](U64 x,U32 i,U32 ref,U64 val){
+            if(ref!=terminal)return ref;
+            constexpr U32 flag=U32(1)<<31;
+            auto [it,inserted]=term_ids.try_emplace({x,i},static_cast<U32>(term_ids.size()));
+            if(it->second>=flag-2)throw std::overflow_error("terminal ledger too large");
+            if(inserted){
+                U32 p=ps[i];
+                U32 kind=x<=p?0:(easy(x,p)?1:(p<=wheel_cut?2:(x<=caps[i]?3:4)));
+                ++term_counts[kind];
+                field(terms,x,7);field(terms,p,3);field(terms,val,7);field(terms,kind,1);
+            }
+            return flag+it->second;
+        };
         auto emit=[&](U64 a,U32 bytes){for(U32 i=0;i<bytes;++i){out.put(static_cast<char>(a&255));a>>=8;}if(a)throw std::overflow_error("row field");};
         for(auto n:nodes){
             U32 p=ps[n.i];auto a=value(n.x,n.previous,n.left);
@@ -194,11 +220,22 @@ public:
                 if(t){U32 rank=pi.count(t); b+=1+(rank>j?rank-j:0);}
             }
             if(b>a)throw std::logic_error("negative sieve count");
+            if(ledger){
+                field(links,reference(n.x,n.previous,n.left,a),4);
+                U32 right=n.jump==Jump::square?terminal:(n.jump==Jump::cube?terminal-1:reference(n.x/p,n.previous,n.right,b));
+                field(links,right,4);
+            }
             values.push_back(a-b);
             emit(n.x,7);emit(p,3);emit(ps[n.previous],3);emit(a-b,7);
             emit(n.left==terminal?0:n.left,4);emit(n.jump==Jump::square?terminal:(n.jump==Jump::cube?terminal-1:(n.right==terminal?0:n.right)),4);
         }
         if(!out)throw std::runtime_error("cannot write trace");
+        if(ledger){
+            if(!terms||!links)throw std::runtime_error("cannot write the certified terminal ledger");
+            std::fprintf(stderr,"distinct terminals: %zu (trivial %llu, prime rank %llu, wheel %llu, partial sieve %llu, cubic %llu)\n",term_ids.size(),
+             (unsigned long long)term_counts[0],(unsigned long long)term_counts[1],(unsigned long long)term_counts[2],
+             (unsigned long long)term_counts[3],(unsigned long long)term_counts[4]);
+        }
         std::fprintf(stderr,"verified hints to check: %llu square-root jumps\n",static_cast<unsigned long long>(jump_count));
     }
     void write(U64 x,const std::string& path){
