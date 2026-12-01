@@ -1,0 +1,224 @@
+name: Complete the remaining original quadrillion grid shards with the previously checked inputs
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/resume-original-quadrillion-grid-1000.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  tiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Download the original checked tile archives with bounded retries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/tiles"
+          cd "$RUNNER_TEMP/tiles"
+          for id in $(seq 0 63); do
+            name="billion-checked-$id"
+            for delay in 1 4 16 32; do
+              if gh run download 46665388052 -R "$GITHUB_REPOSITORY" -n "$name" -D "$name" && gzip -t "$name/checked-$id.tgz"; then break; fi
+              sleep "$delay"
+            done
+            gzip -t "$name/checked-$id.tgz"
+          done
+          tar cf "$RUNNER_TEMP/grid-tiles.tar" billion-checked-*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundled-checked-grid-tiles
+          path: ${{ runner.temp }}/grid-tiles.tar
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+  receipts:
+    needs: tiles
+    strategy:
+      max-parallel: 3
+      fail-fast: false
+      matrix:
+        part: [4,5,6,7,8,9]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: sparse13-24aa391cd95e62cb293cc1b6c00b9f76b0672169-inputs
+          path: ${{ runner.temp }}/sieve-inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: high-4b064ad949c48eb045d2157af3e431dc4156a177-inputs-15
+          path: ${{ runner.temp }}/high-inputs-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-a3156134cb194cd412034116bf16550719ba8358-final
+          path: ${{ runner.temp }}/grid-certified.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: fast-terms-3f3a030bedd07d49882ad2a2e7eae051f2ca1b44-15
+          path: ${{ runner.temp }}/fast-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-grid-through-201523200
+          path: ${{ runner.temp }}/grid200
+          run-id: 46654279394
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: billion-verified-joins
+          path: ${{ runner.temp }}/grid1000
+          run-id: 46735289981
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: bundled-checked-grid-tiles
+          path: ${{ runner.temp }}
+      - name: Restore all 64 checked tile archives
+        run: |
+          mkdir -p "$RUNNER_TEMP/grid1000/tiles"
+          tar xf "$RUNNER_TEMP/grid-tiles.tar" -C "$RUNNER_TEMP/grid1000/tiles"
+      - uses: actions/download-artifact@v4
+        with:
+          name: original-grid-base
+          run-id: 46742110113
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}
+      - name: Verify the assigned original receipt indices
+        run: bash Research/prime_gaps_concatenation/kernel/original_grid_stage.sh shard 1000 ${{ matrix.part }} 10
+      - uses: actions/upload-artifact@v4
+        with:
+          name: original-grid-part-${{ matrix.part }}
+          path: ${{ runner.temp }}/original-grid-${{ matrix.part }}.tgz
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+  audit:
+    needs: receipts
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: sparse13-24aa391cd95e62cb293cc1b6c00b9f76b0672169-inputs
+          path: ${{ runner.temp }}/sieve-inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: high-4b064ad949c48eb045d2157af3e431dc4156a177-inputs-15
+          path: ${{ runner.temp }}/high-inputs-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-a3156134cb194cd412034116bf16550719ba8358-final
+          path: ${{ runner.temp }}/grid-certified.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: fast-terms-3f3a030bedd07d49882ad2a2e7eae051f2ca1b44-15
+          path: ${{ runner.temp }}/fast-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-grid-through-201523200
+          path: ${{ runner.temp }}/grid200
+          run-id: 46654279394
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: billion-verified-joins
+          path: ${{ runner.temp }}/grid1000
+          run-id: 46735289981
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: bundled-checked-grid-tiles
+          path: ${{ runner.temp }}
+      - name: Restore all 64 checked tile archives
+        run: |
+          mkdir -p "$RUNNER_TEMP/grid1000/tiles"
+          tar xf "$RUNNER_TEMP/grid-tiles.tar" -C "$RUNNER_TEMP/grid1000/tiles"
+      - uses: actions/download-artifact@v4
+        with:
+          name: original-grid-base
+          run-id: 46742110113
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: original-grid-part-*
+          path: ${{ runner.temp }}/all
+      - uses: actions/download-artifact@v4
+        with:
+          name: original-grid-part-3
+          path: ${{ runner.temp }}/all/original-grid-part-3
+          run-id: 46742110113
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: original-grid-part-2
+          path: ${{ runner.temp }}/all/original-grid-part-2
+          run-id: 46742110113
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: original-grid-part-1
+          path: ${{ runner.temp }}/all/original-grid-part-1
+          run-id: 46742110113
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: original-grid-part-0
+          path: ${{ runner.temp }}/all/original-grid-part-0
+          run-id: 46742110113
+          github-token: ${{ github.token }}
+      - name: Confirm every original shard is present
+        run: |
+          for id in $(seq 0 9); do test -s "$RUNNER_TEMP/all/original-grid-part-$id/original-grid-$id.tgz"; done
+      - name: Prove every selected original terminal has its mathematical value
+        run: bash Research/prime_gaps_concatenation/kernel/original_grid_stage.sh audit 1000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: complete-original-grid-layer-1000
+          path: ${{ runner.temp }}/original-grid-verified.tgz
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
