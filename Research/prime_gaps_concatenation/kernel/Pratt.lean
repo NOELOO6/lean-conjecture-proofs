@@ -1,4 +1,5 @@
 import FastPower
+import Mathlib.NumberTheory.LucasPrimality
 namespace FiroozCert
 -- The binary power and Lucas verifier follow the published A078680 and
 -- mse-4756846.R1 certificates in lefttosolve2/open-math-agents.

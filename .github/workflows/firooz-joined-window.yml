@@ -1,4 +1,4 @@
-name: Verify both registered negations from the decimal prime counts
+name: Verify both root counterexamples from one separator coefficient
 on:
   push:
     branches: [research/firooz-joined-window]
@@ -18,17 +18,61 @@ jobs:
           sh /tmp/install-elan.sh -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch compiled dependencies
-        run: lake exe cache get Mathlib
-      - name: Compile and verify each module in dependency order
+        run: lake exe cache get Mathlib.Data.Nat.Digits.Lemmas Mathlib.NumberTheory.PrimeCounting Mathlib.NumberTheory.LucasPrimality Mathlib.FieldTheory.Finite.Basic Mathlib.Tactic.FinCases Mathlib.Tactic.Eval Mathlib.Tactic.Ring Mathlib.Tactic.Linarith Mathlib.Algebra.BigOperators.Group.List.Lemmas
+      - name: Compile the prime and residue soundness theorems
         run: |
+          set -euo pipefail
           base="$PWD/Research/prime_gaps_concatenation/kernel"
           export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
           cd "$base"
-          set -o pipefail
-          for name in Obstruction Boundary DecadeTable FastPower Pratt Interval Packets CoverTools End RegisteredForms FullRows FactorBench BatchProof FactorTree BatchRows ActualMod GapHints FullCover BatchChecks BatchHoles FullResult
+          for name in Obstruction Boundary DecadeTable FastPower Pratt Interval Packets CoverTools End ModCounts ModEnd RegisteredForms FullRows FactorBench BatchProof FactorTree BatchRows ActualMod GapHints ResidueMask UniversalMask StrongWindow WindowChain ExtraRows
           do
             echo "Verifying $name"
             /usr/bin/time -f 'elapsed=%e memoryKiB=%M' lean -j1 -s 65536 -o "$name.olean" "$name.lean" | tee "$name.log"
           done
-          grep -F "'FiroozCert.Full.a083677' depends on axioms: [propext, Classical.choice, Quot.sound]" FullResult.log
-          grep -F "'FiroozCert.Full.a083684' depends on axioms: [propext, Classical.choice, Quot.sound]" FullResult.log
+      - name: Verify the complete prefix-residue coverage
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for name in UniversalChain
+          do
+            echo "Verifying $name"
+            /usr/bin/time -f 'elapsed=%e memoryKiB=%M' lean -j1 -s 65536 -o "$name.olean" "$name.lean" | tee "$name.log"
+          done
+      - name: Certify the first 18856 primes and every intervening composite
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for name in BatchChecks BatchHoles
+          do
+            echo "Verifying $name"
+            /usr/bin/time -f 'elapsed=%e memoryKiB=%M' lean -j1 -s 65536 -o "$name.olean" "$name.lean" | tee "$name.log"
+          done
+      - name: Certify the 16416 additional primes and every intervening composite
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for name in ExtraChecks ExtraHoles
+          do
+            echo "Verifying $name"
+            /usr/bin/time -f 'elapsed=%e memoryKiB=%M' lean -j1 -s 65536 -o "$name.olean" "$name.lean" | tee "$name.log"
+          done
+      - name: Check the exact registered conjecture negations
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for name in UniversalResult
+          do
+            echo "Verifying $name"
+            /usr/bin/time -f 'elapsed=%e memoryKiB=%M' lean -j1 -s 65536 -o "$name.olean" "$name.lean" | tee "$name.log"
+          done
+          grep -F "'FiroozCert.Long.a083677' depends on axioms: [propext, Classical.choice, Quot.sound]" UniversalResult.log
+          grep -F "'FiroozCert.Long.a083684' depends on axioms: [propext, Classical.choice, Quot.sound]" UniversalResult.log

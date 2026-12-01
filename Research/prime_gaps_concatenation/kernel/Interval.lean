@@ -1,4 +1,5 @@
 import Pratt
+import Mathlib.FieldTheory.Finite.Basic
 import Boundary
 
 namespace FiroozCert

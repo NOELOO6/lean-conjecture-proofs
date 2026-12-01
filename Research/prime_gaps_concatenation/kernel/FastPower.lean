@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Tactic.Ring
 namespace FiroozArithmetic
 
 def powerLoop : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
