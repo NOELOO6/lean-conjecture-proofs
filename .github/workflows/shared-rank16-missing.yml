@@ -1,0 +1,57 @@
+name: Recover the failed shared prime-rank partition and check the two untouched tail intervals
+on:
+  push:
+    branches: [research/firooz-large-ranks]
+    paths: ['.github/workflows/shared-rank16-missing.yml']
+permissions:
+  contents: read
+jobs:
+  intervals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        part: [9, 17, 16]
+    steps:
+      - uses: actions/cache/restore@v4
+        id: existing
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-${{ matrix.part }}
+          path: ${{ runner.temp }}/rank-${{ matrix.part }}.tgz
+      - uses: actions/checkout@v4
+        if: steps.existing.outputs.cache-hit != 'true'
+        with:
+          ref: 461b896368623c69c561a4fd5fd9e13859fbb763
+          persist-credentials: false
+      - name: Install pinned Lean
+        if: steps.existing.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        if: steps.existing.outputs.cache-hit != 'true'
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        if: steps.existing.outputs.cache-hit != 'true'
+        with:
+          key: isolated-7c0f15aa186d1e0e3354f959321787ea05715bf9-base
+          path: ${{ runner.temp }}/rank-setup.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        if: steps.existing.outputs.cache-hit != 'true'
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-gate
+          path: ${{ runner.temp }}/rank-gate.tgz
+          fail-on-cache-miss: true
+      - name: Verify interval masks and prime counts
+        if: steps.existing.outputs.cache-hit != 'true'
+        run: bash Research/prime_gaps_concatenation/kernel/symbolic_rank_stage.sh shard ${{ matrix.part }} 18
+      - uses: actions/cache/save@v4
+        if: steps.existing.outputs.cache-hit != 'true'
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-${{ matrix.part }}
+          path: ${{ runner.temp }}/rank-${{ matrix.part }}.tgz
