@@ -8,11 +8,16 @@ from render_frozen import prime_counts
 
 def make(w,e,raw,cap,base,atlas,pc,pc_ok,extra):
     w=Path(w).resolve();raw=Path(raw).resolve();ns=f'SharedLower{e}'
-    bound={5:184,16:861772}[e];cut={5:184,16:215443}[e]
-    small='Lmo5.smallRank' if e==5 else 'Lmo16.numericRank'
-    small_ok='Lmo5.small_rank_ok' if e==5 else 'Lmo16.numeric_rank_ok'
+    system={5:5,14:15,16:16}[e]
+    bound={5:184,14:400000,16:861772}[e];cut={5:184,14:92832,16:215443}[e]
+    small='Lmo5.smallRank' if e==5 else f'Lmo{system}.numericRank'
+    small_ok='Lmo5.small_rank_ok' if e==5 else f'Lmo{system}.numeric_rank_ok'
     x,last,root,expected=map(int,(raw/'answers').read_text().split())
-    assert x==10**e-1 and expected=={5:10163,16:460465621186423}[e]
+    assert x==10**e-1
+    if e==14:
+        assert expected==json.loads((raw/'parameters.json').read_text())['original_rough']
+    else:
+        assert expected=={5:10163,16:460465621186423}[e]
     dims=json.loads((raw/'linked-dimensions.json').read_text());assert root+1==dims['rows']
     ps=[j for j,b in enumerate(prime_counts(cut)) if b];assert ps[-1]==last
     prev=raw/'prev.bin';lookup=dict(zip(ps[1:],ps))
@@ -41,8 +46,8 @@ def make(w,e,raw,cap,base,atlas,pc,pc_ok,extra):
     leavesmod=ns+'LeafTest';rankmod=ns+'RankTest';gridmod=ns+'GridTest';gapmod=ns+'GapTest'
     initial=dims['square']+dims['cube'];tail=dims['grid']
     assert 0<initial<jumps and initial+tail==jumps
-    little=[f'Lmo{e}Index',f'Quick{e}Rank'] if e==16 else [base+'Input']
-    if e==16:
+    little=[f'Lmo{system}Index',f'Quick{system}Rank'] if e!=5 else [base+'Input']
+    if e!=5:
         r={1077203149:14,2499993750:15,11603983879:16}[cap]
         rank_source=ns+'RankOracle'
         emit(w,rank_source,ns,['DensePrimeRanks','ByteRank14P544W128End',f'Word{r}Table'],[
@@ -52,8 +57,8 @@ def make(w,e,raw,cap,base,atlas,pc,pc_ok,extra):
     else:
         rankpc=pc;rankcert=pc_ok;rankdeps=[base+'Input']
     emit(w,leavesmod,ns,[groups['term'],base+'Input'],[f'def leafTest (i : ℕ) := let t:=terms i;decide ({base}.quick t.x t.p=some t.val)'])
-    emit(w,rankmod,ns,list(dict.fromkeys([groups['loss'],*little,*rankdeps,*extra])),[f'def rankTest (i : ℕ) := deletionCheck (fun _ _=>none) {rankpc} {small} Lmo{e}.atPrime {cap} {bound} ((lossWord i)>>>160) (deletions i)'])
-    emit(w,gridmod,ns,[groups['loss'],atlas+'Table',*little],[f'def gridTest (j : ℕ) := deletionCheck {atlas}.cache {small} {small} Lmo{e}.atPrime {bound} {bound} 2 (deletions ({initial}+j))'])
+    emit(w,rankmod,ns,list(dict.fromkeys([groups['loss'],*little,*rankdeps,*extra])),[f'def rankTest (i : ℕ) := deletionCheck (fun _ _=>none) {rankpc} {small} Lmo{system}.atPrime {cap} {bound} ((lossWord i)>>>160) (deletions i)'])
+    emit(w,gridmod,ns,[groups['loss'],atlas+'Table',*little],[f'def gridTest (j : ℕ) := deletionCheck {atlas}.cache {small} {small} Lmo{system}.atPrime {bound} {bound} 2 (deletions ({initial}+j))'])
     emit(w,gapmod,ns,[groups['prev'],*little],[f'def gapTest (q : ℕ) := decide (previous q=0) || checkedGap {small} {bound} q (previous q)'])
     leaf=checks(w,ns,'Leaf','leafTest',leaves,[leavesmod],tile=512,packet=16)
     ranked=checks(w,ns,'Rank','rankTest',initial,[rankmod],tile=384,packet=4)
@@ -63,8 +68,8 @@ def make(w,e,raw,cap,base,atlas,pc,pc_ok,extra):
     emit(w,mod,ns,[shape,leaf,ranked,gridded,gap],[f'theorem admissible : GapSound gate := by\n  apply prevGate_sound {small_ok}\n  intro q h active\n  have t:=allGap q (by omega)\n  simpa only [gapTest,active,decide_false,Bool.false_or] using t',
         f'theorem loss_valid (i : ℕ) (hi : i<{jumps}) : (deletions i).Valid := by',
         f'  by_cases hr : i<{initial}',
-        f'  · exact deletion_rank_check_ok (deletions i) {rankcert} {small_ok} Lmo{e}.index_actual (allRank i hr)',
-        f'  · have h:=deletion_atlas_check_ok _ {atlas}.valid {small_ok} Lmo{e}.index_actual (allGrid (i-{initial}) (by omega))',
+        f'  · exact deletion_rank_check_ok (deletions i) {rankcert} {small_ok} Lmo{system}.index_actual (allRank i hr)',
+        f'  · have h:=deletion_atlas_check_ok _ {atlas}.valid {small_ok} Lmo{system}.index_actual (allGrid (i-{initial}) (by omega))',
         f'    have eq : {initial}+(i-{initial})=i := by omega',
         '    simpa only [eq] using h',
         f'theorem rough : phi {x} ({cut}:ℕ).factorial={expected} := by',
