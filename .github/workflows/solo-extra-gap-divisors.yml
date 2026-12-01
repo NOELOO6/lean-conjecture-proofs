@@ -1,0 +1,20 @@
+name: Search for compact certificates for Firoozbakht’s concatenation conjectures
+on:
+  push:
+    branches: [research/solo-extra-gap-divisors]
+permissions:
+  contents: read
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        parameters: ['1200000 1000000000 1','90000 155000000 2','55000 14000000 3']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          g++ -O3 -std=c++17 Research/gap_search/gap_factors.cpp -o /tmp/gap-factors
+          /tmp/gap-factors ${{ matrix.parameters }} < Research/gap_search/screens.txt
