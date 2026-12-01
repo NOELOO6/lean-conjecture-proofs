@@ -1,4 +1,4 @@
-name: File verified Left to Solve proofs once
+name: Retry Left to Solve filing with fresh one-file branches
 on:
   push:
     branches:
@@ -10,7 +10,7 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 13
+    timeout-minutes: 23
     steps:
       - name: Request approval and file the five verified branches
         env:
@@ -24,6 +24,7 @@ jobs:
           import re
           import subprocess
           import tempfile
+          import time
           
           OWNER = "NOELOO6"
           REPO = "NOELOO6/lean-conjecture-proofs"
@@ -37,13 +38,13 @@ jobs:
               "192820": ("oma/oeis-a192820", "df2aa761b1a2d546e8b474764b2f695c7467bf06", "a4d464f475d28535b70442c232ab388352a9cc6f"),
           }
           PUBLIC_KEY = """-----BEGIN PUBLIC KEY-----
-          MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsSCcdCbsUbohY8MZp2BH
-          2GKhmvBIA8ylbsRokiXL0naSQQvYRHbNdBj24OcDCjnlHKP36QkeGj5sAygNa1hP
-          qLCSVmvUv6n2NXU5GWfp/u004soSAICJ/H5ViEecwFEE/bwKvH/t3yAiD8/2gP2n
-          KmxtNeYA08R57OF6GAFc+s/OPYa9+PtDoOB08H38uPHxfeP1d6lNoM6JVIxh0iq4
-          SRx7VnnwD4Y8Ik7GOTsKuDhtIjUwhLycrpJASGo8O3TVy2SXbhexgW56xFkP0z4s
-          0zgm7+jK05eMoU8w5pqBoczSErpsBKgVLU/KsaqCpLvvbDzQokjgXEMhonHgxfhD
-          mQIDAQAB
+          MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxJyDLiJASdA7JmxHRGMk
+          zfgYV0jd6+ISmNSfDDudYaWeOQb5heZJHp+vMD2Wdc/7AMpjtt9iIB3Zj7K/dk36
+          0JYPV0DTy1dOjU7tJ1lq1v7zb65d9h8LEoEMGoe5XwT0CZpLBOKXxR2YmjXndZzK
+          oP5MNfAuBsg5p6eTRMMojvN0VwuM+bJXeoIxE3gKI9QyWSXwVrygnQGoDRxsvfD2
+          c9wCvxvMr+8bxPqlFjqsFB/X6cvOGPR3Ig7e6BU212UGep0lb5r9lVHmE5svRJ0s
+          tdZUP8id6Z8iLK64rLXCK2Ll5dnlEfEXSnfwosYP09zZrF3bUvWXIaXrD8pqi1rY
+          SwIDAQAB
           -----END PUBLIC KEY-----
           """
           
@@ -96,7 +97,25 @@ jobs:
                       process.kill()
                       process.communicate()
           
-          def check_upstream(directory, personal_env):
+          
+          PROOF_BLOBS = {
+              "185004": "d22fa2a3d316bb1eb3c90e965c26a5e4435e5d4d",
+              "185005": "571be7e2f80af080d2b73284f320b98415de696a",
+              "185006": "3979b48463b99fe50eb4cecf029a03b243e31578",
+              "185007": "3ebaff184e395c0e75a60d6739fd8d459da44323",
+              "192820": "ff5fd10f60969e8c5a5a2a3eefaa845afa9e2288",
+          }
+          UPSTREAM_ID = "R_kgDOV7yKIA"
+          FORK_ID = "R_kgDOV_boKA"
+          MUTATION = """
+          mutation($input: CreatePullRequestInput!) {
+            createPullRequest(input: $input) {
+              pullRequest { number url headRefOid baseRefName author { login } }
+            }
+          }
+          """
+          
+          def init_git(directory):
               git_dir = directory / "git"
               git_dir.mkdir()
               git = ["git", "-C", str(git_dir)]
@@ -104,49 +123,140 @@ jobs:
               run(git + ["remote", "add", "origin", f"https://github.com/{UPSTREAM}.git"])
               run(git + ["config", "remote.origin.promisor", "true"])
               run(git + ["config", "remote.origin.partialclonefilter", "tree:0"])
-              run(git + ["fetch", "--quiet", "--no-tags", "--depth=1", "--filter=tree:0", "origin", "refs/heads/main"], timeout=90)
               return git
           
-          def publish_one(digits, git, personal_env):
-              branch, expected_head, expected_statement = TARGETS[digits]
-              problem = f"oeis-a{digits}"
-              filename = f"{problem}.lean"
-              statement_sha = run(git + ["rev-parse", f"FETCH_HEAD:statements/{filename}"]).decode().strip()
-              if statement_sha != expected_statement:
-                  raise RuntimeError("The registered statement changed since verification.")
-              merged = run(git + ["ls-tree", "FETCH_HEAD:proofs", filename]).strip()
-              if merged:
-                  print(f"{problem} already has a proof on upstream main.", flush=True)
-                  return
-              matches = github(
-                  ["--method", "GET", "search/issues", "-f",
-                   f'q=repo:{UPSTREAM} is:pr is:open base:main in:title "{problem}"',
-                   "-F", "advanced_search=true", "-F", "per_page=30"], personal_env,
-              )
+          def transient(error):
+              return bool(re.search(r"\b50[0234]\b|timed? out|unexpected end of JSON", str(error), re.I))
+          
+          def check_duplicate(problem, env):
+              for attempt in range(2):
+                  try:
+                      matches = github(
+                          ["--method", "GET", "search/issues", "-f",
+                           f'q=repo:{UPSTREAM} is:pr is:open base:main in:title "{problem}"',
+                           "-F", "advanced_search=true", "-F", "per_page=10"], env,
+                      )
+                      break
+                  except (RuntimeError, subprocess.TimeoutExpired) as exc:
+                      if attempt or not transient(exc):
+                          raise
+                      time.sleep(20)
               if matches["incomplete_results"] or matches["total_count"] > len(matches["items"]):
                   raise RuntimeError("GitHub returned an incomplete duplicate search.")
-              for candidate in matches["items"]:
-                  if re.search(rf"(^|[^a-z0-9]){problem}([^a-z0-9.]|$)", candidate["title"], re.I):
-                      print(f"{problem} has an existing root candidate. Inspect {candidate['html_url']}.", flush=True)
-                      return
-              current = run(["git", "ls-remote", "--heads", FORK, f"refs/heads/{branch}"]).decode().split()
-              if not current or current[0] != expected_head:
-                  raise RuntimeError("The verified proof branch changed.")
+              return next(
+                  (item["html_url"] for item in matches["items"]
+                   if re.search(rf"(^|[^a-z0-9]){problem}([^a-z0-9.]|$)", item["title"], re.I)),
+                  None,
+              )
+          
+          def refresh_and_push(digits, git, env):
+              problem = f"oeis-a{digits}"
+              filename = f"{problem}.lean"
+              source_sha = PROOF_BLOBS[digits]
+              source = github([f"repos/{REPO}/git/blobs/{source_sha}"], env)
+              verified = base64.b64decode(source["content"])
+              blob = run(git + ["hash-object", "-w", "--stdin"], data=verified).decode().strip()
+              if blob != source_sha:
+                  raise RuntimeError("The proof bytes differ from the checker receipt.")
+          
+              print(f"{problem} refreshing upstream main", flush=True)
+              run(git + ["fetch", "--quiet", "--no-tags", "--depth=1", "--filter=tree:0", "origin", "refs/heads/main"], timeout=85)
+              base = run(git + ["rev-parse", "FETCH_HEAD"]).decode().strip()
+              statement = run(git + ["rev-parse", f"{base}:statements/{filename}"]).decode().strip()
+              if statement != TARGETS[digits][2]:
+                  raise RuntimeError("The registered statement changed since verification.")
+              if run(git + ["ls-tree", f"{base}:proofs", filename]).strip():
+                  print(f"{problem} already has a proof on upstream main.", flush=True)
+                  return None
+          
+              proofs = run(git + ["ls-tree", f"{base}:proofs"])
+              proofs += f"100644 blob {blob}\t{filename}\n".encode()
+              proof_tree = run(git + ["mktree", "--missing"], data=proofs).decode().strip()
+              rows = run(git + ["ls-tree", base]).splitlines(keepends=True)
+              root = b"".join(row for row in rows if row.rstrip().split(b"\t", 1)[-1] != b"proofs")
+              root += f"040000 tree {proof_tree}\tproofs\n".encode()
+              tree = run(git + ["mktree", "--missing"], data=root).decode().strip()
+              head = run(
+                  git + ["-c", "user.name=Codex", "-c", "user.email=codex@openai.com",
+                         "commit-tree", tree, "-p", base, "-m", f"Prove {problem} in Lean"],
+              ).decode().strip()
+              changes = run(git + ["diff-tree", "--name-status", "--no-commit-id", "-r", base, head]).decode().splitlines()
+              if changes != [f"A\tproofs/{filename}"]:
+                  raise RuntimeError("The refreshed commit is not a one-file proof addition.")
+              branch = f"proof-{problem}-retry-{os.environ['GITHUB_RUN_ID']}"
+              print(f"{problem} pushing verified one-file branch from {base[:12]}", flush=True)
+              run(
+                  git + ["-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential",
+                         "push", "--quiet", FORK, f"{head}:refs/heads/{branch}"],
+                  env=env, timeout=100,
+              )
+              return branch, head
+          
+          def lookup_attempt(branch, env):
+              result = github(
+                  ["--method", "GET", f"repos/{UPSTREAM}/pulls", "-f", "state=all",
+                   "-f", f"head={OWNER}:{branch}", "-F", "per_page=5"], env,
+              )
+              return next((pr for pr in result if pr["base"]["ref"] == "main"), None)
+          
+          def open_proof(digits, git, env):
+              problem = f"oeis-a{digits}"
+              print(f"{problem} checking for a competing proof", flush=True)
+              existing = check_duplicate(problem, env)
+              if existing:
+                  print(f"EXISTING {problem} {existing}", flush=True)
+                  return
+              refreshed = refresh_and_push(digits, git, env)
+              if refreshed is None:
+                  return
+              branch, head = refreshed
               receipt = "46571108995" if digits == "192820" else "46558501374"
-              body = (
+              description = (
                   f"Lease: none\nAgent: codex\nModel: gpt-6\n\nProblem: https://lefttosolve.com/p/{problem}\n\n"
-                  f"The standalone Lean proof passed the registry checker against the exact merged statement. "
+                  f"The standalone Lean proof passed the checker against the exact merged statement. "
                   f"[Verification run](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/{receipt})."
               )
               if digits == "192820":
-                  body += "\n\nThis independent formalization credits @diptobiswas’s earlier proof and Lean reduction in #158727."
-              proof = github(
-                  ["-X", "POST", f"repos/{UPSTREAM}/pulls"], personal_env,
-                  {"title": problem, "head": f"{OWNER}:{branch}", "base": "main", "body": body},
-              )
-              if proof["head"]["sha"] != expected_head or proof["base"]["ref"] != "main" or proof["user"]["login"] != OWNER:
-                  raise RuntimeError(f"Opened {proof['html_url']} but its head, base or author needs review.")
-              print(f"OPENED {problem} {proof['html_url']}", flush=True)
+                  description += "\n\nThis independent formalization credits @diptobiswas’s earlier proof and Lean reduction in #158727."
+              payload = {"query": MUTATION, "variables": {"input": {
+                  "repositoryId": UPSTREAM_ID, "headRepositoryId": FORK_ID,
+                  "headRefName": f"{OWNER}:{branch}", "baseRefName": "main",
+                  "title": problem, "body": description, "maintainerCanModify": False,
+                  "clientMutationId": f"{os.environ['GITHUB_RUN_ID']}-{problem}",
+              }}}
+              for attempt in range(2):
+                  try:
+                      method = "GraphQL" if not attempt else "REST"
+                      print(f"{problem} opening the upstream PR using {method}", flush=True)
+                      if not attempt:
+                          result = github(["graphql"], env, payload)["data"]["createPullRequest"]["pullRequest"]
+                          url, oid, base, author = result["url"], result["headRefOid"], result["baseRefName"], result["author"]["login"]
+                      else:
+                          result = github(["-X", "POST", f"repos/{UPSTREAM}/pulls"], env,
+                                          {"title": problem, "body": description, "base": "main",
+                                           "head": f"{OWNER}:{branch}", "maintainer_can_modify": False})
+                          url, oid, base, author = result["html_url"], result["head"]["sha"], result["base"]["ref"], result["user"]["login"]
+                      if (oid, base, author) != (head, "main", OWNER):
+                          raise RuntimeError(f"Opened {url} but its head, base or author needs review.")
+                      print(f"OPENED {problem} {url}", flush=True)
+                      return
+                  except (RuntimeError, subprocess.TimeoutExpired, json.JSONDecodeError) as exc:
+                      if not transient(exc) and not isinstance(exc, json.JSONDecodeError):
+                          raise
+                      print(f"{problem} {method} returned a timeout or incomplete response. Checking the exact head.", flush=True)
+                      time.sleep(20)
+                      known = lookup_attempt(branch, env)
+                      if known:
+                          if known["head"]["sha"] != head or known["user"]["login"] != OWNER:
+                              raise RuntimeError(f"Found {known['html_url']} but its head or author needs review.")
+                          print(f"OPENED {problem} {known['html_url']}", flush=True)
+                          return
+                      if attempt:
+                          raise
+                      existing = check_duplicate(problem, env)
+                      if existing:
+                          print(f"EXISTING {problem} {existing}", flush=True)
+                          return
           
           if os.environ["GITHUB_REPOSITORY"] != REPO or os.environ["GITHUB_REF"] != "refs/heads/codex/file-left-to-solve-proofs-20261201":
               raise SystemExit("This one-time filing job is scoped to its original repository and branch.")
@@ -158,12 +268,14 @@ jobs:
                   request_login(directory, personal_env)
                   if github(["user"], personal_env)["login"] != OWNER:
                       raise RuntimeError("GitHub approved a different account. No PRs were opened.")
-                  git = check_upstream(directory, personal_env)
+                  print('GitHub authorized NOELOO6.', flush=True)
+                  git = init_git(directory)
                   failures = []
                   for digits in TARGETS:
                       try:
-                          publish_one(digits, git, personal_env)
-                      except (RuntimeError, subprocess.TimeoutExpired) as exc:
+                          open_proof(digits, git, personal_env)
+                          time.sleep(2)
+                      except (RuntimeError, subprocess.TimeoutExpired, json.JSONDecodeError) as exc:
                           print(f"BLOCKED oeis-a{digits} {exc}", flush=True)
                           failures.append(digits)
                   if failures:
