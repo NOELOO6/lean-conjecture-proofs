@@ -1,0 +1,76 @@
+name: Certify the ten-billion count with explicit bound and subtotal proofs
+on:
+  push:
+    branches: [research/firooz-ten-billion]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 145
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Data.Nat.Digits.Lemmas Mathlib.NumberTheory.PrimeCounting Mathlib.Data.ZMod.Basic Mathlib.Tactic.Ring Mathlib.Tactic.Linarith Mathlib.Data.Nat.Prime.Factorial Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Tactic.Eval Mathlib.Data.Nat.Bitwise
+      - name: Compile the soundness theorems
+        run: |
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for name in Obstruction Boundary DecadeTable Phi Meissel Pairs PhiWheel Legendre PackedRank SieveWindow PrimeSegment SegmentCounter PrimeBits RankTree Oracle MeisselCounter FastLevels Span BoundaryMeissel Frozen Losses BigBuffers RoughRank Cached Wheels Wheel13 FlatRank FlatGlobal CacheLoss RoughTable SmallCache AssembleCount
+          do echo "$name"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -j1 -s 65536 -o "$name.olean" "$name.lean"; done
+      - name: Check primality and rank tables
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for name in Flat10Base Flat10Rows0 Flat10Rows1 Flat10Rows2 Flat10Rows3 Flat10Rows4 Flat10Rows5 Flat10Rows6 Flat10Rows7 Flat10Rows8 Flat10Rows9 Flat10Rows10 Flat10Rows11 Flat10Rows12 Flat10Rows13 Flat10Rows14 Flat10Rows15 Flat10Rows16 Flat10Rows17 Flat10Rows18 Flat10Rows19 Flat10Rows20 Flat10Rows21 Flat10Rows22 Flat10Rows23 Flat10Rows24 Flat10Rows25 Flat10Rows26 Flat10Rows27 Flat10Rows28 Flat10Rows29 Flat10Rows30 Flat10Rows31 Flat10Rows32 Flat10Rows33 Flat10Rows34 Flat10Rows35 Flat10Oracle Flat10Shared
+          do echo "$name"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 8500 -j1 -s 65536 -o "$name.olean" "$name.lean"; done
+      - name: Check the partial sieve and pair contributions
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for name in Flat10P0 Flat10P1 Flat10P2 Flat10P3 Flat10P4 Flat10P5 Flat10P6 Flat10P7 Flat10P8 Flat10P9 Flat10P10 Flat10Q0 Flat10Q1 Flat10Q2 Flat10Q3 Flat10Q4 Flat10Q5 Flat10Q6 Flat10Q7 Flat10Q8 Flat10Q9
+          do echo "$name"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 8500 -j1 -s 65536 -o "$name.olean" "$name.lean"; done
+      - name: Join the verified sieve contributions
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for name in Flat10JoinP0 Flat10JoinP1 Flat10JoinP2 Flat10JoinP3 Flat10JoinP4 Flat10JoinP5
+          do echo "$name"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 8500 -j1 -s 65536 -o "$name.olean" "$name.lean"; done
+      - name: Join the verified pair contributions
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for name in Flat10JoinQ0 Flat10JoinQ1 Flat10JoinQ2 Flat10JoinQ3 Flat10JoinQ4
+          do echo "$name"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 8500 -j1 -s 65536 -o "$name.olean" "$name.lean"; done
+      - name: Check the exact ten-billion identity
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for name in Flat10JoinCount
+          do echo "$name"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 8500 -j1 -s 65536 -o "$name.olean" "$name.lean"; done
+      - name: Audit the exact boundary theorem
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for name in Flat10JoinResult
+          do echo "$name"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 8500 -j1 -s 65536 -o "$name.olean" "$name.lean"; done
