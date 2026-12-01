@@ -5,28 +5,7 @@ on:
 permissions:
   contents: read
 jobs:
-  prepare:
-    runs-on: ubuntu-latest
-    timeout-minutes: 350
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Install pinned Lean
-        run: |
-          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
-          sh /tmp/install-elan.sh -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Fetch compiled dependencies
-        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
-      - name: Verify and save the complete prime-panel inputs
-        run: bash Research/prime_gaps_concatenation/kernel/isolated_rank_stage.sh prepare
-      - uses: actions/cache/save@v4
-        with:
-          key: isolated-${{ github.sha }}-base
-          path: ${{ runner.temp }}/rank-setup.tgz
   extremes:
-    needs: prepare
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -42,14 +21,14 @@ jobs:
         run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
       - uses: actions/cache/restore@v4
         with:
-          key: isolated-${{ github.sha }}-base
+          key: isolated-7c0f15aa186d1e0e3354f959321787ea05715bf9-base
           path: ${{ runner.temp }}/rank-setup.tgz
           fail-on-cache-miss: true
-      - name: Replay the first and last complete intervals
-        run: bash Research/prime_gaps_concatenation/kernel/isolated_rank_stage.sh gate
+      - name: Replay both extremes with symbolic sector joins
+        run: bash Research/prime_gaps_concatenation/kernel/symbolic_rank_stage.sh gate
       - uses: actions/cache/save@v4
         with:
-          key: isolated-${{ github.sha }}-gate
+          key: symbolic-${{ github.sha }}-gate
           path: ${{ runner.temp }}/rank-gate.tgz
   intervals:
     needs: extremes
@@ -73,19 +52,19 @@ jobs:
         run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
       - uses: actions/cache/restore@v4
         with:
-          key: isolated-${{ github.sha }}-base
+          key: isolated-7c0f15aa186d1e0e3354f959321787ea05715bf9-base
           path: ${{ runner.temp }}/rank-setup.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          key: isolated-${{ github.sha }}-gate
+          key: symbolic-${{ github.sha }}-gate
           path: ${{ runner.temp }}/rank-gate.tgz
           fail-on-cache-miss: true
       - name: Verify interval masks and prime counts
-        run: bash Research/prime_gaps_concatenation/kernel/isolated_rank_stage.sh shard ${{ matrix.part }} 18
+        run: bash Research/prime_gaps_concatenation/kernel/symbolic_rank_stage.sh shard ${{ matrix.part }} 18
       - uses: actions/cache/save@v4
         with:
-          key: isolated-${{ github.sha }}-part-${{ matrix.part }}
+          key: symbolic-${{ github.sha }}-part-${{ matrix.part }}
           path: ${{ runner.temp }}/rank-${{ matrix.part }}.tgz
   audit:
     needs: intervals
@@ -104,102 +83,102 @@ jobs:
         run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
       - uses: actions/cache/restore@v4
         with:
-          key: isolated-${{ github.sha }}-base
+          key: isolated-7c0f15aa186d1e0e3354f959321787ea05715bf9-base
           path: ${{ runner.temp }}/rank-setup.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          key: isolated-${{ github.sha }}-part-0
+          key: symbolic-${{ github.sha }}-part-0
           path: ${{ runner.temp }}/rank-0.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          key: isolated-${{ github.sha }}-part-1
+          key: symbolic-${{ github.sha }}-part-1
           path: ${{ runner.temp }}/rank-1.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          key: isolated-${{ github.sha }}-part-2
+          key: symbolic-${{ github.sha }}-part-2
           path: ${{ runner.temp }}/rank-2.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          key: isolated-${{ github.sha }}-part-3
+          key: symbolic-${{ github.sha }}-part-3
           path: ${{ runner.temp }}/rank-3.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          key: isolated-${{ github.sha }}-part-4
+          key: symbolic-${{ github.sha }}-part-4
           path: ${{ runner.temp }}/rank-4.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          key: isolated-${{ github.sha }}-part-5
+          key: symbolic-${{ github.sha }}-part-5
           path: ${{ runner.temp }}/rank-5.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          key: isolated-${{ github.sha }}-part-6
+          key: symbolic-${{ github.sha }}-part-6
           path: ${{ runner.temp }}/rank-6.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          key: isolated-${{ github.sha }}-part-7
+          key: symbolic-${{ github.sha }}-part-7
           path: ${{ runner.temp }}/rank-7.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          key: isolated-${{ github.sha }}-part-8
+          key: symbolic-${{ github.sha }}-part-8
           path: ${{ runner.temp }}/rank-8.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          key: isolated-${{ github.sha }}-part-9
+          key: symbolic-${{ github.sha }}-part-9
           path: ${{ runner.temp }}/rank-9.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          key: isolated-${{ github.sha }}-part-10
+          key: symbolic-${{ github.sha }}-part-10
           path: ${{ runner.temp }}/rank-10.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          key: isolated-${{ github.sha }}-part-11
+          key: symbolic-${{ github.sha }}-part-11
           path: ${{ runner.temp }}/rank-11.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          key: isolated-${{ github.sha }}-part-12
+          key: symbolic-${{ github.sha }}-part-12
           path: ${{ runner.temp }}/rank-12.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          key: isolated-${{ github.sha }}-part-13
+          key: symbolic-${{ github.sha }}-part-13
           path: ${{ runner.temp }}/rank-13.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          key: isolated-${{ github.sha }}-part-14
+          key: symbolic-${{ github.sha }}-part-14
           path: ${{ runner.temp }}/rank-14.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          key: isolated-${{ github.sha }}-part-15
+          key: symbolic-${{ github.sha }}-part-15
           path: ${{ runner.temp }}/rank-15.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          key: isolated-${{ github.sha }}-part-16
+          key: symbolic-${{ github.sha }}-part-16
           path: ${{ runner.temp }}/rank-16.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          key: isolated-${{ github.sha }}-part-17
+          key: symbolic-${{ github.sha }}-part-17
           path: ${{ runner.temp }}/rank-17.tgz
           fail-on-cache-miss: true
       - name: Audit the exact prime-rank oracle
-        run: bash Research/prime_gaps_concatenation/kernel/isolated_rank_stage.sh audit 18
+        run: bash Research/prime_gaps_concatenation/kernel/symbolic_rank_stage.sh audit 18
       - uses: actions/cache/save@v4
         with:
-          key: isolated-${{ github.sha }}-final
+          key: symbolic-${{ github.sha }}-final
           path: ${{ runner.temp }}/rank-table.tgz
