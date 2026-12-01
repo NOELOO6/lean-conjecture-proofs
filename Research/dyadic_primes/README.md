@@ -1,6 +1,6 @@
 # Ramanujan primes in the reduced classes modulo 3 and 4
 
-For each of the four reduced classes $a$ modulo $q=3,4$, let $D_a(x)$ count the primes $p\equiv a\pmod q$ in $(x/2,x]$, and let $D(x)$ count all primes there. We prove $D_a(x)\ge\lfloor D(x)/3\rfloor$ for every nonnegative integer $x$. In particular, if $R_{3n}$ is the ordinary $3n$-th Ramanujan prime, every $x\ge R_{3n}$ contains at least $n$ primes of **each** class in the interval. This proves the four conjectures of Vladimir Shevelev and Peter J. C. Moses. [A185004](https://oeis.org/A185004) · [A185005](https://oeis.org/A185005) · [A185006](https://oeis.org/A185006) · [A185007](https://oeis.org/A185007)
+For each of the four reduced classes $a$ modulo $q=3,4$, let $D_a(x)$ count the primes $p\equiv a\pmod q$ in $(x/2,x]$, and let $D(x)$ count all primes there. We prove $D_a(x)\ge\lfloor D(x)/3\rfloor$ for every nonnegative integer $x$. In particular, if $R_{3n}$ is the ordinary $3n$-th Ramanujan prime, every $x\ge R_{3n}$ contains at least $n$ primes of **each** class in the interval. The registered statements attribute these bounds to Vladimir Shevelev and Peter J. C. Moses, and also credit Charles R. Greathouse IV for the first three. [A185004](https://oeis.org/A185004) · [A185005](https://oeis.org/A185005) · [A185006](https://oeis.org/A185006) · [A185007](https://oeis.org/A185007)
 
 An earlier proof by NOELOO6 used the explicit estimates of Bennett, Martin, O’Bryant and Rechnitzer. The proof below replaces that analytic input with finite integer comparisons and elementary estimates suited to a Lean kernel check. Joseph Abickel submitted reductions for two of the four registry entries. [Earlier proof](https://github.com/lefttosolve2/open-math-agents/pull/69149#issuecomment-7267476387) · [A185005 reduction](https://github.com/lefttosolve2/open-math-agents/pull/149205) · [A185007 reduction](https://github.com/lefttosolve2/open-math-agents/pull/130706)
 
@@ -34,3 +34,12 @@ For the lower bounds, enclose $512\log_2 i$ between successive integers by compa
 $$5000X\le (10^6 D_a(X)-500000B)\log X.$$
 
 Thus $B\le2D_a(X)$, and $D_a(X)\ge X/(200\log X)$ grows without bound. The ordinary and progression Ramanujan thresholds therefore exist. For $X<65536$, a sieve checks $D(X)\le3D_a(X)+2$ directly, adding a prime at $X=p$ and removing it at $X=2p$. This gives the asserted floor inequality for all $X$.
+
+## Lean verification
+
+Each file proves the full registered statement. The upstream checker accepted all four against their original statements. [Checker receipts](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46558501374)
+
+- [A185004](oeis-a185004.lean) covers primes congruent to 1 modulo 3.
+- [A185005](oeis-a185005.lean) covers primes congruent to 2 modulo 3.
+- [A185006](oeis-a185006.lean) covers primes congruent to 1 modulo 4.
+- [A185007](oeis-a185007.lean) covers primes congruent to 3 modulo 4.

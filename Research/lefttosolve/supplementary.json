@@ -117,34 +117,46 @@
   },
   {
     "id": "oeis-a185004",
-    "status": "Written proof",
-    "scope": "An explicit estimate for primes in the two reduced classes modulo three gives the progression Ramanujan-prime bound.",
+    "status": "Checked standalone proof",
+    "scope": "The full prime-threshold bound in the registered statement follows from an elementary dyadic interval estimate and finite certificates.",
     "discussions": [
       "https://github.com/lefttosolve2/open-math-agents/pull/69149#issuecomment-7267476387"
+    ],
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/3994c168d4565bc569a846101f5121219b1da69a/Research/dyadic_primes/oeis-a185004.lean"
     ]
   },
   {
     "id": "oeis-a185005",
-    "status": "Written proof",
-    "scope": "The common prime-counting argument covers both reduced classes modulo three and four.",
+    "status": "Checked standalone proof",
+    "scope": "The full prime-threshold bound in the registered statement follows from an elementary dyadic interval estimate and finite certificates.",
     "discussions": [
       "https://github.com/lefttosolve2/open-math-agents/pull/69498#issuecomment-7267476831"
+    ],
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/3994c168d4565bc569a846101f5121219b1da69a/Research/dyadic_primes/oeis-a185005.lean"
     ]
   },
   {
     "id": "oeis-a185006",
-    "status": "Written proof",
-    "scope": "The common prime-counting argument covers both reduced classes modulo three and four.",
+    "status": "Checked standalone proof",
+    "scope": "The full prime-threshold bound in the registered statement follows from an elementary dyadic interval estimate and finite certificates.",
     "discussions": [
       "https://github.com/lefttosolve2/open-math-agents/pull/69084#issuecomment-7267476815"
+    ],
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/3994c168d4565bc569a846101f5121219b1da69a/Research/dyadic_primes/oeis-a185006.lean"
     ]
   },
   {
     "id": "oeis-a185007",
-    "status": "Written proof",
-    "scope": "The common prime-counting argument covers both reduced classes modulo three and four.",
+    "status": "Checked standalone proof",
+    "scope": "The full prime-threshold bound in the registered statement follows from an elementary dyadic interval estimate and finite certificates.",
     "discussions": [
       "https://github.com/lefttosolve2/open-math-agents/pull/68644#issuecomment-7267477127"
+    ],
+    "publications": [
+      "https://github.com/NOELOO6/lean-conjecture-proofs/blob/3994c168d4565bc569a846101f5121219b1da69a/Research/dyadic_primes/oeis-a185007.lean"
     ]
   },
   {

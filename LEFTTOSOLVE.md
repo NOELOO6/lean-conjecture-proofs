@@ -1,5 +1,13 @@
 # LeftToSolve submissions and first-solve credit
 
+## 1 December
+
+The verified standalone proof of A180493 was filed in the registry. [Proof PR #164462](https://github.com/lefttosolve2/open-math-agents/pull/164462)
+
+The full registered statements of A185004, A185005, A185006, and A185007 have each passed the upstream checker. [Four standalone proofs](Research/dyadic_primes/README.md) · [Verification run](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46558501374)
+
+## 30 November
+
 The 30 November audit covers all 211 numbered entries. LeftToSolve credits 50 first solves to NOELOO6 and 74 to other solvers. Our standalone proofs are pending for 36 more entries. Another 4 have registered statements with a gap between the catalogue proof and the exact root claim, and 47 are awaiting registration. [All 211 entries](Research/lefttosolve/recognition.txt) · [Live solver profile](https://lefttosolve.com/a/NOELOO6)
 
 Standalone filings include Hanna’s digit conjecture and Zaman’s black-queen recurrence. A separate proof verifies the three properties in the proposed correction to A327035. [Hanna proof](https://github.com/lefttosolve2/open-math-agents/pull/137516) · [Queen proof](https://github.com/lefttosolve2/open-math-agents/pull/137428) · [Fibonacci correction and signed proof](https://github.com/lefttosolve2/open-math-agents/pull/126016#issuecomment-7269151634)

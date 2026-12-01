@@ -39,3 +39,5 @@ Lean independently verifies the same classification for **every prime below 64 b
 An elementary proof of the same infinite tail uses a finite certificate for primes in intervals modulo 60. [Proof and explicit constants](elementary.md) · [Certificate checker](verify_elementary.py)
 
 The upstream checker accepted the complete registered equivalence, including the elementary infinite-range argument, with `propext`, `Classical.choice`, and `Quot.sound`. The finite-step submission by ehsanmok followed the earlier reduction. [Canonical Lean proof](oeis-a180493.lean) · [Verifier receipt](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46545497594) · [Earlier finite step](https://github.com/lefttosolve2/open-math-agents/pull/144756)
+
+The full signed A180493 proof is filed in the registry. [Proof PR #164462](https://github.com/lefttosolve2/open-math-agents/pull/164462)

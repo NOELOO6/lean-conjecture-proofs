@@ -1,6 +1,6 @@
 # Lean conjecture proofs
 
-Lean-verified results for **225 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
+Lean-verified results for **229 problems** from the OEIS and MathOverflow. Each solution includes the mathematical explanation, the Lean source, and credits for prior work. Each row names the specific claim covered. [Browse the field summary](#mathematical-fields).
 
 LeftToSolve tracks first-solve credit and pull requests separately. The submission index links every numbered entry to its published result, registry status and available proof PR. [Submission index](LEFTTOSOLVE.md)
 
@@ -231,6 +231,10 @@ LeftToSolve tracks first-solve credit and pull requests separately. The submissi
 | #223 | MO477204 · An undefined Dirichlet coefficient at 361 | Number theory | Counterexample to the raw quotient | [Read solution](solutions/MO477204.md) |
 | #224 | A399232 · When an odd-modulus power sum is a product of consecutive integers | Number theory | Exact classification | [Read solution](solutions/A399232.md) |
 | #225 | A180493 · When the product of prime remainders divides the factorial | Number theory | Complete classification | [Read solution](Research/remainder_product/README.md) |
+| #226 | A185004 · Ramanujan primes congruent to 1 modulo 3 | Number theory | Full threshold bound | [Proof and certificates](Research/dyadic_primes/README.md) |
+| #227 | A185005 · Ramanujan primes congruent to 2 modulo 3 | Number theory | Full threshold bound | [Proof and certificates](Research/dyadic_primes/README.md) |
+| #228 | A185006 · Ramanujan primes congruent to 1 modulo 4 | Number theory | Full threshold bound | [Proof and certificates](Research/dyadic_primes/README.md) |
+| #229 | A185007 · Ramanujan primes congruent to 3 modulo 4 | Number theory | Full threshold bound | [Proof and certificates](Research/dyadic_primes/README.md) |
 
 ## Mathematical fields
 
@@ -238,7 +242,7 @@ Each problem has one primary field, chosen for the question it asks. Related ent
 
 | Mathematical field | Problems |
 | --- | ---: |
-| Number theory | 65 |
+| Number theory | 69 |
 | Enumerative combinatorics | 74 |
 | Graph theory | 17 |
 | Discrete geometry | 13 |

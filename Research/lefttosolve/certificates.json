@@ -1015,5 +1015,33 @@
       "statements/oeis-a401737.lean": "fef03840d0116dab992ab5cdb663ce9e8c10b1b3",
       "reductions/oeis-a401737.R1.lean": "8783c4a0a1104ce051b1083f5415fbc899959b40"
     }
+  },
+  {
+    "id": "oeis-a185004",
+    "parentBlob": "e8d33eea6fdf94e54113e4325283b66639c0a52a",
+    "proof": "https://github.com/NOELOO6/lean-conjecture-proofs/blob/3994c168d4565bc569a846101f5121219b1da69a/Research/dyadic_primes/oeis-a185004.lean",
+    "proofBlob": "d22fa2a3d316bb1eb3c90e965c26a5e4435e5d4d",
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46558501374"
+  },
+  {
+    "id": "oeis-a185005",
+    "parentBlob": "cbe1debef533032c0f32b7f05ac2ba9e19421cf3",
+    "proof": "https://github.com/NOELOO6/lean-conjecture-proofs/blob/3994c168d4565bc569a846101f5121219b1da69a/Research/dyadic_primes/oeis-a185005.lean",
+    "proofBlob": "571be7e2f80af080d2b73284f320b98415de696a",
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46558501374"
+  },
+  {
+    "id": "oeis-a185006",
+    "parentBlob": "f27feca6f97bf88be105b8cb788c4a5faebe90bc",
+    "proof": "https://github.com/NOELOO6/lean-conjecture-proofs/blob/3994c168d4565bc569a846101f5121219b1da69a/Research/dyadic_primes/oeis-a185006.lean",
+    "proofBlob": "3979b48463b99fe50eb4cecf029a03b243e31578",
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46558501374"
+  },
+  {
+    "id": "oeis-a185007",
+    "parentBlob": "77ae4c80a12ba3387002879c52036ec0ea3f98bb",
+    "proof": "https://github.com/NOELOO6/lean-conjecture-proofs/blob/3994c168d4565bc569a846101f5121219b1da69a/Research/dyadic_primes/oeis-a185007.lean",
+    "proofBlob": "3ebaff184e395c0e75a60d6739fd8d459da44323",
+    "check": "https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46558501374"
   }
 ]
