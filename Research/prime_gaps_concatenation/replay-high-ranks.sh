@@ -52,11 +52,25 @@ case "${1:-}" in
     cp "$released/source/"* "$kernel/"
     bash "$kernel/replay_published_lookups.sh" "$released"
     ;;
-  --interior-anchors)
+  --interior-anchors|--sparse-census)
     released="$proof_dir/counts/high-ranks/interior-anchors"
     cp "$released/source/"* "$kernel/"
     CENSUS_ANCHOR_TILES=0,128,512,1024,4096,8192 bash "$kernel/rank_anchor_stage.sh" 15 0 0
     (cd "$kernel" && sha256sum --quiet -c "$released/SHA256SUMS")
+    if [[ $1 == --sparse-census ]]; then
+      offset=${2:?supply the first published tile}; count=${3:?supply its tile count}
+      [[ $offset =~ ^[0-9]+$ && $count =~ ^[1-9][0-9]*$ ]]
+      published="$proof_dir/counts/high-ranks/sparse-census/$offset-$count"
+      mkdir -p "$RUNNER_TEMP/points" "$RUNNER_TEMP/anchors" "$RUNNER_TEMP/census"
+      cp "$published/upper-points.txt" "$RUNNER_TEMP/points/upper-points.txt"
+      cp "$RUNNER_TEMP/rank-anchors.tgz" "$RUNNER_TEMP/anchors/"
+      cp "$published/source/"* "$kernel/"
+      bash "$kernel/sparse_census_stage.sh" parts "$offset" "$count"
+      (cd "$kernel" && sha256sum --quiet -c "$published/intervals/SHA256SUMS")
+      cp "$RUNNER_TEMP/checked-census-$offset-$count.tgz" "$RUNNER_TEMP/census/"
+      bash "$kernel/sparse_census_stage.sh" join "$offset" "$count"
+      (cd "$kernel" && sha256sum --quiet -c "$published/SHA256SUMS")
+    fi
     ;;
   --cubic-leaves)
     released="$proof_dir/counts/high-ranks/cubic-leaves"
