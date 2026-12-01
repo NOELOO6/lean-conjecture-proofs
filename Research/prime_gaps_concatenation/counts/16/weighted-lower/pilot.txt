@@ -1,0 +1,7 @@
+nonzero suffix weights on primes 40/42 sum including constant 8
+root 99999 residue 10 agrees with original; rank residue 8
+nonzero arithmetic weights 62/62 terminals 33/33
+family 0 live rows 26/26 weighted terms 458/458
+family 1 live rows 3/3 weighted terms 14/14
+family 2 live rows 1/1 weighted terms 4/4
+nonzero distinct prime ranks 42 maximum 181; distinct grid keys 4 nonzero 4

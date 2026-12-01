@@ -1,0 +1,7 @@
+nonzero suffix weights on primes 5217942/5735428 sum including constant 10
+root 9999999999999999 residue 6 agrees with original; rank residue 10
+nonzero arithmetic weights 3921351/3921351 terminals 1141351/1141351
+family 0 live rows 0/0 weighted terms 0/0
+family 1 live rows 1800836/1800836 weighted terms 223446049/223446049
+family 2 live rows 979165/979165 weighted terms 57080588/57080588
+nonzero distinct prime ranks 18898440 maximum 99521945; distinct grid keys 56895658 nonzero 56895658
