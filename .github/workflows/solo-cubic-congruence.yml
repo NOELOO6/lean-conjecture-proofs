@@ -1,0 +1,28 @@
+name: Test structured candidates for Eldar and Ordowski’s cubic congruence
+on:
+  push:
+    branches: [research/solo-cubic-congruence]
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 29
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {digits: 20, ordinary: 2000, exceptional: 10000000, orders: 1200}
+          - {digits: 29, ordinary: 211, exceptional: 2000000, orders: 400}
+          - {digits: 38, ordinary: 83, exceptional: 1000000, orders: 250}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test simultaneous prime-power periods
+        run: |
+          python3 Research/cubic-power/search.py "1$(printf '%0*d' "${{ matrix.digits }}" 0)" "${{ matrix.ordinary }}" "${{ matrix.exceptional }}" "${{ matrix.orders }}" | tee cubic-results.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cubic-results-${{ matrix.digits }}
+          path: cubic-results.txt
