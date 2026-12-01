@@ -86,15 +86,16 @@ def write_trace(e, lookup, rough, shared, x, y, limit, primes, ph, root, nodes):
         return name
     P=64
     blobs=[];parts=[]
-    for start in range(0,len(nodes),P*32):
+    words_per_module=128 if e>=14 else 32
+    for start in range(0,len(nodes),P*words_per_module):
         entries=[]
-        for a in range(start,min(start+P*32,len(nodes)),P):
+        for a in range(start,min(start+P*words_per_module,len(nodes)),P):
             v=0
             for z in reversed(nodes[a:a+P]):v=(v<<224)|z
             entries.append((a//P,hex(v)))
-        name='pages'+str(start//(P*32))
+        name='pages'+str(start//(P*words_per_module))
         blobs.append((start//P,name))
-        parts.append(write('Data'+str(start//(P*32)),['DagCount'],[f'def {name} (j : ℕ) : ℕ := '+balanced_choices(entries,'j','0')],'data'))
+        parts.append(write('Data'+str(start//(P*words_per_module)),['DagCount'],[f'def {name} (j : ℕ) : ℕ := '+balanced_choices(entries,'j','0')],'data'))
     page=balanced_choices([(a,f'{v} j') for a,v in blobs],'j','0')
     source=lookup+'Cert'+str(e) if lookup=='Word' else 'R'+str(e)
     table_mod=f'{lookup}{e}Table'

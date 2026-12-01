@@ -52,6 +52,7 @@ struct QueryList {std::vector<U32> xs,answers;};
 constexpr U32 terminal=std::numeric_limits<U32>::max();
 class Trace {
     U32 rank_limit;
+    U32 wheel_cut, max_nodes;
     RankBits pi;
     std::vector<U32> ps,caps;
     std::vector<QueryList> requests;
@@ -64,9 +65,10 @@ class Trace {
         U32 p=ps[i];
         if(x<=p||easy(x,p)||p==13||(p==17&&caps[i]>=510510))return terminal;
         if(x<=caps[i]){requests[i].xs.push_back(x);return terminal;}
+        if(p<=wheel_cut)return terminal;
         Key key{x,i};auto hit=seen.find(key);if(hit!=seen.end())return hit->second;
         auto left=visit(x,i-1);auto right=visit(x/p,i-1);
-        if(nodes.size()>=terminal)throw std::overflow_error("too many rows");
+        if(nodes.size()>=max_nodes)throw std::overflow_error("trace exceeds configured row budget");
         U32 id=nodes.size();
         nodes.push_back({x,i,left,right});seen.emplace(key,id);return id;
     }
@@ -92,6 +94,14 @@ class Trace {
             for(auto x:q.xs)q.answers.push_back(sieve.count(x));
         }
     }
+    U64 fixed_wheel(U64 x,U32 i)const{
+        U32 p=ps[i];
+        if(p<=17){
+            const auto& w=wheels[p==17];U32 period=w.size()-1;
+            return x/period*w.back()+w[x%period];
+        }
+        return fixed_wheel(x,i-1)-fixed_wheel(x/p,i-1);
+    }
     U64 value(U64 x,U32 i,U32 ref)const{
         if(ref!=terminal)return values[ref];
         U32 p=ps[i];
@@ -99,12 +109,13 @@ class Trace {
         if(x<=p)return 1;
         if(easy(x,p))return pi.count(x)+1-(i+1);
         if(p==13||p==17){const auto& w=wheels[p==17];U32 period=w.size()-1;return x/period*w.back()+w[x%period];}
+        if(p<=wheel_cut&&x>caps[i])return fixed_wheel(x,i);
         const auto& q=requests[i];auto iter=std::lower_bound(q.xs.begin(),q.xs.end(),x);
         if(iter==q.xs.end()||*iter!=x)throw std::logic_error("missing numeric leaf");
         return q.answers[iter-q.xs.begin()];
     }
 public:
-    Trace(U32 bound,U32 y,std::istream& levels):rank_limit(bound),pi(bound){
+    Trace(U32 bound,U32 y,std::istream& levels,U32 cut,U32 budget):rank_limit(bound),wheel_cut(cut),max_nodes(budget),pi(bound){
         if(y>bound)throw std::invalid_argument("rank too short");
         pi.clear(1);
         for(U32 p=2;p<=bound/p;++p)if(pi.test(p))
@@ -140,8 +151,8 @@ public:
     }
 };
 int main(int argc,char** argv){
-    if(argc!=6)return 2;
+    if(argc<6||argc>8)return 2;
     std::ifstream levels(argv[4]);if(!levels)throw std::runtime_error("cannot read limits");
-    Trace trace(std::stoul(argv[3]),std::stoul(argv[2]),levels);
+    Trace trace(std::stoul(argv[3]),std::stoul(argv[2]),levels,argc>=7?std::stoul(argv[6]):13,argc==8?std::stoul(argv[7]):terminal);
     trace.write(std::stoull(argv[1]),argv[5]);
 }
