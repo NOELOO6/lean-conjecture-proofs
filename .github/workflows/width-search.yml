@@ -2,6 +2,7 @@ name: Search finite separator bounds for smaller independent certificates
 on:
   push:
     branches: [research/firooz-width-search]
+    paths: [Research/prime_gaps_concatenation/kernel/width_search.cpp, Research/prime_gaps_concatenation/kernel/test_width_search.py]
 permissions:
   contents: read
 jobs:
