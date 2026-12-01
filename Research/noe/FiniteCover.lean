@@ -55,7 +55,9 @@ theorem cover_sound {tab : List Px} (trusted : ∀ r ∈ tab, r.sound)
       have hpc := Nat.monotone_primeCounting small
       have a := trusted _ mz; have b := trusted _ mzh; have c := trusted _ mh
       change s.z.p = _ at a; change s.zh.p = _ at b; change s.h.p = _ at c
-      rw [zh] at b; unfold halfCount; omega
+      rw [zh] at b; apply le_trans _ h; unfold halfCount
+      rw [a,b,c] at need
+      exact (Nat.add_le_add_left (Nat.div_le_div_right (c:=7) hpc) _).trans need
     · exact future x (by omega) cap
 
 structure PiSpan where
@@ -77,6 +79,8 @@ theorem piBase_sound {tab : List Px} (trusted : ∀ r ∈ tab, r.sound)
     obtain ⟨mem,he,bound⟩ := of_decide_eq_true step
     by_cases small : x ≤ s.h.x
     · have hp := Nat.monotone_primeCounting small
-      have a := trusted _ mem; change s.h.p = _ at a; omega
+      have a := trusted _ mem; change s.h.p = _ at a
+      rw [a] at bound
+      exact ((Nat.mul_le_mul_right (21*694) hp).trans bound).trans (Nat.mul_le_mul_left 1180 (he ▸ hl))
     · exact ih rest (by omega)
 end NoeDyadic.FiniteCheck

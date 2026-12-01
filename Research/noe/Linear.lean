@@ -55,7 +55,7 @@ theorem term_lower (w : Term) (hw : WellScaled w) {X : ℕ} (hX : 1048576≤X) :
   have he := factLog_error ht
   rw [Nat.floor_div_natCast,Nat.floor_natCast] at he
   have logr := Real.log_le_log (show 0<(X:ℝ)/w.scale+1 by positivity)
-    (add_le_add_right (div_le_self hx.le one) 1)
+    (show (X:ℝ)/w.scale+1 ≤ X+1 by linarith only [div_le_self hx.le one])
   have e := he.trans ((add_le_add_right logr 1).trans (log_cost hxr))
   have ev := mul_le_mul_of_nonneg_left e (abs_nonneg (w.weight:ℝ))
   rw [← abs_mul,mul_sub] at ev
