@@ -5,46 +5,27 @@ on:
 permissions:
   contents: read
 jobs:
-  search:
-    runs-on: ubuntu-latest
-    timeout-minutes: 29
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {digits: 24, ordinary: 1100, exceptional: 1000000, orders: 250}
-          - {digits: 36, ordinary: 151, exceptional: 200000, orders: 100}
-          - {digits: 60, ordinary: 53, exceptional: 200000, orders: 100}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Test simultaneous prime-power periods
-        run: |
-          python3 Research/cubic-power/search.py "1$(printf '%0*d' "${{ matrix.digits }}" 0)" "${{ matrix.ordinary }}" "${{ matrix.exceptional }}" "${{ matrix.orders }}" | tee cubic-results.txt
-      - uses: actions/upload-artifact@v4
-        with:
-          name: cubic-results-${{ matrix.digits }}
-          path: cubic-results.txt
-  factors:
+  table:
     runs-on: ubuntu-latest
     timeout-minutes: 18
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {prime: 100000000, ord: 1000000, third: 400}
-          - {prime: 20000000, ord: 50000, third: 10000}
-          - {prime: 200000000, ord: 2000, third: 50000}
+        mode: [pred, exponent]
+        shard: [0, 1]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: |
+      - name: Fetch Purdue's factor table
+        run: curl -fsSL --retry 2 https://homes.cerias.purdue.edu/~ssw/cun/pmain1126a.txt -o /tmp/cunningham.txt
+      - name: Search both registered period conditions
+        run: |
           set -o pipefail
-          c++ -O3 Research/cubic-power/factors.cpp -o /tmp/cubic-factors
-          /tmp/cubic-factors ${{ matrix.prime }} ${{ matrix.ord }} ${{ matrix.third }} | tee factor-results.txt
+          limit=60000
+          if [ "${{ matrix.mode }}" = pred ]; then limit=1500000; fi
+          python3 Research/cubic-power/table.py /tmp/cunningham.txt "$limit" "${{ matrix.mode }}" "${{ matrix.shard }}" 2 | tee table-results.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: factor-results-${{ matrix.prime }}
-          path: factor-results.txt
+          name: table-${{ matrix.mode }}-${{ matrix.shard }}
+          path: table-results.txt
