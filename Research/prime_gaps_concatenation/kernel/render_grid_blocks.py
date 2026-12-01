@@ -4,7 +4,7 @@ import struct
 from render_ranges import paired
 from render_dag import balanced_choices
 
-def blocks(w,source,name,backup,pilot=False,prior=None):
+def blocks(w,source,name,backup,pilot=False,prior=None,family_origin=None,selected=None,tests_per_module=128):
     w=Path(w)
     w.mkdir(exist_ok=True)
     stream=Path(source).open('rb')
@@ -14,7 +14,7 @@ def blocks(w,source,name,backup,pilot=False,prior=None):
     ps=nums(levels);m=levels-1
     assert width%16==0 and ps[0]==5
     span=width//8*30; groups={}
-    opening=('open '+prior[0]+'\n') if prior else ''
+    opening=('open '+(family_origin or prior[0])+'\n') if prior else ''
     def write(tail,deps,ls,phase):
         mod=name+tail
         groups.setdefault(phase,[]).append(mod)
@@ -37,7 +37,7 @@ def blocks(w,source,name,backup,pilot=False,prior=None):
     if prior:
         prior_name,skip=prior
         assert 1<skip<tiles
-        family=prior_name+'Family'
+        family=(family_origin or prior_name)+'Family'
     else:
         skip=0
         frozen=[]; selectors=[]
@@ -72,15 +72,19 @@ def blocks(w,source,name,backup,pilot=False,prior=None):
         family=write('Family',family_parts,ls,'family-end')
     offset_before=0;last=0
     all_blocks=[(0,skip,f'{prior_name}.b0_{skip}',prior_name+'Table')] if prior else []
-    tests_per_module=128
     for j in range(tiles):
         lo=j*span;hi=lo+span;start=j*width
+        if j<skip or (selected is not None and j not in selected):
+            stream.seek((width//8)*num_planes+levels*4,1)
+            if j>=skip:all_blocks.append((j,j+1,'tile'+str(j),name+'Tile'+str(j)))
+            continue
+        if j:
+            pos=stream.tell()
+            stream.seek(pos-levels*4)
+            offset_before=sum(v<<(32*i) for i,v in enumerate(nums(levels)))
         cols=[hex(int.from_bytes(stream.read(width//8),'little')) for _ in range(num_planes)]
         after=nums(levels)
         last=sum(v<<(32*i) for i,v in enumerate(after))
-        if j<skip:
-            offset_before=last
-            continue
         mask=f'bits{j}';enter=f'start{j}';leave=f'end{j}';test=f'test{j}'
         data=write('Data'+str(j),[family],[
             f'def {mask} (i : ℕ) := greaterPlanes ['+','.join(cols)+'] i 0',

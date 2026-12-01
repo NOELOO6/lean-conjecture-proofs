@@ -1,0 +1,514 @@
+name: Extend the certified partial sieve through 1006141440
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/billion-sieve-grid.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  extremes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-13-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-a3156134cb194cd412034116bf16550719ba8358-final
+          path: ${{ runner.temp }}/grid-certified.tgz
+          fail-on-cache-miss: true
+      - name: Check the first and last new tiles against the verified prime family
+        run: bash Research/prime_gaps_concatenation/kernel/billion_grid_stage.sh prepare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-header
+          path: ${{ runner.temp }}/grid-packets/header.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-0
+          path: ${{ runner.temp }}/grid-packets/packet-0.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-1
+          path: ${{ runner.temp }}/grid-packets/packet-1.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-2
+          path: ${{ runner.temp }}/grid-packets/packet-2.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-3
+          path: ${{ runner.temp }}/grid-packets/packet-3.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-4
+          path: ${{ runner.temp }}/grid-packets/packet-4.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-5
+          path: ${{ runner.temp }}/grid-packets/packet-5.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-6
+          path: ${{ runner.temp }}/grid-packets/packet-6.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-7
+          path: ${{ runner.temp }}/grid-packets/packet-7.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-8
+          path: ${{ runner.temp }}/grid-packets/packet-8.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-9
+          path: ${{ runner.temp }}/grid-packets/packet-9.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-10
+          path: ${{ runner.temp }}/grid-packets/packet-10.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-11
+          path: ${{ runner.temp }}/grid-packets/packet-11.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-12
+          path: ${{ runner.temp }}/grid-packets/packet-12.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-13
+          path: ${{ runner.temp }}/grid-packets/packet-13.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-14
+          path: ${{ runner.temp }}/grid-packets/packet-14.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-15
+          path: ${{ runner.temp }}/grid-packets/packet-15.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-16
+          path: ${{ runner.temp }}/grid-packets/packet-16.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-17
+          path: ${{ runner.temp }}/grid-packets/packet-17.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-18
+          path: ${{ runner.temp }}/grid-packets/packet-18.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-19
+          path: ${{ runner.temp }}/grid-packets/packet-19.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-20
+          path: ${{ runner.temp }}/grid-packets/packet-20.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-21
+          path: ${{ runner.temp }}/grid-packets/packet-21.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-22
+          path: ${{ runner.temp }}/grid-packets/packet-22.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-23
+          path: ${{ runner.temp }}/grid-packets/packet-23.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-24
+          path: ${{ runner.temp }}/grid-packets/packet-24.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-25
+          path: ${{ runner.temp }}/grid-packets/packet-25.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-26
+          path: ${{ runner.temp }}/grid-packets/packet-26.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-27
+          path: ${{ runner.temp }}/grid-packets/packet-27.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-28
+          path: ${{ runner.temp }}/grid-packets/packet-28.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-29
+          path: ${{ runner.temp }}/grid-packets/packet-29.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-30
+          path: ${{ runner.temp }}/grid-packets/packet-30.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-31
+          path: ${{ runner.temp }}/grid-packets/packet-31.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-32
+          path: ${{ runner.temp }}/grid-packets/packet-32.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-33
+          path: ${{ runner.temp }}/grid-packets/packet-33.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-34
+          path: ${{ runner.temp }}/grid-packets/packet-34.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-35
+          path: ${{ runner.temp }}/grid-packets/packet-35.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-36
+          path: ${{ runner.temp }}/grid-packets/packet-36.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-37
+          path: ${{ runner.temp }}/grid-packets/packet-37.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-38
+          path: ${{ runner.temp }}/grid-packets/packet-38.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-39
+          path: ${{ runner.temp }}/grid-packets/packet-39.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-40
+          path: ${{ runner.temp }}/grid-packets/packet-40.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-41
+          path: ${{ runner.temp }}/grid-packets/packet-41.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-42
+          path: ${{ runner.temp }}/grid-packets/packet-42.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-43
+          path: ${{ runner.temp }}/grid-packets/packet-43.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-44
+          path: ${{ runner.temp }}/grid-packets/packet-44.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-45
+          path: ${{ runner.temp }}/grid-packets/packet-45.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-46
+          path: ${{ runner.temp }}/grid-packets/packet-46.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-47
+          path: ${{ runner.temp }}/grid-packets/packet-47.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-48
+          path: ${{ runner.temp }}/grid-packets/packet-48.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-49
+          path: ${{ runner.temp }}/grid-packets/packet-49.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-50
+          path: ${{ runner.temp }}/grid-packets/packet-50.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-51
+          path: ${{ runner.temp }}/grid-packets/packet-51.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-52
+          path: ${{ runner.temp }}/grid-packets/packet-52.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-53
+          path: ${{ runner.temp }}/grid-packets/packet-53.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-54
+          path: ${{ runner.temp }}/grid-packets/packet-54.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-55
+          path: ${{ runner.temp }}/grid-packets/packet-55.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-56
+          path: ${{ runner.temp }}/grid-packets/packet-56.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-57
+          path: ${{ runner.temp }}/grid-packets/packet-57.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-58
+          path: ${{ runner.temp }}/grid-packets/packet-58.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-59
+          path: ${{ runner.temp }}/grid-packets/packet-59.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-60
+          path: ${{ runner.temp }}/grid-packets/packet-60.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-61
+          path: ${{ runner.temp }}/grid-packets/packet-61.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-62
+          path: ${{ runner.temp }}/grid-packets/packet-62.bin
+          retention-days: 7
+          compression-level: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-input-63
+          path: ${{ runner.temp }}/grid-packets/packet-63.bin
+          retention-days: 7
+          compression-level: 1
+  tiles:
+    needs: extremes
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-13-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-a3156134cb194cd412034116bf16550719ba8358-final
+          path: ${{ runner.temp }}/grid-certified.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: billion-input-${{ matrix.part }}
+          path: ${{ runner.temp }}
+      - name: Check the assigned tiles and all cumulative survivor counts
+        run: bash Research/prime_gaps_concatenation/kernel/billion_grid_stage.sh shard ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-checked-${{ matrix.part }}
+          path: ${{ runner.temp }}/checked-${{ matrix.part }}.tgz
+          retention-days: 7
+          compression-level: 1
+  audit:
+    needs: tiles
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-13-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-a3156134cb194cd412034116bf16550719ba8358-final
+          path: ${{ runner.temp }}/grid-certified.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: billion-header
+          path: ${{ runner.temp }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-grid-through-201523200
+          run-id: 46654279394
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/grid200
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: billion-checked-*
+          path: ${{ runner.temp }}/all
+      - name: Audit the continuous sieve from zero through 1006141440
+        run: bash Research/prime_gaps_concatenation/kernel/billion_grid_stage.sh audit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: billion-verified-joins
+          path: ${{ runner.temp }}/billion-joins.tgz
+          retention-days: 7
+          compression-level: 1
