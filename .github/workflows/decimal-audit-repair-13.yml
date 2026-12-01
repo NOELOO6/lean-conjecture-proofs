@@ -1,0 +1,96 @@
+name: Certify the full prime count at ten to the power 13 from the complete checked sieve
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/decimal-audit-repair-13.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-base
+          path: ${{ runner.temp }}/linked-base.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-0
+          path: ${{ runner.temp }}/linked-0-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-1
+          path: ${{ runner.temp }}/linked-1-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-2
+          path: ${{ runner.temp }}/linked-2-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-3
+          path: ${{ runner.temp }}/linked-3-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-4
+          path: ${{ runner.temp }}/linked-4-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-5
+          path: ${{ runner.temp }}/linked-5-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-6
+          path: ${{ runner.temp }}/linked-6-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-7
+          path: ${{ runner.temp }}/linked-7-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-8
+          path: ${{ runner.temp }}/linked-8-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-9
+          path: ${{ runner.temp }}/linked-9-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-10
+          path: ${{ runner.temp }}/linked-10-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert13-346d0c3de46b7812751939f8cc78099867bf2e19-part-11
+          path: ${{ runner.temp }}/linked-11-checked.tgz
+          fail-on-cache-miss: true
+      - name: Check the original rank oracle, verified partial sieve, and complete correction together
+        run: bash Research/prime_gaps_concatenation/kernel/repair_decimal_stage.sh 13 12
+      - uses: actions/upload-artifact@v4
+        with:
+          name: independently-verified-decimal-13
+          path: ${{ runner.temp }}/complete-decimal-13.tgz
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
