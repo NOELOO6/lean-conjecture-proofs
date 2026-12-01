@@ -1,0 +1,28 @@
+name: Check dyadic prime-balance lemmas
+on:
+  push:
+    branches: [research/solo-dyadic-primes]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Data.Nat.Choose.Bounds Mathlib.NumberTheory.Chebyshev Mathlib.Tactic.GCongr Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity
+      - name: Check Lean files
+        run: |
+          export LEAN_NUM_THREADS=1
+          export LEAN_PATH="$PWD/Research/dyadic_primes:$(lake env printenv LEAN_PATH)"
+          failed=0
+          lake env bash -c 'export LEAN_PATH="$PWD/Research/dyadic_primes:$LEAN_PATH"; lean -j1 --root=Research/dyadic_primes -o Research/dyadic_primes/SharpPsi.olean Research/dyadic_primes/SharpPsi.lean' || failed=1
+          exit "$failed"
