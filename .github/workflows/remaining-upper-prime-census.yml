@@ -1,0 +1,205 @@
+name: Certify all remaining upper prime-count intervals below ten quadrillion
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/remaining-upper-prime-census.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 290
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Tactic.IntervalCases Mathlib.Algebra.BigOperators.Group.List.Lemmas Mathlib.Data.Nat.Count Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: sparse13-24aa391cd95e62cb293cc1b6c00b9f76b0672169-inputs
+          path: ${{ runner.temp }}/sieve-inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: high-4b064ad949c48eb045d2157af3e431dc4156a177-inputs-15
+          path: ${{ runner.temp }}/high-inputs-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-a3156134cb194cd412034116bf16550719ba8358-final
+          path: ${{ runner.temp }}/grid-certified.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: fast-terms-3f3a030bedd07d49882ad2a2e7eae051f2ca1b44-15
+          path: ${{ runner.temp }}/fast-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: ten-quadrillion-sparse-rank-hints
+          path: ${{ runner.temp }}/points
+          run-id: 46683205633
+          github-token: ${{ github.token }}
+      - name: Check both endpoints, every listed prime, and the complete upper loss
+        run: bash Research/prime_gaps_concatenation/kernel/single_census_stage.sh 12288 16384
+      - uses: actions/upload-artifact@v4
+        with:
+          name: certified-positive-sieve-band-12288-4096
+          path: ${{ runner.temp }}/positive-total-12288-4096.tgz
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: certified-census-interfaces-12288-4096
+          path: ${{ runner.temp }}/positive-interfaces-12288-4096.tgz
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+  bands:
+    needs: gate
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - { first: 16384, end: 20480, count: 4096 }
+          - { first: 20480, end: 24576, count: 4096 }
+          - { first: 24576, end: 28672, count: 4096 }
+          - { first: 28672, end: 32768, count: 4096 }
+          - { first: 32768, end: 36864, count: 4096 }
+          - { first: 36864, end: 40960, count: 4096 }
+          - { first: 40960, end: 45056, count: 4096 }
+          - { first: 45056, end: 49152, count: 4096 }
+          - { first: 49152, end: 53248, count: 4096 }
+          - { first: 53248, end: 57344, count: 4096 }
+          - { first: 57344, end: 61440, count: 4096 }
+          - { first: 61440, end: 65536, count: 4096 }
+          - { first: 65536, end: 69632, count: 4096 }
+          - { first: 69632, end: 73728, count: 4096 }
+          - { first: 73728, end: 77824, count: 4096 }
+          - { first: 77824, end: 81920, count: 4096 }
+          - { first: 81920, end: 86016, count: 4096 }
+          - { first: 86016, end: 90112, count: 4096 }
+          - { first: 90112, end: 94208, count: 4096 }
+          - { first: 94208, end: 98304, count: 4096 }
+          - { first: 98304, end: 102400, count: 4096 }
+          - { first: 102400, end: 106496, count: 4096 }
+          - { first: 106496, end: 110592, count: 4096 }
+          - { first: 110592, end: 114688, count: 4096 }
+          - { first: 114688, end: 118784, count: 4096 }
+          - { first: 118784, end: 122880, count: 4096 }
+          - { first: 122880, end: 126976, count: 4096 }
+          - { first: 126976, end: 131072, count: 4096 }
+          - { first: 131072, end: 135168, count: 4096 }
+          - { first: 135168, end: 139264, count: 4096 }
+          - { first: 139264, end: 143360, count: 4096 }
+          - { first: 143360, end: 147456, count: 4096 }
+          - { first: 147456, end: 151552, count: 4096 }
+          - { first: 151552, end: 155648, count: 4096 }
+          - { first: 155648, end: 159744, count: 4096 }
+          - { first: 159744, end: 163840, count: 4096 }
+          - { first: 163840, end: 167936, count: 4096 }
+          - { first: 167936, end: 172032, count: 4096 }
+          - { first: 172032, end: 176128, count: 4096 }
+          - { first: 176128, end: 180224, count: 4096 }
+          - { first: 180224, end: 184320, count: 4096 }
+          - { first: 184320, end: 188416, count: 4096 }
+          - { first: 188416, end: 192512, count: 4096 }
+          - { first: 192512, end: 196608, count: 4096 }
+          - { first: 196608, end: 200704, count: 4096 }
+          - { first: 200704, end: 204800, count: 4096 }
+          - { first: 204800, end: 208896, count: 4096 }
+          - { first: 208896, end: 212992, count: 4096 }
+          - { first: 212992, end: 217088, count: 4096 }
+          - { first: 217088, end: 221184, count: 4096 }
+          - { first: 221184, end: 225280, count: 4096 }
+          - { first: 225280, end: 229376, count: 4096 }
+          - { first: 229376, end: 233472, count: 4096 }
+          - { first: 233472, end: 237568, count: 4096 }
+          - { first: 237568, end: 241664, count: 4096 }
+          - { first: 241664, end: 245760, count: 4096 }
+          - { first: 245760, end: 249856, count: 4096 }
+          - { first: 249856, end: 253952, count: 4096 }
+          - { first: 253952, end: 258048, count: 4096 }
+          - { first: 258048, end: 262144, count: 4096 }
+          - { first: 262144, end: 266240, count: 4096 }
+          - { first: 266240, end: 270336, count: 4096 }
+          - { first: 270336, end: 274432, count: 4096 }
+          - { first: 274432, end: 278528, count: 4096 }
+          - { first: 278528, end: 282624, count: 4096 }
+          - { first: 282624, end: 283295, count: 671 }
+    runs-on: ubuntu-latest
+    timeout-minutes: 290
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Tactic.IntervalCases Mathlib.Algebra.BigOperators.Group.List.Lemmas Mathlib.Data.Nat.Count Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: sparse13-24aa391cd95e62cb293cc1b6c00b9f76b0672169-inputs
+          path: ${{ runner.temp }}/sieve-inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: high-4b064ad949c48eb045d2157af3e431dc4156a177-inputs-15
+          path: ${{ runner.temp }}/high-inputs-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-a3156134cb194cd412034116bf16550719ba8358-final
+          path: ${{ runner.temp }}/grid-certified.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: fast-terms-3f3a030bedd07d49882ad2a2e7eae051f2ca1b44-15
+          path: ${{ runner.temp }}/fast-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: ten-quadrillion-sparse-rank-hints
+          path: ${{ runner.temp }}/points
+          run-id: 46683205633
+          github-token: ${{ github.token }}
+      - name: Check both endpoints, every listed prime, and the complete upper loss
+        run: bash Research/prime_gaps_concatenation/kernel/single_census_stage.sh ${{ matrix.first }} ${{ matrix.end }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: certified-positive-sieve-band-${{ matrix.first }}-${{ matrix.count }}
+          path: ${{ runner.temp }}/positive-total-${{ matrix.first }}-${{ matrix.count }}.tgz
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: certified-census-interfaces-${{ matrix.first }}-${{ matrix.count }}
+          path: ${{ runner.temp }}/positive-interfaces-${{ matrix.first }}-${{ matrix.count }}.tgz
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0

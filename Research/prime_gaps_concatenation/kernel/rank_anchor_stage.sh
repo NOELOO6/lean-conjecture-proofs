@@ -20,7 +20,7 @@ g++ -std=c++20 -O3 -Wall -Wextra linked_trace.cpp -o linked-trace
 check RankAnchor
 python3 render_anchors.py "$e" ./linked-trace
 root="CoveredRanks$e"
-if [[ -n ${CENSUS_ANCHOR_TILES:-} ]]; then root="PrimeCensusAnchors$e"; fi
+if [[ -n ${CENSUS_ANCHOR_TILES:-} ]]; then root="${CENSUS_ANCHOR_NAME:-PrimeCensusAnchors$e}"; fi
 for phase in data table checks join0 join1 result; do
   if [[ -s "$root-$phase.txt" ]]; then parallel "$root-$phase.txt"; fi
 done

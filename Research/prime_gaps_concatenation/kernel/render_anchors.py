@@ -33,7 +33,7 @@ def make(w,e,binary,upper_count=0):
         targets=[lo+span*t-1 for t in slices]
         assert targets[-1]<hi
         labels=['tile'+str(t) for t in slices]
-        pre=f'PrimeCensusAnchors{e}'
+        pre=os.environ.get('CENSUS_ANCHOR_NAME') or f'PrimeCensusAnchors{e}'
     roots=[isqrt(x) for x in targets]
     prev=[ps[bisect_right(ps,r)-1] for r in roots]
     (w/'anchor.queries').write_text(''.join(f'{x} {p}\n' for x,p in zip(targets,prev)))
