@@ -40,3 +40,16 @@ middle_inputs 14
 load_sources d3bdf28fab126cb2842af190631d5fa1c89c7a43
 bash "$kernel/rank_anchor_stage.sh" 15 0 0
 (cd "$kernel" && sha256sum --quiet -c "$proof_dir/counts/high-ranks/anchors/SHA256SUMS")
+case "${1:-}" in
+  --eight-losses)
+    released="$proof_dir/counts/high-ranks/eight-losses"
+    cp "$released/source/"* "$kernel/"
+    bash "$kernel/high_loss_rank_stage.sh" 15 8
+    (cd "$kernel" && sha256sum --quiet -c "$released/SHA256SUMS")
+    ;;
+  --ledger-lookups)
+    released="$proof_dir/counts/high-ranks/ledger-lookups"
+    cp "$released/source/"* "$kernel/"
+    bash "$kernel/replay_published_lookups.sh" "$released"
+    ;;
+esac
