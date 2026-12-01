@@ -1,4 +1,4 @@
-name: Certify the checked prime-sieve panels and exact ranks through fifty million
+name: Verify the complete least-factor grid and ranks through 50380800
 on:
   push:
     branches: [research/firooz-middle-endpoints]

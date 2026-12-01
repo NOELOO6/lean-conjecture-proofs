@@ -21,7 +21,7 @@ case "$op" in
   serial "$name-family-end.txt"
   for j in 0 "$end"; do
     check "${name}Data$j"
-    rg "^${name}Tile${j}At" "$name-checks.txt" > groups.txt
+    grep -E "^${name}Tile${j}At" "$name-checks.txt" > groups.txt
     parallel groups.txt
     check "${name}Tile$j"
   done
@@ -32,13 +32,13 @@ case "$op" in
   for ((j=shard;j<tiles;j+=parts)); do
     if [[ -s "${name}Tile$j.olean" ]]; then continue; fi
     check "${name}Data$j"
-    rg "^${name}Tile${j}At" "$name-checks.txt" > groups.txt
+    grep -E "^${name}Tile${j}At" "$name-checks.txt" > groups.txt
     parallel groups.txt
     check "${name}Tile$j"
   done
   for ((j=shard;j<tiles;j+=parts)); do
     echo "${name}Data$j.olean";echo "${name}Tile$j.olean"
-    rg "^${name}Tile${j}At" "$name-checks.txt" | sed 's/$/.olean/'
+    grep -E "^${name}Tile${j}At" "$name-checks.txt" | sed 's/$/.olean/'
   done > checked.txt
   tar czf "$RUNNER_TEMP/grid-${shard}.tgz" -T checked.txt
   ;;
