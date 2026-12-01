@@ -1,0 +1,1510 @@
+{
+ "252e11a8934f7c19337c82279dfa3d6c0826c9d1": {
+  "AssembleCount.lean": [
+   "source/AssembleCount.lean",
+   "431ab8466b09f1930164cd0b9bd5e0017ef18839"
+  ],
+  "Bands.lean": [
+   "source/Bands.lean",
+   "dcdcb9a4ce022b558c3f96a91a6e6a03bcc0b304"
+  ],
+  "BigBuffers.lean": [
+   "source/BigBuffers.lean",
+   "21929228d167c73ba6a8ecd0e0098ccec6420bed"
+  ],
+  "Boundary.lean": [
+   "source/Boundary.lean",
+   "07b14e0a7cb01e566db686a7cd1fd5073ae3865e"
+  ],
+  "ByteStages.lean": [
+   "source/ByteStages.lean",
+   "e103339aad1b539850a28b9666bc94173e97ad65"
+  ],
+  "CacheLoss.lean": [
+   "source/CacheLoss.lean",
+   "57e07b10c8fd787dc29d1ef6afe8fb5ffb2158f6"
+  ],
+  "Cached.lean": [
+   "source/Cached.lean",
+   "2607bd2627366576190266bb6ee49ac6d13ea404"
+  ],
+  "CheckedLeaves.lean": [
+   "source/CheckedLeaves.lean",
+   "65a9cfdec4b0e9a6c08cbaa6a09f0692b954e27d"
+  ],
+  "ClippedSweep.lean": [
+   "source/ClippedSweep.lean",
+   "6443519c9bedcb7bbbff1dd1bbf1ed7569e5c3c0"
+  ],
+  "ClusterHint.lean": [
+   "source/ClusterHint.lean",
+   "b2296fa5683375aebb6aa4644ed9b2096bd0e21b"
+  ],
+  "ClusteredSlices.lean": [
+   "source/ClusteredSlices.lean",
+   "e1c49dcdbfc712623bbd25a4323c67b8fa44d136"
+  ],
+  "CompactRanks.lean": [
+   "source/CompactRanks.lean",
+   "8ac0b643bc77128773b27c0f1cdacb915e4ad255"
+  ],
+  "CrossPairs.lean": [
+   "source/CrossPairs.lean",
+   "3102f47a78e3b7a88dc6f39f460338fa123b0d22"
+  ],
+  "DagCount.lean": [
+   "source/DagCount.lean",
+   "ea1f7f9ce9f5179f26d7d6a8c57b8608b46d2b7c"
+  ],
+  "DagPackets.lean": [
+   "source/DagPackets.lean",
+   "421c84d130fc2576df919de37e2837720a664a20"
+  ],
+  "DecadeTable.lean": [
+   "source/DecadeTable.lean",
+   "dcfc311b5b372f2f3bafba9a82cd66d47378fd62"
+  ],
+  "DensePrimeRanks.lean": [
+   "source/DensePrimeRanks.lean",
+   "cce40533f323b459571e9ddc65b804bb78eb3483"
+  ],
+  "FactorBits.lean": [
+   "source/FactorBits.lean",
+   "3d52e5b371ea67b021f93266446832ef6c9a5055"
+  ],
+  "FactorOracle.lean": [
+   "source/FactorOracle.lean",
+   "2865a9e8ab62dd97c0a3b5f769d03628714a37b0"
+  ],
+  "FastLevels.lean": [
+   "source/FastLevels.lean",
+   "9f9d3f6d7ae313dac0a3bd837bcdba1f0dff4b16"
+  ],
+  "FastPop.lean": [
+   "source/FastPop.lean",
+   "2797b3ee4b0f64ccf058dbc58351c125fc6d05a6"
+  ],
+  "FlatGlobal.lean": [
+   "source/FlatGlobal.lean",
+   "2b4ec2ce49468ebe92fe3c3a4568c7eaad47a570"
+  ],
+  "FlatRank.lean": [
+   "source/FlatRank.lean",
+   "81138e0133aaad575eba4117f9e4b7c23eb9a9e0"
+  ],
+  "Frozen.lean": [
+   "source/Frozen.lean",
+   "4f7207639866ccc1f3f495d7f398345aca73b1e5"
+  ],
+  "GroupedPairs.lean": [
+   "source/GroupedPairs.lean",
+   "01ad98f6c78d7834f95cc570666cb829fcb5bb6b"
+  ],
+  "HighPairs.lean": [
+   "source/HighPairs.lean",
+   "e4fec895d4735a2774d19f4f03bc4f9aeba80a79"
+  ],
+  "IndexWalk.lean": [
+   "source/IndexWalk.lean",
+   "a2f0d42a366e9efe41eab7f3bd44753640f5c113"
+  ],
+  "IndexedLeaves.lean": [
+   "source/IndexedLeaves.lean",
+   "75e10db952ef686d88f8ddf3b3d4b355e8d03bb9"
+  ],
+  "LayerEvaluator.lean": [
+   "source/LayerEvaluator.lean",
+   "97b35f59412c9bc9c7ee68b10cee1c032b345367"
+  ],
+  "LayerTotals.lean": [
+   "source/LayerTotals.lean",
+   "33d63623b6e92ba144bf45793d12a25870f78cb8"
+  ],
+  "LazyRow.lean": [
+   "source/LazyRow.lean",
+   "b651f58f4f5c2a1065227ba07ccc11affac0ce45"
+  ],
+  "Leaves.lean": [
+   "source/Leaves.lean",
+   "0b8663ebeea748447996c055bc901919a97f7609"
+  ],
+  "Legendre.lean": [
+   "source/Legendre.lean",
+   "c12e75e004c8354b107f7be54557a5e30a37dc34"
+  ],
+  "ListedQueries.lean": [
+   "source/ListedQueries.lean",
+   "76a1bd6282af88aeb22129d7036932048e4ea840"
+  ],
+  "Losses.lean": [
+   "source/Losses.lean",
+   "2e12992b7906851b2a3bfb67880a08aed5459ed7"
+  ],
+  "Meissel.lean": [
+   "source/Meissel.lean",
+   "892a0b8b77a9c822c311171fffb97512e0d22b67"
+  ],
+  "MeisselCounter.lean": [
+   "source/MeisselCounter.lean",
+   "af6577ae142f609ac628580d8b04567cc6e52e64"
+  ],
+  "MobiusLeaves.lean": [
+   "source/MobiusLeaves.lean",
+   "ab043e837574c1ee2a7e29edeb51a0d26f1f12a0"
+  ],
+  "NumericLayers.lean": [
+   "source/NumericLayers.lean",
+   "4c5e7f05036bc436cebf6e95c19b6ad88cd53ed7"
+  ],
+  "Obstruction.lean": [
+   "source/Obstruction.lean",
+   "1fd69d9be7d8d569c57f79505e15942c01e1f2ee"
+  ],
+  "Oracle.lean": [
+   "source/Oracle.lean",
+   "a20b7e489229c69e7a3cf9b6d9d001b825cbf8a1"
+  ],
+  "PackedPrefixes.lean": [
+   "source/PackedPrefixes.lean",
+   "f2c41da64991cb44597cd431dc687c41ef90796e"
+  ],
+  "PackedRange.lean": [
+   "source/PackedRange.lean",
+   "9357209f330da048f9fe421a261413199cfe54a7"
+  ],
+  "PackedRank.lean": [
+   "source/PackedRank.lean",
+   "592bf64a5ec30d07410ea9958ee4cacbdec71569"
+  ],
+  "PairSuffix.lean": [
+   "source/PairSuffix.lean",
+   "a82e8f06966c6202efb777d49ee7da2fcd98ca77"
+  ],
+  "Pairs.lean": [
+   "source/Pairs.lean",
+   "7ccdf4e2acd7c960e4f433ab5361aed339ffbeec"
+  ],
+  "PartialPanels.lean": [
+   "source/PartialPanels.lean",
+   "663a81e538e06639afaebe1fbebbfacd8b7031ec"
+  ],
+  "Phi.lean": [
+   "source/Phi.lean",
+   "43314221446ac9f896e0f8fd0c332217f31eb25b"
+  ],
+  "PhiDag.lean": [
+   "source/PhiDag.lean",
+   "1f4ec7878fdf5abebeabf6af6dd80439e3ab6e14"
+  ],
+  "PhiWheel.lean": [
+   "source/PhiWheel.lean",
+   "dc8281f7b14b93173bb7d99c1e60a376fc8c2725"
+  ],
+  "PopTotal.lean": [
+   "source/PopTotal.lean",
+   "4a6d2772fcd1906107346b4f3babe4c923e8894b"
+  ],
+  "PrimeBits.lean": [
+   "source/PrimeBits.lean",
+   "6f7cd812a3dac46d96093a6e8c77586e3f0fb3f8"
+  ],
+  "PrimeLists.lean": [
+   "source/PrimeLists.lean",
+   "dbb78b3cd217bed8262828e0a1d42a70f5512783"
+  ],
+  "PrimePanels.lean": [
+   "source/PrimePanels.lean",
+   "21b6ff1330083ce72716cfc85699e283613f25c5"
+  ],
+  "PrimeSegment.lean": [
+   "source/PrimeSegment.lean",
+   "3a34b4ef8fc0e601404ed5dd18cd11bbfb9edcab"
+  ],
+  "PrimeSlices.lean": [
+   "source/PrimeSlices.lean",
+   "f8951ccb5a3cefed2031de40192d5ae78ac4a8aa"
+  ],
+  "RangeOracle.lean": [
+   "source/RangeOracle.lean",
+   "a675bd7b208217df5a4906305629cd7eee5ca2f6"
+  ],
+  "RankTree.lean": [
+   "source/RankTree.lean",
+   "d8af51d489eeb92103550a1b4032e042785b6309"
+  ],
+  "RootBound.lean": [
+   "source/RootBound.lean",
+   "f92ced72dac9da178c7efb7ba002721bff84a843"
+  ],
+  "RoughRanges.lean": [
+   "source/RoughRanges.lean",
+   "a3d8b3604c4e7f263ab61d680a26d3d93dc44314"
+  ],
+  "RoughRank.lean": [
+   "source/RoughRank.lean",
+   "4e26b1efb45dc69fc85ba88c555d0ecb002df26f"
+  ],
+  "RoughTable.lean": [
+   "source/RoughTable.lean",
+   "a32c659146853432a63bdebdfd8a8fdddee2e4be"
+  ],
+  "RoughWheel.lean": [
+   "source/RoughWheel.lean",
+   "831063dc885225b236eabe1cbafdcd3fd3462bcb"
+  ],
+  "SegmentCounter.lean": [
+   "source/SegmentCounter.lean",
+   "623f6f1839099e3d79b7baa53ecda31041c18e73"
+  ],
+  "SegmentedRough.lean": [
+   "source/SegmentedRough.lean",
+   "2892edd426269ff8980bb68f7b02f796805b7787"
+  ],
+  "SieveWindow.lean": [
+   "source/SieveWindow.lean",
+   "567d6a7e0c7935d24ddad074e530999459220f0b"
+  ],
+  "SmallCache.lean": [
+   "source/SmallCache.lean",
+   "9eefff257637a9cbb4aaaffb14f4bd3fad94b6e8"
+  ],
+  "TriangleCounter.lean": [
+   "source/TriangleCounter.lean",
+   "1d7906b6d999f38792cfd3f012ee66bbffeff3ce"
+  ],
+  "Triangular.lean": [
+   "source/Triangular.lean",
+   "c5834867426742b5b27d342b404e158d36af79a7"
+  ],
+  "TrivialPairs.lean": [
+   "source/TrivialPairs.lean",
+   "24e24eca2842008f0686eef9b68caf7959ab5c06"
+  ],
+  "TrivialTail.lean": [
+   "source/TrivialTail.lean",
+   "8d9621a362f086d1821f52fa2c6ce8d3bdebc485"
+  ],
+  "Wheel13.lean": [
+   "source/Wheel13.lean",
+   "2a2c4c7906b549f013e9d09056962ed3bb5d6220"
+  ],
+  "WheelBits.lean": [
+   "source/WheelBits.lean",
+   "74d5b37eaba812b3e2e38a86b0ef6e2235111830"
+  ],
+  "WheelChain.lean": [
+   "source/WheelChain.lean",
+   "af0cd4341d9b93f357edbf1c9f9945eaad3ea8fd"
+  ],
+  "WheelIndex.lean": [
+   "source/WheelIndex.lean",
+   "61f98adb0ba06b26223c60da459364ac0dd43d8b"
+  ],
+  "WheelOracle.lean": [
+   "source/WheelOracle.lean",
+   "be57ecd4dc78365bf6740756d65d3cdeddde700b"
+  ],
+  "WheelPattern.lean": [
+   "source/WheelPattern.lean",
+   "631b7b33d1de595a3f6664cdabf2a611619d30ef"
+  ],
+  "WheelSweep.lean": [
+   "source/WheelSweep.lean",
+   "3e544bde38eb57d9e611446bdd738180d4e295af"
+  ],
+  "Wheels.lean": [
+   "source/Wheels.lean",
+   "be4e6fbe9d0341df6bfa64dc75ca0be0cec1ebae"
+  ],
+  "endpoint_stage.sh": [
+   "source/endpoint_stage.sh",
+   "389a28bfdbb6995e18f345ccd6439b10f7050851"
+  ],
+  "kernel_order.py": [
+   "source/kernel_order.py",
+   "8c0c6d7e546936924f458c897e43dc048270d68d"
+  ],
+  "render_dag.py": [
+   "variants/df2d84929df5/render_dag.py",
+   "df2d84929df5caed0cc0ab3fde72a04951276c37"
+  ],
+  "render_dag_end.py": [
+   "source/render_dag_end.py",
+   "4685db2786d545942529944a4c93884bbede4958"
+  ],
+  "render_dense.py": [
+   "source/render_dense.py",
+   "3040893ca915e02015c8060c76a0c83890de30d7"
+  ],
+  "render_factor_table.py": [
+   "variants/5f33139f6593/render_factor_table.py",
+   "5f33139f659348ace24d99e589b5c2cc6676a130"
+  ],
+  "render_frozen.py": [
+   "source/render_frozen.py",
+   "646de94a11a526f323981788b74a51312b01b11e"
+  ],
+  "render_lmo.py": [
+   "variants/4a400ecf0f39/render_lmo.py",
+   "4a400ecf0f39fe542984a3c13a2d41f1023603cb"
+  ],
+  "render_prime_index.py": [
+   "source/render_prime_index.py",
+   "b32d00ba77ca53a5385e01189068e0c5e4a30ad6"
+  ],
+  "render_ranges.py": [
+   "source/render_ranges.py",
+   "70f02b4cba54c4b98bc68f1e04ff6382acd95bcb"
+  ],
+  "render_rough_ranges.py": [
+   "source/render_rough_ranges.py",
+   "3c617d245867cddc44f195e99c9af96c2fce75dc"
+  ],
+  "render_rough_wheel.py": [
+   "source/render_rough_wheel.py",
+   "c32a77e40038fcde75f8bb5d83d1de33838cf5ee"
+  ],
+  "render_sparse_rough.py": [
+   "variants/7fc5203d6674/render_sparse_rough.py",
+   "7fc5203d667475503fc62819dfad6952a759dcf6"
+  ],
+  "render_wheel.py": [
+   "variants/e34a41fd2c35/render_wheel.py",
+   "e34a41fd2c35b3a0752a34d536cd30482fbe1f96"
+  ],
+  "render_word.py": [
+   "source/render_word.py",
+   "8fa06f6455ce684c409b4bd95f2b90a6416c866a"
+  ],
+  "sparse_endpoint.sh": [
+   "source/sparse_endpoint.sh",
+   "33ca8db3b28574b5314cce5f6408350cc1a639dc"
+  ],
+  "wheel_hints.cpp": [
+   "source/wheel_hints.cpp",
+   "bf9fed534c046586591c6da232079e53d12206a0"
+  ]
+ },
+ "da455ddf3665291097155e89225841387b2461c2": {
+  "AssembleCount.lean": [
+   "source/AssembleCount.lean",
+   "431ab8466b09f1930164cd0b9bd5e0017ef18839"
+  ],
+  "Bands.lean": [
+   "source/Bands.lean",
+   "dcdcb9a4ce022b558c3f96a91a6e6a03bcc0b304"
+  ],
+  "BigBuffers.lean": [
+   "source/BigBuffers.lean",
+   "21929228d167c73ba6a8ecd0e0098ccec6420bed"
+  ],
+  "Boundary.lean": [
+   "source/Boundary.lean",
+   "07b14e0a7cb01e566db686a7cd1fd5073ae3865e"
+  ],
+  "ByteStages.lean": [
+   "source/ByteStages.lean",
+   "e103339aad1b539850a28b9666bc94173e97ad65"
+  ],
+  "CacheLoss.lean": [
+   "source/CacheLoss.lean",
+   "57e07b10c8fd787dc29d1ef6afe8fb5ffb2158f6"
+  ],
+  "Cached.lean": [
+   "source/Cached.lean",
+   "2607bd2627366576190266bb6ee49ac6d13ea404"
+  ],
+  "CheckedLeaves.lean": [
+   "source/CheckedLeaves.lean",
+   "65a9cfdec4b0e9a6c08cbaa6a09f0692b954e27d"
+  ],
+  "CompactRanks.lean": [
+   "source/CompactRanks.lean",
+   "8ac0b643bc77128773b27c0f1cdacb915e4ad255"
+  ],
+  "CrossPairs.lean": [
+   "source/CrossPairs.lean",
+   "3102f47a78e3b7a88dc6f39f460338fa123b0d22"
+  ],
+  "DagCount.lean": [
+   "source/DagCount.lean",
+   "ea1f7f9ce9f5179f26d7d6a8c57b8608b46d2b7c"
+  ],
+  "DagPackets.lean": [
+   "source/DagPackets.lean",
+   "421c84d130fc2576df919de37e2837720a664a20"
+  ],
+  "DecadeTable.lean": [
+   "source/DecadeTable.lean",
+   "dcfc311b5b372f2f3bafba9a82cd66d47378fd62"
+  ],
+  "FactorBits.lean": [
+   "source/FactorBits.lean",
+   "3d52e5b371ea67b021f93266446832ef6c9a5055"
+  ],
+  "FactorOracle.lean": [
+   "source/FactorOracle.lean",
+   "2865a9e8ab62dd97c0a3b5f769d03628714a37b0"
+  ],
+  "FastLevels.lean": [
+   "source/FastLevels.lean",
+   "9f9d3f6d7ae313dac0a3bd837bcdba1f0dff4b16"
+  ],
+  "FastPop.lean": [
+   "source/FastPop.lean",
+   "2797b3ee4b0f64ccf058dbc58351c125fc6d05a6"
+  ],
+  "FlatGlobal.lean": [
+   "source/FlatGlobal.lean",
+   "2b4ec2ce49468ebe92fe3c3a4568c7eaad47a570"
+  ],
+  "FlatRank.lean": [
+   "source/FlatRank.lean",
+   "81138e0133aaad575eba4117f9e4b7c23eb9a9e0"
+  ],
+  "Frozen.lean": [
+   "source/Frozen.lean",
+   "4f7207639866ccc1f3f495d7f398345aca73b1e5"
+  ],
+  "GroupedPairs.lean": [
+   "source/GroupedPairs.lean",
+   "01ad98f6c78d7834f95cc570666cb829fcb5bb6b"
+  ],
+  "HighPairs.lean": [
+   "source/HighPairs.lean",
+   "e4fec895d4735a2774d19f4f03bc4f9aeba80a79"
+  ],
+  "IndexWalk.lean": [
+   "source/IndexWalk.lean",
+   "a2f0d42a366e9efe41eab7f3bd44753640f5c113"
+  ],
+  "IndexedLeaves.lean": [
+   "source/IndexedLeaves.lean",
+   "75e10db952ef686d88f8ddf3b3d4b355e8d03bb9"
+  ],
+  "LayerEvaluator.lean": [
+   "source/LayerEvaluator.lean",
+   "97b35f59412c9bc9c7ee68b10cee1c032b345367"
+  ],
+  "LayerTotals.lean": [
+   "source/LayerTotals.lean",
+   "33d63623b6e92ba144bf45793d12a25870f78cb8"
+  ],
+  "LazyRow.lean": [
+   "source/LazyRow.lean",
+   "b651f58f4f5c2a1065227ba07ccc11affac0ce45"
+  ],
+  "Leaves.lean": [
+   "source/Leaves.lean",
+   "0b8663ebeea748447996c055bc901919a97f7609"
+  ],
+  "Legendre.lean": [
+   "source/Legendre.lean",
+   "c12e75e004c8354b107f7be54557a5e30a37dc34"
+  ],
+  "ListedQueries.lean": [
+   "source/ListedQueries.lean",
+   "76a1bd6282af88aeb22129d7036932048e4ea840"
+  ],
+  "Losses.lean": [
+   "source/Losses.lean",
+   "2e12992b7906851b2a3bfb67880a08aed5459ed7"
+  ],
+  "Meissel.lean": [
+   "source/Meissel.lean",
+   "892a0b8b77a9c822c311171fffb97512e0d22b67"
+  ],
+  "MeisselCounter.lean": [
+   "source/MeisselCounter.lean",
+   "af6577ae142f609ac628580d8b04567cc6e52e64"
+  ],
+  "MobiusLeaves.lean": [
+   "source/MobiusLeaves.lean",
+   "ab043e837574c1ee2a7e29edeb51a0d26f1f12a0"
+  ],
+  "NumericLayers.lean": [
+   "source/NumericLayers.lean",
+   "4c5e7f05036bc436cebf6e95c19b6ad88cd53ed7"
+  ],
+  "Obstruction.lean": [
+   "source/Obstruction.lean",
+   "1fd69d9be7d8d569c57f79505e15942c01e1f2ee"
+  ],
+  "Oracle.lean": [
+   "source/Oracle.lean",
+   "a20b7e489229c69e7a3cf9b6d9d001b825cbf8a1"
+  ],
+  "PackedPrefixes.lean": [
+   "source/PackedPrefixes.lean",
+   "f2c41da64991cb44597cd431dc687c41ef90796e"
+  ],
+  "PackedRange.lean": [
+   "source/PackedRange.lean",
+   "9357209f330da048f9fe421a261413199cfe54a7"
+  ],
+  "PackedRank.lean": [
+   "source/PackedRank.lean",
+   "592bf64a5ec30d07410ea9958ee4cacbdec71569"
+  ],
+  "PairSuffix.lean": [
+   "source/PairSuffix.lean",
+   "a82e8f06966c6202efb777d49ee7da2fcd98ca77"
+  ],
+  "Pairs.lean": [
+   "source/Pairs.lean",
+   "7ccdf4e2acd7c960e4f433ab5361aed339ffbeec"
+  ],
+  "Phi.lean": [
+   "source/Phi.lean",
+   "43314221446ac9f896e0f8fd0c332217f31eb25b"
+  ],
+  "PhiDag.lean": [
+   "source/PhiDag.lean",
+   "1f4ec7878fdf5abebeabf6af6dd80439e3ab6e14"
+  ],
+  "PhiWheel.lean": [
+   "source/PhiWheel.lean",
+   "dc8281f7b14b93173bb7d99c1e60a376fc8c2725"
+  ],
+  "PopTotal.lean": [
+   "source/PopTotal.lean",
+   "4a6d2772fcd1906107346b4f3babe4c923e8894b"
+  ],
+  "PrimeBits.lean": [
+   "source/PrimeBits.lean",
+   "6f7cd812a3dac46d96093a6e8c77586e3f0fb3f8"
+  ],
+  "PrimeLists.lean": [
+   "source/PrimeLists.lean",
+   "dbb78b3cd217bed8262828e0a1d42a70f5512783"
+  ],
+  "PrimeSegment.lean": [
+   "source/PrimeSegment.lean",
+   "3a34b4ef8fc0e601404ed5dd18cd11bbfb9edcab"
+  ],
+  "PrimeSlices.lean": [
+   "source/PrimeSlices.lean",
+   "f8951ccb5a3cefed2031de40192d5ae78ac4a8aa"
+  ],
+  "RangeOracle.lean": [
+   "source/RangeOracle.lean",
+   "a675bd7b208217df5a4906305629cd7eee5ca2f6"
+  ],
+  "RankTree.lean": [
+   "source/RankTree.lean",
+   "d8af51d489eeb92103550a1b4032e042785b6309"
+  ],
+  "RoughRanges.lean": [
+   "source/RoughRanges.lean",
+   "a3d8b3604c4e7f263ab61d680a26d3d93dc44314"
+  ],
+  "RoughRank.lean": [
+   "source/RoughRank.lean",
+   "4e26b1efb45dc69fc85ba88c555d0ecb002df26f"
+  ],
+  "RoughTable.lean": [
+   "source/RoughTable.lean",
+   "a32c659146853432a63bdebdfd8a8fdddee2e4be"
+  ],
+  "SegmentCounter.lean": [
+   "source/SegmentCounter.lean",
+   "623f6f1839099e3d79b7baa53ecda31041c18e73"
+  ],
+  "SieveWindow.lean": [
+   "source/SieveWindow.lean",
+   "567d6a7e0c7935d24ddad074e530999459220f0b"
+  ],
+  "SmallCache.lean": [
+   "source/SmallCache.lean",
+   "9eefff257637a9cbb4aaaffb14f4bd3fad94b6e8"
+  ],
+  "TriangleCounter.lean": [
+   "source/TriangleCounter.lean",
+   "1d7906b6d999f38792cfd3f012ee66bbffeff3ce"
+  ],
+  "Triangular.lean": [
+   "source/Triangular.lean",
+   "c5834867426742b5b27d342b404e158d36af79a7"
+  ],
+  "TrivialPairs.lean": [
+   "source/TrivialPairs.lean",
+   "24e24eca2842008f0686eef9b68caf7959ab5c06"
+  ],
+  "TrivialTail.lean": [
+   "source/TrivialTail.lean",
+   "8d9621a362f086d1821f52fa2c6ce8d3bdebc485"
+  ],
+  "Wheel13.lean": [
+   "source/Wheel13.lean",
+   "2a2c4c7906b549f013e9d09056962ed3bb5d6220"
+  ],
+  "WheelBits.lean": [
+   "source/WheelBits.lean",
+   "74d5b37eaba812b3e2e38a86b0ef6e2235111830"
+  ],
+  "WheelChain.lean": [
+   "source/WheelChain.lean",
+   "af0cd4341d9b93f357edbf1c9f9945eaad3ea8fd"
+  ],
+  "WheelIndex.lean": [
+   "source/WheelIndex.lean",
+   "61f98adb0ba06b26223c60da459364ac0dd43d8b"
+  ],
+  "WheelOracle.lean": [
+   "source/WheelOracle.lean",
+   "be57ecd4dc78365bf6740756d65d3cdeddde700b"
+  ],
+  "WheelPattern.lean": [
+   "source/WheelPattern.lean",
+   "631b7b33d1de595a3f6664cdabf2a611619d30ef"
+  ],
+  "WheelSweep.lean": [
+   "source/WheelSweep.lean",
+   "3e544bde38eb57d9e611446bdd738180d4e295af"
+  ],
+  "Wheels.lean": [
+   "source/Wheels.lean",
+   "be4e6fbe9d0341df6bfa64dc75ca0be0cec1ebae"
+  ],
+  "endpoint_stage.sh": [
+   "source/endpoint_stage.sh",
+   "389a28bfdbb6995e18f345ccd6439b10f7050851"
+  ],
+  "kernel_order.py": [
+   "source/kernel_order.py",
+   "8c0c6d7e546936924f458c897e43dc048270d68d"
+  ],
+  "render_dag.py": [
+   "variants/df2d84929df5/render_dag.py",
+   "df2d84929df5caed0cc0ab3fde72a04951276c37"
+  ],
+  "render_dag_end.py": [
+   "variants/520ee2ecca79/render_dag_end.py",
+   "520ee2ecca79ef7dfbfc50ff2d09369766a05365"
+  ],
+  "render_factor_table.py": [
+   "variants/5f33139f6593/render_factor_table.py",
+   "5f33139f659348ace24d99e589b5c2cc6676a130"
+  ],
+  "render_frozen.py": [
+   "source/render_frozen.py",
+   "646de94a11a526f323981788b74a51312b01b11e"
+  ],
+  "render_lmo.py": [
+   "variants/ca2ba34da46d/render_lmo.py",
+   "ca2ba34da46daf88487a7ed383cb56efb21e7bd6"
+  ],
+  "render_prime_index.py": [
+   "source/render_prime_index.py",
+   "b32d00ba77ca53a5385e01189068e0c5e4a30ad6"
+  ],
+  "render_ranges.py": [
+   "source/render_ranges.py",
+   "70f02b4cba54c4b98bc68f1e04ff6382acd95bcb"
+  ],
+  "render_rough_ranges.py": [
+   "source/render_rough_ranges.py",
+   "3c617d245867cddc44f195e99c9af96c2fce75dc"
+  ],
+  "render_wheel.py": [
+   "variants/baa2dded8402/render_wheel.py",
+   "baa2dded8402e4a979c9ddbfe05826c26c5f0e31"
+  ],
+  "render_word.py": [
+   "source/render_word.py",
+   "8fa06f6455ce684c409b4bd95f2b90a6416c866a"
+  ],
+  "wheel_hints.cpp": [
+   "source/wheel_hints.cpp",
+   "bf9fed534c046586591c6da232079e53d12206a0"
+  ]
+ },
+ "e5b4e71db54bbbbdb7966d96694fbd413e34b010": {
+  "AssembleCount.lean": [
+   "source/AssembleCount.lean",
+   "431ab8466b09f1930164cd0b9bd5e0017ef18839"
+  ],
+  "Bands.lean": [
+   "source/Bands.lean",
+   "dcdcb9a4ce022b558c3f96a91a6e6a03bcc0b304"
+  ],
+  "BigBuffers.lean": [
+   "source/BigBuffers.lean",
+   "21929228d167c73ba6a8ecd0e0098ccec6420bed"
+  ],
+  "Boundary.lean": [
+   "source/Boundary.lean",
+   "07b14e0a7cb01e566db686a7cd1fd5073ae3865e"
+  ],
+  "ByteStages.lean": [
+   "source/ByteStages.lean",
+   "e103339aad1b539850a28b9666bc94173e97ad65"
+  ],
+  "CacheLoss.lean": [
+   "source/CacheLoss.lean",
+   "57e07b10c8fd787dc29d1ef6afe8fb5ffb2158f6"
+  ],
+  "Cached.lean": [
+   "source/Cached.lean",
+   "2607bd2627366576190266bb6ee49ac6d13ea404"
+  ],
+  "CheckedLeaves.lean": [
+   "source/CheckedLeaves.lean",
+   "65a9cfdec4b0e9a6c08cbaa6a09f0692b954e27d"
+  ],
+  "ClippedSweep.lean": [
+   "source/ClippedSweep.lean",
+   "6443519c9bedcb7bbbff1dd1bbf1ed7569e5c3c0"
+  ],
+  "ClusterHint.lean": [
+   "source/ClusterHint.lean",
+   "b2296fa5683375aebb6aa4644ed9b2096bd0e21b"
+  ],
+  "ClusteredSlices.lean": [
+   "source/ClusteredSlices.lean",
+   "e1c49dcdbfc712623bbd25a4323c67b8fa44d136"
+  ],
+  "CompactRanks.lean": [
+   "source/CompactRanks.lean",
+   "8ac0b643bc77128773b27c0f1cdacb915e4ad255"
+  ],
+  "CrossPairs.lean": [
+   "source/CrossPairs.lean",
+   "3102f47a78e3b7a88dc6f39f460338fa123b0d22"
+  ],
+  "DagCount.lean": [
+   "source/DagCount.lean",
+   "ea1f7f9ce9f5179f26d7d6a8c57b8608b46d2b7c"
+  ],
+  "DagPackets.lean": [
+   "source/DagPackets.lean",
+   "421c84d130fc2576df919de37e2837720a664a20"
+  ],
+  "DecadeTable.lean": [
+   "source/DecadeTable.lean",
+   "dcfc311b5b372f2f3bafba9a82cd66d47378fd62"
+  ],
+  "DensePrimeRanks.lean": [
+   "source/DensePrimeRanks.lean",
+   "cce40533f323b459571e9ddc65b804bb78eb3483"
+  ],
+  "FactorBits.lean": [
+   "source/FactorBits.lean",
+   "3d52e5b371ea67b021f93266446832ef6c9a5055"
+  ],
+  "FactorOracle.lean": [
+   "source/FactorOracle.lean",
+   "2865a9e8ab62dd97c0a3b5f769d03628714a37b0"
+  ],
+  "FastLevels.lean": [
+   "source/FastLevels.lean",
+   "9f9d3f6d7ae313dac0a3bd837bcdba1f0dff4b16"
+  ],
+  "FastPop.lean": [
+   "source/FastPop.lean",
+   "2797b3ee4b0f64ccf058dbc58351c125fc6d05a6"
+  ],
+  "FlatGlobal.lean": [
+   "source/FlatGlobal.lean",
+   "2b4ec2ce49468ebe92fe3c3a4568c7eaad47a570"
+  ],
+  "FlatRank.lean": [
+   "source/FlatRank.lean",
+   "81138e0133aaad575eba4117f9e4b7c23eb9a9e0"
+  ],
+  "Frozen.lean": [
+   "source/Frozen.lean",
+   "4f7207639866ccc1f3f495d7f398345aca73b1e5"
+  ],
+  "GroupedPairs.lean": [
+   "source/GroupedPairs.lean",
+   "01ad98f6c78d7834f95cc570666cb829fcb5bb6b"
+  ],
+  "HighPairs.lean": [
+   "source/HighPairs.lean",
+   "e4fec895d4735a2774d19f4f03bc4f9aeba80a79"
+  ],
+  "HyperbolaRow.lean": [
+   "source/HyperbolaRow.lean",
+   "64b764d4732a85b97e88cb8e157c28d3ff1bc3a3"
+  ],
+  "HyperbolaSlice.lean": [
+   "source/HyperbolaSlice.lean",
+   "9dbd1a7be45b2d4a64b48c265a8b4cb213cf9aa1"
+  ],
+  "IndexWalk.lean": [
+   "source/IndexWalk.lean",
+   "a2f0d42a366e9efe41eab7f3bd44753640f5c113"
+  ],
+  "IndexedLeaves.lean": [
+   "source/IndexedLeaves.lean",
+   "75e10db952ef686d88f8ddf3b3d4b355e8d03bb9"
+  ],
+  "LayerEvaluator.lean": [
+   "source/LayerEvaluator.lean",
+   "97b35f59412c9bc9c7ee68b10cee1c032b345367"
+  ],
+  "LayerTotals.lean": [
+   "source/LayerTotals.lean",
+   "33d63623b6e92ba144bf45793d12a25870f78cb8"
+  ],
+  "LazyRow.lean": [
+   "source/LazyRow.lean",
+   "b651f58f4f5c2a1065227ba07ccc11affac0ce45"
+  ],
+  "Leaves.lean": [
+   "source/Leaves.lean",
+   "0b8663ebeea748447996c055bc901919a97f7609"
+  ],
+  "Legendre.lean": [
+   "source/Legendre.lean",
+   "c12e75e004c8354b107f7be54557a5e30a37dc34"
+  ],
+  "ListedQueries.lean": [
+   "source/ListedQueries.lean",
+   "76a1bd6282af88aeb22129d7036932048e4ea840"
+  ],
+  "Losses.lean": [
+   "source/Losses.lean",
+   "2e12992b7906851b2a3bfb67880a08aed5459ed7"
+  ],
+  "Meissel.lean": [
+   "source/Meissel.lean",
+   "892a0b8b77a9c822c311171fffb97512e0d22b67"
+  ],
+  "MeisselCounter.lean": [
+   "source/MeisselCounter.lean",
+   "af6577ae142f609ac628580d8b04567cc6e52e64"
+  ],
+  "MobiusLeaves.lean": [
+   "source/MobiusLeaves.lean",
+   "ab043e837574c1ee2a7e29edeb51a0d26f1f12a0"
+  ],
+  "NumericLayers.lean": [
+   "source/NumericLayers.lean",
+   "4c5e7f05036bc436cebf6e95c19b6ad88cd53ed7"
+  ],
+  "Obstruction.lean": [
+   "source/Obstruction.lean",
+   "1fd69d9be7d8d569c57f79505e15942c01e1f2ee"
+  ],
+  "Oracle.lean": [
+   "source/Oracle.lean",
+   "a20b7e489229c69e7a3cf9b6d9d001b825cbf8a1"
+  ],
+  "PackedPrefixes.lean": [
+   "source/PackedPrefixes.lean",
+   "f2c41da64991cb44597cd431dc687c41ef90796e"
+  ],
+  "PackedRange.lean": [
+   "source/PackedRange.lean",
+   "9357209f330da048f9fe421a261413199cfe54a7"
+  ],
+  "PackedRank.lean": [
+   "source/PackedRank.lean",
+   "592bf64a5ec30d07410ea9958ee4cacbdec71569"
+  ],
+  "PairSuffix.lean": [
+   "source/PairSuffix.lean",
+   "a82e8f06966c6202efb777d49ee7da2fcd98ca77"
+  ],
+  "Pairs.lean": [
+   "source/Pairs.lean",
+   "7ccdf4e2acd7c960e4f433ab5361aed339ffbeec"
+  ],
+  "PartialPanels.lean": [
+   "source/PartialPanels.lean",
+   "663a81e538e06639afaebe1fbebbfacd8b7031ec"
+  ],
+  "Phi.lean": [
+   "source/Phi.lean",
+   "43314221446ac9f896e0f8fd0c332217f31eb25b"
+  ],
+  "PhiDag.lean": [
+   "source/PhiDag.lean",
+   "1f4ec7878fdf5abebeabf6af6dd80439e3ab6e14"
+  ],
+  "PhiWheel.lean": [
+   "source/PhiWheel.lean",
+   "dc8281f7b14b93173bb7d99c1e60a376fc8c2725"
+  ],
+  "PopTotal.lean": [
+   "source/PopTotal.lean",
+   "4a6d2772fcd1906107346b4f3babe4c923e8894b"
+  ],
+  "PrimeBits.lean": [
+   "source/PrimeBits.lean",
+   "6f7cd812a3dac46d96093a6e8c77586e3f0fb3f8"
+  ],
+  "PrimeFlagRange.lean": [
+   "source/PrimeFlagRange.lean",
+   "ac2df2adc94bef98ed1f4102231744db50035399"
+  ],
+  "PrimeHyperbola.lean": [
+   "source/PrimeHyperbola.lean",
+   "4de49c32355e3dfb3b85cfae7150155ae939f4bc"
+  ],
+  "PrimeLists.lean": [
+   "source/PrimeLists.lean",
+   "dbb78b3cd217bed8262828e0a1d42a70f5512783"
+  ],
+  "PrimePanels.lean": [
+   "source/PrimePanels.lean",
+   "21b6ff1330083ce72716cfc85699e283613f25c5"
+  ],
+  "PrimeSegment.lean": [
+   "source/PrimeSegment.lean",
+   "3a34b4ef8fc0e601404ed5dd18cd11bbfb9edcab"
+  ],
+  "PrimeSlices.lean": [
+   "source/PrimeSlices.lean",
+   "f8951ccb5a3cefed2031de40192d5ae78ac4a8aa"
+  ],
+  "RangeOracle.lean": [
+   "source/RangeOracle.lean",
+   "a675bd7b208217df5a4906305629cd7eee5ca2f6"
+  ],
+  "RankTree.lean": [
+   "source/RankTree.lean",
+   "d8af51d489eeb92103550a1b4032e042785b6309"
+  ],
+  "RootBound.lean": [
+   "source/RootBound.lean",
+   "f92ced72dac9da178c7efb7ba002721bff84a843"
+  ],
+  "RoughRanges.lean": [
+   "source/RoughRanges.lean",
+   "a3d8b3604c4e7f263ab61d680a26d3d93dc44314"
+  ],
+  "RoughRank.lean": [
+   "source/RoughRank.lean",
+   "4e26b1efb45dc69fc85ba88c555d0ecb002df26f"
+  ],
+  "RoughTable.lean": [
+   "source/RoughTable.lean",
+   "a32c659146853432a63bdebdfd8a8fdddee2e4be"
+  ],
+  "RoughWheel.lean": [
+   "source/RoughWheel.lean",
+   "831063dc885225b236eabe1cbafdcd3fd3462bcb"
+  ],
+  "SegmentCounter.lean": [
+   "source/SegmentCounter.lean",
+   "623f6f1839099e3d79b7baa53ecda31041c18e73"
+  ],
+  "SegmentedRough.lean": [
+   "source/SegmentedRough.lean",
+   "2892edd426269ff8980bb68f7b02f796805b7787"
+  ],
+  "SieveWindow.lean": [
+   "source/SieveWindow.lean",
+   "567d6a7e0c7935d24ddad074e530999459220f0b"
+  ],
+  "SmallCache.lean": [
+   "source/SmallCache.lean",
+   "9eefff257637a9cbb4aaaffb14f4bd3fad94b6e8"
+  ],
+  "SymmetricCount.lean": [
+   "source/SymmetricCount.lean",
+   "17405b70d4fa849b2e1b298bacf784fe2a588e29"
+  ],
+  "TriangleCounter.lean": [
+   "source/TriangleCounter.lean",
+   "1d7906b6d999f38792cfd3f012ee66bbffeff3ce"
+  ],
+  "Triangular.lean": [
+   "source/Triangular.lean",
+   "c5834867426742b5b27d342b404e158d36af79a7"
+  ],
+  "TrivialPairs.lean": [
+   "source/TrivialPairs.lean",
+   "24e24eca2842008f0686eef9b68caf7959ab5c06"
+  ],
+  "TrivialTail.lean": [
+   "source/TrivialTail.lean",
+   "8d9621a362f086d1821f52fa2c6ce8d3bdebc485"
+  ],
+  "Wheel13.lean": [
+   "source/Wheel13.lean",
+   "2a2c4c7906b549f013e9d09056962ed3bb5d6220"
+  ],
+  "WheelBits.lean": [
+   "source/WheelBits.lean",
+   "74d5b37eaba812b3e2e38a86b0ef6e2235111830"
+  ],
+  "WheelChain.lean": [
+   "source/WheelChain.lean",
+   "af0cd4341d9b93f357edbf1c9f9945eaad3ea8fd"
+  ],
+  "WheelIndex.lean": [
+   "source/WheelIndex.lean",
+   "61f98adb0ba06b26223c60da459364ac0dd43d8b"
+  ],
+  "WheelOracle.lean": [
+   "source/WheelOracle.lean",
+   "be57ecd4dc78365bf6740756d65d3cdeddde700b"
+  ],
+  "WheelPattern.lean": [
+   "source/WheelPattern.lean",
+   "631b7b33d1de595a3f6664cdabf2a611619d30ef"
+  ],
+  "WheelSweep.lean": [
+   "source/WheelSweep.lean",
+   "3e544bde38eb57d9e611446bdd738180d4e295af"
+  ],
+  "Wheels.lean": [
+   "source/Wheels.lean",
+   "be4e6fbe9d0341df6bfa64dc75ca0be0cec1ebae"
+  ],
+  "endpoint_stage.sh": [
+   "source/endpoint_stage.sh",
+   "389a28bfdbb6995e18f345ccd6439b10f7050851"
+  ],
+  "high_anchors.sh": [
+   "source/high_anchors.sh",
+   "d421f77aeec63f1bc13e71962008f221a759bbdd"
+  ],
+  "kernel_order.py": [
+   "source/kernel_order.py",
+   "8c0c6d7e546936924f458c897e43dc048270d68d"
+  ],
+  "middle_sparse_stage.sh": [
+   "source/middle_sparse_stage.sh",
+   "fd4e9eedae54f4e50a3bdd4e69d806abeaf49810"
+  ],
+  "middle_stage.sh": [
+   "source/middle_stage.sh",
+   "b5f989566e0b0b7c50107a220cd392ef94f00e4e"
+  ],
+  "render_anchors.py": [
+   "source/render_anchors.py",
+   "4731ca982694c69a8318aa5e71aa6b770c4c317f"
+  ],
+  "render_dag.py": [
+   "source/render_dag.py",
+   "beb5d12e09ef3379477e89a93527489cbcdf21f7"
+  ],
+  "render_dag_end.py": [
+   "source/render_dag_end.py",
+   "4685db2786d545942529944a4c93884bbede4958"
+  ],
+  "render_dense.py": [
+   "source/render_dense.py",
+   "3040893ca915e02015c8060c76a0c83890de30d7"
+  ],
+  "render_factor_table.py": [
+   "source/render_factor_table.py",
+   "105990a80b7b227d335f39dd3a54d03884756890"
+  ],
+  "render_flags.py": [
+   "source/render_flags.py",
+   "cd3566d50c4a204438872b018ee29451c9638415"
+  ],
+  "render_frozen.py": [
+   "source/render_frozen.py",
+   "646de94a11a526f323981788b74a51312b01b11e"
+  ],
+  "render_hyper_rows.py": [
+   "source/render_hyper_rows.py",
+   "2571d1de4f3fd613c0ea2498678785e1ef5eb1cd"
+  ],
+  "render_lmo.py": [
+   "source/render_lmo.py",
+   "5a8b9414d1c94f52d1974ae83c068a88efde1f49"
+  ],
+  "render_node_gaps.py": [
+   "source/render_node_gaps.py",
+   "452fb5e24adf8387fb4aaa1181dc936982dabcfd"
+  ],
+  "render_prime_index.py": [
+   "source/render_prime_index.py",
+   "b32d00ba77ca53a5385e01189068e0c5e4a30ad6"
+  ],
+  "render_ranges.py": [
+   "source/render_ranges.py",
+   "70f02b4cba54c4b98bc68f1e04ff6382acd95bcb"
+  ],
+  "render_rough_ranges.py": [
+   "source/render_rough_ranges.py",
+   "3c617d245867cddc44f195e99c9af96c2fce75dc"
+  ],
+  "render_rough_wheel.py": [
+   "source/render_rough_wheel.py",
+   "c32a77e40038fcde75f8bb5d83d1de33838cf5ee"
+  ],
+  "render_shared_dag.py": [
+   "source/render_shared_dag.py",
+   "8df1d72e5fc0c0f1f09a8e42df08d0ae9b945468"
+  ],
+  "render_sparse_rough.py": [
+   "source/render_sparse_rough.py",
+   "84f819d4e75e03edd5c9fb843d99b1f0f7c1d1ea"
+  ],
+  "render_wheel.py": [
+   "source/render_wheel.py",
+   "b9aebd4bdd5b676fe8e5c4628fe20462f9dc8a08"
+  ],
+  "render_word.py": [
+   "source/render_word.py",
+   "8fa06f6455ce684c409b4bd95f2b90a6416c866a"
+  ],
+  "shared_dag_stage.sh": [
+   "source/shared_dag_stage.sh",
+   "f6c750b37d68397fd69abbe43aa69d9895520bfa"
+  ],
+  "wheel_hints.cpp": [
+   "source/wheel_hints.cpp",
+   "bf9fed534c046586591c6da232079e53d12206a0"
+  ]
+ },
+ "e8f3b21f604856bdf609fc7496baf01f07a202c1": {
+  "AssembleCount.lean": [
+   "source/AssembleCount.lean",
+   "431ab8466b09f1930164cd0b9bd5e0017ef18839"
+  ],
+  "Bands.lean": [
+   "source/Bands.lean",
+   "dcdcb9a4ce022b558c3f96a91a6e6a03bcc0b304"
+  ],
+  "BigBuffers.lean": [
+   "source/BigBuffers.lean",
+   "21929228d167c73ba6a8ecd0e0098ccec6420bed"
+  ],
+  "Boundary.lean": [
+   "source/Boundary.lean",
+   "07b14e0a7cb01e566db686a7cd1fd5073ae3865e"
+  ],
+  "ByteStages.lean": [
+   "source/ByteStages.lean",
+   "e103339aad1b539850a28b9666bc94173e97ad65"
+  ],
+  "CacheLoss.lean": [
+   "source/CacheLoss.lean",
+   "57e07b10c8fd787dc29d1ef6afe8fb5ffb2158f6"
+  ],
+  "Cached.lean": [
+   "source/Cached.lean",
+   "2607bd2627366576190266bb6ee49ac6d13ea404"
+  ],
+  "CheckedLeaves.lean": [
+   "source/CheckedLeaves.lean",
+   "65a9cfdec4b0e9a6c08cbaa6a09f0692b954e27d"
+  ],
+  "CompactRanks.lean": [
+   "source/CompactRanks.lean",
+   "8ac0b643bc77128773b27c0f1cdacb915e4ad255"
+  ],
+  "CrossPairs.lean": [
+   "source/CrossPairs.lean",
+   "3102f47a78e3b7a88dc6f39f460338fa123b0d22"
+  ],
+  "DagCount.lean": [
+   "source/DagCount.lean",
+   "ea1f7f9ce9f5179f26d7d6a8c57b8608b46d2b7c"
+  ],
+  "DagPackets.lean": [
+   "source/DagPackets.lean",
+   "421c84d130fc2576df919de37e2837720a664a20"
+  ],
+  "DecadeTable.lean": [
+   "source/DecadeTable.lean",
+   "dcfc311b5b372f2f3bafba9a82cd66d47378fd62"
+  ],
+  "FactorBits.lean": [
+   "source/FactorBits.lean",
+   "3d52e5b371ea67b021f93266446832ef6c9a5055"
+  ],
+  "FactorOracle.lean": [
+   "source/FactorOracle.lean",
+   "2865a9e8ab62dd97c0a3b5f769d03628714a37b0"
+  ],
+  "FastLevels.lean": [
+   "source/FastLevels.lean",
+   "9f9d3f6d7ae313dac0a3bd837bcdba1f0dff4b16"
+  ],
+  "FastPop.lean": [
+   "source/FastPop.lean",
+   "2797b3ee4b0f64ccf058dbc58351c125fc6d05a6"
+  ],
+  "FlatGlobal.lean": [
+   "source/FlatGlobal.lean",
+   "2b4ec2ce49468ebe92fe3c3a4568c7eaad47a570"
+  ],
+  "FlatRank.lean": [
+   "source/FlatRank.lean",
+   "81138e0133aaad575eba4117f9e4b7c23eb9a9e0"
+  ],
+  "Frozen.lean": [
+   "source/Frozen.lean",
+   "4f7207639866ccc1f3f495d7f398345aca73b1e5"
+  ],
+  "GroupedPairs.lean": [
+   "source/GroupedPairs.lean",
+   "01ad98f6c78d7834f95cc570666cb829fcb5bb6b"
+  ],
+  "HighPairs.lean": [
+   "source/HighPairs.lean",
+   "e4fec895d4735a2774d19f4f03bc4f9aeba80a79"
+  ],
+  "IndexWalk.lean": [
+   "source/IndexWalk.lean",
+   "a2f0d42a366e9efe41eab7f3bd44753640f5c113"
+  ],
+  "IndexedLeaves.lean": [
+   "source/IndexedLeaves.lean",
+   "75e10db952ef686d88f8ddf3b3d4b355e8d03bb9"
+  ],
+  "LayerEvaluator.lean": [
+   "source/LayerEvaluator.lean",
+   "97b35f59412c9bc9c7ee68b10cee1c032b345367"
+  ],
+  "LayerTotals.lean": [
+   "source/LayerTotals.lean",
+   "33d63623b6e92ba144bf45793d12a25870f78cb8"
+  ],
+  "LazyRow.lean": [
+   "source/LazyRow.lean",
+   "b651f58f4f5c2a1065227ba07ccc11affac0ce45"
+  ],
+  "Leaves.lean": [
+   "source/Leaves.lean",
+   "0b8663ebeea748447996c055bc901919a97f7609"
+  ],
+  "Legendre.lean": [
+   "source/Legendre.lean",
+   "c12e75e004c8354b107f7be54557a5e30a37dc34"
+  ],
+  "ListedQueries.lean": [
+   "source/ListedQueries.lean",
+   "76a1bd6282af88aeb22129d7036932048e4ea840"
+  ],
+  "Losses.lean": [
+   "source/Losses.lean",
+   "2e12992b7906851b2a3bfb67880a08aed5459ed7"
+  ],
+  "Meissel.lean": [
+   "source/Meissel.lean",
+   "892a0b8b77a9c822c311171fffb97512e0d22b67"
+  ],
+  "MeisselCounter.lean": [
+   "source/MeisselCounter.lean",
+   "af6577ae142f609ac628580d8b04567cc6e52e64"
+  ],
+  "MobiusLeaves.lean": [
+   "source/MobiusLeaves.lean",
+   "ab043e837574c1ee2a7e29edeb51a0d26f1f12a0"
+  ],
+  "NumericLayers.lean": [
+   "source/NumericLayers.lean",
+   "4c5e7f05036bc436cebf6e95c19b6ad88cd53ed7"
+  ],
+  "Obstruction.lean": [
+   "source/Obstruction.lean",
+   "1fd69d9be7d8d569c57f79505e15942c01e1f2ee"
+  ],
+  "Oracle.lean": [
+   "source/Oracle.lean",
+   "a20b7e489229c69e7a3cf9b6d9d001b825cbf8a1"
+  ],
+  "PackedPrefixes.lean": [
+   "source/PackedPrefixes.lean",
+   "f2c41da64991cb44597cd431dc687c41ef90796e"
+  ],
+  "PackedRange.lean": [
+   "source/PackedRange.lean",
+   "9357209f330da048f9fe421a261413199cfe54a7"
+  ],
+  "PackedRank.lean": [
+   "source/PackedRank.lean",
+   "592bf64a5ec30d07410ea9958ee4cacbdec71569"
+  ],
+  "PairSuffix.lean": [
+   "source/PairSuffix.lean",
+   "a82e8f06966c6202efb777d49ee7da2fcd98ca77"
+  ],
+  "Pairs.lean": [
+   "source/Pairs.lean",
+   "7ccdf4e2acd7c960e4f433ab5361aed339ffbeec"
+  ],
+  "Phi.lean": [
+   "source/Phi.lean",
+   "43314221446ac9f896e0f8fd0c332217f31eb25b"
+  ],
+  "PhiDag.lean": [
+   "source/PhiDag.lean",
+   "1f4ec7878fdf5abebeabf6af6dd80439e3ab6e14"
+  ],
+  "PhiWheel.lean": [
+   "source/PhiWheel.lean",
+   "dc8281f7b14b93173bb7d99c1e60a376fc8c2725"
+  ],
+  "PopTotal.lean": [
+   "source/PopTotal.lean",
+   "4a6d2772fcd1906107346b4f3babe4c923e8894b"
+  ],
+  "PrimeBits.lean": [
+   "source/PrimeBits.lean",
+   "6f7cd812a3dac46d96093a6e8c77586e3f0fb3f8"
+  ],
+  "PrimeLists.lean": [
+   "source/PrimeLists.lean",
+   "dbb78b3cd217bed8262828e0a1d42a70f5512783"
+  ],
+  "PrimeSegment.lean": [
+   "source/PrimeSegment.lean",
+   "3a34b4ef8fc0e601404ed5dd18cd11bbfb9edcab"
+  ],
+  "PrimeSlices.lean": [
+   "source/PrimeSlices.lean",
+   "f8951ccb5a3cefed2031de40192d5ae78ac4a8aa"
+  ],
+  "RangeOracle.lean": [
+   "source/RangeOracle.lean",
+   "a675bd7b208217df5a4906305629cd7eee5ca2f6"
+  ],
+  "RankTree.lean": [
+   "source/RankTree.lean",
+   "d8af51d489eeb92103550a1b4032e042785b6309"
+  ],
+  "RoughRanges.lean": [
+   "source/RoughRanges.lean",
+   "a3d8b3604c4e7f263ab61d680a26d3d93dc44314"
+  ],
+  "RoughRank.lean": [
+   "source/RoughRank.lean",
+   "4e26b1efb45dc69fc85ba88c555d0ecb002df26f"
+  ],
+  "RoughTable.lean": [
+   "source/RoughTable.lean",
+   "a32c659146853432a63bdebdfd8a8fdddee2e4be"
+  ],
+  "RoughWheel.lean": [
+   "source/RoughWheel.lean",
+   "831063dc885225b236eabe1cbafdcd3fd3462bcb"
+  ],
+  "SegmentCounter.lean": [
+   "source/SegmentCounter.lean",
+   "623f6f1839099e3d79b7baa53ecda31041c18e73"
+  ],
+  "SegmentedRough.lean": [
+   "source/SegmentedRough.lean",
+   "2892edd426269ff8980bb68f7b02f796805b7787"
+  ],
+  "SieveWindow.lean": [
+   "source/SieveWindow.lean",
+   "567d6a7e0c7935d24ddad074e530999459220f0b"
+  ],
+  "SmallCache.lean": [
+   "source/SmallCache.lean",
+   "9eefff257637a9cbb4aaaffb14f4bd3fad94b6e8"
+  ],
+  "TriangleCounter.lean": [
+   "source/TriangleCounter.lean",
+   "1d7906b6d999f38792cfd3f012ee66bbffeff3ce"
+  ],
+  "Triangular.lean": [
+   "source/Triangular.lean",
+   "c5834867426742b5b27d342b404e158d36af79a7"
+  ],
+  "TrivialPairs.lean": [
+   "source/TrivialPairs.lean",
+   "24e24eca2842008f0686eef9b68caf7959ab5c06"
+  ],
+  "TrivialTail.lean": [
+   "source/TrivialTail.lean",
+   "8d9621a362f086d1821f52fa2c6ce8d3bdebc485"
+  ],
+  "Wheel13.lean": [
+   "source/Wheel13.lean",
+   "2a2c4c7906b549f013e9d09056962ed3bb5d6220"
+  ],
+  "WheelBits.lean": [
+   "source/WheelBits.lean",
+   "74d5b37eaba812b3e2e38a86b0ef6e2235111830"
+  ],
+  "WheelChain.lean": [
+   "source/WheelChain.lean",
+   "af0cd4341d9b93f357edbf1c9f9945eaad3ea8fd"
+  ],
+  "WheelIndex.lean": [
+   "source/WheelIndex.lean",
+   "61f98adb0ba06b26223c60da459364ac0dd43d8b"
+  ],
+  "WheelOracle.lean": [
+   "source/WheelOracle.lean",
+   "be57ecd4dc78365bf6740756d65d3cdeddde700b"
+  ],
+  "WheelPattern.lean": [
+   "source/WheelPattern.lean",
+   "631b7b33d1de595a3f6664cdabf2a611619d30ef"
+  ],
+  "WheelSweep.lean": [
+   "source/WheelSweep.lean",
+   "3e544bde38eb57d9e611446bdd738180d4e295af"
+  ],
+  "Wheels.lean": [
+   "source/Wheels.lean",
+   "be4e6fbe9d0341df6bfa64dc75ca0be0cec1ebae"
+  ],
+  "endpoint_stage.sh": [
+   "source/endpoint_stage.sh",
+   "389a28bfdbb6995e18f345ccd6439b10f7050851"
+  ],
+  "kernel_order.py": [
+   "source/kernel_order.py",
+   "8c0c6d7e546936924f458c897e43dc048270d68d"
+  ],
+  "middle_stage.sh": [
+   "source/middle_stage.sh",
+   "b5f989566e0b0b7c50107a220cd392ef94f00e4e"
+  ],
+  "render_dag.py": [
+   "variants/df2d84929df5/render_dag.py",
+   "df2d84929df5caed0cc0ab3fde72a04951276c37"
+  ],
+  "render_dag_end.py": [
+   "variants/520ee2ecca79/render_dag_end.py",
+   "520ee2ecca79ef7dfbfc50ff2d09369766a05365"
+  ],
+  "render_factor_table.py": [
+   "variants/5f33139f6593/render_factor_table.py",
+   "5f33139f659348ace24d99e589b5c2cc6676a130"
+  ],
+  "render_frozen.py": [
+   "source/render_frozen.py",
+   "646de94a11a526f323981788b74a51312b01b11e"
+  ],
+  "render_lmo.py": [
+   "variants/ca2ba34da46d/render_lmo.py",
+   "ca2ba34da46daf88487a7ed383cb56efb21e7bd6"
+  ],
+  "render_prime_index.py": [
+   "source/render_prime_index.py",
+   "b32d00ba77ca53a5385e01189068e0c5e4a30ad6"
+  ],
+  "render_ranges.py": [
+   "source/render_ranges.py",
+   "70f02b4cba54c4b98bc68f1e04ff6382acd95bcb"
+  ],
+  "render_rough_ranges.py": [
+   "source/render_rough_ranges.py",
+   "3c617d245867cddc44f195e99c9af96c2fce75dc"
+  ],
+  "render_rough_wheel.py": [
+   "source/render_rough_wheel.py",
+   "c32a77e40038fcde75f8bb5d83d1de33838cf5ee"
+  ],
+  "render_wheel.py": [
+   "variants/baa2dded8402/render_wheel.py",
+   "baa2dded8402e4a979c9ddbfe05826c26c5f0e31"
+  ],
+  "render_word.py": [
+   "source/render_word.py",
+   "8fa06f6455ce684c409b4bd95f2b90a6416c866a"
+  ],
+  "wheel_hints.cpp": [
+   "source/wheel_hints.cpp",
+   "bf9fed534c046586591c6da232079e53d12206a0"
+  ]
+ }
+}

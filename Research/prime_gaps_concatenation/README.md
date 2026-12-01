@@ -110,3 +110,9 @@ The [compact wheel replay](replay-wheel-pilot.sh) checks the signed partial siev
 The [segmented sieve replay](replay-segmented-pilot.sh) verifies each interval of sieving primes separately. It also checks partial-sieve masks one prime at a time. At 2,879 it finds 409 positive integers with no prime factor at most 43. The same replay uses both kinds of certificate to prove the prime count 9,592 below 100,000.
 
 The [prime-pair replay](replay-hyperbola.sh) proves the symmetry formula used to count ordered prime pairs on both sides of the hyperbola. At the numerical input 99,999 it verifies signed layer sums of −431 and −1,178 for sieve cutoffs 46 and 184. It also recovers the exact prime count 9,592 by two routes, using a signed sum and a 424-node partial-sieve trace. The two full conjecture refutations still require three prime-count congruences above the verified hundred-billion boundary.
+
+### Prime count at one trillion
+
+Lean verifies that exactly 37,607,912,018 primes lie below one trillion. The proof checks a partial-sieve value of 57,113,659,999 across 852,574 linked steps and then applies the semiprime correction. The final theorem is `FiroozCount.Transfer12.verified`. The axiom report lists `propext`, `Classical.choice`, and `Quot.sound`. The replay includes the complete source for each of its four stages and checks the original Git blob identifiers. [Final Lean audit](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46633415271/job/142615362348) · [Replay from source](replay-trillion.sh)
+
+Together with the verified count at 10¹¹, this gives 33,489,857,205 primes in the twelfth decimal block, congruent to 2 modulo 11. The remaining sufficient conditions for the two concatenation counterexamples concern the parity of the combined thirteenth and fifteenth blocks, the fourteenth block modulo 11, and the sixteenth block modulo 11. [Lean reduction](UpperChecks.lean)
