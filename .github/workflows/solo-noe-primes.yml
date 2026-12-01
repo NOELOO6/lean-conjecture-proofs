@@ -1,0 +1,36 @@
+name: Check Noe ordinary dyadic prime estimates
+on:
+  push:
+    branches: [research/solo-noe-primes]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: ["Weights LowerData LowerCheck", "Weights UpperData UpperCheck"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.List.Basic Mathlib.Data.Rat.BigOperators Mathlib.Tactic.Linarith
+      - name: Verify the selected Lean modules
+        env:
+          MODULES: ${{ matrix.lane }}
+        run: |
+          export LEAN_NUM_THREADS=1
+          export PATH="$HOME/.elan/bin:$PATH"
+          export LEAN_PATH="$PWD/Research/noe:$(lake env printenv LEAN_PATH)"
+          for name in $MODULES; do
+            echo "Checking $name"
+            lean -j1 --root=Research/noe -o Research/noe/$name.olean Research/noe/$name.lean
+          done
