@@ -18,13 +18,14 @@ jobs:
           sh /tmp/install-elan.sh -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch compiled dependencies
-        run: lake exe cache get Mathlib.Data.Nat.Choose.Bounds Mathlib.Data.Nat.Prime.Factorial Mathlib.NumberTheory.Chebyshev Mathlib.Order.Interval.Finset.Nat Mathlib.Tactic.GCongr Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity
+        run: lake exe cache get Mathlib.Data.Fintype.BigOperators Mathlib.Data.Nat.ModEq Mathlib.Data.Rat.BigOperators Mathlib.Data.Rat.Cast.Order
       - name: Check Lean files
         run: |
           export LEAN_NUM_THREADS=1
           export LEAN_PATH="$PWD/Research/dyadic_primes:$(lake env printenv LEAN_PATH)"
           failed=0
-          lake env bash -c 'export LEAN_PATH="$PWD/Research/dyadic_primes:$LEAN_PATH"; lean -j1 --root=Research/dyadic_primes -o Research/dyadic_primes/SharpPsi.olean Research/dyadic_primes/SharpPsi.lean' || failed=1
-          lake env bash -c 'export LEAN_PATH="$PWD/Research/dyadic_primes:$LEAN_PATH"; lean -j1 --root=Research/dyadic_primes -o Research/dyadic_primes/FiniteBase.olean Research/dyadic_primes/FiniteBase.lean' || failed=1
-          lake env bash -c 'export LEAN_PATH="$PWD/Research/dyadic_primes:$LEAN_PATH"; lean -j1 --root=Research/dyadic_primes -o Research/dyadic_primes/Finite31.olean Research/dyadic_primes/Finite31.lean' || failed=1
+          lake env bash -c 'export LEAN_PATH="$PWD/Research/dyadic_primes:$LEAN_PATH"; lean -j1 --root=Research/dyadic_primes -o Research/dyadic_primes/Num3.olean Research/dyadic_primes/Num3.lean' || failed=1
+          lake env bash -c 'export LEAN_PATH="$PWD/Research/dyadic_primes:$LEAN_PATH"; lean -j1 --root=Research/dyadic_primes -o Research/dyadic_primes/KernelCert3.olean Research/dyadic_primes/KernelCert3.lean' || failed=1
+          lake env bash -c 'export LEAN_PATH="$PWD/Research/dyadic_primes:$LEAN_PATH"; lean -j1 --root=Research/dyadic_primes -o Research/dyadic_primes/Num4.olean Research/dyadic_primes/Num4.lean' || failed=1
+          lake env bash -c 'export LEAN_PATH="$PWD/Research/dyadic_primes:$LEAN_PATH"; lean -j1 --root=Research/dyadic_primes -o Research/dyadic_primes/KernelCert4.olean Research/dyadic_primes/KernelCert4.lean' || failed=1
           exit "$failed"
