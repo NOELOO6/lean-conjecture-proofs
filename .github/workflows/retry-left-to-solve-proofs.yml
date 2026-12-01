@@ -33,23 +33,85 @@ jobs:
           UPSTREAM = "lefttosolve2/open-math-agents"
           HOST_REPO = "NOELOO6/lean-conjecture-proofs"
           TOKEN = os.environ.get("LTS_PR_TOKEN", "")
-          # Each tuple is the verified branch, head commit, and statement blob.
           TARGETS = {
-              "oeis-a185004": ("proof-oeis-a185004-ready",
-                               "f2dde55f91c120ccdec3dfd229b3eb85954955f3",
-                               "e8d33eea6fdf94e54113e4325283b66639c0a52a"),
-              "oeis-a185005": ("proof-oeis-a185005-elementary",
-                               "70326c6bcb01187b08c3faeed1824a61ceaf3557",
-                               "cbe1debef533032c0f32b7f05ac2ba9e19421cf3"),
-              "oeis-a185006": ("proof-oeis-a185006-elementary",
-                               "ad08a9a68dafba2f0a9ef2da4e304e72adde35ea",
-                               "f27feca6f97bf88be105b8cb788c4a5faebe90bc"),
-              "oeis-a185007": ("proof-oeis-a185007-elementary",
-                               "7a7373647d88ae0dbd12541ea58c1544d4252613",
-                               "77ae4c80a12ba3387002879c52036ec0ea3f98bb"),
-              "oeis-a192820": ("oma/oeis-a192820",
-                               "df2aa761b1a2d546e8b474764b2f695c7467bf06",
-                               "a4d464f475d28535b70442c232ab388352a9cc6f"),
+              "oeis-a185004": {
+                  "branch": "proof-oeis-a185004-ready",
+                  "expected_head": "f2dde55f91c120ccdec3dfd229b3eb85954955f3",
+                  "path": "proofs/oeis-a185004.lean",
+                  "dependencies": {
+                      "statements/oeis-a185004.lean": "e8d33eea6fdf94e54113e4325283b66639c0a52a"
+                  },
+                  "receipt": "46558501374"
+              },
+              "oeis-a185005": {
+                  "branch": "proof-oeis-a185005-elementary",
+                  "expected_head": "70326c6bcb01187b08c3faeed1824a61ceaf3557",
+                  "path": "proofs/oeis-a185005.lean",
+                  "dependencies": {
+                      "statements/oeis-a185005.lean": "cbe1debef533032c0f32b7f05ac2ba9e19421cf3"
+                  },
+                  "receipt": "46558501374"
+              },
+              "oeis-a185006": {
+                  "branch": "proof-oeis-a185006-elementary",
+                  "expected_head": "ad08a9a68dafba2f0a9ef2da4e304e72adde35ea",
+                  "path": "proofs/oeis-a185006.lean",
+                  "dependencies": {
+                      "statements/oeis-a185006.lean": "f27feca6f97bf88be105b8cb788c4a5faebe90bc"
+                  },
+                  "receipt": "46558501374"
+              },
+              "oeis-a185007": {
+                  "branch": "proof-oeis-a185007-elementary",
+                  "expected_head": "7a7373647d88ae0dbd12541ea58c1544d4252613",
+                  "path": "proofs/oeis-a185007.lean",
+                  "dependencies": {
+                      "statements/oeis-a185007.lean": "77ae4c80a12ba3387002879c52036ec0ea3f98bb"
+                  },
+                  "receipt": "46558501374"
+              },
+              "oeis-a192820": {
+                  "branch": "oma/oeis-a192820",
+                  "expected_head": "df2aa761b1a2d546e8b474764b2f695c7467bf06",
+                  "path": "proofs/oeis-a192820.lean",
+                  "dependencies": {
+                      "statements/oeis-a192820.lean": "a4d464f475d28535b70442c232ab388352a9cc6f"
+                  },
+                  "receipt": "46571108995"
+              },
+              "oeis-a188288": {
+                  "branch": "codex/lts-oeis-a188288-20261201",
+                  "expected_head": "ec2f6bd6c4154d8b340c286c1b818a6f9a22380c",
+                  "path": "proofs/oeis-a188288.lean",
+                  "dependencies": {
+                      "statements/oeis-a188288.lean": "973912f7e1b6a25b3e2753ca213d6f73e2d4bd31"
+                  },
+                  "receipt": "46351751428",
+                  "summary": "Formalizes Theorem 14 of Applegate, LeBrun and Sloane’s [Dismal Arithmetic](https://neilsloane.com/doc/carry2.pdf) from the lunar-divisor definition."
+              },
+              "oeis-a265402.R1.H1.R1.H2.R1.H1": {
+                  "branch": "codex/lts-oeis-a265402.r1.h1.r1.h2.r1.h1-20261201",
+                  "expected_head": "b7d0e07d1400ce05e7ece99a6bce70b9f559e4b6",
+                  "path": "proofs/oeis-a265402.R1.H1.R1.H2.R1.H1.lean",
+                  "dependencies": {
+                      "reductions/oeis-a265402.R1.H1.R1.H2.R1.lean": "83365983b41e34fd19ed3e44547d678a7ae32145",
+                      "statements/oeis-a265402.lean": "3142425057f931b16269ea1daa0ef394c341ff60",
+                      "reductions/oeis-a265402.R1.lean": "1e2d06ee25bf1e00ab33a54f45ce30fd1e16b8d9",
+                      "reductions/oeis-a265402.R1.H1.R1.lean": "0703501cbea2daf252f20b70cd52d9c874e71919"
+                  },
+                  "receipt": "46358640315",
+                  "summary": "Standalone Lean proof of the registered reduction step, checked against all four ancestor files."
+              },
+              "oeis-a391794.R1": {
+                  "branch": "codex/lts-oeis-a391794.r1-20261201",
+                  "expected_head": "d1261b61ce53b5d88dafda8559695427dbc173c4",
+                  "path": "reductions/oeis-a391794.R1.lean",
+                  "dependencies": {
+                      "statements/oeis-a391794.lean": "73104936e1edf58b4f9c2c13a630c3f55a3a2845"
+                  },
+                  "receipt": "46363287726",
+                  "summary": "Checked Lean reduction of the registered A391794 statement."
+              }
           }
           PULLS = f"repos/{UPSTREAM}/pulls"
 
@@ -103,10 +165,11 @@ jobs:
           def one_added_file(files, path):
               return len(files) == 1 and files[0]["filename"] == path and files[0]["status"] == "added"
 
-          def submit(problem, branch, expected_head, statement_sha):
-              path = f"proofs/{problem}.lean"
-              if content(f"statements/{problem}.lean")["sha"] != statement_sha:
-                  raise RuntimeError("The registered statement changed since verification.")
+          def submit(problem, branch, expected_head, path, dependencies, receipt,
+                     summary="Standalone Lean proof checked against the registered statement."):
+              for dependency, expected_blob in dependencies.items():
+                  if content(dependency)["sha"] != expected_blob:
+                      raise RuntimeError(f"The registered prerequisite changed: {dependency}")
               if merged_proof_exists(path):
                   print(f"{problem}: proof already on upstream main")
                   return
@@ -135,11 +198,10 @@ jobs:
               if not one_added_file(diff["files"], path):
                   raise RuntimeError("The comparison does not add exactly the verified proof file.")
 
-              receipt = "46571108995" if problem == "oeis-a192820" else "46558501374"
               description = (
                   f"Lease: none\nAgent: codex\nModel: gpt-6\n\n"
                   f"Problem: https://lefttosolve.com/p/{problem}\n\n"
-                  f"Standalone Lean proof checked against the registered statement. "
+                  f"{summary} "
                   f"[Verification run](https://github.com/{HOST_REPO}/actions/runs/{receipt})."
               )
               if problem == "oeis-a192820":
@@ -172,7 +234,7 @@ jobs:
               blocked = False
               for problem, target in TARGETS.items():
                   try:
-                      submit(problem, *target)
+                      submit(problem, **target)
                   except HTTPError as error:
                       print(f"::warning::{problem}: GitHub returned HTTP {error.code}.")
                       blocked = True
