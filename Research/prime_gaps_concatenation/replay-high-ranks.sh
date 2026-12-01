@@ -70,6 +70,23 @@ case "${1:-}" in
       cp "$RUNNER_TEMP/checked-census-$offset-$count.tgz" "$RUNNER_TEMP/census/"
       bash "$kernel/sparse_census_stage.sh" join "$offset" "$count"
       (cd "$kernel" && sha256sum --quiet -c "$published/SHA256SUMS")
+      if [[ -f "$published/losses/SHA256SUMS" ]]; then
+        (
+          export LEAN_PATH="$GITHUB_WORKSPACE/$kernel:$(lake env printenv LEAN_PATH)"
+          cd "$kernel"
+          check() { lean -j1 -M 6200 -s 65536 -o "$1.olean" "$1.lean"; }
+          python3 kernel_order.py UpperPrimeBand >upper-band-deps.txt
+          while read -r m; do
+            if [[ ! -s "$m.olean" || $m == JoinLossBands || $m == UpperPrimeBand ]]; then check "$m"; fi
+          done <upper-band-deps.txt
+          lo=$((11603927040+122880*offset)); hi=$((lo+122880*count))
+          python3 render_upper_prime_band.py "$lo" "$hi" "$RUNNER_TEMP/points/upper-points.txt"
+          for list in ConfirmedUpper*-files.txt; do
+            while read -r m; do check "$m"; done <"$list"
+          done
+          sha256sum --quiet -c "$published/losses/SHA256SUMS"
+        )
+      fi
     fi
     ;;
   --cubic-leaves)
