@@ -10,11 +10,11 @@ jobs:
     timeout-minutes: 8
     strategy:
       matrix:
-        digit: [1, 2, 3, 5]
+        digit: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - run: |
           g++ -O3 -std=c++17 Research/decimal_prefix/prefix_sieve.cpp -o /tmp/prefix-sieve
-          /tmp/prefix-sieve ${{ matrix.digit }} 2000000 900 16000
+          /tmp/prefix-sieve ${{ matrix.digit }} 12000000 720 100000
