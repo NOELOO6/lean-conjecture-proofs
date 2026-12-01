@@ -10,7 +10,13 @@ check() { local m=$1; echo "$m"; /usr/bin/time -f 'elapsed=%e memoryKiB=%M' lean
 parallel() { xargs -r -P 2 -n 1 bash -c 'set -eu; m=$1; lean -j1 -M 5700 -s 65536 -o "$m.olean" "$m.lean" || exit 255' _ <"$1"; }
 for f in inputs sieve-inputs high-inputs-15 grid-certified fast-15; do tar xzf "$RUNNER_TEMP/$f.tgz"; done
 if [[ $grid != 50 ]]; then tar xzf "$RUNNER_TEMP/grid200/grid-certified.tgz"; fi
-if [[ $grid == 1000 ]]; then tar xzf "$RUNNER_TEMP/grid1000/grid-certified.tgz"; fi
+if [[ $grid == 1000 ]]; then
+  for ((part=0;part<64;part++)); do
+    tar xzf "$RUNNER_TEMP/grid1000/tiles/billion-checked-$part/checked-$part.tgz"
+  done
+  tar xzf "$RUNNER_TEMP/grid1000/billion-joins.tgz"
+  test -s Grid1000Table.olean
+fi
 case "$op" in
  prepare)
   tar xzf "$RUNNER_TEMP/spine/ledger-base.tgz" --wildcards 'SieveLedger15termData*.olean' SieveLedger15Term.olean
