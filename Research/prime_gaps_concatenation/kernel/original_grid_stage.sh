@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ulimit -c 0
+ulimit -s 65536
+op=$1; grid=$2; name=OriginalGrid15Through$grid
+kernel="$PWD/Research/prime_gaps_concatenation/kernel"
+export LEAN_PATH="$kernel:$(lake env printenv LEAN_PATH)"
+cd "$kernel"
+check() { local m=$1; echo "$m"; /usr/bin/time -f 'elapsed=%e memoryKiB=%M' lean -j1 -M 6200 -s 65536 -o "$m.olean" "$m.lean"; }
+parallel() { xargs -r -P 2 -n 1 bash -c 'set -eu; m=$1; lean -j1 -M 5700 -s 65536 -o "$m.olean" "$m.lean" || exit 255' _ <"$1"; }
+for f in inputs sieve-inputs high-inputs-15 grid-certified fast-15; do tar xzf "$RUNNER_TEMP/$f.tgz"; done
+if [[ $grid != 50 ]]; then tar xzf "$RUNNER_TEMP/grid200/grid-certified.tgz"; fi
+if [[ $grid == 1000 ]]; then tar xzf "$RUNNER_TEMP/grid1000/grid-certified.tgz"; fi
+case "$op" in
+ prepare)
+  tar xzf "$RUNNER_TEMP/spine/ledger-base.tgz" --wildcards 'SieveLedger15termData*.olean' SieveLedger15Term.olean
+  python3 kernel_order.py GridReceiptRange >deps.txt
+  : > fresh.txt
+  while read -r m; do
+    if [[ ! -s "$m.olean" ]]; then check "$m"; echo "$m.olean" >> fresh.txt; fi
+  done <deps.txt
+  python3 render_grid_range.py 15 "$grid"
+  check "${name}Source"
+  for i in 0 640 5500 11865; do
+    m=$(sed -n "$((i+1))p" "$name-Receipt-checks.txt")
+    if [[ -n $m ]]; then check "$m"; fi
+  done
+  tar czf "$RUNNER_TEMP/original-grid-base.tgz" -T fresh.txt -- SieveLedger15termData*.olean SieveLedger15Term.olean "$name"*.lean "$name"*.olean "$name"-*.txt
+  ;;
+ shard)
+  id=$3; parts=$4;tar xzf "$RUNNER_TEMP/original-grid-base.tgz"
+  awk -v id="$id" -v p="$parts" '((NR-1)%p)==id' "$name-Receipt-checks.txt" >assigned.txt
+  while read -r m; do if [[ ! -s "$m.olean" ]]; then echo "$m"; fi; done <assigned.txt >unchecked.txt
+  parallel unchecked.txt
+  sed 's/$/.olean/' assigned.txt >checked.txt
+  tar czf "$RUNNER_TEMP/original-grid-$id.tgz" -T checked.txt
+  ;;
+ audit)
+  tar xzf "$RUNNER_TEMP/original-grid-base.tgz"
+  for f in "$RUNNER_TEMP"/all/original-grid-*/original-grid-*.tgz; do tar xzf "$f"; done
+  for f in "$name-Receipt"-join*.txt; do if [[ -s "$f" ]]; then parallel "$f"; fi; done
+  check "${name}ReceiptDone";check "${name}Verified"
+  tar czf "$RUNNER_TEMP/original-grid-verified.tgz" -- "$name"*.olean "$name"Verified.lean
+  ;;
+esac
