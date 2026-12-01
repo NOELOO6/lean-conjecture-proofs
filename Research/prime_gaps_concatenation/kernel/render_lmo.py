@@ -1,0 +1,125 @@
+"""Generate signed LMO layer sums. Lean checks the supplied row totals independently."""
+from pathlib import Path
+import math,sys,re,bisect
+from render_dag import balanced_choices
+from render_ranges import paired
+from render_frozen import prime_counts
+from render_factor_table import make as make_factors
+w=Path(__file__).parent
+endpoint=[0,4,25,168,1229,9592,78498,664579,5761455,50847534,455052511,4118054813,37607912018,346065536839,3204941750802,29844570422669,279238341033925]
+def generate(e,rough,alpha=1):
+    x=10**e-1
+    z=round(x**(1/3))
+    while x>=(z+1)**3:z+=1
+    y=z*alpha;r=math.isqrt(x);limit=max(r,x//(y+1))
+    hint=w/f'wheel{e}-hints.txt'
+    if hint.exists():
+        with hint.open() as f:actual,b,c,total,rank_limit,natural=map(int,f.readline().split())
+        assert actual==limit
+        flags=prime_counts(y);ps=[p for p in range(2,y+1) if flags[p]];assert len(ps)==b
+    else:
+        flags=prime_counts(limit)
+        ps=[p for p in range(2,y+1) if flags[p]]
+        prim=[p for p in range(y+1,r+1) if flags[p]]
+        pi=0;prev=0;total=0
+        for p in reversed(prim):
+            t=x//p;pi+=flags.count(1,prev+1,t+1);prev=t;total+=pi
+        b=len(ps);c=b+len(prim)
+    ph=endpoint[e]+1+total+(b*(b-1)-c*(c-1))//2-b
+    prefix=f'Lmo{e}';ns='FiroozCount.'+prefix;look=f'WordCert{e}';groups={}
+    def write(label,imports,body,phase):
+        name=prefix+label;groups.setdefault(phase,[]).append(name)
+        (w/(name+'.lean')).write_text('\n'.join(['import '+i for i in dict.fromkeys(imports)]+[
+            'set_option maxHeartbeats 0','set_option maxRecDepth 100000','namespace '+ns]+body+['end '+ns])+'\n')
+        return name
+    make_factors(prefix,y)
+    entries=[]
+    for start in range(0,len(ps),64):
+        v=sum(q<<(24*i) for i,q in enumerate(ps[start:start+64]))
+        entries.append((start//64,hex(v)))
+    pre=['def atPage (j : ℕ) := '+balanced_choices(entries,'j','0'),
+         'def atPrime (i : ℕ) := readField (atPage (i/64)) (24*(i%64)) 24',
+         f'def pc := {look}.pc',f'def sel := {look}.sel',
+         f'theorem ranks : ∀ t≤{limit},pc t=t.primeCounting := {look}.oracle',
+         f'theorem bit_ok (n : ℕ) (h : n≤{y}) : sel n=decide n.Prime := {look}.table.bit_ok n (Nat.zero_le _) (by omega)',
+         'def indexTest (n : ℕ) := !(sel n) || decide (atPrime (pc n-1)=n)']
+    blocks=[]
+    for lo in range(0,y+1,256):
+        hi=min(y+1,lo+256);bname=f'ib{lo}';pre+= [f'theorem ic{lo} : batchCheck indexTest {lo} {hi-lo}=true := by decide +kernel',
+            f'theorem {bname} : (i : ℕ) → ({lo} ≤ i) → (i < {hi}) → indexTest i=true := batchCheck_ok _ _ _ ic{lo}']
+        blocks.append((lo,hi,bname))
+    def merge_check(l,r):
+        a,b,v=l;c,d,z=r;assert b==c
+        tag=f'ib{a}_{d}';pre.append(f'theorem {tag} : (i : ℕ) → ({a} ≤ i) → (i < {d}) → indexTest i=true := check_join {v} {z}')
+        return a,d,tag
+    _,_,cover=paired(blocks,merge_check)
+    pre += [f'theorem index_ok (n : ℕ) (fit : n≤{y}) (hp : n.Prime) : atPrime (pc n-1)=n := by',
+        f'  have h:={cover} n (Nat.zero_le _) (by omega)',
+        '  simpa only [indexTest,bit_ok n fit,hp,decide_true,Bool.not_true,Bool.false_or,decide_eq_true_eq] using h']
+    common=write('Table',['PairSuffix',f'{prefix}Factors',f'Word{e}Table',rough+'Table','DagCount'],pre,'base')
+    def aggregate(body,key,lower,end,expression,joiner):
+        chunks=[]
+        starts=list(range(lower,end,256)) or [lower]
+        for lo in starts:
+            num=min(256,end-lo);idx=key+str(lo);term=expression(lo,num)
+            body += [f'def v{idx} : ℤ := eval% {term}',f'theorem c{idx} : {term}=v{idx} := by decide +kernel']
+            chunks.append((lo,num,'v'+idx,'c'+idx))
+        def merge(a,b):
+            lo,num,v,h=a;lo2,n2,u,k=b;assert lo+num==lo2
+            idx=f'{key}{lo}_{num+n2}';term=expression(lo,num+n2)
+            body.extend([f'def v{idx} : ℤ := {v}+{u}',f'theorem c{idx} : {term}=v{idx} :=',
+                '  '+joiner(lo,num,n2,v,u,h,k)])
+            return lo,num+n2,'v'+idx,'c'+idx
+        return paired(chunks,merge)[2:]
+    body=[];ordinary_f=f'(fun m=>(phi210 ({x}/m):ℤ))'
+    def weighted(f,p):
+        base=f'weightedBand factors.least factors.sign {f} {p}'
+        return (lambda lo,n:f'{base} {lo} {n}',lambda l,a,b,v,u,h,k:f'band_join factors.least factors.sign {f} {p} {l} {a} {b} {v} {u} {h} {k}')
+    v,h=aggregate(body,'o',0,y,*weighted(ordinary_f,7))
+    body += [f'def ordV := {v}',f'theorem ordC : ordinary {x} {y}=ordV := computed_ordinary factors factor_ok {h}']
+    ord_mod=write('Ordinary',[common],body,'rows')
+    segments=[];parts=[ord_mod];prev=7
+    rows=[(i,p) for i,p in enumerate(ps) if 8<=p<=z]
+    for g in range(0,len(rows),8):
+        body=[]
+        for i,p in rows[g:g+8]:
+            field=f'rf{p}'; frozen=p**4<=x
+            base=('eval% ' if frozen else '')+f'fastLevels {p-1}'
+            equality='by decide +kernel' if frozen else 'rfl'
+            body += [f'def ps{p} : List ℕ := {base}',f'theorem ps{p}_ok : ps{p}=fastLevels {p-1} := {equality}',
+                f'def {field} := fastRow {rough}.cache pc {limit} {p} ps{p} {i}',
+                f'theorem rs{p} (t : ℕ) : {field} t=phi t ({p}-1).factorial :=',
+                f'  fastRow_spec {rough}.valid ranks (by decide) ps{p}_ok ((by decide +kernel : {i}=pc {p-1}).trans (ranks _ (by decide))) t']
+            f=f'(fun q=>({field} ({x}/({p}*q)):ℤ))'
+            if y>=p*p:
+                v,h=aggregate(body,f'm{p}x',y//p,y,*weighted(f,p)); val=v
+                proof=f'numerical_mu_row factors factor_ok {field} rs{p} {h}'
+            else:
+                def expr(lo,n):return f'sliceValues atPrime {f} {lo} {n}'
+                def join(l,a,b,v,u,h,k):return f'sliceValues_join atPrime {f} {l} {a} {b} {v} {u} {h} {k}'
+                cut=max(p,min(y,x//(p*p)));mid=bisect.bisect_right(ps,cut)
+                v,h=aggregate(body,f'p{p}x',i+1,mid,expr,join);val=f'(-({v}+({len(ps)-mid}:ℤ)))'
+                proof=f'split_pair_row (pc:=pc) (sel:=sel) (cut:={cut}) (base:={i+1}) (mid:={mid}) (top:={len(ps)}) {field} ranks (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) bit_ok index_ok rs{p} {h}'
+            body += [f'def rv{p} : ℤ := {val}',f'theorem cr{p} : crossed {x} {y} {p}=rv{p} := {proof}',
+                f'theorem sl{p} : layerSum {x} {y} {prev+1} {p-prev}=rv{p} := single_layer (by decide +kernel) cr{p}']
+            segments.append((prev+1,p-prev,'rv'+str(p),'sl'+str(p)));prev=p
+        parts.append(write('Row'+str(g//8),[common],body,'rows'))
+    out=[]
+    if prev<z:
+        out.append(f'theorem tail_empty : layerSum {x} {y} {prev+1} {z-prev}=0 := none_layers (by decide +kernel)')
+        segments.append((prev+1,z-prev,'(0:ℤ)','tail_empty'))
+    if z<y:
+        iz=bisect.bisect_right(ps,z);v='(-'+str((b-iz)*(b-iz-1)//2)+':ℤ)'
+        out.append(f'theorem high_tail : layerSum {x} {y} {z+1} {y-z}={v} := counted_trivial_tail (n:={b}) (m:={iz}) ranks (by decide) (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)')
+        segments.append((z+1,y-z,v,'high_tail'))
+    def merge_layers(a,b):
+        l,z,v,h=a;ll,zz,vv,hh=b;assert l+z==ll
+        tag=f'l{l}_{z+zz}';out.extend([f'def v{tag} : ℤ := {v}+{vv}',f'theorem c{tag} : layerSum {x} {y} {l} {z+zz}=v{tag} := layer_join {x} {y} {l} {z} {zz} {v} {vv} {h} {hh}'])
+        return l,z+zz,'v'+tag,'c'+tag
+    _,_,v,h=paired(segments,merge_layers)
+    out.extend([f'theorem phi_result : phi {x} ({y}:ℕ).factorial={ph} := count_layers (first:=ordV) (sums:={v}) (by decide) ordC {h} (by decide +kernel)'])
+    end=write('Phi',parts,out,'phi')
+    with (w/(end+'.lean')).open('a') as f:f.write(f'#print axioms {ns}.phi_result\n')
+    for phase,mods in groups.items():(w/f'{prefix}-{phase}.txt').write_text('\n'.join(mods)+'\n')
+    print(f'{prefix}: x={x} y={y} phi={ph} prime layers={len(rows)}')
+if __name__=='__main__':generate(int(sys.argv[1]),sys.argv[2],int(sys.argv[3]) if len(sys.argv)>3 else 1)

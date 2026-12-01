@@ -1,0 +1,104 @@
+name: Certify the trillion and hundred-trillion endpoints on a 30-wheel
+on:
+  push:
+    branches: [research/firooz-wheel-endpoints]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        exponent: [12, 14]
+    env:
+      EXPONENT: ${{ matrix.exponent }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          sh /tmp/install-elan.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - name: Compile the counting and wheel soundness proofs
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          for m in Obstruction Boundary DecadeTable Phi Meissel Pairs PhiWheel Legendre PackedRank SieveWindow PrimeSegment SegmentCounter PrimeBits RankTree Oracle MeisselCounter FastLevels Frozen Losses BigBuffers RoughRank Cached Wheels Wheel13 FlatRank FlatGlobal CacheLoss RoughTable SmallCache PrimeLists Triangular RangeOracle TriangleCounter Leaves HighPairs Bands PackedPrefixes PackedRange RoughRanges PhiDag DagPackets AssembleCount DagCount GroupedPairs MobiusLeaves IndexedLeaves FactorOracle CrossPairs TrivialPairs LayerEvaluator CheckedLeaves LayerTotals PrimeSlices NumericLayers TrivialTail PairSuffix WheelIndex WheelPattern WheelBits WheelOracle WheelChain; do echo "$m"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 7000 -j1 -s 65536 -o "$m.olean" "$m.lean"; done
+      - name: Generate interval and signed leaf certificates
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          g++ -O3 -Wall -o wheel-hints wheel_hints.cpp
+          python3 render_wheel.py "$EXPONENT" 2
+          python3 render_rough_ranges.py MillionRough 1048576 32768 1021
+          python3 render_lmo.py "$EXPONENT" MillionRough 2
+          python3 render_dag_end.py "$EXPONENT" Word Lmo 2
+      - name: Certify the base primes
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 7000 -j1 -s 65536 -o "Word${EXPONENT}Base.olean" "Word${EXPONENT}Base.lean"
+      - name: Check every packed interval
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          xargs -P 2 -n 1 bash -c 'set -eu; m="$1"; echo "$m"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 6200 -j1 -s 65536 -o "$m.olean" "$m.lean" || exit 255' _ <word${EXPONENT}-rows.txt
+      - name: Join the prime-counting table
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          while read -r m; do echo "$m"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 7000 -j1 -s 65536 -o "$m.olean" "$m.lean"; done <word${EXPONENT}-table.txt
+      - name: Check semiprime correction
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          xargs -P 2 -n 1 bash -c 'set -eu; m="$1"; echo "$m"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 6200 -j1 -s 65536 -o "$m.olean" "$m.lean" || exit 255' _ <word${EXPONENT}-pairs.txt
+      - name: Verify partial-sieve lookup tables
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          xargs -P 2 -n 1 bash -c 'set -eu; m="$1"; echo "$m"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 6200 -j1 -s 65536 -o "$m.olean" "$m.lean" || exit 255' _ <MillionRough-rows.txt
+          /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 7000 -j1 -s 65536 -o "MillionRoughTable.olean" "MillionRoughTable.lean"
+      - name: Verify least factors, signed weights and prime indices
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          while read -r m; do echo "$m"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 7000 -j1 -s 65536 -o "$m.olean" "$m.lean"; done <Lmo${EXPONENT}-factors.txt
+          /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 7000 -j1 -s 65536 -o "Lmo${EXPONENT}Table.olean" "Lmo${EXPONENT}Table.lean"
+      - name: Verify ordinary and special LMO leaves
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          xargs -P 2 -n 1 bash -c 'set -eu; m="$1"; echo "$m"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 6200 -j1 -s 65536 -o "$m.olean" "$m.lean" || exit 255' _ <Lmo${EXPONENT}-rows.txt
+      - name: Derive and audit the exact prime count
+        run: |
+          set -euo pipefail
+          base="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$base:$(lake env printenv LEAN_PATH)"
+          cd "$base"
+          /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 7000 -j1 -s 65536 -o "Lmo${EXPONENT}Phi.olean" "Lmo${EXPONENT}Phi.lean"
+          /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -M 7000 -j1 -s 65536 -o "Lmo${EXPONENT}End.olean" "Lmo${EXPONENT}End.lean"
