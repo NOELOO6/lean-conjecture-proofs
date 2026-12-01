@@ -1,0 +1,82 @@
+name: Join the 4096 to 8192 certified census interval in bounded proof files
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/bounded-census-join-4096-4096.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 290
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Tactic.IntervalCases Mathlib.Algebra.BigOperators.Group.List.Lemmas Mathlib.Data.Nat.Count Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: sparse13-24aa391cd95e62cb293cc1b6c00b9f76b0672169-inputs
+          path: ${{ runner.temp }}/sieve-inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: high-4b064ad949c48eb045d2157af3e431dc4156a177-inputs-15
+          path: ${{ runner.temp }}/high-inputs-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: grid50-a3156134cb194cd412034116bf16550719ba8358-final
+          path: ${{ runner.temp }}/grid-certified.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: fast-terms-3f3a030bedd07d49882ad2a2e7eae051f2ca1b44-15
+          path: ${{ runner.temp }}/fast-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: ten-quadrillion-sparse-rank-hints
+          path: ${{ runner.temp }}/points
+          run-id: 46683205633
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: high-census-interior-anchors
+          path: ${{ runner.temp }}/anchors
+          run-id: 46694242735
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: positive-bounds-gate
+          path: ${{ runner.temp }}/gate
+          run-id: 46730833870
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: positive-bounds-[0-9]*
+          path: ${{ runner.temp }}/all
+          run-id: 46730833870
+          github-token: ${{ github.token }}
+      - name: Validate the audit prime census
+        run: bash Research/prime_gaps_concatenation/kernel/bounded_packed_census_stage.sh audit 4096 4096 8 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: certified-positive-sieve-band-4096-4096
+          path: ${{ runner.temp }}/positive-total-4096-4096.tgz
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
