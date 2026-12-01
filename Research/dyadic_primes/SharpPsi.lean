@@ -27,7 +27,7 @@ theorem lcm_half {n : ℕ} (hn : 2 ≤ n) :
   have two := hp.two_le
   have hbound : n < p^(p.log h+1+1) := by
     rw [pow_succ]; nlinarith [Nat.mul_le_mul (show 2≤p by omega) (show h+1≤p^(p.log h+1) by omega)]
-  have hlog := Nat.log_lt_of_lt_pow hp.ne_zero hbound
+  have hlog := Nat.log_lt_of_lt_pow (show n≠0 by omega) hbound
   have hc : 0 < (n.choose k).factorization p := by
     rw [Nat.factorization_choose hp hk' (Nat.lt_succ_self _), Finset.card_pos]
     use p.log n
@@ -47,7 +47,7 @@ theorem lcmUpto_le_four (n : ℕ) : n.lcmUpto ≤ 4^n := by
       rcases hsmall with rfl|rfl <;> decide
     have hh : (n+1)/2<n := by omega
     have hc : n.choose (n/2) ≤ 2^(n-1) := by
-      convert Nat.choose_succ_le_two_pow (n-1) (n/2) using 1 <;> omega
+      simpa only [show n-1+1=n by omega] using Nat.choose_succ_le_two_pow (n-1) (n/2)
     have hr := Nat.le_of_dvd (Nat.mul_pos (Nat.choose_pos (by omega)) (Nat.lcmUpto_pos _))
       (lcm_half (show 2≤n by omega))
     apply le_trans hr; apply le_trans (Nat.mul_le_mul hc (ih _ hh))
