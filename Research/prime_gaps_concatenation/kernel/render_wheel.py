@@ -11,7 +11,7 @@ def parameters(e,alpha):
     while z>0 and (z-1)**3>x:z-=1
     y=alpha*z;r=math.isqrt(x)
     return x,y,r,max(r,x//(y+1))
-def generate(e,alpha,compact=False,use_panels=False,partition=False,inner=False):
+def generate(e,alpha,compact=False,use_panels=False,partition=False,inner=False,isolated=False):
     x,y,r,lim=parameters(e,alpha);small=e<=6;W=256 if small else 32768
     stride=4 if small else 8
     lim_file=w/f'wheel{e}-hints.txt'
@@ -37,7 +37,7 @@ def generate(e,alpha,compact=False,use_panels=False,partition=False,inner=False)
     row='sweepRow' if compact else 'wheelRow'; bits='sweepBits' if compact else 'wheelBits'; sound='sweep_prime' if compact else 'wheel_bits_spec'
     sectors=[]
     if use_panels:
-        from render_panels import panels,sector_wide
+        from render_panels import panels,sector_wide,isolated_wide
         base=panels(depth,wide,write,page=(12 if small else 512),sectors=sectors if partition else None)
     else:
         base=write('Base',['WheelSweep' if compact else 'WheelChain','TriangleCounter','DecadeTable'],[
@@ -48,15 +48,18 @@ def generate(e,alpha,compact=False,use_panels=False,partition=False,inner=False)
     def combine(a,b):
         l,m,h=a;n,r,t=b;assert m==n
         return l,r,f'(joinTiles {h} {t} (by decide) (by decide))'
-    batch=32
+    batch=32;recipes=[]
     for g in range(0,rows,batch):
-        names=[];ls=[]
+        names=[];ls=[];extra=[];recipe=[]
         for j in range(g,min(g+batch,rows)):
             if j%stride==0:
                 a=j*W;label=j//stride;expr=f'{bits} {wide} {a} sieveRows flagsBase'
                 # The last wide mask may extend past cap; only the used subslices require soundness.
                 used=min(stride,rows-j)*W
-                if partition:
+                if isolated:
+                    mask,ms=isolated_wide(wide,a,label,used,sectors,write,base)
+                    extra.append(mask);recipe.extend(ms)
+                elif partition:
                     ls+=sector_wide(wide,a,label,used,sectors)
                 elif use_panels:
                     expr=f'panel.bits {a}'
@@ -80,7 +83,9 @@ def generate(e,alpha,compact=False,use_panels=False,partition=False,inner=False)
             names.append((j,j+1,'leaf'+str(j)))
         l,rgt,tree=paired(names,combine);name='group'+str(g//batch)
         ls.append(f'def {name} : TileChain {W//16} {l} {rgt} {prefix[l]} {prefix[rgt]} := {tree}')
-        deps.append(write('Rows'+str(g//batch),[base],ls,'rows'));leaves.append((l,rgt,name))
+        rowModule=write('Rows'+str(g//batch),[base]+extra,ls,'rows');deps.append(rowModule);leaves.append((l,rgt,name))
+        recipes.append(' '.join(recipe+[rowModule]))
+    if isolated:(w/f'word{e}-recipes.txt').write_text('\n'.join(recipes)+'\n')
     _,_,tree=paired(leaves,combine)
     body=[f'def chain : TileChain {W//16} 0 {rows} 0 {prefix[-1]} := {tree}',
         f'def table : CountRange 0 {lim+1} 0 {rank_lim} := asRange chain (by decide) (by decide) (by decide +kernel) (by decide +kernel)',
@@ -122,4 +127,4 @@ def generate(e,alpha,compact=False,use_panels=False,partition=False,inner=False)
         parts.append(write('Q'+str((base_q-y-1)//(step*8)),[common]+(['ListedQueries'] if compact else []),body,'pairs'))
     for phase,l in groups.items():(w/f'word{e}-{phase}.txt').write_text('\n'.join(l)+'\n')
     print(f'Wheel {e}, alpha {alpha}, {rows} tiles, {rank_y} inner primes, {rank_r} primes to root, sum {sum_}',flush=True)
-if __name__=='__main__':generate(int(sys.argv[1]),int(sys.argv[2]),len(sys.argv)>3 and sys.argv[3] in ("compact","panels","sectors","inner"),len(sys.argv)>3 and sys.argv[3] in ("panels","sectors","inner"),len(sys.argv)>3 and sys.argv[3] in ("sectors","inner"),len(sys.argv)>3 and sys.argv[3]=="inner")
+if __name__=='__main__':generate(int(sys.argv[1]),int(sys.argv[2]),len(sys.argv)>3 and sys.argv[3] in ("compact","panels","sectors","inner","isolated"),len(sys.argv)>3 and sys.argv[3] in ("panels","sectors","inner","isolated"),len(sys.argv)>3 and sys.argv[3] in ("sectors","inner","isolated"),len(sys.argv)>3 and sys.argv[3]=="inner",len(sys.argv)>3 and sys.argv[3]=="isolated")

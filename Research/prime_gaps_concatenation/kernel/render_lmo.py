@@ -8,7 +8,7 @@ from render_factor_table import make as make_factors
 from render_prime_index import make as make_index
 w=Path(__file__).parent
 endpoint=[0,4,25,168,1229,9592,78498,664579,5761455,50847534,455052511,4118054813,37607912018,346065536839,3204941750802,29844570422669,279238341033925]
-def generate(e,rough,alpha=1,optimized=False,shared=None,paged=False,page_blocks=32,block_limit=1024,anchors=False,flag_width=None):
+def generate(e,rough,alpha=1,optimized=False,shared=None,paged=False,page_blocks=32,block_limit=1024,anchors=False,flag_width=None,upper_hyper=False):
     x=10**e-1
     z=round(x**(1/3))
     while x>=(z+1)**3:z+=1
@@ -107,7 +107,14 @@ def generate(e,rough,alpha=1,optimized=False,shared=None,paged=False,page_blocks
         print(f'{prefix}: x={x}, y={y}, exact ordinary hint {val}, upper triangular hint {-tail}',flush=True)
         return
     segments=[];parts=[ord_mod];prev=7
-    rows=[(i,p) for i,p in enumerate(ps) if 8<=p<=z]
+    stop=z
+    if upper_hyper:
+        from render_hyper_rows import generate as generate_hyper
+        stop=max(math.isqrt(x//y),math.isqrt(math.isqrt(x)),math.isqrt(y))
+        hypermods=generate_hyper(w,e,alpha)
+        recipes.extend([[m] for m in hypermods[:-1]])
+        parts.append(hypermods[-1])
+    rows=[(i,p) for i,p in enumerate(ps) if 8<=p<=stop]
     for g in range(0,len(rows),8):
         body=[];fields=[];page_deps=[];owner=prefix+'Fields'+str(g//8) if paged else common
         for i,p in rows[g:g+8]:
@@ -141,9 +148,13 @@ def generate(e,rough,alpha=1,optimized=False,shared=None,paged=False,page_blocks
         parts.append(row)
         recipes.append(([owner] if paged else [])+page_deps+[row])
     out=[]
-    if prev<z:
-        out.append(f'theorem tail_empty : layerSum {x} {y} {prev+1} {z-prev}=0 := none_layers (by decide +kernel)')
-        segments.append((prev+1,z-prev,'(0:ℤ)','tail_empty'))
+    if prev<stop:
+        out.append(f'theorem tail_empty : layerSum {x} {y} {prev+1} {stop-prev}=0 := none_layers (by decide +kernel)')
+        segments.append((prev+1,stop-prev,'(0:ℤ)','tail_empty'))
+    if upper_hyper:
+        line=next(v for v in (w/f'Hyper{e}Result.lean').read_text().splitlines() if v.startswith('theorem hyper_exact'))
+        value=re.search(r'=\((-?\d+):ℤ\)',line)[1]
+        segments.append((stop+1,z-stop,f'({value}:ℤ)','hyper_exact'))
     if z<y:
         iz=bisect.bisect_right(ps,z);v='(-'+str((b-iz)*(b-iz-1)//2)+':ℤ)'
         out.append(f'theorem high_tail : layerSum {x} {y} {z+1} {y-z}={v} := counted_trivial_tail (n:={b}) (m:={iz}) ranks (by decide) (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)')
