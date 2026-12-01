@@ -26,21 +26,23 @@ case "$op" in
   tar xzf "$RUNNER_TEMP/linked-$e.tgz"
   if [[ "$e" == 14 ]]; then
     tar xzf "$RUNNER_TEMP/grid-certified.tgz"
-    for m in ShiftedStart TraceAccess FixedWheel JumpTrace HintedTrace HintRoot; do check "$m"; done
+    for m in ShiftedStart TraceAccess FixedWheel JumpTrace HintedTrace HintRoot SplitBatches; do check "$m"; done
     python3 -c 'from pathlib import Path; from render_atlas import make; make(Path.cwd(),14)'
     python3 replay_atlas_edges.py 14
+    python3 split_trace_packets.py 14
     check Atlas14Table
   fi
   check "Dag${e}GapBase"
   if [[ "$e" == 14 ]]; then
     check "Dag${e}Table"
     check "Dag${e}Edges"
+    check "$(tail -n 1 "dag${e}-checks.txt")"
   fi
   parallel "dag${e}-gap-checks.txt"
   check "Dag${e}GapResult"
   if [[ "$e" != 14 ]]; then check "Dag${e}Table"; fi
   check "$(head -n 1 "dag${e}-checks.txt")"
-  check "$(tail -n 1 "dag${e}-checks.txt")"
+  if [[ "$e" != 14 ]]; then check "$(tail -n 1 "dag${e}-checks.txt")"; fi
   tar czf "$RUNNER_TEMP/linked-base.tgz" -- *.olean Dag"$e"*.lean dag"$e"-*.txt Transfer"${e}"End.lean
   ;;
  shard)

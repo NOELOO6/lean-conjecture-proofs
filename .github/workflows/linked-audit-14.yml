@@ -49,7 +49,7 @@ jobs:
           run-id: 46652717283
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}
-      - name: Replay the two individual extreme rows, their pages and the shared prime gaps
+      - name: Verify subdivisions of the last hundred-trillion trace page before checking the interior
         run: bash Research/prime_gaps_concatenation/kernel/linked_dag_stage.sh prepare
       - uses: actions/cache/save@v4
         with:
