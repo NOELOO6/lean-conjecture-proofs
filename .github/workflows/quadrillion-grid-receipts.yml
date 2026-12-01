@@ -1,4 +1,4 @@
-name: Certify the actual quadrillion partial-sieve requests in the first two grid tiles
+name: Certify the actual quadrillion partial-sieve requests in the first occupied grid tile
 on:
   push:
     branches: [research/firooz-middle-endpoints]
@@ -53,7 +53,7 @@ jobs:
           run-id: 46670871454
           github-token: ${{ github.token }}
       - name: Check the entire selected interval of original partial-sieve requests
-        run: bash Research/prime_gaps_concatenation/kernel/grid_receipts_stage.sh 2
+        run: bash Research/prime_gaps_concatenation/kernel/grid_receipts_stage.sh -1
       - uses: actions/upload-artifact@v4
         with:
           name: actual-quadrillion-grid-receipts

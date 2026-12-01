@@ -16,13 +16,23 @@ def make(w,e,path,tile_count):
             if r[17]!=3:continue
             x=int.from_bytes(r[:7],'little');p=int.from_bytes(r[7:10],'little');tile=(x-1)//span
             frequency[tile]+=1;levels[tile,p]+=1;total+=1
-            if tile<tile_count:small.append((tile,p,x,i,r))
+            if tile_count>0 and tile<tile_count:small.append((tile,p,x,i,r))
+        if tile_count<0:
+            chosen=set(sorted(frequency)[:-tile_count])
+            n=f'LookupGrid{e}FirstOccupied'+str(-tile_count)
+            print('Covered original tiles',sorted(chosen),flush=True)
+            for i in range(len(terms)//18):
+                r=terms[18*i:18*(i+1)]
+                if r[17]!=3:continue
+                x=int.from_bytes(r[:7],'little');tile=(x-1)//span
+                if tile in chosen:
+                    p=int.from_bytes(r[7:10],'little');small.append((tile,p,x,i,r))
     if not small:raise RuntimeError('No grid terminals in selected complete interval')
     small.sort()
     dest=w/(n+'.bin')
     with dest.open('wb') as f:
         for _,_,_,i,r in small:f.write(i.to_bytes(4,'little')+r)
-    print('All grid requests',total,'tile-and-prime pairs',len(levels),'selected requests',len(small),'selected pairs',sum(t<tile_count for t,p in levels),flush=True)
+    print('All grid requests',total,'tile-and-prime pairs',len(levels),'selected requests',len(small),'selected pairs',len({(t,p) for t,p,_,_,_ in small}),flush=True)
     for k in (1,4,8,16,32,64,128,410,1640,8188):
         print('tiles below',k, sum(c for t,c in frequency.items() if t<k),'receipts',sum(t<k for t,p in levels),'tile-level pairs',flush=True)
     size,mods,pk=packed(w,n,'items',dest,176)

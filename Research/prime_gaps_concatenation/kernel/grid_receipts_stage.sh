@@ -13,6 +13,7 @@ python3 kernel_order.py LedgerLookups >lookup-order.txt
 while read -r m; do if [[ ! -s "$m.olean" ]]; then check "$m"; fi; done <lookup-order.txt
 tiles=$1
 n=LookupGrid15First$tiles
+if (( tiles < 0 )); then n=LookupGrid15FirstOccupied$((-tiles)); fi
 python3 render_grid_receipts.py 15 ledger.terms "$tiles"
 while read -r m; do check "$m"; done <"$n-inputs.txt"
 # Measure both ends before committing to the range.
