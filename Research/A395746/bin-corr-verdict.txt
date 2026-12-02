@@ -1,0 +1,3 @@
+'BinSieve.momentBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinSieve.tripleLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinSieve.sieveAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
