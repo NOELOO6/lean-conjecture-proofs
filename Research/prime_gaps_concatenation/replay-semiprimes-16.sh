@@ -41,3 +41,6 @@ sha256sum --quiet -c "$src/joins.sha256"
 while read -r module; do check "$module"; done <word16-pairs.txt
 while read -r module; do check "$module"; done <pair-total-16-groups.txt
 check Total16Result
+cp "$proof/counts/16/signed-tree/SemiprimeEndpoint.lean" "$src/CheckedPairs16.lean" .
+check SemiprimeEndpoint
+check CheckedPairs16
