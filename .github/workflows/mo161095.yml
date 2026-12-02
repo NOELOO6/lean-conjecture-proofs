@@ -1,0 +1,20 @@
+name: Search for violations of the MO161095 uniqueness conjecture
+on:
+  push:
+    branches: [research/firooz-hikorski-search]
+    paths: ['.github/workflows/mo161095.yml']
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: Research/MO161095
+      - run: |
+          g++ -O3 -std=c++17 -Wall Research/MO161095/mo161095.cpp -o /tmp/sigma
+          /tmp/sigma 10000 | grep '307791 triples'
+          /tmp/sigma 4000000
