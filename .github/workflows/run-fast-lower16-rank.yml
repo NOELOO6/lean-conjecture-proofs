@@ -1,0 +1,144 @@
+name: Run fast lower-16 cubic deletions using ByteRank14P52480W64Table from 46795406761
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths:
+      - '.github/workflows/run-fast-lower16-rank.yml'
+      - 'Research/prime_gaps_concatenation/kernel/run_fast_lower16_rank.sh'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rankGate:
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      nparts: ${{ steps.plan.outputs.nparts }}
+      procs: ${{ steps.plan.outputs.procs }}
+      mem: ${{ steps.plan.outputs.mem }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
+          path: ${{ runner.temp }}/inputs.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: high-4b064ad949c48eb045d2157af3e431dc4156a177-inputs-16
+          path: ${{ runner.temp }}/high-inputs-16.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: fast-terms-3267e85fe3207804dfac46a5b73d2dd1a5a4c81b-16
+          path: ${{ runner.temp }}/fast-16.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: byte-oracle-table
+          run-id: 46795406761
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/table
+      - uses: actions/download-artifact@v4
+        with:
+          name: lower-math-data
+          run-id: 46755912311
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/lower-math
+      - name: Time 5 real cubic-deletion modules and size shards
+        id: plan
+        run: bash Research/prime_gaps_concatenation/kernel/run_fast_lower16_rank.sh gate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fast-lower-Rank-inputs
+          path: ${{ runner.temp }}/FastRank-inputs.tgz
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fast-lower-Rank-timings
+          path: ${{ runner.temp }}/FastRank-plan.json
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+
+  checkRank:
+    needs: rankGate
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        part: ${{ fromJSON(needs.rankGate.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: fast-lower-Rank-inputs
+          path: ${{ runner.temp }}
+      - name: Certify assigned fast cubic-deletion shard
+        run: bash Research/prime_gaps_concatenation/kernel/run_fast_lower16_rank.sh shard ${{ matrix.part }} ${{ needs.rankGate.outputs.nparts }} ${{ needs.rankGate.outputs.procs }} ${{ needs.rankGate.outputs.mem }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fast-lower-Rank-${{ matrix.part }}
+          path: ${{ runner.temp }}/FastRank-${{ matrix.part }}.tgz
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+
+  auditRank:
+    needs: [rankGate, checkRank]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: fast-lower-Rank-inputs
+          path: ${{ runner.temp }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fast-lower-Rank-[0-9]*
+          path: ${{ runner.temp }}/all
+      - name: Join all 4,690 verified cubic-deletion modules into SharedLower16RankDone
+        run: bash Research/prime_gaps_concatenation/kernel/run_fast_lower16_rank.sh audit ${{ needs.rankGate.outputs.nparts }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-fast-lower-Rank
+          path: ${{ runner.temp }}/verified-FastRank.tgz
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
