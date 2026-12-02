@@ -1,0 +1,31 @@
+name: Extend candidate sets for MO 511399 using rational point additions
+on:
+  push:
+    branches: [research/firooz-triangle-fastcf]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: Research/MO511399
+      - uses: actions/download-artifact@v4
+        with:
+          name: offsets
+          run-id: 46989431764
+          github-token: ${{ github.token }}
+      - run: |
+          set -eo pipefail
+          g++ -O3 Research/MO511399/converge.cpp -o /tmp/co -lgmpxx -lgmp
+          /tmp/co <seeds.txt >out.txt
+          awk 'NF>=8' out.txt
+          wc -l out.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fast
+          path: out.txt
