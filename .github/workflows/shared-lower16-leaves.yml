@@ -1,0 +1,91 @@
+name: Finish shared lower-16 leaf certificates without obsolete rank shards
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/shared-lower16-leaves.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  LOWER_EXPONENT: "16"
+jobs:
+  checkLeaf:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7]
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: lower-Leaf-inputs
+          run-id: 46755912311
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}
+      - name: Verify the assigned leaf certificate files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash Research/prime_gaps_concatenation/kernel/shared_lower_math.sh shard Leaf ${{ matrix.part }} 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lower-Leaf-${{ matrix.part }}
+          path: ${{ runner.temp }}/Leaf-${{ matrix.part }}.tgz
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
+  auditLeaf:
+    needs: checkLeaf
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: lower-Leaf-inputs
+          run-id: 46755912311
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: lower-Leaf-0
+          run-id: 46755912311
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/all/lower-Leaf-0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lower-Leaf-[0-9]*
+          path: ${{ runner.temp }}/all
+      - name: Join every checked leaf certificate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash Research/prime_gaps_concatenation/kernel/shared_lower_math.sh audit Leaf 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-lower-Leaf
+          path: ${{ runner.temp }}/verified-Leaf.tgz
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0
