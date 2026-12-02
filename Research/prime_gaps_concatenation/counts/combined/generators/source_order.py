@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 import sys
 
-imports = re.compile(r"^(?:public )?(?:meta )?import (?:all )?(\w+)(?:\s|$)", re.M)
+imports = re.compile(r"^(?:public )?(?:meta )?import (?:all )?((?:OMAStatements\.)?\w+)(?:\s|$)", re.M)
 checked = {}
 visiting = set()
 missing = set()
@@ -15,7 +15,7 @@ def visit(name):
     if name in visiting:
         raise ValueError(f"Circular imports at {name}")
     visiting.add(name)
-    path = Path(name + ".lean")
+    path = Path(name.replace(".", "/") + ".lean")
     if not path.is_file():
         missing.add(name)
     else:
@@ -29,5 +29,5 @@ root = sys.argv[1]
 visit(root)
 if missing:
     raise SystemExit(f"{len(missing)} unresolved imports: {sorted(missing)[:12]}")
-Path(root + ".sources").write_text("".join(f"{h}  {m}.lean\n" for m,h in checked.items()))
+Path(root + ".sources").write_text("".join(f"{h}  {m.replace('.', '/')}.lean\n" for m,h in checked.items()))
 print(f"{len(checked)} local source files for {root}")

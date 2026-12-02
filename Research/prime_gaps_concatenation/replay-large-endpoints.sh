@@ -8,7 +8,7 @@ project=$(git -C "$proof" rev-parse --show-toplevel)
 src="$proof/counts/combined/generators"
 target=${1:-EndpointResidue15}
 case "$target" in
-  EndpointResidue15|SharedLower16Upper) ;;
+  EndpointResidue15|SharedLower16Upper|Total16Result|CompleteCensusJoin2) ;;
   *) echo "Unknown theorem module $target" >&2; exit 1 ;;
 esac
 cd "$project"
@@ -20,12 +20,24 @@ trap 'rm -rf -- "$work"' EXIT
 export LEAN_PATH="$work:$deps"
 cd "$work"
 bash "$src/generate_decimal15.sh" "$src"
-if [[ "$target" == SharedLower16Upper ]]; then
-  bash "$src/generate_lower16.sh" "$src"
+case "$target" in
+  SharedLower16Upper)
+    bash "$src/generate_lower16.sh" "$src" ;;
+  Total16Result)
+    cp isolated/{wheel16-hints,word16-query-width,word16-pairs}.txt .
+    python3 isolated/render_pair_total.py 16
+    sha256sum --quiet -c "$proof/counts/16/semiprimes/joins.sha256"
+    python3 "$src/source_order.py" "$target" ;;
+  CompleteCensusJoin2)
+    bash "$src/generate_census.sh" "$proof" "$target" ;;
+esac
+if [[ -f "$src/$target.sources.gz" ]]; then
+  gzip -dc "$src/$target.sources.gz" | cmp - "$target.sources"
+else
+  sha256sum --check "$src/$target.sha256"
 fi
-gzip -dc "$src/$target.sources.gz" | cmp - "$target.sources"
 sha256sum --quiet -c "$target.sources"
 while read -r digest file; do
   echo "Checking $file"
-  "$lean" -j1 -s 65536 -o "${file%.lean}.olean" "$file"
+  "$lean" -R . -j1 -s 65536 -o "${file%.lean}.olean" "$file"
 done < "$target.sources"
