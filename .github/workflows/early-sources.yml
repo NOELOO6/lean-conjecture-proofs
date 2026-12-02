@@ -1,0 +1,47 @@
+name: Regenerate the complete common proof through the fifteenth decimal count
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/early-sources.yml','Research/prime_gaps_concatenation/reconstruct-early/**']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Research/prime_gaps_concatenation/reconstruct-early
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 06985f291fdd93603e739efac932c0f3c6b16867
+          path: published
+          sparse-checkout: |
+            Research/prime_gaps_concatenation/counts/combined
+            Research/prime_gaps_concatenation/counts/9
+            Research/prime_gaps_concatenation/counts/10
+            Research/prime_gaps_concatenation/counts/11
+            Research/prime_gaps_concatenation/counts/13/checked
+            Research/prime_gaps_concatenation/counts/14/endpoint
+          persist-credentials: false
+      - name: Check the source inventory for both conditional proofs
+        run: |
+          root=Research/prime_gaps_concatenation
+          tool="$PWD/$root/reconstruct-early"
+          proof="$PWD/published/$root"
+          gen="$proof/counts/combined/generators"
+          mkdir "$RUNNER_TEMP/src"
+          cd "$RUNNER_TEMP/src"
+          bash "$gen/generate_decimal15.sh" "$gen"
+          gzip -dc "$gen/EndpointResidue15.sources.gz" | cmp - EndpointResidue15.sources
+          bash -x "$tool/generate_earlier_counts.sh" "$proof"
+          sha256sum --quiet -c EndpointResidue15.sources
+          gzip LastEndpointRoots.sources
+      - uses: actions/upload-artifact@v4
+        with:
+          name: common-source-order
+          path: ${{ runner.temp }}/src/LastEndpointRoots.sources.gz
+          if-no-files-found: error
+          retention-days: 30
