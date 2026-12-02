@@ -1,0 +1,48 @@
+name: Parallelize tail shards 25..114 of the lower-16 bounded grid proof
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/parallel-lower16-grid-tail.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  LOWER_EXPONENT: "16"
+jobs:
+  checkGrid:
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        part: [25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114]
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: lower-Grid-inputs
+          run-id: 46762176866
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}
+      - name: Verify the assigned lower-16 grid certificate shard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash Research/prime_gaps_concatenation/kernel/bounded_shared_lower_math.sh shard Grid ${{ matrix.part }} 115
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lower-Grid-${{ matrix.part }}
+          path: ${{ runner.temp }}/Grid-${{ matrix.part }}.tgz
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0

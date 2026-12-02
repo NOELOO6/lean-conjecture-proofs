@@ -55,27 +55,31 @@ max_kb = 0
 for i in sample:
     m = modules[i]
     t0 = time.monotonic()
-    p = subprocess.run(['/usr/bin/time', '-f', 'MAXRSS=%M', 'lean', '-j1', '-M', '6400', '-s', '65536', '-o', m + '.olean', m + '.lean'],
+    p = subprocess.run(['/usr/bin/time', '-f', 'MAXRSS=%M', 'lean', '-j1', '-M', '11500', '-s', '65536', '-o', m + '.olean', m + '.lean'],
                        capture_output=True, text=True)
     dt = time.monotonic() - t0
     if p.returncode != 0:
         print(p.stdout, p.stderr, flush=True)
         raise SystemExit(p.returncode)
+    rss = 0
     for line in (p.stderr + '\n' + p.stdout).splitlines():
         if line.startswith('MAXRSS='):
-            max_kb = max(max_kb, int(line.split('=')[1]))
+            rss = int(line.split('=')[1])
+            max_kb = max(max_kb, rss)
     times.append(dt)
-    print(f'{m} checked in {dt:.3f}s (max_kb={max_kb})', flush=True)
+    print(f'{m} checked in {dt:.3f}s (rss_kb={rss}, max_kb={max_kb})', flush=True)
 # Choose concurrency P based on measured RSS on 16 GiB / 4 vCPU runner
 if max_kb <= 3200000:
-    procs, mem = 4, 3600
+    procs, mem = 4, 3800
 elif max_kb <= 4400000:
     procs, mem = 3, 4900
+elif max_kb <= 6800000:
+    procs, mem = 2, 7200
 else:
-    procs, mem = 2, 6600
+    procs, mem = 1, 12500
 remaining = len(modules) - len(sample)
 per_mod = max(max(times) * 0.75, statistics.median(times)) * 1.4 / procs
-parts = min(48, max(4, math.ceil(remaining * per_mod / (45 * 60))))
+parts = min(64, max(4, math.ceil(remaining * per_mod / (50 * 60))))
 plan = {
     'family': 'FastRank', 'modules': len(modules), 'procs': procs, 'mem_mb': mem,
     'max_rss_kb': max_kb,
