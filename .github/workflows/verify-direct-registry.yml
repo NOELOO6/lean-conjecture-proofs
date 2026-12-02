@@ -1,0 +1,103 @@
+name: Check RegisteredPending with direct storage and per-stage timings
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/verify-direct-registry.yml', 'Research/prime_gaps_concatenation/kernel/direct-registry-*.sh']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Research/prime_gaps_concatenation/kernel
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 39f87ea77202e1fb00dc91b7d023008ac6c5ed6e
+          path: history
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        working-directory: history
+        run: lake exe cache get Mathlib
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-root-input-window
+          run-id: 46759454101
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-root-input-trillion
+          run-id: 46759454101
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-root-input-ten-trillion
+          run-id: 46759454101
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-root-input-parity
+          run-id: 46759454101
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-root-input-billion
+          run-id: 46759454101
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-root-input-ten-billion
+          run-id: 46759454101
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-root-input-hundred-billion
+          run-id: 46759454101
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: both-roots-from-single-congruence
+          run-id: 46819739826
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-root-input-endpoint14
+          run-id: 46827505675
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-root-input-endpoint15
+          run-id: 46813358458
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs
+      - name: Restore the checked interfaces
+        run: bash Research/prime_gaps_concatenation/kernel/direct-registry-inputs.sh RegisteredPending endpoint14 endpoint15
+      - name: Check the registered declarations and the prime window
+        run: bash Research/prime_gaps_concatenation/kernel/direct-registry-window.sh RegisteredPending endpoint14 endpoint15
+      - name: Check the shared prime count hypothesis
+        run: bash Research/prime_gaps_concatenation/kernel/direct-registry-roots.sh RegisteredPending endpoint14 endpoint15
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RegisteredPending
+          path: ${{ runner.temp }}/bounded-verdict.tgz
+          if-no-files-found: error
+          retention-days: 30
