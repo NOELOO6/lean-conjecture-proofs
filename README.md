@@ -1,6 +1,6 @@
 # Lean Conjecture Proofs
 
-Machine-checked proofs and disproofs in Lean 4 for **385 problems** (230 curated library proofs — 207 OEIS sequences and 23 MathOverflow questions — plus **155 standalone proofs and reduction steps**). Each entry links to a standalone write-up covering the exact claim proved, the mathematical argument, the Lean source, and attribution for prior work. See the [field breakdown](#mathematical-fields) and [standalone proofs](#standalone-proofs-and-reduction-steps) below.
+Machine-checked proofs and disproofs in Lean 4 for **274 problems** (208 OEIS sequences, 55 MathOverflow questions, and 11 arXiv problems). Each entry links to a standalone write-up covering the exact claim proved, the mathematical argument, the Lean source, and attribution for prior work. See the [field breakdown](#mathematical-fields) below for distribution by area.
 
 ## Selected Highlights
 
@@ -244,6 +244,50 @@ Full resolutions of open conjectures with self-contained scientific write-ups an
 | #228 | A185006 · Ramanujan primes congruent to 1 modulo 4 | Number theory | Full threshold bound | [Proof and certificates](Research/dyadic_primes/README.md) |
 | #229 | A185007 · Ramanujan primes congruent to 3 modulo 4 | Number theory | Full threshold bound | [Proof and certificates](Research/dyadic_primes/README.md) |
 | #230 | A192820 · Noe’s second-order Ramanujan prime bound | Number theory | Full bound at every positive index | [Proof and certificates](Research/derived_ramanujan/README.md) |
+| #231 | A180336 · A nontrivial cube sum in $\mathbb{Z}[\sqrt{-2}]$ | Number theory | Proof | [Read solution](solutions/oeis-a180336.md) |
+| #232 | MO47849 · Discrete gradient ascent cycles on strictly concave quadratics | Discrete dynamics | Disproof | [Read solution](solutions/mo-47849.md) |
+| #233 | MO155708 · Separating unit disks by circles | Discrete geometry | Disproof | [Read solution](solutions/mo-155708.md) |
+| #234 | MO203588 · Feasibility of diagonal and antidiagonal grid marginals | Linear algebra | Proof | [Read solution](solutions/mo-203588.md) |
+| #235 | MO210781 · Visibility threshold in the prime orchard | Discrete geometry | Proof | [Read solution](solutions/mo-210781.md) |
+| #236 | MO212890 · Covering the unit simplex by three parallelograms | Discrete geometry | Proof | [Read solution](solutions/mo-212890.md) |
+| #237 | MO230725 · Simultaneous power-window coincidences at degree three | Number theory | Disproof | [Read solution](solutions/mo-230725.md) |
+| #238 | MO231738 · Non-convergence of the $p = 1$ projection iteration on tight frames | Linear algebra | Disproof | [Read solution](solutions/mo-231738.md) |
+| #239 | MO235621 · Splitting torsion submodules of linear operators | Linear algebra | Proof | [Read solution](solutions/mo-235621.md) |
+| #240 | MO260424 · Trace inequality for positive square roots of $A^*A$ | Linear algebra | Proof | [Read solution](solutions/mo-260424.md) |
+| #241 | MO262805 · Monotonicity of real Laurent polynomials on Jordan curves | Analysis | Disproof | [Read solution](solutions/mo-262805.md) |
+| #242 | MO265118 · Coordinatewise products generating basis vectors in binary codes | Linear algebra | Proof | [Read solution](solutions/mo-265118.md) |
+| #243 | MO267905 · Two-direction cubes in iterated sum-difference sets | Number theory | Proof | [Read solution](solutions/mo-267905.md) |
+| #244 | MO281008 · Uniform Chernoff upper tails for sampling without replacement | Probability | Disproof | [Read solution](solutions/mo-281008.md) |
+| #245 | MO297137 · Maximum minimum angle among $n$ points in the plane | Discrete geometry | Proof | [Read solution](solutions/mo-297137.md) |
+| #246 | MO297680 · Radical ideals in direct limits of polynomial rings | Algebra | Disproof | [Read solution](solutions/mo-297680.md) |
+| #247 | MO323581 · Ascending chain condition on radical ideals in power series rings | Algebra | Disproof | [Read solution](solutions/mo-323581.md) |
+| #248 | MO326406 · Hadamard difference sets in nonabelian groups of order $4u^2$ | Algebra | Proof | [Read solution](solutions/mo-326406.md) |
+| #249 | MO333367 · Uniform $L^4$ lower bound for signed trigonometric sums | Analysis | Disproof | [Read solution](solutions/mo-333367.md) |
+| #250 | MO374425 · Exponential lower bound for a weighted 2D lattice operator | Analysis | Proof | [Read solution](solutions/mo-374425.md) |
+| #251 | MO378906 · Nonexistence for a coupled nonlinear integral equation system | Analysis | Disproof | [Read solution](solutions/mo-378906.md) |
+| #252 | MO381781 · Convex planar regions partitioned into zonogons | Discrete geometry | Disproof | [Read solution](solutions/mo-381781.md) |
+| #253 | MO394533 · Asymptotics of higher-order Airy equations | Analysis | Disproof | [Read solution](solutions/mo-394533.md) |
+| #254 | MO403541 · Even-length unary submonoids and word equations | Combinatorics on words | Proof | [Read solution](solutions/mo-403541.md) |
+| #255 | MO423475 · Nowhere-vanishing smooth maps from manifolds to $\mathbb{R}^2$ | Analysis | Proof | [Read solution](solutions/mo-423475.md) |
+| #256 | MO427957 · Non-equivalent non-collinear tuples in non-Desarguesian planes | Discrete geometry | Proof | [Read solution](solutions/mo-427957.md) |
+| #257 | MO441614 · Idempotent splitting in presheaf and sheaf categories | Algebra | Proof | [Read solution](solutions/mo-441614.md) |
+| #258 | MO443843 · Unipotent module splitting in semisimple Lie algebras | Algebra | Disproof | [Read solution](solutions/mo-443843.md) |
+| #259 | MO450626 · Almost sure limit of an exponential recursive score | Probability | Proof | [Read solution](solutions/mo-450626.md) |
+| #260 | MO459060 · Laplacian spectral relaxations and sign-rounding for Max-Cut | Graph theory | Proof and disproof | [Read solution](solutions/mo-459060.md) |
+| #261 | MO470654 · Block Schur-complement determinant and inverse for Hermitian couplings | Linear algebra | Proof | [Read solution](solutions/mo-470654.md) |
+| #262 | MO478653 · Squared character sums of quadratic forms on binary subspaces | Algebra | Proof | [Read solution](solutions/mo-478653.md) |
+| #263 | MO511864 · Nontrivial Picard groups of finite semi-local commutative semirings | Algebra | Disproof | [Read solution](solutions/mo-511864.md) |
+| #264 | arXiv:2003.12732 · Continuous-time realizability of uniform quantum walks | Analysis | Disproof | [Read solution](solutions/arxiv-2003.12732.md) |
+| #265 | arXiv:2007.01660 · Trivial-bundle embeddings for Yang–Mills extensions | Algebra | Disproof | [Read solution](solutions/arxiv-2007.01660.md) |
+| #266 | arXiv:2101.03538 · Looping bases for generalized singular Hecke algebras | Algebra | Disproof | [Read solution](solutions/arxiv-2101.03538.md) |
+| #267 | arXiv:2104.12382 · Nonrigidity of ruled flat ribbons | Discrete geometry | Disproof | [Read solution](solutions/arxiv-2104.12382.md) |
+| #268 | arXiv:2105.00779 · Global quadrature representation for the fractional logistic equation | Analysis | Proof | [Read solution](solutions/arxiv-2105.00779.md) |
+| #269 | arXiv:2109.14852 · Zhang’s congruence conjecture (Conjecture 1.5) | Number theory | Disproof | [Read solution](solutions/arxiv-2109.14852.md) |
+| #270 | arXiv:2307.02560 · The Saturation Gap Conjecture | Algebra | Disproof | [Read solution](solutions/arxiv-2307.02560.md) |
+| #271 | arXiv:2405.19881 · Hyperuniformity of stationary perturbed lattices | Probability | Disproof | [Read solution](solutions/arxiv-2405.19881.md) |
+| #272 | arXiv:2508.16885 · Supersingular obstruction N.3.0.1 for genus-3 curves | Number theory | Disproof | [Read solution](solutions/arxiv-2508.16885.md) |
+| #273 | arXiv:2602.07220 · Translates of closed balls in $\mathbb{C}^n$ | Discrete geometry | Disproof | [Read solution](solutions/arxiv-2602.07220.md) |
+| #274 | arXiv:2605.29186 · Fixed-mesh uniqueness for regularized ADSC discretization | Analysis | Disproof | [Read solution](solutions/arxiv-2605.29186.md) |
 
 ## Mathematical fields
 
@@ -251,18 +295,18 @@ Each problem is assigned one primary field based on the question it asks; relate
 
 | Mathematical field | Problems |
 | --- | ---: |
+| Number theory | 75 |
 | Enumerative combinatorics | 74 |
-| Number theory | 70 |
-| Graph theory | 17 |
-| Discrete geometry | 13 |
-| Analysis | 12 |
-| Algebra | 11 |
-| Combinatorics on words | 10 |
-| Discrete dynamics | 8 |
-| Linear algebra | 6 |
-| Probability | 6 |
+| Algebra | 21 |
+| Analysis | 21 |
+| Discrete geometry | 21 |
+| Graph theory | 18 |
+| Linear algebra | 12 |
+| Combinatorics on words | 11 |
+| Discrete dynamics | 9 |
+| Probability | 9 |
 | Theoretical computer science | 3 |
-| **Total** | **230** |
+| **Total** | **274** |
 
 ## Related work
 
@@ -281,8 +325,12 @@ Each problem is assigned one primary field based on the question it asks; relate
 | A376055 · Greedy sums of unit fractions | Number theory | [Reduction to two divisibility questions at prime powers](solutions/A376055.md) |
 | MO 510477 · Waiting for a new prime gap | Number theory | [Disproof of the proposed waiting-time bound](solutions/MO510477.md) |
 | A400888 · Surjectivity of corrected Stern-vector contents | Combinatorics on words | [All values outside one residue class modulo 333330](solutions/A400888.md) |
+| Erdős #101 · Four-point lines in five-free point sets | Discrete geometry | [23 verified reduction steps](Research/standalone/) |
+| Erdős #142 · Reciprocal sums of $k$-AP-free sets | Number theory | [24 verified reduction steps](Research/standalone/) |
+| Erdős #396 · Central binomial divisibility by consecutive blocks | Number theory | [8 verified reduction steps](Research/standalone/) |
+| Erdős #1052 · Unitary perfect numbers | Number theory | [17 verified reduction steps](Research/standalone/) |
 
-Additional open-problem reductions and finite-order results are documented in [A345005 (odd perfect numbers)](solutions/A345005.md) and [wild-number graph orders](solutions/wild-numbers.md).
+Additional open-problem reductions and finite-order results are documented in [A345005 (odd perfect numbers)](solutions/A345005.md), [wild-number graph orders](solutions/wild-numbers.md), and the standalone reduction proofs under [`Research/standalone/`](Research/standalone/) (see [LEFTTOSOLVE.md](LEFTTOSOLVE.md)).
 
 ## Standalone Proofs and Reduction Steps
 
@@ -446,13 +494,3 @@ In addition to the 230 curated library proofs above, [`Research/standalone/`](Re
 | 154 | `wp-hadwiger-conjecture.R1.H1` | Open problems | Proof | [`wp-hadwiger-conjecture.R1.H1.lean`](Research/standalone/wp-hadwiger-conjecture.R1.H1.lean) | [Write-up](solutions/wp-hadwiger-conjecture.R1.H1.md) | [PR #179273](https://github.com/lefttosolve2/open-math-agents/pull/179273) |
 | 155 | `wp-sphere-packing.R1.H3.R1.H2` | Open problems | Proof | [`wp-sphere-packing.R1.H3.R1.H2.lean`](Research/standalone/wp-sphere-packing.R1.H3.R1.H2.lean) | [Write-up](solutions/wp-sphere-packing.R1.H3.R1.H2.md) | [PR #176892](https://github.com/lefttosolve2/open-math-agents/pull/176892) |
 
-## Verification
-
-This repository pins Lean `v4.33.1` and Mathlib (see [`lean-toolchain`](lean-toolchain) and [`lakefile.toml`](lakefile.toml)). To build and verify the `Conjectures` library locally:
-
-```sh
-lake exe cache get
-LEAN_NUM_THREADS=1 MIMALLOC_PURGE_DELAY=0 lake build
-```
-
-Standalone proofs under `Research/` and individual LeftToSolve submissions link to their verification runs in each write-up and in [LEFTTOSOLVE.md](LEFTTOSOLVE.md).

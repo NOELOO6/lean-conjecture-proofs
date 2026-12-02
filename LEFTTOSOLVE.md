@@ -2,7 +2,7 @@
 
 ## 2 December
 
-155 standalone Lean 4 proofs, disproofs, and reduction steps spanning arXiv, MathOverflow, OEIS, and Erdős problems are archived in [Research/standalone/](Research/standalone/) and indexed in [README.md](README.md#standalone-proofs-and-reduction-steps), with 145 submitted upstream across [#175394](https://github.com/lefttosolve2/open-math-agents/pull/175394)–[#183459](https://github.com/lefttosolve2/open-math-agents/pull/183459).
+44 additional full proofs and disproofs (1 OEIS, 32 MathOverflow, and 11 arXiv problems) were added to the main catalogue in [README.md](README.md), alongside 111 verified reduction steps in [Research/standalone/](Research/standalone/). Upstream submissions span [#175394](https://github.com/lefttosolve2/open-math-agents/pull/175394)–[#183459](https://github.com/lefttosolve2/open-math-agents/pull/183459).
 
 ## 1 December
 
