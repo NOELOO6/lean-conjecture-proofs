@@ -1,0 +1,65 @@
+name: Test the totient record proof with the unmodified registry checker
+on:
+  push:
+    branches: [research/firooz-tail]
+permissions:
+  contents: read
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [oeis-a219930]
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Research/A219930
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: history
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        working-directory: history
+        run: lake exe cache get Mathlib
+      - uses: actions/checkout@v4
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 9262036acff8e2056eb6177dca88999801347a0a
+          path: registry
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra*.json
+            /statements/oeis-a219930.lean
+      - name: Run the registry checker on the signed draft
+        working-directory: registry
+        env:
+          ID: ${{ matrix.id }}
+          LEAN_NUM_THREADS: 1
+        run: |
+          mkdir -p proofs
+          cp "../Research/A219930/$ID.lean" "proofs/$ID.lean"
+          sha256sum "proofs/$ID.lean"
+          export OMA_FC="$(realpath ../history)"
+          /usr/bin/time -v bash tools/check.sh "proofs/$ID.lean" "$PWD/verdict.json" >out.log 2>&1 || { tail -c 3200 out.log; exit 1; }
+          cat verdict.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.id }}
+          path: |
+            registry/verdict.json
+            registry/out.log
