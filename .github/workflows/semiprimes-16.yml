@@ -1,0 +1,409 @@
+name: Audit Word16Table and certify the complete semiprime correction at exponent 16
+on:
+  push:
+    branches: [research/firooz-large-ranks]
+    paths:
+      - '.github/workflows/semiprimes-16.yml'
+      - 'Research/prime_gaps_concatenation/kernel/semiprimes16_stage.sh'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: isolated-7c0f15aa186d1e0e3354f959321787ea05715bf9-base
+          path: ${{ runner.temp }}/rank-setup.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-gate
+          path: ${{ runner.temp }}/rank-gate.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-0
+          path: ${{ runner.temp }}/rank-0.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-1
+          path: ${{ runner.temp }}/rank-1.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-2
+          path: ${{ runner.temp }}/rank-2.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-3
+          path: ${{ runner.temp }}/rank-3.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-4
+          path: ${{ runner.temp }}/rank-4.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-5
+          path: ${{ runner.temp }}/rank-5.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-6
+          path: ${{ runner.temp }}/rank-6.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-7
+          path: ${{ runner.temp }}/rank-7.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-8
+          path: ${{ runner.temp }}/rank-8.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-9
+          path: ${{ runner.temp }}/rank-9.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-10
+          path: ${{ runner.temp }}/rank-10.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-11
+          path: ${{ runner.temp }}/rank-11.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-12
+          path: ${{ runner.temp }}/rank-12.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-13
+          path: ${{ runner.temp }}/rank-13.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-14
+          path: ${{ runner.temp }}/rank-14.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-15
+          path: ${{ runner.temp }}/rank-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-16
+          path: ${{ runner.temp }}/rank-16.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-17
+          path: ${{ runner.temp }}/rank-17.tgz
+          fail-on-cache-miss: true
+      - name: Audit Word16Table and gate first/last semiprime query modules
+        run: bash Research/prime_gaps_concatenation/kernel/semiprimes16_stage.sh prepare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: word16-rank-table
+          path: ${{ runner.temp }}/word16-table.tgz
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: semiprimes-16-meta
+          path: ${{ runner.temp }}/pair-meta-16.tgz
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+  queries:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: isolated-7c0f15aa186d1e0e3354f959321787ea05715bf9-base
+          path: ${{ runner.temp }}/rank-setup.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-gate
+          path: ${{ runner.temp }}/rank-gate.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-0
+          path: ${{ runner.temp }}/rank-0.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-1
+          path: ${{ runner.temp }}/rank-1.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-2
+          path: ${{ runner.temp }}/rank-2.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-3
+          path: ${{ runner.temp }}/rank-3.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-4
+          path: ${{ runner.temp }}/rank-4.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-5
+          path: ${{ runner.temp }}/rank-5.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-6
+          path: ${{ runner.temp }}/rank-6.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-7
+          path: ${{ runner.temp }}/rank-7.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-8
+          path: ${{ runner.temp }}/rank-8.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-9
+          path: ${{ runner.temp }}/rank-9.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-10
+          path: ${{ runner.temp }}/rank-10.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-11
+          path: ${{ runner.temp }}/rank-11.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-12
+          path: ${{ runner.temp }}/rank-12.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-13
+          path: ${{ runner.temp }}/rank-13.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-14
+          path: ${{ runner.temp }}/rank-14.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-15
+          path: ${{ runner.temp }}/rank-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-16
+          path: ${{ runner.temp }}/rank-16.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-17
+          path: ${{ runner.temp }}/rank-17.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: semiprimes-16-meta
+          path: ${{ runner.temp }}
+      - name: Verify assigned semiprime query modules
+        run: bash Research/prime_gaps_concatenation/kernel/semiprimes16_stage.sh shard ${{ matrix.part }} 16
+      - uses: actions/upload-artifact@v4
+        with:
+          name: semiprimes-16-part-${{ matrix.part }}
+          path: ${{ runner.temp }}/pair-16-${{ matrix.part }}.tgz
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+  audit:
+    needs: queries
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: isolated-7c0f15aa186d1e0e3354f959321787ea05715bf9-base
+          path: ${{ runner.temp }}/rank-setup.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-gate
+          path: ${{ runner.temp }}/rank-gate.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-0
+          path: ${{ runner.temp }}/rank-0.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-1
+          path: ${{ runner.temp }}/rank-1.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-2
+          path: ${{ runner.temp }}/rank-2.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-3
+          path: ${{ runner.temp }}/rank-3.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-4
+          path: ${{ runner.temp }}/rank-4.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-5
+          path: ${{ runner.temp }}/rank-5.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-6
+          path: ${{ runner.temp }}/rank-6.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-7
+          path: ${{ runner.temp }}/rank-7.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-8
+          path: ${{ runner.temp }}/rank-8.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-9
+          path: ${{ runner.temp }}/rank-9.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-10
+          path: ${{ runner.temp }}/rank-10.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-11
+          path: ${{ runner.temp }}/rank-11.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-12
+          path: ${{ runner.temp }}/rank-12.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-13
+          path: ${{ runner.temp }}/rank-13.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-14
+          path: ${{ runner.temp }}/rank-14.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-15
+          path: ${{ runner.temp }}/rank-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-16
+          path: ${{ runner.temp }}/rank-16.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-17
+          path: ${{ runner.temp }}/rank-17.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: semiprimes-16-meta
+          path: ${{ runner.temp }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: semiprimes-16-part-*
+          path: ${{ runner.temp }}/all
+      - name: Audit Total16Result and check axioms
+        run: bash Research/prime_gaps_concatenation/kernel/semiprimes16_stage.sh audit 16
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-semiprimes-16
+          path: ${{ runner.temp }}/verified-semiprimes-16.tgz
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
