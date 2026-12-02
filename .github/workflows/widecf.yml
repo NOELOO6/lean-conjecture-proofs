@@ -1,0 +1,36 @@
+name: Extend candidate sets for MO 511399 using rational point additions
+on:
+  push:
+    branches: [research/firooz-triangle-widecf]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: Research/MO511399
+      - uses: actions/download-artifact@v4
+        with:
+          name: wide
+          run-id: 46987976417
+          github-token: ${{ github.token }}
+      - run: |
+          set -eo pipefail
+          pip install sympy
+          python Research/MO511399/lattice_tri.py 30 <best.txt >deep1.txt 2>miss1.txt
+          awk 'NF>=9' deep1.txt
+          python Research/MO511399/lattice_tri.py 20 <seeds.txt >deep2.txt 2>miss2.txt
+          awk 'NF>=9' deep2.txt
+          wc -l deep*.txt miss*.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deep
+          path: |
+            deep*.txt
+            miss*.txt
