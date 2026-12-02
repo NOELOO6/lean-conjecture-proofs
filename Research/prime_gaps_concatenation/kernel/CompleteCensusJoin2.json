@@ -1,0 +1,36 @@
+[
+  [
+    46740429156,
+    [
+      [
+        "certified-census-interfaces-16384-4096",
+        1
+      ],
+      [
+        "certified-positive-sieve-band-16384-4096",
+        1
+      ],
+      [
+        "certified-census-interfaces-20480-4096",
+        1
+      ],
+      [
+        "certified-positive-sieve-band-20480-4096",
+        1
+      ]
+    ]
+  ],
+  [
+    46822397849,
+    [
+      [
+        "private-census-16384-4096",
+        1
+      ],
+      [
+        "private-census-20480-4096",
+        1
+      ]
+    ]
+  ]
+]
