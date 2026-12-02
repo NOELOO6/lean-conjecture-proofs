@@ -3,6 +3,7 @@
 set -euo pipefail
 src=$1
 tar xf "$src/kernel15.tgz"
+tar xf "$src/rank16.tgz" render_panels.py
 g++ -std=c++20 -O3 wheel_hints.cpp -o wheel-hints
 g++ -std=c++20 -O3 linked_trace.cpp -o linked-trace
 g++ -std=c++20 -O3 least_grid.cpp -o least-grid
