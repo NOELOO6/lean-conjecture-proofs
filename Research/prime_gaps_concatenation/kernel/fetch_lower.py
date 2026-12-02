@@ -3,13 +3,25 @@ from pathlib import Path
 def fetch(path):
     repo=os.environ['GITHUB_REPOSITORY']
     assert os.environ['RUNNER_ENVIRONMENT']=='github-hosted'
-    uri=f'repos/{repo}/actions/runs/46942686692'
+    sha='86bf656d1d82597d63b602d6035a93fadfc600f8'
+    index=f'repos/{repo}/actions/runs?per_page=60'
+    uri=None
     until=time.monotonic()+5400
     while time.monotonic()<until:
+        if uri is None:
+            data=subprocess.run(['gh','api',index],capture_output=True)
+            if data.returncode==0:
+                for job in json.loads(data.stdout)['workflow_runs']:
+                    if job['head_sha']==sha and job['path']=='.github/workflows/join-complete-shared-lower16.yml':
+                        uri=f'repos/{repo}/actions/runs/{job["id"]}'
+                        break
+            if uri is None:
+                time.sleep(25)
+                continue
         r=subprocess.run(['gh','api',uri],capture_output=True)
         if r.returncode==0:
             run=json.loads(r.stdout)
-            assert run['head_sha']=='b98032680bde861a78418f8a96697a5a47dddcd5'
+            assert run['head_sha']==sha
             if run['status']=='completed':
                 assert run['conclusion']=='success',run['conclusion']
                 break
