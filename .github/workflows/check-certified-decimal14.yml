@@ -1,0 +1,233 @@
+name: Check the hundred-trillion endpoint with the correct query oracle and retain its proof
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/check-certified-decimal14.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  TRACE_EXPONENT: "14"
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-base
+          path: ${{ runner.temp }}/linked-base.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-0
+          path: ${{ runner.temp }}/linked-0-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-1
+          path: ${{ runner.temp }}/linked-1-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-2
+          path: ${{ runner.temp }}/linked-2-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-3
+          path: ${{ runner.temp }}/linked-3-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-4
+          path: ${{ runner.temp }}/linked-4-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-5
+          path: ${{ runner.temp }}/linked-5-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-6
+          path: ${{ runner.temp }}/linked-6-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-7
+          path: ${{ runner.temp }}/linked-7-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-8
+          path: ${{ runner.temp }}/linked-8-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-9
+          path: ${{ runner.temp }}/linked-9-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-10
+          path: ${{ runner.temp }}/linked-10-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-11
+          path: ${{ runner.temp }}/linked-11-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-12
+          path: ${{ runner.temp }}/linked-12-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-13
+          path: ${{ runner.temp }}/linked-13-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-14
+          path: ${{ runner.temp }}/linked-14-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-15
+          path: ${{ runner.temp }}/linked-15-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-16
+          path: ${{ runner.temp }}/linked-16-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-17
+          path: ${{ runner.temp }}/linked-17-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-18
+          path: ${{ runner.temp }}/linked-18-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-19
+          path: ${{ runner.temp }}/linked-19-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-20
+          path: ${{ runner.temp }}/linked-20-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-21
+          path: ${{ runner.temp }}/linked-21-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-22
+          path: ${{ runner.temp }}/linked-22-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-23
+          path: ${{ runner.temp }}/linked-23-checked.tgz
+          fail-on-cache-miss: true
+      - name: Enable 32 GiB NVMe swapfile for multi-shard assembly
+        run: |
+          df -h / "$RUNNER_TEMP"
+          free -h
+          sudo fallocate -l 32G /swapfile2
+          sudo chmod 600 /swapfile2
+          sudo mkswap /swapfile2
+          sudo swapon /swapfile2
+          free -h
+      - name: Check the assembled hundred-trillion theorem and its axioms
+        run: |
+          set -euo pipefail
+          ulimit -c 0
+          ulimit -s 65536
+          kernel="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$kernel:$(lake env printenv LEAN_PATH)"
+          cd "$kernel"
+          tar xzf "$RUNNER_TEMP/linked-base.tgz"
+          rm -f "$RUNNER_TEMP/linked-base.tgz"
+          for ((i=0; i<24; i++)); do
+            tar xzf "$RUNNER_TEMP/linked-${i}-checked.tgz"
+            rm -f "$RUNNER_TEMP/linked-${i}-checked.tgz"
+          done
+          df -h / "$RUNNER_TEMP"
+          for wave in dag14-join*.txt; do
+            if [[ -s "$wave" ]]; then
+              echo "=== Wave $wave ($(wc -l < "$wave") modules) ==="
+              xargs -r -P 2 -n 1 bash -c 'set -eu; m=$1; echo "Checking $m"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -j1 -M 16000 -s 65536 -o "$m.olean" "$m.lean" || exit 255' _ < "$wave"
+            fi
+          done
+          echo "=== Checking Dag14Phi (-M 36000) ==="
+          /usr/bin/time -f 'elapsed=%e memoryKiB=%M' lean -j1 -M 36000 -s 65536 -o Dag14Phi.olean Dag14Phi.lean
+          g++ -std=c++20 -O3 -Wall -Wextra wheel_hints.cpp -o wheel-hints
+          check() { lean -j1 -M 36000 -s 65536 -o "$1.olean" "$1.lean"; }
+          check PairGroups
+          python3 render_repaired_endpoint.py 14 ./wheel-hints
+          xargs -r -P 2 -n 1 bash -c 'm=$1; lean -j1 -M 6200 -s 65536 -o "$m.olean" "$m.lean" || exit 255' _ <pair-total-14-groups.txt
+          check Total14Result
+          check CertifiedDecimal14 | tee endpoint14.log
+          grep -Fx "'FiroozCount.Transfer14.verified' depends on axioms: [propext, Classical.choice, Quot.sound]" endpoint14.log
+          sha256sum Dag14Phi.lean CertifiedDecimal14.lean Total14*.lean > decimal14.sha256
+          tar czf "$RUNNER_TEMP/verified-decimal14.tgz" Dag14Phi.{lean,olean} CertifiedDecimal14.{lean,olean} Total14*.lean Total14*.olean decimal14.sha256 endpoint14.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hundred-trillion-verified-theorems
+          path: ${{ runner.temp }}/verified-decimal14.tgz
+          retention-days: 30
+          if-no-files-found: error
+      - name: Prove the residue and retain all transitive dependencies
+        run: |
+          set -euo pipefail
+          ulimit -s 65536
+          kernel="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$kernel:$(lake env printenv LEAN_PATH)"
+          cd "$kernel"
+          ulimit -n 65536
+          cat > EndpointResidue14.lean <<'LEAN'
+          import CertifiedDecimal14
+          namespace FiroozCount.Transfer14
+          theorem residue : (Firoozbakht.below 14 : ZMod 11) = 0 := by
+            rw [verified]
+            decide +kernel
+          end FiroozCount.Transfer14
+          #print axioms FiroozCount.Transfer14.residue
+          LEAN
+          lean -j1 -M 36000 -s 65536 -o EndpointResidue14.olean EndpointResidue14.lean | tee "$RUNNER_TEMP/residue14.log"
+          grep -F '[propext, Classical.choice, Quot.sound]' "$RUNNER_TEMP/residue14.log"
+          lean -j1 -M 36000 --run ListSieveImports.lean . EndpointResidue14 > endpoint14-closure.txt
+          sudo swapoff /swapfile2
+          sudo rm -- /swapfile2
+          python3 package_root_prerequisite.py . endpoint14-closure.txt "$RUNNER_TEMP/endpoint14.tgz"
+          cp EndpointResidue14.lean "$RUNNER_TEMP/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-root-input-endpoint14
+          path: |
+            ${{ runner.temp }}/endpoint14.tgz
+            ${{ runner.temp }}/EndpointResidue14.lean
+            ${{ runner.temp }}/residue14.log
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
