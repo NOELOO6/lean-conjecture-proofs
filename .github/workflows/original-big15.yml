@@ -1,0 +1,172 @@
+name: Certify OriginalBig15Verified (759 high-quotient cubic jumps for P15) using Word16Table
+on:
+  push:
+    branches: [research/firooz-large-ranks]
+    paths:
+      - '.github/workflows/original-big15.yml'
+      - 'Research/prime_gaps_concatenation/kernel/render_original_big15.py'
+      - 'Research/prime_gaps_concatenation/kernel/original_big15_stage.sh'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: isolated-7c0f15aa186d1e0e3354f959321787ea05715bf9-base
+          path: ${{ runner.temp }}/rank-setup.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-gate
+          path: ${{ runner.temp }}/rank-gate.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-0
+          path: ${{ runner.temp }}/rank-0.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-1
+          path: ${{ runner.temp }}/rank-1.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-2
+          path: ${{ runner.temp }}/rank-2.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-3
+          path: ${{ runner.temp }}/rank-3.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-4
+          path: ${{ runner.temp }}/rank-4.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-5
+          path: ${{ runner.temp }}/rank-5.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-6
+          path: ${{ runner.temp }}/rank-6.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-7
+          path: ${{ runner.temp }}/rank-7.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-8
+          path: ${{ runner.temp }}/rank-8.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-9
+          path: ${{ runner.temp }}/rank-9.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-10
+          path: ${{ runner.temp }}/rank-10.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-11
+          path: ${{ runner.temp }}/rank-11.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-12
+          path: ${{ runner.temp }}/rank-12.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-13
+          path: ${{ runner.temp }}/rank-13.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-14
+          path: ${{ runner.temp }}/rank-14.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-15
+          path: ${{ runner.temp }}/rank-15.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-16
+          path: ${{ runner.temp }}/rank-16.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: symbolic-461b896368623c69c561a4fd5fd9e13859fbb763-part-17
+          path: ${{ runner.temp }}/rank-17.tgz
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: word16-rank-table
+          run-id: 46778537925
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: p15-rank-caches
+          run-id: 46790787807
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/p15-rank
+      - uses: actions/download-artifact@v4
+        with:
+          name: quadrillion-spine-base
+          run-id: 46670871454
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/spine
+      - uses: actions/download-artifact@v4
+        with:
+          name: independent-quadrillion-parts
+          run-id: 46681293965
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/parts
+      - uses: actions/download-artifact@v4
+        with:
+          name: quadrillion-deletion-indices
+          run-id: 46681293965
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/indices
+      - uses: actions/download-artifact@v4
+        with:
+          name: receipt-assembly-base
+          run-id: 46697457865
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/receipt-base
+      - name: Certify all 759 highC cubic jumps in OriginalBig15Verified
+        run: bash Research/prime_gaps_concatenation/kernel/original_big15_stage.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-original-big15
+          path: ${{ runner.temp }}/verified-original-big15.tgz
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
