@@ -14,28 +14,34 @@ jobs:
       - uses: actions/cache/restore@v4
         with:
           key: middle-e8f3b21f604856bdf609fc7496baf01f07a202c1-14-inputs
-          path: ${{ runner.temp }}/rank/inputs.tgz
+          path: ${{ runner.temp }}/inputs.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
           key: high-4b064ad949c48eb045d2157af3e431dc4156a177-inputs-15
-          path: ${{ runner.temp }}/rank/high-inputs-15.tgz
+          path: ${{ runner.temp }}/high-inputs-15.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
           key: fast-terms-3f3a030bedd07d49882ad2a2e7eae051f2ca1b44-15
-          path: ${{ runner.temp }}/rank/fast-15.tgz
+          path: ${{ runner.temp }}/fast-15.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
           key: sparse13-24aa391cd95e62cb293cc1b6c00b9f76b0672169-inputs
-          path: ${{ runner.temp }}/grid/sieve-inputs.tgz
+          path: ${{ runner.temp }}/sieve-inputs.tgz
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
           key: grid50-a3156134cb194cd412034116bf16550719ba8358-final
-          path: ${{ runner.temp }}/grid/grid-certified.tgz
+          path: ${{ runner.temp }}/grid-certified.tgz
           fail-on-cache-miss: true
+      - name: Organize restored cache archives into upload directories
+        run: |
+          mkdir -p "$RUNNER_TEMP/rank" "$RUNNER_TEMP/grid"
+          mv "$RUNNER_TEMP/inputs.tgz" "$RUNNER_TEMP/high-inputs-15.tgz" "$RUNNER_TEMP/fast-15.tgz" "$RUNNER_TEMP/rank/"
+          mv "$RUNNER_TEMP/sieve-inputs.tgz" "$RUNNER_TEMP/grid-certified.tgz" "$RUNNER_TEMP/grid/"
+          ls -lh "$RUNNER_TEMP/rank" "$RUNNER_TEMP/grid"
       - uses: actions/upload-artifact@v4
         with:
           name: p15-rank-caches
