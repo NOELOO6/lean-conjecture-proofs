@@ -24,6 +24,7 @@ theorem wordTree_oracle {tree : WordTree} {word : ℕ → ℕ} {size pages cap :
     bytePrimeCount tree.get size n = n.primeCounting := by
   have eq : bytePrimeCount tree.get size n = bytePrimeCount word size n := by
     unfold bytePrimeCount
+    dsimp only
     rw [agree _ (bound n hn)]
   exact eq.trans (orig n hn)
 

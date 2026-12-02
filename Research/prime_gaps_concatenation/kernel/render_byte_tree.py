@@ -68,10 +68,33 @@ def generate(out: Path, exponent: int = 14, pages: int = 52480, size: int = 64, 
 
     for lo in range(0, pages, group):
         hi = min(lo + group, pages)
-        em = save('Eq' + str(lo), [table, ref + 'Table'], [
-            f'theorem eq{lo} : ∀ p, {lo} ≤ p → p < {hi} → tree.get p = {ref}.words p :=',
-            f'  fun p h1 h2 => of_decide_eq_true (batchCheck_ok (fun q => decide (tree.get q = {ref}.words q)) {lo} {hi - lo} (by decide +kernel) p h1 (by omega))',
-        ])
+        lines = []
+        sub_ranges = []
+        step = 32
+        for a in range(lo, hi, step):
+            b = min(a + step, hi)
+            nm = f'c{a}'
+            lines.append(
+                f'private theorem {nm} : ∀ p, {a} ≤ p → p < {b} → tree.get p = {ref}.words p :='
+            )
+            lines.append(
+                f'  fun p h1 h2 => of_decide_eq_true (batchCheck_ok (fun q => decide (tree.get q = {ref}.words q)) {a} {b - a} (by decide +kernel) p h1 (by omega))'
+            )
+            sub_ranges.append((a, b, nm))
+        def join_sub(x, y):
+            l, m, lh = x
+            mm, r, rh = y
+            assert m == mm
+            h = f's{l}To{r}'
+            lines.append(
+                f'private theorem {h} : ∀ p, {l} ≤ p → p < {r} → tree.get p = {ref}.words p := page_join {lh} {rh}'
+            )
+            return l, r, h
+        _, _, top = paired(sub_ranges, join_sub)
+        lines.append(
+            f'theorem eq{lo} : ∀ p, {lo} ≤ p → p < {hi} → tree.get p = {ref}.words p := {top}'
+        )
+        em = save('Eq' + str(lo), [table, ref + 'Table'], lines)
         eq_mods.append(em)
         eq_ranges.append((lo, hi, f'eq{lo}'))
 
@@ -89,7 +112,7 @@ def generate(out: Path, exponent: int = 14, pages: int = 52480, size: int = 64, 
     _, _, root = paired(eq_ranges, join_eq)
     end_lines += [
         f'theorem good (n : ℕ) (hn : n ≤ {cap}) : pc n = n.primeCounting :=',
-        f'  wordTree_oracle (size := {size}) (pages := {pages}) (fun p hp => {root} p (Nat.zero_le _) hp) {ref}.good (fun m hm => by omega) n hn',
+        f'  wordTree_oracle (tree := tree) (word := {ref}.words) (size := {size}) (pages := {pages}) (cap := {cap}) (fun p hp => {root} p (Nat.zero_le _) hp) {ref}.good (fun m hm => by omega) n hn',
     ]
     end = save('End', eq_mods + [ref + 'End'], end_lines)
     with (out / (end + '.lean')).open('a') as f:

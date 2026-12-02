@@ -31,7 +31,7 @@ case "$op" in
     xargs -r -P 4 -n 1 bash -c 'set -eu; lean -j1 -M 3200 -s 65536 -o "$1.olean" "$1.lean" || exit 255' _ < "${stem}-data.txt"
     check "${stem}Table" 6200
     xargs -r -P 4 -n 1 bash -c 'set -eu; lean -j1 -M 3600 -s 65536 -o "$1.olean" "$1.lean" || exit 255' _ < "${stem}-eqs.txt"
-    check "${stem}End" 10000
+    check "${stem}End" 12000
 
     # Save certified ByteTree oracle bundle
     sha256sum WordTree.lean "${stem}"*.lean > "${stem}.sha256"
