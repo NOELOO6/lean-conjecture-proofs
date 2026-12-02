@@ -1,0 +1,4 @@
+Checking RegisteredPending
+'FiroozCert.Registered.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiroozCert.Registered.a083677' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiroozCert.Registered.a083684' depends on axioms: [propext, Classical.choice, Quot.sound]
