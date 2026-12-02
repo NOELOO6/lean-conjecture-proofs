@@ -1,0 +1,50 @@
+name: Check both pinned registry types from the bounded prime obstruction
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['Research/prime_gaps_concatenation/registered/**', '.github/workflows/verify-registered-window.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Research/prime_gaps_concatenation/registered
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 39f87ea77202e1fb00dc91b7d023008ac6c5ed6e
+          path: history
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check both original registered theorem types
+        working-directory: history
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/Research/prime_gaps_concatenation/registered"
+          lake exe cache get Mathlib
+          deps=$(lake env printenv LEAN_PATH)
+          for m in Obstruction OMAStatements/S_oeis_a083677 OMAStatements/S_oeis_a083684 RegisteredWindow; do
+            lake env env LEAN_PATH="$src:$deps" lean -j1 -R "$src" -o "$src/$m.olean" "$src/$m.lean" | tee "$src/axioms.txt"
+          done
+          cd "$src"
+          for id in 083677 083684; do
+            grep -Fx "'OMA.S_oeis_a$id.refuted_in_window' depends on axioms: [propext, Classical.choice, Quot.sound]" axioms.txt
+          done
+          sha256sum Obstruction.lean OMAStatements/*.lean RegisteredWindow.lean > window.sha256
+          tar czf "$RUNNER_TEMP/registered-window.tgz" RegisteredWindow.lean OMAStatements/*.lean axioms.txt window.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: registered-window
+          path: ${{ runner.temp }}/registered-window.tgz
+          if-no-files-found: error
+          retention-days: 30
