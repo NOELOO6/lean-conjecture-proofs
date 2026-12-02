@@ -1,0 +1,43 @@
+name: Check compact conditional prime refutations and the local wheel
+on:
+  push:
+    branches: [research/firooz-compact]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Research/prime_gaps_concatenation/kernel
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 39f87ea77202e1fb00dc91b7d023008ac6c5ed6e
+          path: history
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        working-directory: history
+        run: lake exe cache get Mathlib
+      - name: Replay registered propositions, compact conditional lemmas and local wheel
+        working-directory: history
+        run: |
+          cp -r ../Research/prime_gaps_concatenation/kernel/compact/. .
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          set -eo pipefail
+          for mod in OMAStatements/S_oeis_a083677 OMAStatements/S_oeis_a083684 OMAReductions/R_oeis_a083677_R1 Compact083677 LocalWheel Compact083684 CompactSlim; do
+            echo "$mod"
+            /usr/bin/time -v lean -s 65536 -j2 -o "$mod.olean" "$mod.lean" 2>&1 | tee check.log
+            if [[ "$mod" == Compact* || "$mod" == LocalWheel ]]; then
+              grep -F 'depends on axioms: [propext, Classical.choice, Quot.sound]' check.log
+              ! grep -Eq 'sorryAx|uses .sorry' check.log || exit 1
+            fi
+          done
