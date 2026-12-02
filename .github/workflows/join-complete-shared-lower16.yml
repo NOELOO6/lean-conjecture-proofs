@@ -1,0 +1,41 @@
+name: Prove the unconditional lower sieve for both ten-quadrillion counterexamples
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/join-complete-shared-lower16.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 290
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Tactic.IntervalCases Mathlib.Algebra.BigOperators.Group.List.Lemmas Mathlib.Data.Nat.Count Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - name: Join every arithmetic row and all independently verified numerical entries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash Research/prime_gaps_concatenation/kernel/finish_shared_lower_tree.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unconditional-shared-lower16
+          path: ${{ runner.temp }}/complete-lower16.tgz
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-root-input-lower16
+          path: ${{ runner.temp }}/lower16.tgz
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
