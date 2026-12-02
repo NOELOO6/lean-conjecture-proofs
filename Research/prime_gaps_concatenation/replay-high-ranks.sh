@@ -62,6 +62,10 @@ case "${1:-}" in
     if [[ $1 == --prime-lists && ${2:-} =~ ^[0-9]+$ && ${3:-} =~ ^[1-9][0-9]*$ ]]; then
       offset=$2; count=$3
       published="$proof_dir/counts/high-ranks/prime-lists/$offset-$count"
+      if [[ ${4:-} == --compatible ]]; then
+        published="$proof_dir/counts/high-ranks/prime-lists/compatible/$offset-$count"
+        test -f "$published/source/single_census_stage.sh"
+      fi
       if [[ -f "$published/source/single_census_stage.sh" ]]; then
         mkdir -p "$RUNNER_TEMP/points"
         cp "$published/upper-points.txt" "$RUNNER_TEMP/points/"
