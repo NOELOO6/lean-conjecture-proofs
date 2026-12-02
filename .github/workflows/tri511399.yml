@@ -1,0 +1,28 @@
+name: Search for six integral points in MO511399
+on:
+  push:
+    branches: [research/firooz-triangle]
+    paths: ['.github/workflows/tri511399.yml']
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: Research/MO511399
+      - run: |
+          cd Research/MO511399
+          g++ -O3 -std=c++17 -Wall tri511399.cpp -o /tmp/triseek
+          python3 tri_test.py
+          ulimit -v 10485760
+          /usr/bin/time -v /tmp/triseek 25000 4000 > triples.txt
+          wc -l triples.txt
+          awk 'NF>=8' triples.txt | head
+      - uses: actions/upload-artifact@v4
+        with:
+          name: triples
+          path: Research/MO511399/triples.txt
