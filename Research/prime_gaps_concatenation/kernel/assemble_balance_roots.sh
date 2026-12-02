@@ -22,7 +22,10 @@ cd "$build"
 python3 "$here/kernel_missing.py" SharedBalanceRoots > missing.txt
 while read -r m; do
   echo "Checking $m"
-  lean -j1 -M 6200 -s 65536 -o "$m.olean" "$m.lean"
+  (cd "$project" && lake env env LEAN_PATH="$LEAN_PATH" lean -j1 -M 12500 -s 65536 -R "$build" -o "$build/$m.olean" "$build/$m.lean")
 done < missing.txt
 test -s SharedBalanceRoots.olean
 sha256sum SharedBalanceRoots.lean SharedBalanceRoots.olean > balance.sha256
+
+sed "s/$/.olean/" missing.txt > new-modules.txt
+tar czf balance-joins.tgz -T new-modules.txt

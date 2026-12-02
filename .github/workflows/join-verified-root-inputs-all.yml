@@ -80,4 +80,5 @@ jobs:
             ${{ runner.temp }}/balanced-roots/SharedBalanceRoots.*
             ${{ runner.temp }}/balanced-roots/balance.sha256
             ${{ runner.temp }}/balanced-roots/missing.txt
+            ${{ runner.temp }}/balanced-roots/balance-joins.tgz
           if-no-files-found: error
