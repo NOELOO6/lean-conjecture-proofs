@@ -1,0 +1,83 @@
+name: Check a common Lean environment for the prime window and decimal proofs (all)
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/join-verified-root-inputs-all.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Research/prime_gaps_concatenation/kernel
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 39f87ea77202e1fb00dc91b7d023008ac6c5ed6e
+          path: history
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        working-directory: history
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Algebra.BigOperators.Group.List.Lemmas Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Count Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Factorization.Root Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.Nat.Squarefree Mathlib.Data.ZMod.Basic Mathlib.FieldTheory.Finite.Basic Mathlib.NumberTheory.ArithmeticFunction.Moebius Mathlib.NumberTheory.LucasPrimality Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.FinCases Mathlib.Tactic.IntervalCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-root-input-window
+          run-id: 46759454101
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-root-input-trillion
+          run-id: 46759454101
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-root-input-ten-trillion
+          run-id: 46759454101
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-root-input-parity
+          run-id: 46759454101
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-root-input-billion
+          run-id: 46759454101
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-root-input-ten-billion
+          run-id: 46759454101
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-root-input-hundred-billion
+          run-id: 46759454101
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/inputs
+      - name: Check shared interfaces and assemble the available certificates
+        run: bash Research/prime_gaps_concatenation/kernel/assemble_balance_roots.sh all
+      - uses: actions/upload-artifact@v4
+        with:
+          name: both-roots-from-single-congruence
+          path: |
+            ${{ runner.temp }}/balanced-roots/SharedBalanceRoots.*
+            ${{ runner.temp }}/balanced-roots/balance.sha256
+            ${{ runner.temp }}/balanced-roots/missing.txt
+          if-no-files-found: error
