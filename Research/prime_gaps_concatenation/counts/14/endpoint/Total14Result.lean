@@ -1,0 +1,63 @@
+import Total14Group0
+import Total14Group16
+import Total14Group32
+import Total14Group48
+import Total14Group64
+import Total14Group80
+import Total14Group96
+import Total14Group112
+import Total14Group128
+import Total14Group144
+import Total14Group160
+import Total14Group176
+import Total14Group192
+import Total14Group208
+import Total14Group224
+import Total14Group240
+import Total14Group256
+import Total14Group272
+import Total14Group288
+namespace FiroozCount.WordCert14
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+def pairTotal92833_1048576 := pairTotal617121_524288+pairTotal92833_524288
+theorem okpairTotal92833_1048576 : querySum sel valAt 92833 1048576=pairTotal92833_1048576 := pair_interval_join sel valAt 92833 524288 524288 pairTotal617121_524288 pairTotal92833_524288 okpairTotal617121_524288 okpairTotal92833_524288
+def pairTotal1141409_1048576 := pairTotal1665697_524288+pairTotal1141409_524288
+theorem okpairTotal1141409_1048576 : querySum sel valAt 1141409 1048576=pairTotal1141409_1048576 := pair_interval_join sel valAt 1141409 524288 524288 pairTotal1665697_524288 pairTotal1141409_524288 okpairTotal1665697_524288 okpairTotal1141409_524288
+def pairTotal92833_2097152 := pairTotal1141409_1048576+pairTotal92833_1048576
+theorem okpairTotal92833_2097152 : querySum sel valAt 92833 2097152=pairTotal92833_2097152 := pair_interval_join sel valAt 92833 1048576 1048576 pairTotal1141409_1048576 pairTotal92833_1048576 okpairTotal1141409_1048576 okpairTotal92833_1048576
+def pairTotal2189985_1048576 := pairTotal2714273_524288+pairTotal2189985_524288
+theorem okpairTotal2189985_1048576 : querySum sel valAt 2189985 1048576=pairTotal2189985_1048576 := pair_interval_join sel valAt 2189985 524288 524288 pairTotal2714273_524288 pairTotal2189985_524288 okpairTotal2714273_524288 okpairTotal2189985_524288
+def pairTotal3762849_1048576 := pairTotal4287137_524288+pairTotal3762849_524288
+theorem okpairTotal3762849_1048576 : querySum sel valAt 3762849 1048576=pairTotal3762849_1048576 := pair_interval_join sel valAt 3762849 524288 524288 pairTotal4287137_524288 pairTotal3762849_524288 okpairTotal4287137_524288 okpairTotal3762849_524288
+def pairTotal3238561_1572864 := pairTotal3762849_1048576+pairTotal3238561_524288
+theorem okpairTotal3238561_1572864 : querySum sel valAt 3238561 1572864=pairTotal3238561_1572864 := pair_interval_join sel valAt 3238561 524288 1048576 pairTotal3762849_1048576 pairTotal3238561_524288 okpairTotal3762849_1048576 okpairTotal3238561_524288
+def pairTotal2189985_2621440 := pairTotal3238561_1572864+pairTotal2189985_1048576
+theorem okpairTotal2189985_2621440 : querySum sel valAt 2189985 2621440=pairTotal2189985_2621440 := pair_interval_join sel valAt 2189985 1048576 1572864 pairTotal3238561_1572864 pairTotal2189985_1048576 okpairTotal3238561_1572864 okpairTotal2189985_1048576
+def pairTotal92833_4718592 := pairTotal2189985_2621440+pairTotal92833_2097152
+theorem okpairTotal92833_4718592 : querySum sel valAt 92833 4718592=pairTotal92833_4718592 := pair_interval_join sel valAt 92833 2097152 2621440 pairTotal2189985_2621440 pairTotal92833_2097152 okpairTotal2189985_2621440 okpairTotal92833_2097152
+def pairTotal4811425_1048576 := pairTotal5335713_524288+pairTotal4811425_524288
+theorem okpairTotal4811425_1048576 : querySum sel valAt 4811425 1048576=pairTotal4811425_1048576 := pair_interval_join sel valAt 4811425 524288 524288 pairTotal5335713_524288 pairTotal4811425_524288 okpairTotal5335713_524288 okpairTotal4811425_524288
+def pairTotal6384289_1048576 := pairTotal6908577_524288+pairTotal6384289_524288
+theorem okpairTotal6384289_1048576 : querySum sel valAt 6384289 1048576=pairTotal6384289_1048576 := pair_interval_join sel valAt 6384289 524288 524288 pairTotal6908577_524288 pairTotal6384289_524288 okpairTotal6908577_524288 okpairTotal6384289_524288
+def pairTotal5860001_1572864 := pairTotal6384289_1048576+pairTotal5860001_524288
+theorem okpairTotal5860001_1572864 : querySum sel valAt 5860001 1572864=pairTotal5860001_1572864 := pair_interval_join sel valAt 5860001 524288 1048576 pairTotal6384289_1048576 pairTotal5860001_524288 okpairTotal6384289_1048576 okpairTotal5860001_524288
+def pairTotal4811425_2621440 := pairTotal5860001_1572864+pairTotal4811425_1048576
+theorem okpairTotal4811425_2621440 : querySum sel valAt 4811425 2621440=pairTotal4811425_2621440 := pair_interval_join sel valAt 4811425 1048576 1572864 pairTotal5860001_1572864 pairTotal4811425_1048576 okpairTotal5860001_1572864 okpairTotal4811425_1048576
+def pairTotal7432865_1048576 := pairTotal7957153_524288+pairTotal7432865_524288
+theorem okpairTotal7432865_1048576 : querySum sel valAt 7432865 1048576=pairTotal7432865_1048576 := pair_interval_join sel valAt 7432865 524288 524288 pairTotal7957153_524288 pairTotal7432865_524288 okpairTotal7957153_524288 okpairTotal7432865_524288
+def pairTotal9005729_994271 := pairTotal9530017_469983+pairTotal9005729_524288
+theorem okpairTotal9005729_994271 : querySum sel valAt 9005729 994271=pairTotal9005729_994271 := pair_interval_join sel valAt 9005729 524288 469983 pairTotal9530017_469983 pairTotal9005729_524288 okpairTotal9530017_469983 okpairTotal9005729_524288
+def pairTotal8481441_1518559 := pairTotal9005729_994271+pairTotal8481441_524288
+theorem okpairTotal8481441_1518559 : querySum sel valAt 8481441 1518559=pairTotal8481441_1518559 := pair_interval_join sel valAt 8481441 524288 994271 pairTotal9005729_994271 pairTotal8481441_524288 okpairTotal9005729_994271 okpairTotal8481441_524288
+def pairTotal7432865_2567135 := pairTotal8481441_1518559+pairTotal7432865_1048576
+theorem okpairTotal7432865_2567135 : querySum sel valAt 7432865 2567135=pairTotal7432865_2567135 := pair_interval_join sel valAt 7432865 1048576 1518559 pairTotal8481441_1518559 pairTotal7432865_1048576 okpairTotal8481441_1518559 okpairTotal7432865_1048576
+def pairTotal4811425_5188575 := pairTotal7432865_2567135+pairTotal4811425_2621440
+theorem okpairTotal4811425_5188575 : querySum sel valAt 4811425 5188575=pairTotal4811425_5188575 := pair_interval_join sel valAt 4811425 2621440 2567135 pairTotal7432865_2567135 pairTotal4811425_2621440 okpairTotal7432865_2567135 okpairTotal4811425_2621440
+def pairTotal92833_9907167 := pairTotal4811425_5188575+pairTotal92833_4718592
+theorem okpairTotal92833_9907167 : querySum sel valAt 92833 9907167=pairTotal92833_9907167 := pair_interval_join sel valAt 92833 4718592 5188575 pairTotal4811425_5188575 pairTotal92833_4718592 okpairTotal4811425_5188575 okpairTotal92833_4718592
+theorem total_queries : querySum sel valAt 92833 9907167=1966886245149 := okpairTotal92833_9907167.trans (by decide +kernel)
+theorem semiprime_correction : querySum sel valAt 92833 9907167+triangleFast (pc 92832)-triangleFast (pc 9999999)=1746094170814 := by
+  rw [total_queries];decide +kernel
+end FiroozCount.WordCert14
+#print axioms FiroozCount.WordCert14.semiprime_correction
