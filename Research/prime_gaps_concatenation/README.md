@@ -306,3 +306,9 @@ Lean verified 420 more exact prime counts and least-prime-factor terms below $10
 From the single hypothesis $\pi(10^{16})=279238341033925$, Lean proves that some $n$ between 279,238,341,033,927 and 279,238,341,052,781 violates both conjectures. It checks each negation against the type of the original registered theorem using `type_of%`. The two copied statements at registry revision `620f2a8` have placeholder proofs. The three conclusions depend only on `propext`, `Classical.choice` and `Quot.sound`. [Conditional proof and original statements](counts/combined/registered/) · [Lean verdict](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46889208742)
 
 Rebuild the dependency tree with `bash replay-large-endpoints.sh RegisteredPending`. The reconstruction audit covered all 204,649 source modules. The verification run reused previously checked dependencies whose hashes were compared on import. [Source audit](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46858443526)
+
+### The complete upper-prime sum
+
+Lean checked `FiroozCount.AllUpper16.total` with the three standard axioms. The 49,229 least-prime-factor terms for indices $19,244 \le i < 68,473$ sum to **46,811,866,351,027**. Lean joined all 72 consecutive intervals after their proofs were rechecked and matched against the original exports. [Theorem and input hashes](counts/high-ranks/combined/AllUpper16.lean) · [Lean verification](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46892940518)
+
+Run `bash replay-large-endpoints.sh AllUpper16` to reconstruct and check the 73,499 source modules. The source audit reproduced the same joint theorem independently from the published bands. [Source reconstruction](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46874461537)

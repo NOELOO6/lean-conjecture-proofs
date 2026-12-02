@@ -8,7 +8,7 @@ project=$(git -C "$proof" rev-parse --show-toplevel)
 src="$proof/counts/combined/generators"
 target=${1:-EndpointResidue15}
 case "$target" in
-  EndpointResidue15|LastEndpointRoots|RegisteredPending|SharedLower16Upper|Total16Result|CompleteCensusJoin2) ;;
+  EndpointResidue15|LastEndpointRoots|RegisteredPending|SharedLower16Upper|Total16Result|CompleteCensusJoin2|AllUpper16) ;;
   *) echo "Unknown theorem module $target" >&2; exit 1 ;;
 esac
 cd "$project"
@@ -32,7 +32,7 @@ case "$target" in
     python3 isolated/render_pair_total.py 16
     sha256sum --quiet -c "$proof/counts/16/semiprimes/joins.sha256"
     python3 "$src/source_order.py" "$target" ;;
-  CompleteCensusJoin2)
+  CompleteCensusJoin2|AllUpper16)
     bash "$src/generate_census.sh" "$proof" "$target" ;;
 esac
 if [[ -f "$src/$target.sources.gz" ]]; then
