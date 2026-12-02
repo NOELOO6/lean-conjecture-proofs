@@ -47,7 +47,7 @@ sudo swapon /swapfile-roots
 cd "$project"
 deps=$(lake env printenv LEAN_PATH)
 check() {
-  cp "$kernel/$1.lean" "$build/"
+  cp "$kernel/$1.lean" "$build/$1.lean"
   lake env env LEAN_PATH="$build:$deps" lean -j1 -M 57000 -s 65536 -R "$build" -o "$build/$1.olean" "$build/$1.lean"
 }
 mkdir -p "$build/OMAStatements"

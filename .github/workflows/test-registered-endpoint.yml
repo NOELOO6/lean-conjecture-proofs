@@ -2,7 +2,7 @@ name: Check RegisteredPending in one common Lean environment
 on:
   push:
     branches: [research/firooz-middle-endpoints]
-    paths: ['.github/workflows/test-registered-endpoint.yml']
+    paths: ['.github/workflows/test-registered-endpoint.yml', 'Research/prime_gaps_concatenation/kernel/test-registered-endpoint.sh']
 permissions:
   contents: read
   actions: read
