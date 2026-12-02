@@ -1,4 +1,4 @@
-name: Prove the unconditional lower sieve for both ten-quadrillion counterexamples
+name: Use the identical cutoff for the lower sieve for both ten-quadrillion counterexamples
 on:
   push:
     branches: [research/firooz-middle-endpoints]

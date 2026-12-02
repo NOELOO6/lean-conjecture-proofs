@@ -7,7 +7,6 @@ kernel="$PWD/Research/prime_gaps_concatenation/kernel"
 export LEAN_PATH="$kernel:$(lake env printenv LEAN_PATH)"
 cd "$kernel"
 python3 restore_census_checked.py "$GITHUB_REPOSITORY" shared-lower16-sources.json
-python3 wait_for_prejoins.py
 # Use the same numerical rank function and cap as the compiled RankTest.
 python3 - <<'EDIT'
 from pathlib import Path
@@ -19,6 +18,9 @@ assert '100761598' in Path('SharedLower16RankTest.lean').read_text()
 p.write_text('import ByteTree14P52480W64End\n'+s.replace(target,'(deletions i) ByteTree14P52480W64.good '))
 EDIT
 sha256sum --check lower16-joins.sha256
+cp SharedLower16Rough.lean rough16-before.txt
+python3 fix_rough16.py
+sha256sum SharedLower16Rough.lean
 # Size swap after restoring the checked modules, allowing space for new joins.
 test "${RUNNER_ENVIRONMENT:-}" = github-hosted
 available=$(df -B1 --output=avail "$RUNNER_TEMP" | tail -1)
@@ -38,7 +40,7 @@ while read -r m; do
 done <shared-finish-order.txt | tee lower16-axioms.txt
 grep -Fx "'FiroozCount.SharedLower16.rough' depends on axioms: [propext, Classical.choice, Quot.sound]" lower16-axioms.txt
 sha256sum SharedLower16Rough.lean SharedLower16Upper.lean LowerSieveCutoffs.lean >lower16-source.sha256
-tar czf "$RUNNER_TEMP/complete-lower16.tgz" SharedLower16Rough.{lean,olean} SharedLower16Upper.{lean,olean} LowerSieveCutoffs.{lean,olean} shared-lower16-sources.json lower16-source.sha256 lower16-axioms.txt SharedLower16{Grid,Rank}Done.{lean,olean} SharedLower16{Grid,Rank}Join*.olean SharedLower16Rank{Oracle,Test}.lean
+tar czf "$RUNNER_TEMP/complete-lower16.tgz" rough16-before.txt SharedLower16Rough.{lean,olean} SharedLower16Upper.{lean,olean} LowerSieveCutoffs.{lean,olean} shared-lower16-sources.json lower16-source.sha256 lower16-axioms.txt SharedLower16{Grid,Rank}Done.{lean,olean} SharedLower16{Grid,Rank}Join*.olean SharedLower16Rank{Oracle,Test}.lean
 
 lean -j1 -M 36000 --run ListSieveImports.lean . SharedLower16Upper > lower-closure.txt
 sudo swapoff "$swap"
