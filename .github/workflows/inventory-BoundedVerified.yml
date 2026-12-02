@@ -46,12 +46,17 @@ jobs:
           cp "$tool"/AllUpper16.* "$proof/counts/high-ranks/combined/"
           bash "$tool/generate_registered.sh" "$proof" BoundedVerified
           sha256sum --quiet -c EndpointResidue15.sources
-          gzip BoundedVerified.sources AllUpper16.sources
+          echo "c5fd898b57fd8d9f5bacf4090aaaff22d67447b4367ebd1d6196d98af247e733  BoundedVerified.sources" | sha256sum --check
+          python3 "$tool/fix_rough16.py"
+          python3 "$gen/source_order.py" SharedLower16Upper
+          python3 "$gen/source_order.py" BoundedVerified
+          sha256sum SharedLower16Upper.sources BoundedVerified.sources SharedLower16Rough.lean
+          gzip BoundedVerified.sources SharedLower16Upper.sources
       - uses: actions/upload-artifact@v4
         with:
           name: BoundedVerified-sources
           path: |
             ${{ runner.temp }}/src/BoundedVerified.sources.gz
-            ${{ runner.temp }}/src/AllUpper16.sources.gz
+            ${{ runner.temp }}/src/SharedLower16Upper.sources.gz
           if-no-files-found: error
           retention-days: 30
