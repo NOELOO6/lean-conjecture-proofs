@@ -1,0 +1,57 @@
+name: Reconstruct BoundedVerified and compare all shared inputs
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/inventory-BoundedVerified.yml','Research/prime_gaps_concatenation/reconstruct-BoundedVerified/**']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 320
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Research/prime_gaps_concatenation/reconstruct-BoundedVerified
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 01765ecb0b2a762616d123faccee517fc06a8159
+          path: published
+          sparse-checkout: |
+            Research/prime_gaps_concatenation/counts/combined
+            Research/prime_gaps_concatenation/counts/9
+            Research/prime_gaps_concatenation/counts/10
+            Research/prime_gaps_concatenation/counts/11
+            Research/prime_gaps_concatenation/counts/13/checked
+            Research/prime_gaps_concatenation/counts/14/endpoint
+            Research/prime_gaps_concatenation/counts/16/signed-tree
+            Research/prime_gaps_concatenation/counts/16/semiprimes
+            Research/prime_gaps_concatenation/counts/high-ranks/combined
+            Research/prime_gaps_concatenation/counts/high-ranks/prime-lists
+          persist-credentials: false
+      - name: Check the source inventory for both original registry declarations
+        run: |
+          root=Research/prime_gaps_concatenation
+          tool="$PWD/$root/reconstruct-BoundedVerified"
+          proof="$PWD/published/$root"
+          gen="$proof/counts/combined/generators"
+          mkdir "$RUNNER_TEMP/src"
+          cd "$RUNNER_TEMP/src"
+          bash "$gen/generate_decimal15.sh" "$gen"
+          gzip -dc "$gen/EndpointResidue15.sources.gz" | cmp - EndpointResidue15.sources
+          registered="$proof/counts/combined/registered"
+          mkdir -p "$registered"
+          cp -r "$tool/registered/." "$registered/"
+          cp "$tool"/AllUpper16.* "$proof/counts/high-ranks/combined/"
+          bash "$tool/generate_registered.sh" "$proof" BoundedVerified
+          sha256sum --quiet -c EndpointResidue15.sources
+          gzip BoundedVerified.sources AllUpper16.sources
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BoundedVerified-sources
+          path: |
+            ${{ runner.temp }}/src/BoundedVerified.sources.gz
+            ${{ runner.temp }}/src/AllUpper16.sources.gz
+          if-no-files-found: error
+          retention-days: 30
