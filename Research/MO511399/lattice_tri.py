@@ -22,13 +22,17 @@ def small(a,b,c,points,R):
        # w/v approximates (t sqrt(A B) - B j)/(B m).
        D=t*t*A*B; F=isqrt(D); P=-B*j; Q=B*m
        p0,p1,q0,q1=0,1,1,0
+       rational=(F*F==D)
+       if rational:P+=F
        while Q and q1<=R:
-        h=(P+F+(Q<0 and F*F<D))//Q
+        h=P//Q if rational else (P+F+(Q<0))//Q
         p0,p1=p1,p1*h+p0
         q0,q1=q1,q1*h+q0
-        P=h*Q-P
-        assert (D-P*P)%Q==0
-        Q=(D-P*P)//Q
+        if rational:P,Q=Q,P%Q
+        else:
+            P=h*Q-P
+            assert (D-P*P)%Q==0
+            Q=(D-P*P)//Q
         r=m*p1+j*q1
         if r<=0 or B*r*r-A*(t*q1)**2!=n:continue
         x,rem=divmod(H*U*(r*g)**2-1,a)
