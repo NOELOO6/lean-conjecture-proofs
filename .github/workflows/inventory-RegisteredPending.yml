@@ -1,0 +1,50 @@
+name: Reconstruct RegisteredPending and compare all shared inputs
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/inventory-RegisteredPending.yml','Research/prime_gaps_concatenation/reconstruct-RegisteredPending/**']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 320
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Research/prime_gaps_concatenation/reconstruct-RegisteredPending
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: fc8776d1a3f4c2e2cb7b039ec9a717feb48e0f5c
+          path: published
+          sparse-checkout: |
+            Research/prime_gaps_concatenation/counts/combined
+            Research/prime_gaps_concatenation/counts/9
+            Research/prime_gaps_concatenation/counts/10
+            Research/prime_gaps_concatenation/counts/11
+            Research/prime_gaps_concatenation/counts/13/checked
+            Research/prime_gaps_concatenation/counts/14/endpoint
+          persist-credentials: false
+      - name: Check the source inventory for both original registry declarations
+        run: |
+          root=Research/prime_gaps_concatenation
+          tool="$PWD/$root/reconstruct-RegisteredPending"
+          proof="$PWD/published/$root"
+          gen="$proof/counts/combined/generators"
+          mkdir "$RUNNER_TEMP/src"
+          cd "$RUNNER_TEMP/src"
+          bash "$gen/generate_decimal15.sh" "$gen"
+          gzip -dc "$gen/EndpointResidue15.sources.gz" | cmp - EndpointResidue15.sources
+          registered="$proof/counts/combined/registered"
+          mkdir -p "$registered"
+          cp -r "$tool/registered/." "$registered/"
+          bash "$tool/generate_registered.sh" "$proof" RegisteredPending
+          sha256sum --quiet -c EndpointResidue15.sources
+          gzip RegisteredPending.sources
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RegisteredPending-sources
+          path: ${{ runner.temp }}/src/RegisteredPending.sources.gz
+          if-no-files-found: error
+          retention-days: 30
