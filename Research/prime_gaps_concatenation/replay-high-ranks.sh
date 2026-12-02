@@ -41,6 +41,9 @@ load_sources d3bdf28fab126cb2842af190631d5fa1c89c7a43
 bash "$kernel/rank_anchor_stage.sh" 15 0 0
 (cd "$kernel" && sha256sum --quiet -c "$proof_dir/counts/high-ranks/anchors/SHA256SUMS")
 case "${1:-}" in
+  --joined-census)
+    bash "$proof_dir/counts/high-ranks/combined/replay_combined_census.sh" "$proof_dir" "${2:?supply the theorem module}"
+    ;;
   --eight-losses)
     released="$proof_dir/counts/high-ranks/eight-losses"
     cp "$released/source/"* "$kernel/"
