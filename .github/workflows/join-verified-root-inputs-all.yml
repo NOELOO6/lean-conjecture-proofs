@@ -1,4 +1,4 @@
-name: Check a common Lean environment for the prime window and decimal proofs (all)
+name: Check a common Lean environment for the prime window and decimal proofs (all) (symbolic boundary transport)
 on:
   push:
     branches: [research/firooz-middle-endpoints]

@@ -1,4 +1,4 @@
-name: Verify a single Lean sum for 32 consecutive upper sieve bands
+name: Verify a single Lean sum for 32 consecutive upper sieve bands (public module imports)
 on:
   push:
     branches: [research/firooz-middle-endpoints]

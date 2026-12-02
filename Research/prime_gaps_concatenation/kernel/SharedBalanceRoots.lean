@@ -24,12 +24,17 @@ private theorem early_counts (e : ℕ) (lo : 8 ≤ e) (hi : e ≤ 13) :
 /-- This congruence is the shared remaining numerical hypothesis for the two statements. -/
 def balance := offsetResidue (below 16 + 10 * (below 14 + below 15))
 
+private theorem transport (e n : ℕ)
+    (v : coefficient e = 0 ∨ coefficient e = -1) (point : n = below e) :
+    (initial n 2).gap = 0 ∨ (initial n 2).gap = -1 := by
+  subst n
+  exact v
+
 theorem counterexample (h : balance) :
-    ∃ n : ℕ, 1 ≤ n ∧ n ≠ 3 ∧ n % 3 ≠ 1 ∧ ∀ k, ¬ (primeConcat n k).Prime := by
-  apply Long.counterexample
-  rw [start_boundary]
-  exact gap_of_balance (coefficient_thirteen Reduced.at_eight early_counts)
-    Transfer13.verified fifteenth_decade_odd h
+    ∃ n : ℕ, 1 ≤ n ∧ n ≠ 3 ∧ n % 3 ≠ 1 ∧ ∀ k, ¬ (primeConcat n k).Prime :=
+  Long.counterexample (transport 16 From
+    (gap_of_balance (coefficient_thirteen Reduced.at_eight early_counts)
+      Transfer13.verified fifteenth_decade_odd h) start_boundary)
 
 open OMA.S_oeis_a083677 in
 theorem a083677 (h : balance) :

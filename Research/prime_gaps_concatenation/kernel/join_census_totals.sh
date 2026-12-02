@@ -12,7 +12,7 @@ export LOSS_DIRECT=1 LOSS_JUMP_BUDGET=32 LOSS_SCOPED=1 DAG_PACKET_SIZE=32
 python3 render_forest.py inputs 15
 python3 render_positive_census.py trial
 base=$(python3 -c 'from render_forest import input_name; print(input_name(15))')
-python3 kernel_missing.py "${base}Input" RankAnchor UpperPrimeBand CensusPackedList CensusTrialProduct >missing-support.txt
+python3 census_missing.py "${base}Input" RankAnchor UpperPrimeBand CensusPackedList CensusTrialProduct >missing-support.txt
 while read -r m; do check "$m"; done < missing-support.txt
 python3 restore_census_checked.py "$GITHUB_REPOSITORY" "$1.json"
 python3 join_census_totals.py "$1" "$2"
