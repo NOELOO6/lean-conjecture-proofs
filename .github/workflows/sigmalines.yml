@@ -1,0 +1,24 @@
+name: Search equal divisor sums for A246915
+on:
+  push:
+    branches: [research/firooz-sigmalines]
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: Research/A246915
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - working-directory: Research/A246915
+        run: |
+          set -eo pipefail
+          pip install sympy
+          g++ -O3 sigma_lines.cpp -o search
+          ./search 8500 1000000000 | python sigma_verify.py
