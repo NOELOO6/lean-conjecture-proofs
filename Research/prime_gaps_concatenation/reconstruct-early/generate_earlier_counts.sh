@@ -41,8 +41,9 @@ from render_wheel import parameters
 from render_frozen import prime_counts
 from render_dense import make
 from render_atlas import make as atlas
-_,y,_,_ = parameters(14,2)
-make(Path.cwd(),'Lmo14',y,[q for q,prime in enumerate(prime_counts(y)) if prime])
+for e in (13,14):
+    _,y,_,_ = parameters(e,2)
+    make(Path.cwd(),f'Lmo{e}',y,[q for q,prime in enumerate(prime_counts(y)) if prime])
 atlas(Path.cwd(),14)
 PY
 python3 replay_atlas_edges.py 14
@@ -59,10 +60,15 @@ import EndpointResidues
 import CertifiedDecimal14
 import OriginalEnd15
 namespace Firoozbakht
-theorem fifteenth_decade_odd : decadeSize 15 % 2 = 1 := by
-  change (below 15 - below 14) % 2 = 1
-  rw [FiroozCount.OriginalEnd15.verified, FiroozCount.Transfer14.verified]
-  decide
+private theorem at_fifteen (f t d : ℕ → ℕ) (step : ∀ i, d i = f i - f (i-1))
+    (a : f 14 = t 14) (b : f 15 = t 15) (parity : (t 15 - t 14) % 2 = 1) :
+    d 15 % 2 = 1 := by
+  rw [step 15, show (15:ℕ)-1=14 by decide, a, b]
+  exact parity
+
+theorem fifteenth_decade_odd : decadeSize 15 % 2 = 1 :=
+  at_fifteen below tabulated decadeSize (fun _ => rfl)
+    FiroozCount.Transfer14.verified FiroozCount.OriginalEnd15.verified (by decide)
 end Firoozbakht
 LEAN
 python3 "$gen/source_order.py" LastEndpointRoots
