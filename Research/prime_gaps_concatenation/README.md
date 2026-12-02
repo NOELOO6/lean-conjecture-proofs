@@ -1,6 +1,6 @@
 # A counterexample to Firoozbakht’s prime concatenation conjecture
 
-**Lean verification status.** Both conjectures reduce to a test on the number of primes below $10^{16}$. Residue 8 or 9 modulo eleven suffices. The calculated residue is 9. Its Lean verification is in progress. [Shared conditional proof](counts/combined/SharedBalanceRoots.lean)
+**Lean verification status.** The three numerical inputs for the count below $10^{16}$ have passed separately. The last was the [lower sieve](counts/16/shared-lower/verified/SharedLower16Rough.lean), which returns 460,465,621,186,423. The [lower verification](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46954655315) and [paired disproofs with that value as their sole premise](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46904069706) passed. The combined check of both registered negations without premises is in progress.
 
 Lean has proved the counts below $10^{14}$ and $10^{15}$ are **3,204,941,750,802** and **29,844,570,422,669**, with residues 0 and 2 modulo eleven. At $10^{14}$ the partial sieve up to 92,832 returns 4,951,035,912,648. The 22 hashed modules include the grouped semiprime calculations and the unconditional theorem `FiroozCount.Transfer14.verified`. The archived assembly workflow lists its earlier compiled dependencies. [Hundred-trillion endpoint](counts/14/endpoint/) · [Lean verification](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46827505675/job/143276112549) · [Quadrillion residue](counts/15/endpoint/EndpointResidue15.lean)
 

@@ -1,0 +1,25 @@
+Verifying JoinLossBands
+'FiroozCount.join_loss_bands' depends on axioms: [propext]
+Verifying UpperPrimeBand
+'FiroozCount.upper_nth_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verifying LowerUpperPrimeCount
+'FiroozCount.ten_quadrillion_rough_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verifying LowerSieveCutoffs
+'FiroozCount.lower_cutoff_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiroozCount.upper_cutoff_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiroozCount.rough_of_lower_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verifying SharedLower16RankJoin1At0
+Verifying SharedLower16RankJoin1At64
+Verifying SharedLower16RankDone
+'FiroozCount.SharedLower16.allRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verifying SharedLower16GridJoin1At0
+Verifying SharedLower16GridJoin1At64
+Verifying SharedLower16GridJoin1At128
+Verifying SharedLower16GridJoin1At192
+Verifying SharedLower16GridDone
+'FiroozCount.SharedLower16.allGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verifying SharedLower16Rough
+'FiroozCount.SharedLower16.rough' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verifying SharedLower16Upper
+'FiroozCount.SharedLower16.rough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiroozCount.SharedLower16.full_rough_from_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

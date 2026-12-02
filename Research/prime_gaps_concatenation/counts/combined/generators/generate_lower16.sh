@@ -34,4 +34,5 @@ needle = '(deletions i) ranks '
 assert s.count(needle) == 1
 p.write_text('import ByteTree14P52480W64End\n' + s.replace(needle, '(deletions i) ByteTree14P52480W64.good '))
 PY
+python3 "$src/fix_rough16.py"
 python3 "$src/source_order.py" SharedLower16Upper
