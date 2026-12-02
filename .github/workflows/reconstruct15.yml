@@ -1,0 +1,29 @@
+name: Reconstruct the entire quadrillion prime count from source
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['Research/prime_gaps_concatenation/reconstruct15/**', '.github/workflows/reconstruct15.yml']
+permissions:
+  contents: read
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Research/prime_gaps_concatenation/reconstruct15
+          persist-credentials: false
+      - name: Generate every import from prime and sieve generators
+        run: |
+          src="$PWD/Research/prime_gaps_concatenation/reconstruct15"
+          mkdir "$RUNNER_TEMP/source"
+          cd "$RUNNER_TEMP/source"
+          bash -x "$src/generate_decimal15.sh" "$src"
+          gzip EndpointResidue15.sources
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quadrillion-source-order
+          path: ${{ runner.temp }}/source/EndpointResidue15.sources.gz
+          if-no-files-found: error
+          retention-days: 30
