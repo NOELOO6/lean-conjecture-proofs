@@ -1,0 +1,60 @@
+name: Retain fully checked private prime-list proofs (fifth)
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/retain-census-fifth.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recheck:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {start: 237568, count: 4096, run: 46740429156}
+          - {start: 241664, count: 4096, run: 46740429156}
+          - {start: 245760, count: 4096, run: 46740429156}
+          - {start: 249856, count: 4096, run: 46740429156}
+    runs-on: ubuntu-latest
+    timeout-minutes: 290
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Tactic.IntervalCases Mathlib.Algebra.BigOperators.Group.List.Lemmas Mathlib.Data.Nat.Count Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/download-artifact@v4
+        with:
+          name: ten-quadrillion-sparse-rank-hints
+          path: ${{ runner.temp }}/points
+          run-id: 46683205633
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: certified-positive-sieve-band-${{ matrix.start }}-${{ matrix.count }}
+          path: ${{ runner.temp }}
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: certified-census-interfaces-${{ matrix.start }}-${{ matrix.count }}
+          path: ${{ runner.temp }}
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+      - name: Recheck the hashed Lean sources and compare all exported interface bytes
+        run: bash Research/prime_gaps_concatenation/kernel/retain_census_proofs.sh ${{ matrix.start }} ${{ matrix.count }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: private-census-${{ matrix.start }}-${{ matrix.count }}
+          path: ${{ runner.temp }}/private-${{ matrix.start }}-${{ matrix.count }}.tgz
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
