@@ -18,7 +18,7 @@ jobs:
           python-version: '3.12'
       - working-directory: Research/A348506
         run: |
-          python -m pip install --only-binary=:all: scipy sympy python-flint
+          python -m pip install --only-binary=:all: ortools sympy python-flint
           export OPENBLAS_NUM_THREADS=1
-          python unitexact348.py 1000000 24
-          python unitexact348.py 30000 30
+          python unitgoal.py 1000000 24
+          python unitgoal.py 100000 21
