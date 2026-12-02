@@ -21,11 +21,11 @@ echo "=== Disk & Memory before setup ==="
 df -h /
 free -h
 
-# Add 32 GiB NVMe swapfile so OriginalSieve15Rough + OriginalEnd15 (Word16Table + Grid1000 + Word15Table) never OOM
-sudo fallocate -l 32G /swapfile
-sudo chmod 600 /swapfile
-sudo mkswap /swapfile
-sudo swapon /swapfile
+# Add 36 GiB NVMe swapfile (/swapfile2, keeping existing /swapfile) so OriginalSieve15Rough + OriginalEnd15 never OOM
+sudo fallocate -l 36G /swapfile2
+sudo chmod 600 /swapfile2
+sudo mkswap /swapfile2
+sudo swapon /swapfile2
 free -h
 
 # 1. Word16Table (all 18 partitions) + verified OriginalBig15Verified
