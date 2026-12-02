@@ -1,0 +1,12 @@
+import ConfirmedCensus38279700480To38783016960Points52
+import CensusAnchorFrom217088To221184End
+set_option maxHeartbeats 0
+namespace ConfirmedCensus38279700480To38783016960
+theorem rank258637 : (38664228242:ℕ).primeCounting=1657200938 := rank258637FromCounts FiroozCount.CensusAnchorFrom217088To221184.tile217088 FiroozCount.CensusAnchorFrom217088To221184.tile221184
+theorem rank258631 : (38665125217:ℕ).primeCounting=1657237741 := rank258631FromCounts FiroozCount.CensusAnchorFrom217088To221184.tile217088 FiroozCount.CensusAnchorFrom217088To221184.tile221184
+theorem rank258623 : (38666321247:ℕ).primeCounting=1657286699 := rank258623FromCounts FiroozCount.CensusAnchorFrom217088To221184.tile217088 FiroozCount.CensusAnchorFrom217088To221184.tile221184
+theorem rank258617 : (38667218318:ℕ).primeCounting=1657323499 := rank258617FromCounts FiroozCount.CensusAnchorFrom217088To221184.tile217088 FiroozCount.CensusAnchorFrom217088To221184.tile221184
+theorem rank258613 : (38667816389:ℕ).primeCounting=1657348313 := rank258613FromCounts FiroozCount.CensusAnchorFrom217088To221184.tile217088 FiroozCount.CensusAnchorFrom217088To221184.tile221184
+theorem rank258611 : (38668115432:ℕ).primeCounting=1657360567 := rank258611FromCounts FiroozCount.CensusAnchorFrom217088To221184.tile217088 FiroozCount.CensusAnchorFrom217088To221184.tile221184
+theorem rank258607 : (38668713530:ℕ).primeCounting=1657385355 := rank258607FromCounts FiroozCount.CensusAnchorFrom217088To221184.tile217088 FiroozCount.CensusAnchorFrom217088To221184.tile221184
+end ConfirmedCensus38279700480To38783016960
