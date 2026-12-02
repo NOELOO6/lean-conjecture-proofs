@@ -1,6 +1,6 @@
 # Lean Conjecture Proofs
 
-Machine-checked proofs and disproofs in Lean 4 for **274 problems** (208 OEIS sequences, 55 MathOverflow questions, and 11 arXiv problems). Each entry links to a standalone write-up covering the exact claim proved, the mathematical argument, the Lean source, and attribution for prior work. See the [field breakdown](#mathematical-fields) below for distribution by area.
+Machine-checked proofs and disproofs in Lean 4 for **275 problems** (209 OEIS sequences, 55 MathOverflow questions, and 11 arXiv problems). Each entry links to a standalone write-up covering the exact claim proved, the mathematical argument, the Lean source, and attribution for prior work. See the [field breakdown](#mathematical-fields) below for distribution by area.
 
 ## Selected Highlights
 
@@ -288,6 +288,7 @@ Full resolutions of open conjectures with self-contained scientific write-ups an
 | #272 | arXiv:2508.16885 · Supersingular obstruction N.3.0.1 for genus-3 curves | Number theory | Disproof | [Read solution](solutions/arxiv-2508.16885.md) |
 | #273 | arXiv:2602.07220 · Translates of closed balls in $\mathbb{C}^n$ | Discrete geometry | Disproof | [Read solution](solutions/arxiv-2602.07220.md) |
 | #274 | arXiv:2605.29186 · Fixed-mesh uniqueness for regularized ADSC discretization | Analysis | Disproof | [Read solution](solutions/arxiv-2605.29186.md) |
+| #275 | A219930 · Infinitely many multiples among first totient records | Number theory | Proof | [Read solution](solutions/A219930.md) |
 
 ## Mathematical fields
 
@@ -295,7 +296,7 @@ Each problem is assigned one primary field based on the question it asks; relate
 
 | Mathematical field | Problems |
 | --- | ---: |
-| Number theory | 75 |
+| Number theory | 76 |
 | Enumerative combinatorics | 74 |
 | Algebra | 21 |
 | Analysis | 21 |
@@ -306,7 +307,7 @@ Each problem is assigned one primary field based on the question it asks; relate
 | Discrete dynamics | 9 |
 | Probability | 9 |
 | Theoretical computer science | 3 |
-| **Total** | **274** |
+| **Total** | **275** |
 
 ## Related work
 
