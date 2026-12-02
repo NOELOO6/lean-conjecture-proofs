@@ -149,15 +149,55 @@ jobs:
           key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-23
           path: ${{ runner.temp }}/linked-23-checked.tgz
           fail-on-cache-miss: true
+      - name: Enable 32 GiB NVMe swapfile for multi-shard assembly
+        run: |
+          df -h / "$RUNNER_TEMP"
+          free -h
+          sudo fallocate -l 32G /swapfile2
+          sudo chmod 600 /swapfile2
+          sudo mkswap /swapfile2
+          sudo swapon /swapfile2
+          free -h
       - name: Check the assembled hundred-trillion theorem and its axioms
-        run: bash Research/prime_gaps_concatenation/kernel/linked_dag_stage.sh audit 24
+        run: |
+          set -euo pipefail
+          ulimit -c 0
+          ulimit -s 65536
+          kernel="$PWD/Research/prime_gaps_concatenation/kernel"
+          export LEAN_PATH="$kernel:$(lake env printenv LEAN_PATH)"
+          cd "$kernel"
+          tar xzf "$RUNNER_TEMP/linked-base.tgz"
+          rm -f "$RUNNER_TEMP/linked-base.tgz"
+          for ((i=0; i<24; i++)); do
+            tar xzf "$RUNNER_TEMP/linked-${i}-checked.tgz"
+            rm -f "$RUNNER_TEMP/linked-${i}-checked.tgz"
+          done
+          df -h / "$RUNNER_TEMP"
+          for wave in dag14-join*.txt; do
+            if [[ -s "$wave" ]]; then
+              echo "=== Wave $wave ($(wc -l < "$wave") modules) ==="
+              xargs -r -P 2 -n 1 bash -c 'set -eu; m=$1; echo "Checking $m"; /usr/bin/time -f "elapsed=%e memoryKiB=%M" lean -j1 -M 16000 -s 65536 -o "$m.olean" "$m.lean" || exit 255' _ < "$wave"
+            fi
+          done
+          echo "=== Checking Dag14Phi (-M 36000) ==="
+          /usr/bin/time -f 'elapsed=%e memoryKiB=%M' lean -j1 -M 36000 -s 65536 -o Dag14Phi.olean Dag14Phi.lean
+          echo "=== Checking Transfer14End (-M 36000) ==="
+          tail -n 5 Transfer14End.lean
+          /usr/bin/time -f 'elapsed=%e memoryKiB=%M' lean -j1 -M 36000 -s 65536 -o Transfer14End.olean Transfer14End.lean
+          {
+            for wave in dag14-join*.txt; do
+              if [[ -s "$wave" ]]; then
+                sed 's/$/.lean/' "$wave"
+                sed 's/$/.olean/' "$wave"
+              fi
+            done
+            printf '%s\n' Dag14Phi.lean Dag14Phi.olean Transfer14End.lean Transfer14End.olean
+          } > "$RUNNER_TEMP/p14-files.txt"
+          tar czf "$RUNNER_TEMP/verified-decimal14.tgz" -T "$RUNNER_TEMP/p14-files.txt"
       - uses: actions/upload-artifact@v4
         with:
           name: hundred-trillion-verified-theorems
-          path: |
-            Research/prime_gaps_concatenation/kernel/Dag14Phi.lean
-            Research/prime_gaps_concatenation/kernel/Dag14Phi.olean
-            Research/prime_gaps_concatenation/kernel/Transfer14End.lean
-            Research/prime_gaps_concatenation/kernel/Transfer14End.olean
+          path: ${{ runner.temp }}/verified-decimal14.tgz
           retention-days: 30
+          if-no-files-found: error
           compression-level: 0
