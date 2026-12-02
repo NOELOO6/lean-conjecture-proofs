@@ -1,0 +1,20 @@
+name: Search for violations of the A246915 divisibility conjecture
+on:
+  push:
+    branches: [research/firooz-sigma-search]
+    paths: ['.github/workflows/sigma246915.yml']
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: Research/A246915
+      - run: |
+          g++ -O3 -std=c++17 -Wall Research/A246915/sigma246915.cpp -o /tmp/sigma
+          /tmp/sigma 3343515 | grep '38 matches'
+          /tmp/sigma 1000000000
