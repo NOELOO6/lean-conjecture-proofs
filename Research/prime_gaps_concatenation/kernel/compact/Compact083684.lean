@@ -234,43 +234,6 @@ theorem width_eq_max (n : ℕ) : width n = max 1 (Nat.digits 10 n).length := by
   · have hpos := List.length_pos_iff.mpr (Nat.digits_ne_nil_iff_ne_zero.mpr hn : Nat.digits 10 n ≠ [])
     simp [width,hn,max_eq_right (by omega : 1 ≤ (Nat.digits 10 n).length)]
 
-/-- The even-separator coefficient is the only incoming slope that restricts
-the interval. A complete prefix table can accommodate every odd-separator
-coefficient, both incoming constants and every admissibility class. -/
-theorem arbitrary_slope_exclusion {start t : ℕ} (hs : 4≤start) (flip : Bool)
-    (evenGap : (initial start 2).gap = if flip then -1 else 0)
-    (parity : Even t ↔ flip=false) (oddGap : (t:R)=(initial start 1).gap)
-    (digits : ∀ p∈block start t,sign (width p) = -1)
-    (plain : ordinary (block start t) = -(initial start 1).constant)
-    (alt : alternating (block start t) = if flip then (initial start 2).constant else -(initial start 2).constant)
-    (k : ℕ) : ¬(primeConcat (start+t) k).Prime := by
-  let u := initial start 1
-  let v := initial start 2
-  have prefixEq := extend_prefix start t k (by omega)
-  have zero : (primeConcat (start+t) k : R)=0 := by
-    rw [←prefixEq]
-    obtain hk|hk := sign_cases (width k)
-    · have h := initial_eval start k 2 (by omega) (by simpa [sign] using hk)
-      rw [extend_eval _ _ _ _ h,scan_even_width _ digits _ hk,block_length]
-      cases flip with
-      | false =>
-        have et : Even t := parity.mpr rfl
-        simp only [Bool.false_eq_true,if_false] at evenGap alt
-        simp [Aff.eval,et,et.neg_one_pow,evenGap,alt]
-      | true =>
-        have et : ¬Even t := fun ht => by have := parity.mp ht; contradiction
-        have odd := Nat.not_even_iff_odd.mp et
-        simp only [if_true] at evenGap alt
-        simp [Aff.eval,et,odd.neg_one_pow,evenGap,alt]
-    · have h := initial_eval start k 1 (by omega) (by simpa [sign] using hk)
-      rw [extend_eval _ _ _ _ h,scan_odd_width _ digits _ hk,block_length]
-      simp [Aff.eval,plain,oddGap]
-  intro prime
-  have div := (ZMod.natCast_eq_zero_iff _ _).mp zero
-  have eq := (Nat.prime_dvd_prime_iff_eq (by decide : Nat.Prime 11) prime).mp div
-  have bound := prefix_large (start+t) k (by omega)
-  omega
-
 end Firoozbakht
 
 namespace Firoozbakht
