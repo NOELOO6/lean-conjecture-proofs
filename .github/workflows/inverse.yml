@@ -1,0 +1,23 @@
+name: Search high totient fibers of A297475
+on:
+  push:
+    branches: [research/firooz-inverse]
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: Research/A297475
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - working-directory: Research/A297475
+        run: |
+          python -m pip install --only-binary=:all: sympy python-flint
+          export OPENBLAS_NUM_THREADS=1
+          python inverse297.py 700000
