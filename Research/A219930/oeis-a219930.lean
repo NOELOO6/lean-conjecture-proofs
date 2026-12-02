@@ -492,7 +492,7 @@ private theorem many (m : ℕ) (hm : 1000 ≤ m) :
   have x : (1:ℝ) < X := by nlinarith only [hx,b,b']
   have l : Real.log X ≤ 24*(m:ℝ) := by
     rw [show (X:ℝ) = ((m:ℝ)^2)^12 by simp [X,B],Real.log_pow,Real.log_pow]
-    have := Real.log_le_sub_one_of_pos (show (0:ℝ)<m by linarith)
+    have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < m by linarith)
     norm_num
     linarith
   have l' : Real.log ((X:ℝ)+1) ≤ 1+24*(m:ℝ) := by
