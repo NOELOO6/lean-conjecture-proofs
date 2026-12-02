@@ -8,9 +8,13 @@ def merge(target, archives, temp_inputs=None):
     target.mkdir(exist_ok=True)
     seen = {}
     for archive in archives:
+        remote = None
+        if archive.name=='lower16.tgz' and not archive.exists() and temp_inputs is not None:
+            from fetch_lower import fetch
+            remote = fetch(archive)
         found = {}
         expected = None
-        with tarfile.open(archive, "r|gz") as tar:
+        with (remote if remote is not None else archive.open("rb")) as stream, tarfile.open(fileobj=stream, mode="r|gz") as tar:
             for item in tar:
                 name = item.name
                 if not item.isfile() or name != Path(name).name:
@@ -46,7 +50,7 @@ def merge(target, archives, temp_inputs=None):
         if temp_inputs is not None:
             if archive.resolve().parent != temp_inputs or not archive.name.endswith('.tgz'):
                 raise ValueError("Archive outside temporary runner inputs")
-            archive.unlink()
+            if remote is None: archive.unlink()
         print(f"{archive.name}: {len(found)} checked entries, {len(seen)} distinct", flush=True)
 
 if __name__ == "__main__":
