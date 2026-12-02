@@ -27,3 +27,15 @@ jobs:
           path: ${{ runner.temp }}/source/EndpointResidue15.sources.gz
           if-no-files-found: error
           retention-days: 30
+      - name: Reconstruct the lower sieve using the same checked grids
+        run: |
+          src="$PWD/Research/prime_gaps_concatenation/reconstruct15"
+          cd "$RUNNER_TEMP/source"
+          bash -x "$src/generate_lower16.sh" "$src"
+          gzip SharedLower16Upper.sources
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lower16-source-order
+          path: ${{ runner.temp }}/source/SharedLower16Upper.sources.gz
+          if-no-files-found: error
+          retention-days: 30
