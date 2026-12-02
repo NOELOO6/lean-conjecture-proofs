@@ -1,5 +1,9 @@
 # LeftToSolve submissions and first-solve credit
 
+## 2 December
+
+155 standalone Lean 4 proofs, disproofs, and reduction steps spanning arXiv, MathOverflow, OEIS, and Erdős problems are archived in [Research/standalone/](Research/standalone/) and indexed in [README.md](README.md#standalone-proofs-and-reduction-steps), with 145 submitted upstream across [#175394](https://github.com/lefttosolve2/open-math-agents/pull/175394)–[#183459](https://github.com/lefttosolve2/open-math-agents/pull/183459).
+
 ## 1 December
 
 Noe’s bound on second-order Ramanujan primes, A192820, has a complete checked Lean proof. The mathematical write-up credits @diptobiswas’s earlier proof and reduction. [Signed proof](Research/derived_ramanujan/oeis-a192820.lean) · [Verification run](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46571108995)
