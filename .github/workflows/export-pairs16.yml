@@ -2,7 +2,7 @@ name: Prove the finite semiprime sum below ten quadrillion
 on:
   push:
     branches: [research/firooz-large-ranks]
-    paths: ['.github/workflows/export-pairs16.yml']
+    paths: ['.github/workflows/export-pairs16.yml', 'Research/prime_gaps_concatenation/kernel/CheckedPairs16.lean']
 permissions:
   contents: read
   actions: read
