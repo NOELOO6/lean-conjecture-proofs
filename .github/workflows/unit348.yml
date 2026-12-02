@@ -20,5 +20,5 @@ jobs:
         run: |
           python -m pip install --only-binary=:all: scipy sympy python-flint
           export OPENBLAS_NUM_THREADS=1
-          python unit348.py 500000 22
-          python unit348.py 30000 30
+          python unitexact348.py 1000000 24
+          python unitexact348.py 30000 30
