@@ -1,0 +1,16 @@
+import ConfirmedCensus23683522560To24186839040Points49
+import CensusAnchorFrom98304To102400End
+set_option maxHeartbeats 0
+namespace ConfirmedCensus23683522560To24186839040
+theorem rank416419 : (24014274084:ℕ).primeCounting=1050784005 := rank416419FromCounts FiroozCount.CensusAnchorFrom98304To102400.tile98304 FiroozCount.CensusAnchorFrom98304To102400.tile102400
+theorem rank416417 : (24014389422:ℕ).primeCounting=1050788916 := rank416417FromCounts FiroozCount.CensusAnchorFrom98304To102400.tile98304 FiroozCount.CensusAnchorFrom98304To102400.tile102400
+theorem rank416413 : (24014620100:ℕ).primeCounting=1050798734 := rank416413FromCounts FiroozCount.CensusAnchorFrom98304To102400.tile98304 FiroozCount.CensusAnchorFrom98304To102400.tile102400
+theorem rank416407 : (24014966126:ℕ).primeCounting=1050813170 := rank416407FromCounts FiroozCount.CensusAnchorFrom98304To102400.tile98304 FiroozCount.CensusAnchorFrom98304To102400.tile102400
+theorem rank416401 : (24015312163:ℕ).primeCounting=1050827438 := rank416401FromCounts FiroozCount.CensusAnchorFrom98304To102400.tile98304 FiroozCount.CensusAnchorFrom98304To102400.tile102400
+theorem rank416399 : (24015427510:ℕ).primeCounting=1050832181 := rank416399FromCounts FiroozCount.CensusAnchorFrom98304To102400.tile98304 FiroozCount.CensusAnchorFrom98304To102400.tile102400
+theorem rank416393 : (24015773560:ℕ).primeCounting=1050846776 := rank416393FromCounts FiroozCount.CensusAnchorFrom98304To102400.tile98304 FiroozCount.CensusAnchorFrom98304To102400.tile102400
+theorem rank416389 : (24016004265:ℕ).primeCounting=1050856368 := rank416389FromCounts FiroozCount.CensusAnchorFrom98304To102400.tile98304 FiroozCount.CensusAnchorFrom98304To102400.tile102400
+theorem rank416387 : (24016119619:ℕ).primeCounting=1050861222 := rank416387FromCounts FiroozCount.CensusAnchorFrom98304To102400.tile98304 FiroozCount.CensusAnchorFrom98304To102400.tile102400
+theorem rank416359 : (24017734695:ℕ).primeCounting=1050928755 := rank416359FromCounts FiroozCount.CensusAnchorFrom98304To102400.tile98304 FiroozCount.CensusAnchorFrom98304To102400.tile102400
+theorem rank416333 : (24019234603:ℕ).primeCounting=1050991315 := rank416333FromCounts FiroozCount.CensusAnchorFrom98304To102400.tile98304 FiroozCount.CensusAnchorFrom98304To102400.tile102400
+end ConfirmedCensus23683522560To24186839040

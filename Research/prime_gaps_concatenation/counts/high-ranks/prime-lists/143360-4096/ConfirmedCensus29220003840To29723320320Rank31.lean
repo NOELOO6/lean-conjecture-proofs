@@ -1,0 +1,15 @@
+import ConfirmedCensus29220003840To29723320320Points31
+import CensusAnchorFrom143360To147456End
+set_option maxHeartbeats 0
+namespace ConfirmedCensus29220003840To29723320320
+theorem rank339679 : (29439559113:ℕ).primeCounting=1276766925 := rank339679FromCounts FiroozCount.CensusAnchorFrom143360To147456.tile143360 FiroozCount.CensusAnchorFrom143360To147456.tile147456
+theorem rank339673 : (29440079134:ℕ).primeCounting=1276788534 := rank339673FromCounts FiroozCount.CensusAnchorFrom143360To147456.tile143360 FiroozCount.CensusAnchorFrom143360To147456.tile147456
+theorem rank339671 : (29440252479:ℕ).primeCounting=1276795757 := rank339671FromCounts FiroozCount.CensusAnchorFrom143360To147456.tile143360 FiroozCount.CensusAnchorFrom143360To147456.tile147456
+theorem rank339659 : (29441292590:ℕ).primeCounting=1276838802 := rank339659FromCounts FiroozCount.CensusAnchorFrom143360To147456.tile143360 FiroozCount.CensusAnchorFrom143360To147456.tile147456
+theorem rank339653 : (29441812673:ℕ).primeCounting=1276860383 := rank339653FromCounts FiroozCount.CensusAnchorFrom143360To147456.tile143360 FiroozCount.CensusAnchorFrom143360To147456.tile147456
+theorem rank339649 : (29442159405:ℕ).primeCounting=1276874710 := rank339649FromCounts FiroozCount.CensusAnchorFrom143360To147456.tile143360 FiroozCount.CensusAnchorFrom143360To147456.tile147456
+theorem rank339637 : (29443199651:ℕ).primeCounting=1276917901 := rank339637FromCounts FiroozCount.CensusAnchorFrom143360To147456.tile143360 FiroozCount.CensusAnchorFrom143360To147456.tile147456
+theorem rank339631 : (29443719801:ℕ).primeCounting=1276939727 := rank339631FromCounts FiroozCount.CensusAnchorFrom143360To147456.tile143360 FiroozCount.CensusAnchorFrom143360To147456.tile147456
+theorem rank339617 : (29444933557:ℕ).primeCounting=1276989926 := rank339617FromCounts FiroozCount.CensusAnchorFrom143360To147456.tile143360 FiroozCount.CensusAnchorFrom143360To147456.tile147456
+theorem rank339613 : (29445280363:ℕ).primeCounting=1277004343 := rank339613FromCounts FiroozCount.CensusAnchorFrom143360To147456.tile143360 FiroozCount.CensusAnchorFrom143360To147456.tile147456
+end ConfirmedCensus29220003840To29723320320
