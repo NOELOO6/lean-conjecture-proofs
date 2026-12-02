@@ -11,6 +11,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 345
     steps:
+      - name: Reserve temporary disk on the disposable hosted runner
+        shell: bash
+        run: |
+          set -eu
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_ACTIONS" = true
+          df -h /
+          # This job uses Lean only. These preinstalled SDKs are not used.
+          for sdk in /usr/local/lib/android /usr/local/.ghcup /usr/share/dotnet /opt/ghc; do
+            if [[ -d "$sdk" && ! -L "$sdk" ]]; then sudo rm -rf --one-file-system -- "$sdk"; fi
+          done
+          df -h /
+          df -i /
       - uses: actions/checkout@v4
         with:
           sparse-checkout: Research/prime_gaps_concatenation/kernel

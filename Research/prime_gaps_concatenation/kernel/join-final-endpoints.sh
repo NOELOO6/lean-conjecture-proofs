@@ -30,7 +30,7 @@ cmp SharedBalanceRoots.olean "$build/SharedBalanceRoots.olean"
 sync -f "$build"
 df -h "$build" /
 available=$(df -B1 --output=avail / | tail -1)
-swap_gib=$(( available / 1073741824 - 1 ))
+swap_gib=$(( available / 1073741824 - 3 ))
 if (( swap_gib > 48 )); then swap_gib=48; fi
 if (( swap_gib <= 0 )); then df -h /; exit 1; fi
 sudo fallocate -l "${swap_gib}G" /swapfile-roots
