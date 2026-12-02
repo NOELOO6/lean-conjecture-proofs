@@ -1,0 +1,163 @@
+name: Audit the completed 24-shard hundred-trillion linked sieve theorem
+on:
+  push:
+    branches: [research/firooz-middle-endpoints]
+    paths: ['.github/workflows/audit-decimal14.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  TRACE_EXPONENT: "14"
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/install-elan.sh
+          for delay in 1 4 16; do if sh /tmp/install-elan.sh -y --default-toolchain none; then break; fi; sleep "$delay"; done
+          test -x "$HOME/.elan/bin/lean"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Data.Finset.Card Mathlib.Data.Finset.Sigma Mathlib.Data.Nat.Bitwise Mathlib.Data.Nat.Digits.Lemmas Mathlib.Data.Nat.Prime.Factorial Mathlib.Data.Nat.Prime.Nth Mathlib.Data.ZMod.Basic Mathlib.NumberTheory.PrimeCounting Mathlib.Tactic.Eval Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-base
+          path: ${{ runner.temp }}/linked-base.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-0
+          path: ${{ runner.temp }}/linked-0-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-1
+          path: ${{ runner.temp }}/linked-1-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-2
+          path: ${{ runner.temp }}/linked-2-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-3
+          path: ${{ runner.temp }}/linked-3-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-4
+          path: ${{ runner.temp }}/linked-4-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-5
+          path: ${{ runner.temp }}/linked-5-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-6
+          path: ${{ runner.temp }}/linked-6-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-7
+          path: ${{ runner.temp }}/linked-7-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-8
+          path: ${{ runner.temp }}/linked-8-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-9
+          path: ${{ runner.temp }}/linked-9-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-10
+          path: ${{ runner.temp }}/linked-10-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-11
+          path: ${{ runner.temp }}/linked-11-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-12
+          path: ${{ runner.temp }}/linked-12-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-13
+          path: ${{ runner.temp }}/linked-13-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-14
+          path: ${{ runner.temp }}/linked-14-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-15
+          path: ${{ runner.temp }}/linked-15-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-16
+          path: ${{ runner.temp }}/linked-16-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-17
+          path: ${{ runner.temp }}/linked-17-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-18
+          path: ${{ runner.temp }}/linked-18-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-19
+          path: ${{ runner.temp }}/linked-19-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-20
+          path: ${{ runner.temp }}/linked-20-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-21
+          path: ${{ runner.temp }}/linked-21-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-22
+          path: ${{ runner.temp }}/linked-22-checked.tgz
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          key: cert14-de7d33001c9978d20707d8a535e739f54cbe197e-part-23
+          path: ${{ runner.temp }}/linked-23-checked.tgz
+          fail-on-cache-miss: true
+      - name: Check the assembled hundred-trillion theorem and its axioms
+        run: bash Research/prime_gaps_concatenation/kernel/linked_dag_stage.sh audit 24
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hundred-trillion-verified-theorems
+          path: |
+            Research/prime_gaps_concatenation/kernel/Dag14Phi.lean
+            Research/prime_gaps_concatenation/kernel/Dag14Phi.olean
+            Research/prime_gaps_concatenation/kernel/Transfer14End.lean
+            Research/prime_gaps_concatenation/kernel/Transfer14End.olean
+          retention-days: 30
+          compression-level: 0
