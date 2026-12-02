@@ -52,12 +52,19 @@ for f in "$RUNNER_TEMP"/spine-parts/spine-*/spine-*.tgz; do
 done
 tar xzf "$RUNNER_TEMP/spine-verified/ledger-shape.tgz" && rm -f "$RUNNER_TEMP/spine-verified/ledger-shape.tgz"
 
-# 4. Quadrillion subsets (LedgerMath15lowCVerified + LedgerMath15wheelVerified + all shards)
+# 4. Quadrillion subsets (LedgerMath15lowCVerified + LedgerMath15wheelVerified + all shards + missing Join oleans)
 tar xzf "$RUNNER_TEMP/parts-base/parts-base.tgz" && rm -f "$RUNNER_TEMP/parts-base/parts-base.tgz"
 for f in "$RUNNER_TEMP"/parts-shards/parts-*/parts-*.tgz; do
   tar xzf "$f" && rm -f "$f"
 done
 tar xzf "$RUNNER_TEMP/parts-verified/verified-subsets.tgz" && rm -f "$RUNNER_TEMP/parts-verified/verified-subsets.tgz"
+for list in LedgerMath15-Cubes-join*.txt LedgerMath15-Wheels-join*.txt; do
+  if [[ -s "$list" ]]; then
+    while read -r m; do
+      if [[ ! -s "$m.olean" ]]; then check "$m" 6200; fi
+    done < "$list"
+  fi
+done
 
 # 5. Base lookups (Rank + Gap)
 tar xzf "$RUNNER_TEMP/lookups/low-actual.tgz" && rm -f "$RUNNER_TEMP/lookups/low-actual.tgz"
@@ -80,8 +87,10 @@ tar xzf "$RUNNER_TEMP/cubic/independent-cubic-leaves.tgz" && rm -f "$RUNNER_TEMP
 
 # 8. Grid layers (50, 200, 1000) + underlying grid tables
 tar xzf "$RUNNER_TEMP/grid200-table/grid-certified.tgz" && rm -f "$RUNNER_TEMP/grid200-table/grid-certified.tgz"
+tar xf "$RUNNER_TEMP/grid1000-tiles/grid-tiles.tar" -C "$RUNNER_TEMP/grid1000-tiles" && rm -f "$RUNNER_TEMP/grid1000-tiles/grid-tiles.tar"
 for ((part=0; part<64; part++)); do
-  f="$RUNNER_TEMP/grid1000-tiles/tiles/billion-checked-${part}/checked-${part}.tgz"
+  f="$RUNNER_TEMP/grid1000-tiles/billion-checked-${part}/checked-${part}.tgz"
+  test -s "$f" || { echo "MISSING TILE ARCHIVE: $f" >&2; exit 1; }
   tar xzf "$f" && rm -f "$f"
 done
 tar xzf "$RUNNER_TEMP/grid1000-joins/billion-joins.tgz" && rm -f "$RUNNER_TEMP/grid1000-joins/billion-joins.tgz"
