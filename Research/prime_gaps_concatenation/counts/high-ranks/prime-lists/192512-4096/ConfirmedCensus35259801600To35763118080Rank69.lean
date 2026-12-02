@@ -1,0 +1,5 @@
+import ConfirmedCensus35259801600To35763118080Points69
+import CensusAnchorFrom192512To196608End
+set_option maxHeartbeats 0
+namespace ConfirmedCensus35259801600To35763118080
+end ConfirmedCensus35259801600To35763118080
