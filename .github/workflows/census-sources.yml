@@ -42,10 +42,13 @@ jobs:
           bash "$tool/generate_census.sh" "$proof" CompleteCensusJoin2
           sha256sum --quiet -c EndpointResidue15.sources
           sha256sum --quiet -c Total16Result.sources
-          gzip CompleteCensusJoin2.sources Total16Result.sources
+          mkdir "$RUNNER_TEMP/inventories"
+          for name in CompleteCensusJoin2 Total16Result; do
+            gzip -c "$name.sources" > "$RUNNER_TEMP/inventories/$name.sources.gz"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: census-and-pairs
-          path: ${{ runner.temp }}/src/*.sources.gz
+          path: ${{ runner.temp }}/inventories/
           if-no-files-found: error
           retention-days: 30
