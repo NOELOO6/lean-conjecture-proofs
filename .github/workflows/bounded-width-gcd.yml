@@ -1,0 +1,35 @@
+name: Search for compact finite prime-concatenation counterexamples
+on:
+  push:
+    branches: [research/firooz-width-search]
+    paths:
+      - '.github/workflows/bounded-width-gcd.yml'
+      - 'Research/prime_gaps_concatenation/kernel/bounded_width_gcd.cpp'
+permissions:
+  contents: read
+jobs:
+  bounds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        range: [[270,2000],[2001,4000],[4001,6000],[6001,8000]]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Research/prime_gaps_concatenation/kernel
+      - name: Compute all relevant common divisors without a divisor-size limit
+        working-directory: Research/prime_gaps_concatenation/kernel
+        env:
+          FIRST: ${{ matrix.range[0] }}
+          LAST: ${{ matrix.range[1] }}
+        run: |
+          g++ -std=c++20 -O2 -Wall -Wextra -Werror bounded_width_gcd.cpp -lgmpxx -lgmp -o "$RUNNER_TEMP/gcd"
+          "$RUNNER_TEMP/gcd" "$FIRST" "$LAST" 150000 > "$RUNNER_TEMP/candidates.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: small-bounded-${{ matrix.range[0] }}
+          path: ${{ runner.temp }}/candidates.txt
+          if-no-files-found: error
