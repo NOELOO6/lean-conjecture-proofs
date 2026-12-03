@@ -1,0 +1,47 @@
+name: Check unlimited-size divisors of bounded decimal order on the remaining separators
+on:
+  push:
+    branches: [research/firooz-width-search]
+    paths: ['.github/workflows/bounded-period-factors.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 2328908, p: 38172373, w: 3, residual: 70}
+          - {n: 2328908, p: 38172373, w: 5, residual: 6862}
+          - {n: 808730, p: 12337379, w: 5, residual: 6833}
+          - {n: 2206940, p: 36046111, w: 5, residual: 6964}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Research/prime_gaps_concatenation/kernel
+      - uses: actions/download-artifact@v4
+        with:
+          name: individual-divisors-${{ matrix.n }}-${{ matrix.w }}
+          github-token: ${{ github.token }}
+          run-id: 47124585854
+          path: /tmp/previous-divisors
+      - name: Check every divisor of ten-to-the-j minus one for j up to 1024
+        working-directory: Research/prime_gaps_concatenation/kernel
+        env:
+          N: ${{ matrix.n }}
+          P: ${{ matrix.p }}
+          WIDTH: ${{ matrix.w }}
+          REMAINING: ${{ matrix.residual }}
+        run: |
+          set -euo pipefail
+          g++ -O2 -std=c++17 -Wall -Wextra -Werror period_factors.cpp -lgmpxx -lgmp -o /tmp/period-factors
+          gzip -dc /tmp/previous-divisors/divisors.txt.gz > /tmp/previous.txt
+          /tmp/period-factors "$N" "$P" "$WIDTH" 1024 /tmp/previous.txt /tmp/period-proofs.txt "$REMAINING"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: period-divisors-${{ matrix.n }}-${{ matrix.w }}
+          path: /tmp/period-proofs.txt
+          if-no-files-found: error
