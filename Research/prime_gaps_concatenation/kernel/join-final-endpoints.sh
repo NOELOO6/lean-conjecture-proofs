@@ -49,6 +49,12 @@ if (( swap_gib < 48 )) && [[ -d /mnt ]] && [[ "$(stat -c %d /mnt)" != "$(stat -c
     sudo swapon "$swap"
   fi
 fi
+# Reduce swapping of the many small imported proof modules.
+sudo sysctl -w vm.max_map_count=2097152 vm.page-cluster=0
+if [[ -e /sys/module/zswap/parameters/enabled ]]; then
+  echo 40 | sudo tee /sys/module/zswap/parameters/max_pool_percent || true
+  echo Y | sudo tee /sys/module/zswap/parameters/enabled || true
+fi
 free -h
 cd "$project"
 deps=$(lake env printenv LEAN_PATH)

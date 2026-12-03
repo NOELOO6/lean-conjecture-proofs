@@ -1,7 +1,7 @@
 name: Check BoundedVerified in one common Lean environment
 on:
   push:
-    branches: [research/firooz-middle-endpoints]
+    branches: [research/firooz-fast-roots]
     paths: ['.github/workflows/verify-full-endpoints.yml']
 permissions:
   contents: read
@@ -9,7 +9,7 @@ permissions:
 jobs:
   join:
     runs-on: ubuntu-latest
-    timeout-minutes: 345
+    timeout-minutes: 356
     steps:
       - name: Reserve temporary disk on the disposable hosted runner
         shell: bash
@@ -114,10 +114,169 @@ jobs:
           run-id: 46892940518
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/inputs
-      - name: Check exact statements and axioms
+      - name: Start the unchanged proof check
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash Research/prime_gaps_concatenation/kernel/join-final-endpoints.sh BoundedVerified endpoint14 endpoint15 pairs16 upper16 lower16
+        run: |
+          nohup bash -c 'bash Research/prime_gaps_concatenation/kernel/join-final-endpoints.sh BoundedVerified endpoint14 endpoint15 pairs16 upper16 lower16; echo $? > "$RUNNER_TEMP/roots.exit"' </dev/null >"$RUNNER_TEMP/roots.log" 2>&1 &
+      - name: Measure Lean progress 0
+        if: env.DONE != 'yes'
+        run: |
+          for ((j=0;j<60;j++)); do
+            if [[ -s "$RUNNER_TEMP/roots.exit" ]]; then
+              echo DONE=yes >> "$GITHUB_ENV"
+              break
+            fi
+            sleep 15
+          done
+          bash Research/prime_gaps_concatenation/kernel/root-progress.sh
+      - uses: actions/upload-artifact@v4
+        if: env.DONE != 'yes'
+        with:
+          name: root-progress-0
+          path: ${{ runner.temp }}/roots-progress.txt
+          retention-days: 2
+      - name: Measure Lean progress 1
+        if: env.DONE != 'yes'
+        run: |
+          for ((j=0;j<40;j++)); do
+            if [[ -s "$RUNNER_TEMP/roots.exit" ]]; then
+              echo DONE=yes >> "$GITHUB_ENV"
+              break
+            fi
+            sleep 15
+          done
+          bash Research/prime_gaps_concatenation/kernel/root-progress.sh
+      - uses: actions/upload-artifact@v4
+        if: env.DONE != 'yes'
+        with:
+          name: root-progress-1
+          path: ${{ runner.temp }}/roots-progress.txt
+          retention-days: 2
+      - name: Measure Lean progress 2
+        if: env.DONE != 'yes'
+        run: |
+          for ((j=0;j<80;j++)); do
+            if [[ -s "$RUNNER_TEMP/roots.exit" ]]; then
+              echo DONE=yes >> "$GITHUB_ENV"
+              break
+            fi
+            sleep 15
+          done
+          bash Research/prime_gaps_concatenation/kernel/root-progress.sh
+      - uses: actions/upload-artifact@v4
+        if: env.DONE != 'yes'
+        with:
+          name: root-progress-2
+          path: ${{ runner.temp }}/roots-progress.txt
+          retention-days: 2
+      - name: Measure Lean progress 3
+        if: env.DONE != 'yes'
+        run: |
+          for ((j=0;j<120;j++)); do
+            if [[ -s "$RUNNER_TEMP/roots.exit" ]]; then
+              echo DONE=yes >> "$GITHUB_ENV"
+              break
+            fi
+            sleep 15
+          done
+          bash Research/prime_gaps_concatenation/kernel/root-progress.sh
+      - uses: actions/upload-artifact@v4
+        if: env.DONE != 'yes'
+        with:
+          name: root-progress-3
+          path: ${{ runner.temp }}/roots-progress.txt
+          retention-days: 2
+      - name: Measure Lean progress 4
+        if: env.DONE != 'yes'
+        run: |
+          for ((j=0;j<180;j++)); do
+            if [[ -s "$RUNNER_TEMP/roots.exit" ]]; then
+              echo DONE=yes >> "$GITHUB_ENV"
+              break
+            fi
+            sleep 15
+          done
+          bash Research/prime_gaps_concatenation/kernel/root-progress.sh
+      - uses: actions/upload-artifact@v4
+        if: env.DONE != 'yes'
+        with:
+          name: root-progress-4
+          path: ${{ runner.temp }}/roots-progress.txt
+          retention-days: 2
+      - name: Measure Lean progress 5
+        if: env.DONE != 'yes'
+        run: |
+          for ((j=0;j<240;j++)); do
+            if [[ -s "$RUNNER_TEMP/roots.exit" ]]; then
+              echo DONE=yes >> "$GITHUB_ENV"
+              break
+            fi
+            sleep 15
+          done
+          bash Research/prime_gaps_concatenation/kernel/root-progress.sh
+      - uses: actions/upload-artifact@v4
+        if: env.DONE != 'yes'
+        with:
+          name: root-progress-5
+          path: ${{ runner.temp }}/roots-progress.txt
+          retention-days: 2
+      - name: Measure Lean progress 6
+        if: env.DONE != 'yes'
+        run: |
+          for ((j=0;j<240;j++)); do
+            if [[ -s "$RUNNER_TEMP/roots.exit" ]]; then
+              echo DONE=yes >> "$GITHUB_ENV"
+              break
+            fi
+            sleep 15
+          done
+          bash Research/prime_gaps_concatenation/kernel/root-progress.sh
+      - uses: actions/upload-artifact@v4
+        if: env.DONE != 'yes'
+        with:
+          name: root-progress-6
+          path: ${{ runner.temp }}/roots-progress.txt
+          retention-days: 2
+      - name: Measure Lean progress 7
+        if: env.DONE != 'yes'
+        run: |
+          for ((j=0;j<180;j++)); do
+            if [[ -s "$RUNNER_TEMP/roots.exit" ]]; then
+              echo DONE=yes >> "$GITHUB_ENV"
+              break
+            fi
+            sleep 15
+          done
+          bash Research/prime_gaps_concatenation/kernel/root-progress.sh
+      - uses: actions/upload-artifact@v4
+        if: env.DONE != 'yes'
+        with:
+          name: root-progress-7
+          path: ${{ runner.temp }}/roots-progress.txt
+          retention-days: 2
+      - name: Measure Lean progress 8
+        if: env.DONE != 'yes'
+        run: |
+          for ((j=0;j<120;j++)); do
+            if [[ -s "$RUNNER_TEMP/roots.exit" ]]; then
+              echo DONE=yes >> "$GITHUB_ENV"
+              break
+            fi
+            sleep 15
+          done
+          bash Research/prime_gaps_concatenation/kernel/root-progress.sh
+      - uses: actions/upload-artifact@v4
+        if: env.DONE != 'yes'
+        with:
+          name: root-progress-8
+          path: ${{ runner.temp }}/roots-progress.txt
+          retention-days: 2
+      - name: Require a successful Lean exit and all four axiom checks
+        run: |
+          while [[ ! -s "$RUNNER_TEMP/roots.exit" ]]; do sleep 10; done
+          tail -55 "$RUNNER_TEMP/roots.log"
+          exit "$(cat "$RUNNER_TEMP/roots.exit")"
       - uses: actions/upload-artifact@v4
         with:
           name: BoundedVerified

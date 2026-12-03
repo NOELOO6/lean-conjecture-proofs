@@ -5,7 +5,7 @@ def fetch(path):
     assert os.environ['RUNNER_ENVIRONMENT']=='github-hosted'
     sha='86bf656d1d82597d63b602d6035a93fadfc600f8'
     index=f'repos/{repo}/actions/runs?per_page=60'
-    uri=None
+    uri=f'repos/{repo}/actions/runs/46954655315'
     until=time.monotonic()+5400
     while time.monotonic()<until:
         if uri is None:
