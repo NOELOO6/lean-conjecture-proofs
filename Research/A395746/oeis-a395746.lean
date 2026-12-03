@@ -1682,7 +1682,7 @@ theorem sieveAlgebra (m L X : ℕ) (hm : 3 ≤ m) (hL : 24*L ≤ X^3+24)
     exact_mod_cast H
   have pos : 0 ≤ (m:ℚ)-3 := by linarith
   have pos1 : 0 ≤ (m:ℚ)-1 := by linarith
-  apply le_of_mul_le_mul_left _ (show (0:ℚ)<m by linarith)
+  apply le_of_mul_le_mul_left _ (show (0:ℚ) < m by linarith)
   calc
     _ = (m:ℚ)*(m-3)*(m-3)*(m-3)^2 := by ring
     _ ≤ (m:ℚ)*(m-1)*(m-2)*(m-3)^2 := by gcongr <;> linarith
@@ -2538,7 +2538,7 @@ theorem noMulti (h4 : ∀ p ∈ n.primeFactors,p%4=1)
     exact (oddModPow p1 oa).mul ((Nat.ModEq.refl 1).add (evenModPow p1 (H.fiveEven h4 hp e)))
   have A := g.symm.trans f
   unfold Nat.ModEq at A
-  rw [Nat.mod_eq_of_lt (by omega : p*2<m),Nat.mod_eq_of_lt (by omega : 2<m)] at A
+  rw [Nat.mod_eq_of_lt (by omega : p*2 < m),Nat.mod_eq_of_lt (by omega : 2 < m)] at A
   omega
 
 theorem excludeOne (h4 : ∀ p ∈ n.primeFactors,p%4=1) : False := by
@@ -2734,7 +2734,7 @@ set_option maxRecDepth 4000 in
 theorem minusPower {l q m : ℕ} (hl : l=3 ∨ l=5) (hm : l∈n.primeFactors)
     (hq : q∈n.primeFactors) (ne : l≠q) (ho : Odd (r q))
     (u : m=l ∨ m=l*l) (v : m∣l^n.factorization l) : (q:ZMod m) = -1 := by
-  have : Fact (1<m) := ⟨by rcases u with rfl|rfl <;> rcases hl with rfl|rfl <;> decide⟩
+  have : Fact (1 < m) := ⟨by rcases u with rfl|rfl <;> rcases hl with rfl|rfl <;> decide⟩
   let x := -(q:ZMod m)
   have E : x^(r q)=1 := by
     have D := (ZMod.natCast_eq_zero_iff (1+q^r q) m).mpr (v.trans (H.cross hm hq ne))
