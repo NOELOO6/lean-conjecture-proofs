@@ -17,6 +17,7 @@ jobs:
           - {n: 2328908, p: 38172373, width: 3}
           - {n: 2328908, p: 38172373, width: 5}
           - {n: 808730, p: 12337379, width: 5}
+          - {n: 2206940, p: 36046111, width: 5}
     defaults:
       run:
         working-directory: Research/prime_gaps_concatenation/kernel
@@ -32,14 +33,14 @@ jobs:
           python3 test_separator_divisors.py /tmp/separator-divisors
           g++ -O3 -Wall -Wextra -Werror -std=c++17 affine_gcd.cpp -lgmp -o /tmp/affine-gcd
           /tmp/affine-gcd 189 1129 1
-      - name: Sieve each separator by all primes through ten million
+      - name: Sieve each separator by all primes through one hundred million
         env:
           N: ${{ matrix.n }}
           P: ${{ matrix.p }}
           WIDTH: ${{ matrix.width }}
         run: |
           set -euo pipefail
-          /tmp/separator-divisors "$N" "$P" "$WIDTH" 10000000 /tmp/divisors.txt
+          /tmp/separator-divisors "$N" "$P" "$WIDTH" 100000000 /tmp/divisors.txt
           gzip /tmp/divisors.txt
       - uses: actions/upload-artifact@v4
         with:
