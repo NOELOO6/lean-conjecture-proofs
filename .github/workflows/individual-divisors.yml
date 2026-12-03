@@ -14,10 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {n: 2328908, p: 38172373, width: 3}
-          - {n: 2328908, p: 38172373, width: 5}
-          - {n: 808730, p: 12337379, width: 5}
-          - {n: 2206940, p: 36046111, width: 5}
+          - {n: 2777, p: 25163, width: 4}
+          - {n: 2777, p: 25163, width: 6}
+          - {n: 3107, p: 28559, width: 4}
+          - {n: 3107, p: 28559, width: 6}
+          - {n: 7408, p: 75181, width: 4}
+          - {n: 7408, p: 75181, width: 6}
     defaults:
       run:
         working-directory: Research/prime_gaps_concatenation/kernel
@@ -41,6 +43,7 @@ jobs:
         run: |
           set -euo pipefail
           /tmp/separator-divisors "$N" "$P" "$WIDTH" 100000000 /tmp/divisors.txt
+          awk '$2 == 0 { if (++n <= 8) printf "%s ", $1 } END { printf "\nuncovered %d\n", n+0 }' /tmp/divisors.txt
           gzip /tmp/divisors.txt
       - uses: actions/upload-artifact@v4
         with:
