@@ -1051,4 +1051,280 @@ theorem noAll (h4 : ∀ p ∈ n.primeFactors,p%4=1)
       _ ≤ _ := squareBound b (fun p h => ⟨H.pr (mem_filter.mp h).1,h4 p (mem_filter.mp h).1⟩)
   linarith only [E,A,B,L]
 end BinSieve.System
-#print axioms BinSieve.System.noAll
+
+
+namespace BinSieve
+open Finset
+theorem ordZero (a : ℕ) (ha : 0<a) : ord2 a=0 ↔ Odd a := by
+  obtain ⟨u,ou,eu⟩ := splitTwo a ha.ne'
+  constructor
+  · intro h; rw [h,pow_zero,one_mul] at eu; rwa [eu]
+  intro o
+  by_contra h
+  obtain ⟨k,e⟩ : ∃ k,ord2 a=k+1 := ⟨ord2 a-1,by omega⟩
+  rw [e,pow_succ'] at eu
+  exact Nat.not_even_iff_odd.mpr o (even_iff_two_dvd.mpr ⟨2^k*u,by rw [← mul_assoc,← eu]⟩)
+
+theorem ordOne (a : ℕ) (ha : 0<a) : ord2 a=1 ↔ a%4=2 := by
+  obtain ⟨u,⟨j,oj⟩,eu⟩ := splitTwo a ha.ne'
+  constructor
+  · intro h;rw [h,pow_one] at eu;omega
+  intro e
+  have h : ord2 a ≠ 0 := by intro t;rw [t,pow_zero,one_mul] at eu;omega
+  by_contra hn
+  obtain ⟨k,ek⟩ : ∃ k,ord2 a=2+k := ⟨ord2 a-2,by omega⟩
+  rw [ek,pow_add,show 2^2=4 by decide,mul_assoc] at eu
+  omega
+
+theorem prodOne (s : Finset ℕ) (f : ℕ → ℕ) (m : ℕ)
+    (h : ∀ p ∈ s, f p ≡ 1 [MOD m]) : (∏ p ∈ s,f p) ≡ 1 [MOD m] := by
+  induction s using Finset.induction_on with
+  | empty => rw [prod_empty]
+  | @insert p s hp ih =>
+    rw [prod_insert hp]
+    simpa using (h p (mem_insert_self ..)).mul (ih (fun q hq => h q (mem_insert_of_mem hq)))
+
+theorem oneModPow {p m : ℕ} (h : p ≡ 1 [MOD m]) (a : ℕ) : p^a ≡ 1 [MOD m] := by
+  simpa using h.pow a
+
+def comp (n p : ℕ) := ∏ q ∈ n.primeFactors.erase p,q^n.factorization q
+namespace System
+variable {n : ℕ} {r : ℕ → ℕ} (H : System n r)
+include H
+theorem ident {p} (h : p ∈ n.primeFactors) : p^n.factorization p * comp n p = n :=
+  (mul_prod_erase _ _ h).trans (Nat.prod_primeFactors_pow_factorization H.nz).symm
+theorem complementary {p} (h : p ∈ n.primeFactors) : 2*comp n p = 1+p^r p := by
+  apply mul_left_cancel₀ (pow_ne_zero (n.factorization p) (H.pr h).ne_zero)
+  rw [mul_left_comm,H.ident h,H.eqn p h]
+
+theorem sign {p q} (hp : p ∈ n.primeFactors) (hq : q ∈ n.primeFactors) (ne : p≠q) :
+    ord2 (r q) ≤ ord2 (p/2) ∧ sym p q = if ord2 (r q)=ord2 (p/2) then -1 else 1 :=
+  powerSign p q (r q) (H.pr hp) (H.gt hp) (H.pos q hq) (H.neg hp hq ne)
+
+theorem recip {p q} (hp : p ∈ n.primeFactors) (hq : q ∈ n.primeFactors) (e : p%4=1) :
+    sym q p = sym p q := by
+  have : Fact p.Prime := ⟨H.pr hp⟩
+  have : Fact q.Prime := ⟨H.pr hq⟩
+  simp only [sym,dif_pos (H.pr hp),dif_pos (H.pr hq)]
+  exact legendreSym.quadratic_reciprocity_one_mod_four e (by have := H.gt hq; omega)
+
+theorem fiveEven (h4 : ∀ p ∈ n.primeFactors,p%4=1) {p} (hp : p ∈ n.primeFactors)
+    (e : p%8=5) : Even (r p) := by
+  have C : comp n p % 4 = 1 := prodOne _ _ 4 (fun q h =>
+    oneModPow (h4 q (mem_of_mem_erase h)) _)
+  by_contra hn
+  have A : p^2 ≡ 1 [MOD 8] := by unfold Nat.ModEq; rw [Nat.pow_mod,e]
+  have B := oddModPow A (Nat.not_even_iff_odd.mp hn)
+  unfold Nat.ModEq at B
+  have E := H.complementary hp
+  omega
+end System
+end BinSieve
+
+namespace BinSieve.System
+open Finset
+variable {n : ℕ} {r : ℕ → ℕ} (H : System n r)
+include H
+
+theorem partner {p} (hp : p ∈ n.primeFactors) (e : p%8=5) :
+    ∃ q ∈ n.primeFactors, q≠p ∧ Even (r q) := by
+  have : Fact p.Prime := ⟨H.pr hp⟩
+  have pd : ord2 (p/2)=1 := (ordOne _ (by omega)).mpr (by omega)
+  by_contra! hh
+  have E : quadraticChar (ZMod p) (comp n p) = 1 := by
+    simp only [comp,Nat.cast_prod,Nat.cast_pow,map_prod,map_pow]
+    apply prod_eq_one
+    intro q hq
+    obtain ⟨ne,hq⟩ := mem_erase.mp hq
+    have F := (H.sign hp hq ne.symm).2
+    have z := (ordZero _ (H.pos q hq)).mpr (Nat.not_even_iff_odd.mp (hh q hq ne))
+    rw [pd,z,sym_char] at F
+    simp [F]
+  have C := congrArg (fun x : ℕ => (x:ZMod p)) (H.complementary hp)
+  simp only [Nat.cast_mul,Nat.cast_ofNat,Nat.cast_add,Nat.cast_one,Nat.cast_pow,ZMod.natCast_self,
+    zero_pow (H.pos p hp).ne',add_zero] at C
+  have D := congrArg (quadraticChar (ZMod p)) C
+  rw [map_mul,E,mul_one,map_one] at D
+  have hns : ¬ IsSquare (2:ZMod p) := by
+    rw [ZMod.exists_sq_eq_two_iff (by omega)]
+    omega
+  have F := (legendreSym.eq_neg_one_iff' p (a:=2)).mpr hns
+  simp only [legendreSym,Int.cast_ofNat,Nat.cast_ofNat] at F
+  omega
+
+theorem parity5 {p} (hp : p ∈ n.primeFactors) (e : p%8=5)
+    (h : ∀ q ∈ n.primeFactors,q≠p → q%8=1) : Even (n.factorization p) := by
+  obtain ⟨q,hq,ne,eq⟩ := H.partner hp e
+  have Q := h q hq ne
+  have S : q^2 ≡ 1 [MOD 16] := by
+    unfold Nat.ModEq
+    rw [Nat.pow_mod]
+    rcases (show q%16=1 ∨ q%16=9 by omega) with a|a <;> rw [a]
+  have F := evenModPow S eq
+  unfold Nat.ModEq at F
+  have C := H.complementary hq
+  have A : comp n q ≡ 1 [MOD 8] := by unfold Nat.ModEq;omega
+  have N : n ≡ 1 [MOD 8] := by
+    rw [← H.ident hq]
+    simpa using (oneModPow (show q ≡ 1 [MOD 8] from Q) (n.factorization q)).mul A
+  have B : comp n p ≡ 1 [MOD 8] := prodOne _ _ 8 (fun q hq =>
+    oneModPow (h q (mem_erase.mp hq).2 (mem_erase.mp hq).1) _)
+  by_contra hn
+  have P : p^2 ≡ 1 [MOD 8] := by unfold Nat.ModEq;rw [Nat.pow_mod,e]
+  have T := (oddModPow P (Nat.not_even_iff_odd.mp hn)).mul B
+  rw [H.ident hp,mul_one] at T
+  unfold Nat.ModEq at T N
+  omega
+end BinSieve.System
+namespace BinSieve.System
+open Finset
+variable {n : ℕ} {r : ℕ → ℕ} (H : System n r)
+include H
+theorem halfDiv {p k l : ℕ} (hp : p ∈ n.primeFactors) (e : r p=k*l) (ho : Odd l) :
+    (1+p^k)/2 ∣ n := by
+  have d : 1+p^k ∣ 1+p^r p := by
+    rw [e,pow_mul]
+    simpa only [one_pow] using ho.nat_add_dvd_pow_add_pow 1 (p^k)
+  have odd := (H.pr hp).odd_of_ne_two (by have := H.gt hp;omega)
+  have D : 2 ∣ 1+p^k := (odd_one.add_odd odd.pow).two_dvd
+  have a := d.trans (show 1+p^r p ∣ 2*n by rw [← H.eqn p hp];exact dvd_mul_left _ _)
+  rw [← Nat.mul_div_cancel' D] at a
+  exact (mul_dvd_mul_iff_left (by decide : (2:ℕ)≠0)).mp a
+
+theorem oddDiv {p : ℕ} (hp : p ∈ n.primeFactors) (ho : Odd (r p)) :
+    (1+p)/2 ∣ n := by simpa using H.halfDiv hp (one_mul (r p)).symm ho
+
+theorem multiData (h4 : ∀ p ∈ n.primeFactors,p%4=1)
+    (many : ∀ p ∈ n.primeFactors, ∃ q ∈ n.primeFactors,q≠p ∧ q%8=5) :
+    ∀ p ∈ n.primeFactors, (p%8=1 → Odd (r p)) ∧
+      (p%8=5 → (r p)%4=2 ∧ comp n p%8=5 ∧ Odd (n.factorization p)) := by
+  have bound (p) (hp : p ∈ n.primeFactors) : ord2 (r p) ≤ 1 := by
+    obtain ⟨q,hq,ne,h5⟩ := many p hp
+    have a := (H.sign hq hp ne).1
+    have b := (ordOne (q/2) (by omega)).mpr (by omega)
+    omega
+  have five (p) (hp : p ∈ n.primeFactors) (e : p%8=5) :
+      (r p)%4=2 ∧ comp n p%8=5 := by
+    have b := bound p hp
+    have z : ord2 (r p)≠0 := fun h => Nat.not_even_iff_odd.mpr
+      ((ordZero _ (H.pos p hp)).mp h) (H.fiveEven h4 hp e)
+    have a := (ordOne _ (H.pos p hp)).mp (show ord2 (r p)=1 by omega)
+    have S : p^2 ≡ 9 [MOD 16] := by
+      unfold Nat.ModEq
+      rw [Nat.pow_mod]
+      rcases (show p%16=5 ∨ p%16=13 by omega) with t|t <;> rw [t]
+    have B := (S.pow (r p/2)).trans
+      (oddModPow (p:=9) (m:=16) (by decide) (show Odd (r p/2) from ⟨r p/4,by omega⟩))
+    rw [← pow_mul,show 2*(r p/2)=r p by omega] at B
+    have C := H.complementary hp
+    unfold Nat.ModEq at B
+    omega
+  intro p hp
+  constructor
+  · intro e
+    obtain ⟨q,hq,ne,h5⟩ := many p hp
+    have a := (H.sign hq hp ne).2
+    have b := (H.sign hp hq ne.symm).2
+    have c := H.recip hp hq (h4 p hp)
+    have d := (ordOne (q/2) (by omega)).mpr (by omega)
+    have f := (ordOne (r q) (H.pos q hq)).mpr (five q hq h5).1
+    have g : ord2 (p/2) ≠ 1 := fun h => by
+      have := (ordOne _ (by have := H.gt hp;omega)).mp h
+      omega
+    rw [f,if_neg g.symm] at b
+    rw [d] at a
+    apply (ordZero _ (H.pos p hp)).mp
+    have := bound p hp
+    split at a <;> omega
+  intro e
+  obtain ⟨a,b⟩ := five p hp e
+  refine ⟨a,b,Nat.not_even_iff_odd.mp ?_⟩
+  intro ev
+  have S : p^2 ≡ 1 [MOD 8] := by unfold Nat.ModEq;rw [Nat.pow_mod,e]
+  have F := (evenModPow S ev).mul (show comp n p ≡ 5 [MOD 8] from b)
+  rw [H.ident hp] at F
+  have C : n ≡ 1 [MOD 8] := by
+    conv_lhs => rw [Nat.prod_primeFactors_pow_factorization H.nz]
+    apply prodOne
+    intro q hq
+    have t := h4 q hq
+    by_cases z : q%8=1
+    · exact oneModPow z _
+    have zz : q%8=5 := by omega
+    have T : q^2 ≡ 1 [MOD 8] := by unfold Nat.ModEq;rw [Nat.pow_mod,zz]
+    rcases Nat.even_or_odd (n.factorization q) with ee|oo
+    · exact evenModPow T ee
+    have X := ((oddModPow T oo).trans (show q ≡ 5 [MOD 8] from zz)).mul
+      (show comp n q ≡ 5 [MOD 8] from (five q hq zz).2)
+    rw [H.ident hq] at X
+    unfold Nat.ModEq at X F
+    omega
+  unfold Nat.ModEq at C F
+  omega
+end BinSieve.System
+namespace BinSieve.System
+open Finset
+variable {n : ℕ} {r : ℕ → ℕ} (H : System n r)
+include H
+theorem noMulti (h4 : ∀ p ∈ n.primeFactors,p%4=1)
+    (many : ∀ p ∈ n.primeFactors, ∃ q ∈ n.primeFactors,q≠p ∧ q%8=5) : False := by
+  have ne : n.primeFactors.Nonempty := card_pos.mp (by have := H.three;omega)
+  let p := n.primeFactors.min' ne
+  have hp : p ∈ n.primeFactors := min'_mem _ ne
+  have P : 5 ≤ p := by have := H.gt hp;have := h4 p hp;omega
+  have min (t : ℕ) (ht : t ∣ n) (gt : 1<t) : p≤t.minFac :=
+    min'_le _ _ (Nat.mem_primeFactors.mpr
+      ⟨Nat.minFac_prime (by omega), (Nat.minFac_dvd t).trans ht,H.nz⟩)
+  obtain ⟨a,b⟩ := H.multiData h4 many p hp
+  have e : p%8=5 := by
+    by_contra he
+    have x := h4 p hp
+    have A := min _ (H.oddDiv hp (a (by omega))) (by omega)
+    have B := Nat.minFac_le (by omega : 0<(1+p)/2)
+    omega
+  obtain ⟨k,_,oa⟩ := b e
+  let z := (1+p^2)/2
+  have D : z ∣ n := H.halfDiv hp (show r p=2*(r p/2) by omega)
+    (show Odd (r p/2) from ⟨r p/4,by omega⟩)
+  have E : 2*z = 1+p^2 := Nat.mul_div_cancel' (odd_one.add_odd
+    ((H.pr hp).odd_of_ne_two (by omega)).pow).two_dvd
+  have Z : 2*p+1 < z := by nlinarith
+  have pr : z.Prime := by
+    by_contra hn
+    have A := min z D (by omega)
+    have B := Nat.minFac_sq_le_self (by omega : 0<z) hn
+    nlinarith
+  have hz := Nat.mem_primeFactors.mpr ⟨pr,D,H.nz⟩
+  let m := z-1
+  have M : 2*p < m := by unfold m;omega
+  have z1 : z ≡ 1 [MOD m] := by
+    rw [show z=m+1 by unfold m;omega]
+    simp [Nat.ModEq]
+  have p1 : p^2 ≡ 1 [MOD m] := by
+    rw [show p^2=m*2+1 by unfold m;omega]
+    simp [Nat.ModEq]
+  have f : 2*n ≡ 2 [MOD m] := by
+    rw [← H.eqn z hz]
+    exact (oneModPow z1 _).mul ((Nat.ModEq.refl 1).add (oneModPow z1 _))
+  have g : 2*n ≡ p*2 [MOD m] := by
+    rw [← H.eqn p hp]
+    exact (oddModPow p1 oa).mul ((Nat.ModEq.refl 1).add (evenModPow p1 (H.fiveEven h4 hp e)))
+  have A := g.symm.trans f
+  unfold Nat.ModEq at A
+  rw [Nat.mod_eq_of_lt (by omega : p*2<m),Nat.mod_eq_of_lt (by omega : 2<m)] at A
+  omega
+
+theorem excludeOne (h4 : ∀ p ∈ n.primeFactors,p%4=1) : False := by
+  apply H.noAll h4
+  intro p hp e
+  refine ⟨H.parity5 hp e ?_,H.fiveEven h4 hp e⟩
+  intro q hq ne
+  by_contra hn
+  have a := h4 q hq
+  apply H.noMulti h4
+  intro t _
+  by_cases eq : t=p
+  · exact ⟨q,hq,by omega,by omega⟩
+  · exact ⟨p,hp,Ne.symm eq,e⟩
+end BinSieve.System
+#print axioms BinSieve.System.excludeOne
