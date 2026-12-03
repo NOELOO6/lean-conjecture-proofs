@@ -1,0 +1,37 @@
+name: Screen the three compact prime-concatenation alternatives
+on:
+  push:
+    branches: [research/firooz-width-search]
+    paths:
+      - '.github/workflows/small-separator-screen.yml'
+      - 'Research/prime_gaps_concatenation/kernel/small_separator_screen.cpp'
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 332, p: 2237}
+          - {n: 365, p: 2467}
+          - {n: 805, p: 6197}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Research/prime_gaps_concatenation/kernel
+      - name: Locate an admissible probable prime or exhaust the bounded separators
+        working-directory: Research/prime_gaps_concatenation/kernel
+        env:
+          PRIME_INDEX: ${{ matrix.n }}
+          LAST_PRIME: ${{ matrix.p }}
+        run: |
+          g++ -std=c++17 -O2 small_separator_screen.cpp -lgmpxx -lgmp -o "$RUNNER_TEMP/screen"
+          "$RUNNER_TEMP/screen" 4 7 | grep -F 'separator=1 GMP=2'
+          "$RUNNER_TEMP/screen" "$PRIME_INDEX" "$LAST_PRIME" | tee "$RUNNER_TEMP/small-witness-search.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: separator-search-${{ matrix.n }}
+          path: ${{ runner.temp }}/small-witness-search.txt
