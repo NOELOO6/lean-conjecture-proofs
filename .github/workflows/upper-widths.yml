@@ -1,0 +1,43 @@
+name: Search for shorter prime certificates through one billion
+on:
+  push:
+    branches: [research/firooz-width-search]
+    paths: ['.github/workflows/upper-widths.yml']
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: Research/prime_gaps_concatenation/kernel
+      - name: Replay direct residue tests and verify the known candidate
+        working-directory: Research/prime_gaps_concatenation/kernel
+        run: |
+          set -euo pipefail
+          g++ -O3 -Wall -Wextra short_order_widths.cpp -o /tmp/upper-widths
+          python3 test_near_widths.py /tmp/upper-widths
+          /tmp/upper-widths 100000000 300000 7 0 > /tmp/upper-replay.txt
+          grep -F 'n=2328908 p=38172373 ' /tmp/upper-replay.txt
+      - name: Retain only additional indices with a simultaneous cover from width seven
+        run: |
+          set -euo pipefail
+          /tmp/upper-widths 1000000000 300000 7 0 > /tmp/upper-all.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          old = Path('/tmp/upper-replay.txt').read_text().splitlines()
+          all_rows = Path('/tmp/upper-all.txt').read_text().splitlines()
+          assert all_rows[:len(old)] == old
+          new = all_rows[len(old):]
+          print('Additional indices:', len(new))
+          Path('/tmp/additional-widths.txt').write_text(''.join(row+'\n' for row in new))
+          for row in new[:12]:
+              print(row)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prime-width-seven-billion-scan
+          path: /tmp/upper-all.txt
