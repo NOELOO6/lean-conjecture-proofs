@@ -13,7 +13,7 @@ jobs:
       max-parallel: 2
       fail-fast: false
       matrix:
-        witness: ['14502202 265934341 16','48630670 954119141 10']
+        witness: ['2328908 38172373 3','2328908 38172373 5']
     steps:
       - uses: actions/checkout@v4
         with:
