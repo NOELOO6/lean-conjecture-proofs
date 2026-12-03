@@ -1,0 +1,48 @@
+name: Test individual separator divisors for smaller prime witnesses
+on:
+  push:
+    branches: [research/firooz-width-search]
+    paths: ['.github/workflows/individual-divisors.yml']
+permissions:
+  contents: read
+jobs:
+  divisors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 2328908, p: 38172373, width: 3}
+          - {n: 2328908, p: 38172373, width: 5}
+          - {n: 808730, p: 12337379, width: 5}
+    defaults:
+      run:
+        working-directory: Research/prime_gaps_concatenation/kernel
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Research/prime_gaps_concatenation/kernel
+          persist-credentials: false
+      - name: Compare the sieve with direct decimal concatenation
+        run: |
+          set -euo pipefail
+          g++ -O3 -Wall -Wextra -Werror -std=c++17 separator_divisors.cpp -lgmpxx -lgmp -o /tmp/separator-divisors
+          python3 test_separator_divisors.py /tmp/separator-divisors
+          g++ -O3 -Wall -Wextra -Werror -std=c++17 affine_gcd.cpp -lgmp -o /tmp/affine-gcd
+          /tmp/affine-gcd 189 1129 1
+      - name: Sieve each separator by all primes through ten million
+        env:
+          N: ${{ matrix.n }}
+          P: ${{ matrix.p }}
+          WIDTH: ${{ matrix.width }}
+        run: |
+          set -euo pipefail
+          /tmp/separator-divisors "$N" "$P" "$WIDTH" 10000000 /tmp/divisors.txt
+          gzip /tmp/divisors.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: individual-divisors-${{ matrix.n }}-${{ matrix.width }}
+          path: /tmp/divisors.txt.gz
+          if-no-files-found: error
