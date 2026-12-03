@@ -1,6 +1,18 @@
 # A counterexample to Firoozbakht’s prime concatenation conjecture
 
-**Lean verification status.** The three numerical inputs for the count below $10^{16}$ have passed separately. The last was the [lower sieve](counts/16/shared-lower/verified/SharedLower16Rough.lean), which returns 460,465,621,186,423. The [lower verification](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46954655315) and [paired disproofs with that value as their sole premise](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46904069706) passed. The combined check of both registered negations without premises is in progress.
+**Both conjectures are false.** Lean proves the negations of the two registered statements without numerical assumptions. The same index works for both. For some $279238341033927 ≤ n ≤ 279238341052781$ with $n \not\equiv 1 \pmod 3$, every separator produces a number greater than 11 and divisible by 11. The proof establishes existence in that interval.
+
+This verification uses multiple Lean modules. LeftToSolve requires a standalone file. The multi-module verification linked here establishes the mathematical refutations. Upstream submission remains pending.
+
+[Lean refutations](counts/combined/registered/BoundedVerified.lean) · [Verification run](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/47011920330) · [Axiom reports](counts/combined/registered/BoundedVerified.bounded-axioms.txt) · [File hashes](counts/combined/registered/BoundedVerified.bounded.sha256)
+
+The count below $10^{16}$ is **279,238,341,033,925**, congruent to 9 modulo 11. Lean combines the [lower sieve](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46954655315), [upper losses](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46892940518) and [semiprime correction](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46847979355). The final theorems use only `propext`, `Classical.choice` and `Quot.sound`. The registered files supply the proposition types. The axiom reports certify the negations independently of the statement placeholders.
+
+Farideh Firoozbakht proposed the conjectures. @Dugongue formalized A083677 and Sudharsan Rajendiran formalized A083684. The argument below builds on jgx0’s affine reduction. NOELOO6 and OpenAI Codex developed the simultaneous obstruction and Lean certificates.
+
+The [local sieve argument](https://github.com/NOELOO6/lean-conjecture-proofs/blob/51ac475cbd3466a19930c3428fe66da33bef0a61/Research/prime_gaps_concatenation/kernel/WheelBridge.lean) proves that the registered statements are equivalent. The common divisor 11 rules out every local candidate in H1 of [the reduction by @jgx0](https://github.com/lefttosolve2/open-math-agents/pull/119725). Failure of H1 alone implies both refutations. The [independent replay](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46960808662) checks these implications against the registered statements and reduction.
+
+To reproduce both refutations, run `bash replay-large-endpoints.sh BoundedVerified` in this directory from a built checkout with Python 3 and a C++20 compiler. Allow ample disk, memory and time. The script regenerates 301,089 Lean sources, verifies their [inventory hash](counts/combined/generators/BoundedVerified.sha256) and compiles them in dependency order. The hosted checks used separate batches and combined their compiled outputs with hash checks. A [separate run](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46954893635) regenerated the sources.
 
 Lean has proved the counts below $10^{14}$ and $10^{15}$ are **3,204,941,750,802** and **29,844,570,422,669**, with residues 0 and 2 modulo eleven. At $10^{14}$ the partial sieve up to 92,832 returns 4,951,035,912,648. The 22 hashed modules include the grouped semiprime calculations and the unconditional theorem `FiroozCount.Transfer14.verified`. The archived assembly workflow lists its earlier compiled dependencies. [Hundred-trillion endpoint](counts/14/endpoint/) · [Lean verification](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46827505675/job/143276112549) · [Quadrillion residue](counts/15/endpoint/EndpointResidue15.lean)
 
@@ -41,6 +53,9 @@ Enumerate the primes in $(10^{16},10^{16}+692419]$, keeping the offsets $t$ with
 Run `python3 verify.py`. It checks the gap coefficients, sieves the interval by all primes up to the exact square root of the upper endpoint, counts 18,856 primes, and prints one offset for each of the 121 residue pairs. The rows are indexed by $S_t$ and the columns by $H_t$, starting at zero. The largest offset in the table is 18,856. The prime counts through $10^{16}$ are tabulated inputs. [Verifier](verify.py)
 
 A hosted check recomputed all 16 prime counts using both the Gourdon and the Deleglise–Rivat algorithms. It then reproduced the interval certificate. [Verification run](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46530765255)
+
+<details>
+<summary>Earlier verification milestones and intermediate hypotheses</summary>
 
 The Lean proof gives an admissible index where every separator yields a composite concatenation. Lean has verified the local prime window, the residue cover, and the prime counts at powers of ten through $10^{13}$. The final implications for both registered conjectures still require three residues. If $D_j$ counts the $j$-digit primes, these are $D_{14}\equiv0\pmod{11}$, $D_{15}\equiv1\pmod2$, and $D_{16}\equiv7\pmod{11}$. [Conditional registered proofs](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46602974032/job/142488581342) · [Ten-trillion theorem](counts/13/checked/CertifiedDecimal13.lean)
 
@@ -312,3 +327,5 @@ Rebuild the dependency tree with `bash replay-large-endpoints.sh RegisteredPendi
 Lean checked `FiroozCount.AllUpper16.total` with the three standard axioms. The 49,229 least-prime-factor terms for indices $19,244 \le i < 68,473$ sum to **46,811,866,351,027**. Lean joined all 72 consecutive intervals after their proofs were rechecked and matched against the original exports. [Theorem and input hashes](counts/high-ranks/combined/AllUpper16.lean) · [Lean verification](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46892940518)
 
 Run `bash replay-large-endpoints.sh AllUpper16` to reconstruct and check the 73,499 source modules. The source audit reproduced the same joint theorem independently from the published bands. [Source reconstruction](https://github.com/NOELOO6/lean-conjecture-proofs/actions/runs/46874461537)
+
+</details>

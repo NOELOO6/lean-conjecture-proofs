@@ -8,7 +8,7 @@ project=$(git -C "$proof" rev-parse --show-toplevel)
 src="$proof/counts/combined/generators"
 target=${1:-EndpointResidue15}
 case "$target" in
-  EndpointResidue15|LastEndpointRoots|RegisteredPending|SharedLower16Upper|Total16Result|CompleteCensusJoin2|AllUpper16) ;;
+  EndpointResidue15|LastEndpointRoots|RegisteredPending|BoundedVerified|SharedLower16Upper|Total16Result|CompleteCensusJoin2|AllUpper16) ;;
   *) echo "Unknown theorem module $target" >&2; exit 1 ;;
 esac
 cd "$project"
@@ -21,7 +21,7 @@ export LEAN_PATH="$work:$deps"
 cd "$work"
 bash "$src/generate_decimal15.sh" "$src"
 case "$target" in
-  RegisteredPending)
+  RegisteredPending|BoundedVerified)
     bash "$src/generate_registered.sh" "$proof" "$target" ;;
   LastEndpointRoots)
     bash "$src/generate_earlier_counts.sh" "$proof" ;;
