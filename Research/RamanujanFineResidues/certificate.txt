@@ -1,0 +1,5 @@
+Box bound: 300
+Triples examined: 217081801
+Listed triples: 608
+Listed triples missed: []
+Unlisted survivors: []
