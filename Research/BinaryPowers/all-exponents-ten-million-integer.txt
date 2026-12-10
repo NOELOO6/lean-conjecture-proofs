@@ -1,0 +1,1 @@
+inclusive_range=1..10000000 excluded_nonpowers=9999976 powers_of_two=24 exact_power_tests=472737659 largest_direct_exponent=70 largest_q=155223628391492647637 precision_bits=192 matveev_K=10000000000000 counterexamples=0
