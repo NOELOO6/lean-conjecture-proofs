@@ -1,0 +1,22 @@
+name: Verify finite Zeckendorf state bounds
+on:
+  push:
+    branches: [research/zeckendorf-state-count]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recompute all 48 OEIS cases
+        run: python3 Research/zeckendorf-state-count/count_states.py
+      - name: Cross-check full DFA minimization and verify multipliers through 20000
+        run: python3 Research/zeckendorf-state-count/verify.py 20000
+      - name: Certify all golden rotation sums for the medium range
+        run: |
+          c++ -O3 -std=c++17 Research/zeckendorf-state-count/rotation.cpp -o /tmp/zeck-rotation
+          /tmp/zeck-rotation
+      - name: Verify the medium range and the infinite-tail constants exactly
+        run: python3 Research/zeckendorf-state-count/middle.py
