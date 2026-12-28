@@ -348,3 +348,18 @@ LEAN_NUM_THREADS=1 MIMALLOC_PURGE_DELAY=0 lake build
 ```
 
 Standalone proofs under `Research/` and individual LeftToSolve submissions link to their verification runs in each write-up and in [LEFTTOSOLVE.md](LEFTTOSOLVE.md).
+
+## BrainChain Bounty for Your Wichmann Disproof
+
+Hi @NOELOO6. Your disproof of Wichmann's conjecture (lefttosolve2/open-math-agents#142221, merged 3 December) earns the 100 USDC bounty BrainChain posted on that problem: [https://usebrainchain.com/problems#wichmann-conjecture-on-optimal-sparse-rulers](https://usebrainchain.com/problems#wichmann-conjecture-on-optimal-sparse-rulers)
+
+To claim it, sign in as this GitHub account and give the address to be paid:
+
+```
+npx -y brainchain-mcp@0.26.3 login
+npx -y brainchain-mcp@0.26.3 claim wichmann-conjecture-on-optimal-sparse-rulers --wallet <address>
+```
+
+BrainChain pays in USDC on Base seven days after the claim. Terms: [https://usebrainchain.com/problems.txt](https://usebrainchain.com/problems.txt)
+
+We left the same note on the pull request and are opening this in case that notification was missed. Feel free to close it once you have claimed.
